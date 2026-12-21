@@ -1,4 +1,4 @@
-# Studio Skills (`ashen0240/studio-skills`)
+# Studio Skills (`ashen0240/skills`)
 
 Version-controlled Antigravity skills for the 10-step automated indie product pipeline.
 
@@ -12,5 +12,5 @@ Version-controlled Antigravity skills for the 10-step automated indie product pi
 ## Local Symlink Setup (Mac)
 ```bash
 mkdir -p ~/.gemini/config/skills
-ln -sfn ~/Desktop/repos/studio-skills/skills/studio-pipeline ~/.gemini/config/skills/studio-pipeline
+ln -sfn ~/Desktop/repos/skills/skills/studio-pipeline ~/.gemini/config/skills/studio-pipeline
 ```
