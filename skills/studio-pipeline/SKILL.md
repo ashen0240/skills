@@ -30,7 +30,8 @@ Every subjective step runs **two fresh, isolated critic subagents** with opposit
 | :---: | :--- | :--- | :--- |
 | **1** | Plan | `steps/step-01-brief.md` | Project Doc tab `Brief` + `BRIEF.md` |
 | **2** | Plan | `steps/step-02-spec.md` | Project Doc tab `Spec & MVP` + `BACKLOG.md` |
-| **3** | Plan | `steps/step-03-design.md` | Project Doc tab `Tech & Design` + UI candidates HTML |
+| **3A** | Plan | `steps/step-03-design.md` | Project Doc tab `Architecture` + `ARCHITECTURE.md` (No UI design) |
+| **3B** | Plan | `steps/step-03b-ui-design.md` | Project Doc tab `Design System` + 3–4 HTML UI candidates |
 | **4** | Build | `steps/step-04-scaffold.md` | `~/Desktop/repos/<name>` + GitHub CI |
 | **5** | Build | `steps/step-05-core.md` | Decoupled `src/core/` + Unit & Fuzz Tests |
 | **6** | Build | `steps/step-06-ui.md` | Full UI + 4 States + `UI Review` Visual Gallery |
