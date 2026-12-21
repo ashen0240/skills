@@ -26,19 +26,19 @@ Every subjective step runs **two fresh, isolated critic subagents** with opposit
 
 ## Step Router
 
-| Step | Phase | Read ONLY This File | Output Artifact / Repo Target |
-| :---: | :--- | :--- | :--- |
-| **1** | Plan | `steps/step-01-brief.md` | Project Doc tab `Brief` + `BRIEF.md` |
-| **2** | Plan | `steps/step-02-spec.md` | Project Doc tab `Spec & MVP` + `BACKLOG.md` |
-| **3A** | Plan | `steps/step-03-design.md` | Project Doc tab `Architecture` + `ARCHITECTURE.md` (No UI design) |
-| **3B** | Plan | `steps/step-03b-ui-design.md` | Project Doc tab `Design System` + 3–4 HTML UI candidates |
-| **4** | Build | `steps/step-04-scaffold.md` | `~/Desktop/repos/<name>` + GitHub CI |
-| **5** | Build | `steps/step-05-core.md` | Decoupled `src/core/` + Unit & Fuzz Tests |
-| **6** | Build | `steps/step-06-ui.md` | Full UI + 4 States + `UI Review` Visual Gallery |
-| **7** | Build | `steps/step-07-prod.md` | Security, GA4, Cloudflare Analytics, `Prod Readiness` |
-| **8** | Ship | `steps/step-08-qa.md` | 5-Layer QA Gate + `Checklist Audit` Visual Gallery |
-| **9** | Ship | `steps/step-09-release.md` | Legal pages, OG/Storefront, Deploy + Rollback |
-| **10** | Grow | `steps/step-10-launch.md` | Reels Factory MP4, Launch Posts, 30-Day Review |
+| Step | Phase | Gate Mode | Read ONLY This File | Output Artifact / Repo Target |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | Plan | **Human Gate** | `steps/step-01-brief.md` | Project Doc tab `Brief` + `BRIEF.md` |
+| **2** | Plan | Automated | `steps/step-02-spec.md` | Project Doc tab `Spec & MVP` + `BACKLOG.md` |
+| **3A** | Plan | Automated | `steps/step-03-design.md` | Project Doc tab `Architecture` + `ARCHITECTURE.md` |
+| **3B** | Plan | **Human Gate (3 Options)** | `steps/step-03b-ui-design.md` | Project Doc tab `Design System` + 3 verified UI options |
+| **4** | Build | Automated | `steps/step-04-scaffold.md` | `~/Desktop/repos/<name>` + GitHub CI |
+| **5** | Build | Automated | `steps/step-05-core.md` | Decoupled `src/core/` + Unit & Fuzz Tests |
+| **6** | Build | Visual Gallery | `steps/step-06-ui.md` | Full UI + 4 States + `UI Review` Visual Gallery |
+| **7** | Build | Automated | `steps/step-07-prod.md` | Security, GA4, Cloudflare Analytics, `Prod Readiness` |
+| **8** | Ship | Visual Gallery | `steps/step-08-qa.md` | 5-Layer QA Gate + `Checklist Audit` Visual Gallery |
+| **9** | Ship | **Human Gate** | `steps/step-09-release.md` | Legal pages, OG/Storefront, Deploy + Rollback |
+| **10** | Grow | **Human Gate** | `steps/step-10-launch.md` | Reels Factory MP4, Launch Posts, 30-Day Review |
 
 ## Shared Studio Constants
 - **Local Repos Root:** `~/Desktop/repos/<project-name>` (never hidden `.gemini/`).

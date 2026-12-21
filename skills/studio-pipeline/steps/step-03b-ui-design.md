@@ -1,35 +1,40 @@
 # Step 3B: UI Design & Design System (Dedicated Visual Design Step)
 
 ## Context to Load
-- ONLY Step 2's `Spec & MVP` (screens/views + user loop + ad slots) and Step 3A's `Architecture` (only page/route list).
+- ONLY Step 2's `Spec & MVP` (screens/views + user loop + ad slots) and Step 3A's `Architecture` (page/route list only).
 - Optional: `Processes` tab `t.6w2kcb6fp2mx` (Naming & UI Guides Part 2).
-- **Strict Scope Boundary:** This step covers **visual UI design, layout, typography, tokens, and onboarding ONLY** — zero backend/schema architecture creep.
+- **Strict Scope Boundary:** Visual UI design, layout, typography, tokens, motion, and onboarding ONLY — zero backend/schema architecture creep.
 
-## Mandatory Sections
-1. **Real-App Pattern Research (*Mobbin*):**
-   - Search shipped production apps via Mobbin for the core screen pattern before designing from scratch so layouts follow proven ergonomics.
-2. **3–4 Distinct Visual UI Candidates (*Refactoring UI*):**
-   - Generate **3–4 genuinely different interactive HTML UI candidates** (not tiny color tweaks) applying *Refactoring UI* principles:
-     - Crystal-clear 2-second product identity & typographic hierarchy (no icon soup).
-     - Generous whitespace, crisp tactile borders, and unobstructed hero canvas.
-     - Mobile-first thumb ergonomics (>=44px touch targets, zero awkward nav wrapping).
-     - Reserved 1–2 non-intrusive ad zones (cleanly hidden until traffic scales).
-3. **Locked Design Tokens (Light + Dark Mode Parity):**
-   - Exact CSS custom properties (`--bg-canvas`, `--bg-surface`, `--bg-subtle`, `--border`, `--text-primary`, `--text-muted`, `--accent`, semantic success/danger) passing WCAG AA contrast in both Light and Dark themes.
-4. **First-60-Seconds Onboarding & Preloaded Demo:**
-   - Specify the exact preloaded realistic sample so users experience the "Aha!" moment in <5 seconds with zero blank walls.
+## Mandatory Craft Standards
+1. **Real-App Benchmarks First (*Mobbin* + *Jakob's Law*):**
+   - Search shipped production apps via Mobbin for the core screen pattern before designing from scratch so layouts feel instantly familiar.
+2. **Cognitive Ergonomics (*Don Norman* + *Laws of UX*):**
+   - **Affordance & Signifiers:** Interactive controls must visibly look clickable/draggable (no flat mystery text).
+   - **Hick's Law:** Minimize choices per screen; tuck secondary tools behind progressive disclosure.
+   - **Fitts's Law:** Place primary actions where thumbs/cursors rest naturally, with **>=44px mobile touch targets**.
+3. **Visual Restraint (*Refactoring UI* — Adam Wathan & Steve Schoger):**
+   - Tight neutral gray ramp + 1 primary accent + semantic success/danger only; strict type scale (`12 / 14 / 16 / 18 / 24 / 32px`, 2–3 weights max).
+   - Generous whitespace, subtle surface shifts, and hairline 1px borders instead of heavy boxes or icon soup.
+   - **Anti-AI-Slop Rule:** Ban generic purple-gradient hero cards, decorative glow blobs, and empty filler stats.
+4. **High-Craft Motion (*Emil Kowalski* / Linear & Stripe standard):**
+   - Transitions **<300ms** using `ease-out` or spring curves (**never `ease-in`**).
+   - **Never scale modals/popovers from `0`** (`scale(0.95) -> 1` + opacity fade).
+   - Instant visual feedback on every click, toggle, copy, or drag.
+5. **3 Distinct Visual Candidates (Desktop `1440px` + Mobile `390px` + Light/Dark Tokens):**
+   - Generate **exactly 3 genuinely distinct** interactive HTML UI candidates (each with Desktop + Mobile views, Light + Dark WCAG AA tokens, preloaded `<5s` demo, and reserved non-intrusive ad zones).
+   - **HARD RULE:** **ALL 3 options** must independently pass the Automated Gate AND the Dual-Critic >=85% Confidence Gate *before* being presented to the human (no throwaway decoy options).
 
 ## Output
-- Project Doc tab `Design System` + rendered HTML UI candidates artifact for human selection.
+- Project Doc tab `Design System` + interactive HTML artifact showing all **3 verified UI options** side-by-side.
 
-## Automated Gate (Objective Pass/Fail)
-- >=3 genuinely distinct rendered UI candidates generated.
-- Locked Light + Dark token table passes WCAG AA contrast checks.
+## Automated Gate (Objective Pass/Fail — Per Candidate)
+- Exactly **3 genuinely distinct** rendered UI candidates generated (Desktop + Mobile).
+- Locked Light + Dark token table passes WCAG AA contrast for **all 3 candidates**.
 
-## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics)
-- **Critic A (Design System Rubric):** Grades contrast, hierarchy, mobile ergonomics, 2-second clarity, and reserved ad-slot cleanliness -> `Confidence: X%`.
-- **Critic B (Freeform Taste Critic):** *"Does this look like a modern $10M product (Linear/Stripe/Coolors), or generic AI-generated template slop?"* -> `Confidence: X%`.
-- Loop revisions (max 3) until **both critics >=85%**, or escalate to human.
+## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics on ALL 3 Candidates)
+- **Critic A (Design System Rubric):** Audits WCAG AA contrast (Light + Dark), *Refactoring UI* restraint, Fitts's/Hick's Law, 2-second clarity, mobile >=44px targets, and clean reserved ad zones -> `Confidence: X%` per option.
+- **Critic B (Freeform Taste Critic):** *"Does each of these 3 options look like a real $10M product (Linear / Stripe / Coolors), or generic AI-generated template slop?"* -> `Confidence: X%` per option.
+- Revise any candidate scoring `<85%` (max 3 loops) until **all 3 pass >=85% from both critics**.
 
-## Human Gate (60 sec)
-Pick the winning UI candidate and lock the design tokens before starting Step 4 (Scaffolding).
+## Human Gate (REQUIRED — 60 sec)
+Review the **3 gate-verified UI options** and pick your 1 winner before Step 4 (Scaffolding) begins.

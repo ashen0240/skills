@@ -41,5 +41,5 @@
 - **Critic B (Freeform Impatient User — *Don't Make Me Think*):** Walks through the spec as a distracted first-time user on a phone; flags anything confusing, missing, redundant, or half-finished -> `Confidence: X%`.
 - Loop revisions (max 3) until **both critics >=80%**, or escalate exact disagreement to the human.
 
-## Human Gate (60 sec)
-Approve locked v1 feature spec before moving to Step 3.
+## Human Gate
+**NONE — 100% Automated.** Advances directly to Step 3A once the Automated Gate and Dual-Critic >=80% Gate pass (only escalates to human if 3 revision loops fail to reach >=80%).

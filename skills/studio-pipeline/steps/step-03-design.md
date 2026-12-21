@@ -33,5 +33,5 @@
 - **Critic B (Freeform Security & Systems Devil's Advocate):** Tries to break the design (*"Can I unlock Pro in Chrome DevTools? Can a bot run up a $500 API bill overnight? Which one-way door will hurt in 6 months?"*) -> `Confidence: X%`.
 - Loop revisions (max 3) until **both critics >=80%**, or escalate exact disagreement to the human.
 
-## Human Gate (60 sec)
-Approve architecture, server-side Pro split, and One-Way Doors before moving to Step 3B (UI Design).
+## Human Gate
+**NONE — 100% Automated.** Advances directly to Step 3B (UI Design) once the Automated Gate, Unbypassable Server-Side Pro check, and Dual-Critic >=80% Gate pass (only escalates to human if 3 revision loops fail to reach >=80% or an unresolvable One-Way Door trade-off appears).
