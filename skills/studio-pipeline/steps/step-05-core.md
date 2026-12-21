@@ -1,21 +1,24 @@
 # Step 5: Build Core Logic & Unit Tests First
 
 ## Context to Load
-- ONLY Step 2's `Spec & MVP` + Step 3's `Tech & Design`.
+- ONLY Step 2's `Spec & MVP` (`Given / When / Then` acceptance criteria) + Step 3A's `Architecture` (`ARCHITECTURE.md`).
 
 ## Actions
-1. Implement pure domain models, math/algorithms, state reducer, parsers, and versioned storage inside `src/core/` (ZERO React/DOM/UI imports).
-2. Write comprehensive unit tests covering every `Given / When / Then` acceptance criterion from Step 2, plus happy paths, invalid inputs, boundary values (`0`, `1`, max, negative, duplicates), and save/reload round-trips.
-3. Add a randomized invariant/fuzz test (200+ random action sequences asserting core state invariants never break).
+1. Implement pure domain models, math/algorithms, state reducer, parsers, and versioned storage inside `src/core/` (**ZERO React/DOM/UI imports** — Clean Architecture).
+2. Co-locate `.test.ts` files directly next to each domain module (`foo.ts` + `foo.test.ts`).
+3. **Test Behavior, Not Implementation (*Kent C. Dodds* & *Martin Fowler*):** Test public input/output contracts covering EVERY `Given / When / Then` acceptance criterion from Step 2 — zero mocking of internal helpers.
+4. **Property-Based / Fuzz Testing (`fast-check` + Vitest):** Run 200+ randomized input/action sequences on math, parsers, and state transitions asserting core invariants never break (no `NaN`, no corrupt state, lossless save/reload). Lock any shrunk failure as a permanent regression test.
+5. **Server-Side Pro Tests (If Paid):** Unit-test every server-side Pro endpoint's entitlement guard (`unauthenticated -> 401`, `free -> 403`, `active Pro -> 200`).
 
 ## Automated Gate (Objective Pass/Fail)
-- `npm test` passes 100% of unit + fuzz tests.
-- `grep` confirms zero UI framework imports inside `src/core/`.
-- `npm run lint` passes with `--max-warnings 0`.
+- `npm test` passes 100% of unit, BDD, server-Pro, and 200-step fuzz tests.
+- `grep` confirms zero React/DOM imports inside `src/core/`.
+- `npm run lint` passes with `--max-warnings 0` and `tsc --noEmit` exits `0`.
 
-## Fresh Critic Subagent Rubric
-Spawn a fresh Code Critic:
-- Hunt for NaN/Infinity edge cases, float-money drift, timezone bugs, corrupt-storage crashes, and unhandled error paths.
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (Rubric Auditor):** Verifies 100% of Step 2 `Given / When / Then` criteria are tested, zero UI imports in `core/`, and fuzz/Pro-auth tests pass -> `Confidence: X%`.
+- **Critic B (Freeform Adversarial Engineer):** Hunts for sneaky bugs (`NaN`/`Infinity`, float-money drift, corrupt `localStorage` JSON, timezone bugs, race conditions, Pro auth bypass) -> `Confidence: X%`.
+- Loop revisions (max 3) until **both critics >=80%**, or escalate to human.
 
-## Human Gate (0 sec)
-Auto-verified when CI + Code Critic pass.
+## Human Gate
+**NONE — 100% Automated.** Advances directly to Step 6 once CI + Dual-Critic >=80% pass.
