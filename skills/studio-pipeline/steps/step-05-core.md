@@ -15,15 +15,15 @@
    - Unit-test every server-side Pro endpoint's entitlement guard (`unauthenticated -> 401`, `free user -> 403`, `active Pro entitlement -> 200`). *(If Pro is deferred to Step 14 for a Free v1 launch, note `functions/` as Step-14-deferred in `05-Core-and-Tests.md`.)*
 
 ## Mandatory Step PDF & `QA/Step-05-Core/Turn-N` Bot Reports (NEVER SKIP)
-1. Create `Step-05-Core` inside `<qaFolderId>` (`gdrive mutate mkdir "Step-05-Core" --parent <qaFolderId>`).
+1. Create `Step-05-Core` inside `<qaFolderId>` (`node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "Step-05-Core" <qaFolderId>`).
 2. On **every critic turn (`Turn 1..3`)**, save and upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` (including `Subagent conversationId`, timestamp, defects, score) into `QA/Step-05-Core/`.
 3. Write `docs/steps/05-Core-and-Tests.md` (module summary, **Step 02 BDD -> Unit Test traceability table**, **raw terminal stdout** of `npm test` + `fast-check` counts + `src/core/` zero-DOM `grep`/`eslint`/`tsc` logs + Turn-1 -> Final summary), render `05-Core-and-Tests.pdf`, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
 
 ## Automated Gate (Objective Pass/Fail)
 - `npm test`, `npm run lint` (`--max-warnings 0`), and `npx tsc --noEmit` all exit `0`; `grep` confirms zero UI/DOM leaks in `src/core/`.
-- `gdrive readonly ls <productFolderId>` confirms `05-Core-and-Tests.pdf`; `gdrive readonly ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `05-Core-and-Tests.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
-## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
 - **Critic A (Testing & Clean-Core Rubric):** Verifies 100% Step 02 BDD coverage, zero DOM/React globals in `src/core/`, and 200+ `fast-check` runs -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform Adversarial Systems Engineer):** Hunts for silent data corruption (`NaN`/`Infinity`, float drift, Unicode/file edge cases, corrupt `localStorage` recovery, race conditions, Pro auth bypass) -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
 - Loop up to 3 turns until **both `>=80%`**, then update `05-Core-and-Tests.pdf` + `00-Executive-Summary.pdf`.

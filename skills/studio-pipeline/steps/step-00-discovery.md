@@ -23,9 +23,9 @@
 
 ## Automated Gate (Objective Pass/Fail)
 - All Top 3–5 candidates include `>=2` live weak-incumbent URLs, Verisign `.com` availability output, and Legal/AdSense pass receipts.
-- `gdrive readonly ls` confirms `00A-Discovery.pdf` in `<productFolderId>` AND `Turn-N-Critic-*.pdf` reports in `QA/Step-00-Discovery/`.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls` confirms `00A-Discovery.pdf` in `<productFolderId>` AND `Turn-N-Critic-*.pdf` reports in `QA/Step-00-Discovery/`.
 
-## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics)
 - **Critic A (Portfolio Filter Rubric):** Audits all 6 hard filters, real SERP incumbents, `.com` WHOIS receipts, and Legal/AdSense safety -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform `$1M/yr` Portfolio Investor):** Attacks low-traffic toys, ChatGPT wrappers, or high-adblock dev traps -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
 - Loop up to 3 turns until **both critics `>=85%`**.

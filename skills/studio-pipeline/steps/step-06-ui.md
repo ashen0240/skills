@@ -28,9 +28,9 @@
 ## Automated Gate (Objective Pass/Fail)
 - `npm run lint`, `npx tsc --noEmit`, `npm test`, and `npm run build` exit `0`; `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, and `og-image.png` (`1200×630`) exist in `dist/`.
 - Both browser QA agents report **0 console errors**, **0 uncaught exceptions**, **0px mobile overflow**, and **`>=44px` mobile hitboxes**.
-- `gdrive readonly ls <productFolderId>` confirms `06-UI-Build.pdf`; `gdrive readonly ls <stepQaFolderId>` confirms all 4 `Turn-N-*.pdf` bot reports per turn.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `06-UI-Build.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all 4 `Turn-N-*.pdf` bot reports per turn.
 
-## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics)
 - **Critic A (Visual, Brand/OG & Ergonomics Rubric)** + **Critic B (Freeform Impatient Phone User)** inspect every Desktop, Mobile, and `og-image.png` screenshot -> upload `Turn-<N>-Critic-*.pdf` and loop (max 3 turns) until **both `>=85%`**.
 
 ## Human Gate

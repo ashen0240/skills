@@ -23,9 +23,9 @@
 
 ## Automated Gate (Objective Pass/Fail)
 - 3 distinct UI options rendered with 6 verified Desktop + Mobile PNG screenshots + Light/Dark WCAG AA contrast tables.
-- `gdrive readonly ls <productFolderId>` confirms `03B-Design-System.pdf`; `gdrive readonly ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `03B-Design-System.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
-## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics on ALL 3 Options)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics on ALL 3 Options)
 - Paired critic pass inspects all 6 PNG screenshots and scores **each option separately** (`Option 1: X%`, `Option 2: Y%`, `Option 3: Z%`):
   - **Critic A (Design System & Ergonomics Rubric):** WCAG AA contrast, *Refactoring UI* restraint, Fitts's/Hick's Law, dedicated Desktop vs. Mobile shells, 2-second SEO/value clarity -> uploads `Turn-<N>-Critic-A-Rubric.pdf`.
   - **Critic B (Freeform Taste Critic):** *"Does every single one of these 3 options look like a real $10M shipped product, or generic AI template slop?"* -> uploads `Turn-<N>-Critic-B-Freeform.pdf`.

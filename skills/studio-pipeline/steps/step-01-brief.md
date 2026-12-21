@@ -20,21 +20,21 @@
 8. **60-Day Pre-Mortem (*Shreyas Doshi*):** Top 3 failure modes + fastest falsifiable risk test.
 
 ## Mandatory Drive Bootstrap, Step PDF & `QA/Step-01-Brief/Turn-N` Bot Reports
-1. Save `BRIEF.md` inside `~/Desktop/repos/<project-name>/`.
+1. Save `BRIEF.md` inside `~/repos/<project-name>/`.
 2. If `.studio/drive-manifest.json` does not exist yet, create the product folder + `Reels/` + `QA/` inside `My Drive > work > Products` (`1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`) and save `{ "productName", "productFolderId", "reelsReviewFolderId", "qaFolderId", "execSummaryFileId" }` to `.studio/drive-manifest.json`:
    ```bash
-   gdrive mutate mkdir "<ProductName>" --parent 1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A
-   gdrive mutate mkdir "Reels" --parent <productFolderId>
-   gdrive mutate mkdir "QA" --parent <productFolderId>
+   node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "<ProductName>" 1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A
+   node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "Reels" <productFolderId>
+   node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "QA" <productFolderId>
    ```
-3. Create `Step-01-Brief` inside `<qaFolderId>` (`gdrive mutate mkdir "Step-01-Brief" --parent <qaFolderId>`). On **every critic turn (`Turn 1..3`)**, render and upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` (with `Subagent conversationId`, timestamp, raw gaps, score) into `QA/Step-01-Brief/`.
+3. Create `Step-01-Brief` inside `<qaFolderId>` (`node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "Step-01-Brief" <qaFolderId>`). On **every critic turn (`Turn 1..3`)**, render and upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` (with `Subagent conversationId`, timestamp, raw gaps, score) into `QA/Step-01-Brief/`.
 4. Render and upload `01-Brief.pdf` + `00-Executive-Summary.pdf` via `export-step-pdf.mjs` into `<productFolderId>`.
 
 ## Automated Gate (Objective Pass/Fail)
 - `>=3` live competitor URLs, Keyword Cluster (`1` primary + `5–15` sub-intents), Verisign `.com` WHOIS receipts, USPTO/Google trademark pass, AdSense/Legal eligibility table, and Variable Cost Table present.
-- `gdrive readonly ls <productFolderId>` confirms `00-Executive-Summary.pdf`, `01-Brief.pdf`, `Reels/`, and `QA/`; `gdrive readonly ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `00-Executive-Summary.pdf`, `01-Brief.pdf`, `Reels/`, and `QA/`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
-## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics)
 - **Critic A (Rubric, Legal & SEO Cluster Auditor):** Grades all 8 sections, real pain receipts, trademark/AdSense clearance, and keyword cluster -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform Devil's Advocate):** Attacks ruthlessly (*"Why wouldn't someone use ChatGPT? Will Google or AdSense hate this? Why would this reach $100k/yr?"*) -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
 - Loop up to 3 turns until **both `>=85%`**, then update `01-Brief.pdf` + `00-Executive-Summary.pdf`.

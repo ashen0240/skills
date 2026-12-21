@@ -21,15 +21,15 @@
 
 ## Mandatory Step PDF & `QA/Step-02-Spec/Turn-N` Bot Reports (NEVER SKIP)
 1. Save `SPEC.md` + `BACKLOG.md`.
-2. Create `Step-02-Spec` inside `<qaFolderId>` (`gdrive mutate mkdir "Step-02-Spec" --parent <qaFolderId>`).
+2. Create `Step-02-Spec` inside `<qaFolderId>` (`node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "Step-02-Spec" <qaFolderId>`).
 3. On **every critic turn (`Turn 1..3`)**, save and upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` (with `Subagent conversationId`, timestamp, defects, score) to `QA/Step-02-Spec/`.
 4. Render `02-Spec-and-MVP.pdf` via `export-step-pdf.mjs`, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
 
 ## Automated Gate (Objective Pass/Fail)
 - Competitor Parity table, 100% `Given / When / Then` BDD coverage, 4 UI states + State × Action matrix, SEO spoke list, and GA4-only event table present.
-- `gdrive readonly ls <productFolderId>` confirms `02-Spec-and-MVP.pdf`; `gdrive readonly ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `02-Spec-and-MVP.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
-## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
 - **Critic A (Spec & BDD Rubric Auditor):** Audits Kano parity, BDD testability, 4-state + State × Action completeness, SEO spoke scope, and GA4 event spec -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform Impatient Phone User):** Walks through the spec cold on mobile and flags anything bloated, confusing, missing, or half-baked -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
 - Loop up to 3 turns until **both `>=80%`**, then update `02-Spec-and-MVP.pdf` + `00-Executive-Summary.pdf`.

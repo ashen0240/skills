@@ -38,9 +38,9 @@ Explicitly justify every layer in `ARCHITECTURE.md` using these locked rules (ze
 
 ## Automated Gate (Objective Pass/Fail)
 - Stack/Storage Justification table, `src/core/` isolation tree, Static Pre-Rendered SEO Route Map, 0 client-only Pro gates, and OWASP ASVS L1 controls verified.
-- `gdrive readonly ls <productFolderId>` confirms `03A-Architecture.pdf`; `gdrive readonly ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
+- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `03A-Architecture.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
-## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
 - **Critic A (Staff Architect, SEO Routing & OWASP Rubric):** Audits Frontend/Backend/DB choices, static HTML SEO pre-rendering, `$0` free scalability, RLS write-protection, and OWASP ASVS L1 -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform Security & Cost Attacker):** Tries to unlock Pro in DevTools/PostgREST, force unnecessary DB costs, break SSRF/XSS, or expose blank SPA HTML to Googlebot -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
 - Loop up to 3 turns until **both `>=80%`**, then update `03A-Architecture.pdf` + `00-Executive-Summary.pdf`.
