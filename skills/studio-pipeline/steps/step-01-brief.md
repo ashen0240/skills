@@ -19,8 +19,13 @@
      - *Data / Trust Loop* (proprietary benchmarks, verified templates, or trusted compliance reports)
 4. **Competitor Teardown (≥3 Real Rivals):**
    - Live URLs, UX weaknesses, pricing, acquisition surfaces, and the **exact wedge** where we beat them.
-5. **Monetization & Unit Economics:**
-   - Exact revenue model (Recurring Subscription / B2B Agency / High-Volume Free + Native Ads / Studio Funnel), honest repeat-usage frequency, and variable API/hosting cost ceiling (`$0/mo` vs paid APIs).
+5. **High-Traffic Hybrid Filter (Ads + Pro Subscription Target Profile):**
+   - Evaluate every web utility against the **Photopea / Coolors / Smallpdf** hybrid model (display ads monetize the 98% free visitors; recurring Pro subscription monetizes the 1–2% heavy users):
+     - **Massive Search Volume:** Broad, recurring everyday search intent (target **100k+ monthly Google searches**, not tiny micro-niches).
+     - **ChatGPT-Proof Interactive UI:** Visual editors, file/PDF/image/audio/video tools, interactive calculators/simulators, or tactile workflows a text chat box cannot replace.
+     - **Low Ad-Blocker Audience:** Prioritize everyday consumers, students, creators, teachers, or office workers (~15–25% ad-block rate) over dev-only tools (~60% ad-block rate).
+     - **Near-$0 Marginal Cost per Free User:** Run heavy processing client-side in the browser (Canvas, `pdf.js`, WASM) so massive free traffic stays pure profit.
+   - Specify exact monetization split (Ad placement plan at scale + Pro recurring tier price/value) and variable API/hosting cost ceiling.
 6. **Pre-Mortem & Fastest Validation Test (*Shreyas Doshi*):**
    - Top 3 reasons this fails in 60 days + the fastest way to test the riskiest assumption.
 7. **Top 5 `.com` Name Candidates:**
