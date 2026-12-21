@@ -11,7 +11,18 @@ description: >-
 
 **Context Budget Rule (MANDATORY):** NEVER load the full `Processes` Google Doc or all 10 step files at once. Read **ONLY** the single `steps/step-0N-*.md` file for the active step plus the previous step's saved output artifact.
 
-**Isolation Rule (MANDATORY):** When running multiple steps in sequence (e.g., overnight), run each step in a **fresh subagent** (Builder → Automated Gate → Fresh Critic subagent) so context stays lean and critique stays unbiased.
+**Async Execution Mindset:** Do NOT reject or shrink strong ideas based on "human coding weeks" — agents execute asynchronously. Optimize for **product quality, real moats, AI tailwinds, and clean UX**, not artificial calendar limits.
+
+**Dual-Critic Confidence Gate (MANDATORY on all subjective steps):**
+Every subjective step runs **two fresh, isolated critic subagents** with opposite personalities (neither sees the other's review before scoring):
+1. **Critic A — Structured Rubric Auditor:** Grades every required section against explicit criteria and outputs a **Confidence Score (0–100%)** + itemized gaps.
+2. **Critic B — Freeform Devil's Advocate:** Ignores the rubric and attacks from raw user/customer/competitor instinct (*"Would I actually pay? Why wouldn't I use ChatGPT or clone this? What feels confusing?"*) and outputs its own **Confidence Score (0–100%)**.
+- **Progression Threshold:** **≥85% from BOTH critics** on **Step 1 (Idea Brief)** and **Step 6 (UI)**; **≥80% from BOTH critics** on **Steps 2, 3, 5, 7, 8, 9, 10**.
+- **Max 3 fix loops:** If either critic remains below threshold after 3 revisions, stop and escalate the exact disagreement to the human.
+
+**Doc vs. Skill Boundary:**
+- **`Processes` Google Doc** = High-level **hard requirements & business rules** (human source of truth).
+- **`ashen0240/skills` GitHub Repo** = Lazy-loaded **agent execution procedures, prompts, and automated gates**.
 
 ## Step Router
 
