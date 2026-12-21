@@ -36,6 +36,7 @@ My Drive > work > Products > <ProductName>/
 ├── 07-Prod-Wiring.pdf
 ├── 08-QA-Visual-Gallery.pdf   <-- Landscape deck: BDD Traceability Table + screenshots of EVERY flow, state, modal, error & mobile view
 ├── 09-Release.pdf
+├── 09B-Observability-and-GA4.pdf <-- GA4 Data Dictionary, Share Loop, Crash Tracking & Live Beacons
 ├── 10-SEO.pdf
 ├── 11-Reels-Plan.pdf
 ├── 12-Post-Launch.pdf
@@ -74,8 +75,9 @@ My Drive > work > Products > <ProductName>/
 | **5** | Build | Automated | `steps/step-05-core.md` | Tab `05 Core & Tests` (`vitest` + `fast-check` fuzz counts + core isolation proof) |
 | **6** | Build | Automated | `steps/step-06-ui.md` | Tab `06 UI Build` (Desktop + Mobile screenshots + 0-error browser QA log) |
 | **7** | Build | Automated* | `steps/step-07-prod.md` | Tab `07 Prod Wiring` (GA4 events, Email/Payments, security & spend-cap proof) |
-| **8** | Verify | **Human Gate (2m Gallery)** | `steps/step-08-qa.md` | Tab `08 QA Visual Gallery` (Complete Desktop/Mobile Visual Gallery + `*.pages.dev`) |
-| **9** | Ship | **Human Gate (Buy `.com`)** | `steps/step-09-release.md` | Tab `09 Release` (Live `.com` HTTP `200` checks, Legal URLs, Email Routing, Rollback) |
+| **8** | Verify | **Human Gate (2m Gallery)** | `steps/step-08-qa.md` + `post-deploy-qa` | `08-QA-Visual-Gallery.pdf` (2-Agent Desktop/Mobile Flow Proof + BDD Matrix) |
+| **9** | Ship | **Human Gate (Buy `.com`)** | `steps/step-09-release.md` + `post-deploy-qa` | `09-Release.pdf` (Buy `.com`, Legal/Google Policy Gate, Post-Deploy Live QA) |
+| **9B** | Ship | Automated | `steps/step-09b-observability.md` | `09B-Observability-and-GA4.pdf` (GA4 Plan, Share Loop, Crash Visibility, CWV) |
 | **10** | Grow | Automated | `steps/step-10-seo.md` | Tab `10 SEO` (JSON-LD, `sitemap.xml`, CWV scores, Search Console, pSEO pilot) |
 | **11** | Grow | **Human Gate (Approve)** | `steps/step-11-reels.md` | Tab `11 Reels` (`REELS-PLAN.md` + 3–5 local MP4 specs + Critic scores) |
 | **12** | Grow | **Human Gate (Day 30)** | `steps/step-12-review.md` | Tab `12 Post-Launch` (Real GA4/CF/GSC metrics + Double Down / Autopilot / Sunset) |
