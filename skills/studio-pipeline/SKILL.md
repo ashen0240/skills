@@ -70,7 +70,7 @@ My Drive > work > Products > <ProductName>/    (Parent: 1XqSbYB4wNSpYG8qIgADGK1x
 | **09B** | Ship | Automated | `steps/step-09b-post-deploy-qa.md` | `09B-Post-Deploy-QA.pdf` (`--landscape`, live `.com` + Uptime) + `QA/Step-09B-Post-Deploy-QA/` |
 | **09C** | Ship | Automated | `steps/step-09c-observability.md` | `09C-GA4-Observability.pdf` (GA4-only AARRR/HEART) + `QA/Step-09C-GA4-Observability/` |
 | **10** | Grow | Automated | `steps/step-10-seo.md` | `10-SEO.pdf` (Live E-E-A-T, JSON-LD, CWV, GSC) + `QA/Step-10-SEO/` |
-| **11** | Grow | **Human Gate (Pick MP4s)** | `steps/step-11-reels.md` | `11-Reels-Plan.pdf` (`--landscape`) + `Reels/*.mp4` + `QA/Step-11-Reels/` |
+| **11** | Grow | **Human Gate (Pick MP4s)** | `steps/step-11-reels.md` | `11-Reels-Plan.pdf` (`--landscape`) + `5 Distinct MP4s in Reels/` + `QA/Step-11-Reels/` |
 | **12** | Grow | Automated | `steps/step-12-launch.md` | `12-Launch-and-Backlinks.pdf` (Day-1 Launch & DR0 Backlinks) + `QA/Step-12-Launch/` |
 | **13** | Grow | **Human Gate (Day 30)** | `steps/step-13-review.md` | `13-Day30-Review.pdf` (Real 30d GA4/GSC Pull) + `QA/Step-13-Day30-Review/` |
 | **14** | Scale | **Human Gate (Monetize)** | `steps/step-14-monetize.md` | `14-Monetization-Scale.pdf` (Ads+CMP, Live Pro, 20 Reels) + `QA/Step-14-Monetization-Scale/` |
