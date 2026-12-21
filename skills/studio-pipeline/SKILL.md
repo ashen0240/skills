@@ -20,11 +20,32 @@ To keep runs fast and high-signal (without spawning 30 subagents), run **two fre
 2. **Critic B — Freeform Devil's Advocate:** Ignores the rubric and attacks from raw user/customer/competitor instinct and outputs its own **Confidence Score (0–100%)**.
 - **Max 3 fix loops:** If either critic remains below threshold after 3 revisions, stop and escalate the exact disagreement to the human.
 
-**Mandatory Per-Step Quality Artifact Rule (v3.2):**
-Every single step (Steps 1–12) MUST produce a standalone, human-inspectable **Quality Audit Artifact** saved BOTH as a named tab in that project's Google Doc (`My Drive > work > Products`, folder `1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`) — or exported as a printable HTML/PDF report in `docs/artifacts/step-0N-*.html` if offline/autonomous — containing:
-1. The step's deliverable summary / links / screenshots (or Visual Gallery).
-2. Exact Automated Gate command results (`exit 0` logs, test/fuzz counts, live URL status codes).
-3. Exact Dual-Critic scores (`Critic A: X%`, `Critic B: Y%`) and key fixes applied during revision loops.
+**Mandatory Per-Step Quality Artifact Rule — Central Google Drive Review Hub (v3.4):**
+At the end of every step (Steps 1–12), export a clean **PDF** and upload it to the product's dedicated folder inside **`My Drive > work > Products`** (Folder ID: `1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`, account `ashen0246@gmail.com`) so the human can review all outputs in one central place at the end of the day:
+```text
+My Drive > work > Products > <ProductName>/
+├── 01-Brief.pdf
+├── 02-Spec-and-MVP.pdf
+├── 03A-Architecture.pdf
+├── 03B-Design-System.pdf
+├── 04-Scaffold-and-CI.pdf
+├── 05-Core-and-Tests.pdf
+├── 06-UI-Build.pdf
+├── 07-Prod-Wiring.pdf
+├── 08-QA-Visual-Gallery.pdf
+├── 09-Release.pdf
+├── 10-SEO.pdf
+├── 11-Reels-Plan.pdf
+├── 12-Post-Launch.pdf
+└── Reels/          <-- Bucket of rendered MP4 Reels (uploaded ONLY after human approval!)
+```
+- **How to generate & upload every step PDF (2 commands):**
+  1. Render PDF locally from `.md` or `.html`: `node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs <input.md|html> <output.pdf>`
+  2. Create product folder (once) & upload via `gdrive`:
+     - `gdrive mutate mkdir "<ProductName>" --parent 1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`
+     - `gdrive mutate mkdir "Reels" --parent <PRODUCT_FOLDER_ID>`
+     - `gdrive mutate upload <output.pdf> --parent <PRODUCT_FOLDER_ID>`
+- Every step PDF MUST include: (1) deliverable summary/screenshots, (2) exact Automated Gate proof (`exit 0`, test/fuzz counts, live URL checks), and (3) exact Dual-Critic scores & fixes applied.
 
 **Doc vs. Skill Boundary:**
 - **`Processes` Google Doc** = High-level **hard requirements & business rules** (human source of truth).
