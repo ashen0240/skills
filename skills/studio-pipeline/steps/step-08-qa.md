@@ -1,20 +1,21 @@
-# Step 8: QA Pass & Checklist Audit
+# Step 8: 5-Layer QA Gate & Complete UI Visual Gallery
 
 ## Context to Load
-- ONLY `Processes` tab `t.0` (General Framework) + matching Platform Add-On tab.
+- ONLY `Processes` tab `t.0` (General Framework) + Step 2's `Given / When / Then` acceptance criteria + matching Platform Add-On tab.
 
 ## Actions
-1. Run full automated suite (`lint`, `typecheck`, `build`, `unit + fuzz tests`).
-2. Run an **Adversarial "Break My Own App"** browser pass verifying EVERY `Given / When / Then` acceptance criterion from Step 2 plus blank inputs, huge files/strings, rapid double-clicks, refresh mid-flow, dark/light toggles, and mobile thumb scrolling.
-3. Produce the **Complete UI Visual Gallery** covering every tab, modal, empty/error state, and viewport.
-4. Fix every P0/P1 issue and log deferred polish in `BACKLOG.md`.
-5. Save completed audit table to Project Doc tab `Checklist Audit`.
+1. **Layer 1 — Automated Code Gate:** Run full `npm run lint`, `tsc --noEmit`, `npm run build`, and `npm test` (unit + BDD + 200-step fuzz tests).
+2. **Layer 2 — Adversarial "Break My Own App" Browser Pass:** Use live `browser` subagent to verify EVERY `Given / When / Then` acceptance criterion from Step 2 plus blank inputs, huge/corrupt files, rapid double-clicks, mid-flow page refresh, Dark/Light toggles, and mobile thumb scrolling.
+3. **Layer 3 — Staging Preview Verification:** Deploy to free **`<project>.pages.dev`** staging URL on Cloudflare Pages and verify live production build (zero broken assets, zero console errors, backend functions working).
+4. **Layer 4 — Complete UI Visual Gallery:** Copy verified Desktop (`1440×900`) and Mobile (`390×844`) screenshots of every tab, modal, empty/error state, and populated state into a single **10-Second Visual Gallery** artifact (`ui-visual-gallery.md` + Project Doc `Checklist Audit` tab) so the human can review 100% of the UI without manually clicking around.
+5. Fix every P0/P1 defect and log deferred polish in `BACKLOG.md`.
 
 ## Automated Gate (Objective Pass/Fail)
-- Green CI (`lint`, `build`, `test`) + 0 P0/P1 defects + 0 console warnings/errors across all golden-path flows.
+- Green CI (`lint`, `tsc`, `build`, `test`) + 0 console/page errors + 0 P0/P1 defects on staging `*.pages.dev`.
 
-## Fresh Critic Subagent Rubric
-Fresh QA Critic verifies every single item in `General Framework` (#1–#17) has concrete proof (not just "looks good").
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (General Framework Rubric):** Audits every item in `General Framework` (#1–#17) against hard evidence -> `Confidence: X%`.
+- **Critic B (Freeform Harsh QA Tester):** Tries to break edge cases and grades whether a real stranger would trust and recommend the site -> `Confidence: X%`.
 
-## Human Gate (2 min)
-Sign off on the Complete UI Visual Gallery + optional quick real-phone smoke test.
+## Human Gate (2 min — Visual Gallery Sign-Off)
+Glance through the **10-Second Visual Gallery** (and optional quick phone check on `*.pages.dev`) before buying the `.com` domain in Step 9.

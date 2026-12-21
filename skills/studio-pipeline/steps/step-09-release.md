@@ -1,21 +1,32 @@
-# Step 9: Legal, Storefront & Release Prep
+# Step 9: Domain Purchase, Legal & Production Release
 
 ## Context to Load
-- ONLY the matching Platform Add-On tab (`Web App Add-On` `t.4s5tfhpd4acr` or `iOS App Add-On` `t.one9m2sc16p`).
+- ONLY matching Platform Add-On tab (`Web App Add-On` `t.4s5tfhpd4acr`) + `Accounts` sheet.
+
+## Domain Timing Rule (Save Money — Zero Wasted Domains)
+- Steps 4–8 run entirely on free **`<project>.pages.dev`** staging URLs.
+- **ONLY buy the `.com` domain here at Step 9** once the product has passed QA and you are ready to launch live!
 
 ## Actions
-1. Publish live `/privacy/`, `/terms/`, and `/sitemap.xml` using the final `.com` domain.
-2. Verify Open Graph (`og:title`, `og:description`, `og:image`) and Twitter Card previews.
-3. Submit domain + sitemap to Google Search Console (DNS TXT verify via Cloudflare).
-4. Document exact deploy + 1-click rollback steps in `README.md`.
-5. Save release checklist to Project Doc tab `Launch Prep`.
+1. **Domain Purchase & DNS (Human buys `.com` -> Agent configures everything):**
+   - Buy the winning `.com` domain on **Cloudflare Registrar** (wholesale ~$10.44/yr, zero markup, instant DNS/Pages/Email Routing integration) — or Porkbun pointed to Cloudflare DNS.
+   - Attach both `<domain>.com` and `www.<domain>.com` to the Cloudflare Pages project (`main` branch auto-deploy) with forced HTTPS.
+   - Enable **Cloudflare Email Routing** (`feedback@<domain>.com` & `support@<domain>.com` -> Gmail) + verify SPF/DKIM/DMARC records if sending outbound email.
+   - Enable **Cloudflare Web Analytics** (1-click auto-install via Cloudflare MCP).
+2. **Legal & Compliance Pages:**
+   - Publish live `/privacy/`, `/terms/`, and open-source attributions using the final `.com` canonical domain (zero leftover `.app` or `localhost` strings).
+3. **Social Preview & Rollback Verification:**
+   - Verify Open Graph (`og:title`, `og:description`, `og:image`) and Twitter Card previews.
+   - Document exact deploy + 1-click Cloudflare Pages rollback steps in `README.md`.
+   - Log domain, live URL, and email aliases in `Accounts` Google Sheet (`Products Registry`).
 
 ## Automated Gate (Objective Pass/Fail)
-- `curl -I` confirms HTTP `200` on `/`, `/privacy/`, `/terms/`, `/sitemap.xml` over HTTPS (apex + `www`).
-- Zero broken asset links or old staging domain references (`.app` / `localhost`).
+- `curl -I` confirms HTTP `200` over HTTPS on `/`, `/privacy/`, `/terms/`, `/sitemap.xml` (both apex and `www`).
+- Zero broken assets or staging/old-domain strings in production HTML/JS.
 
-## Fresh Critic Subagent Rubric
-Fresh Launch Critic checks landing page copy: *"Can a first-time visitor from TikTok/Reels understand what this app does and get value in under 5 seconds?"*
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (Release Rubric):** Verifies HTTPS, legal URLs, OG cards, analytics beacons, email routing, and rollback docs -> `Confidence: X%`.
+- **Critic B (Freeform Launch Reviewer):** Opens live `.com` cold and checks *"Does this feel trustworthy, fast, and ready for 100k visitors?"* -> `Confidence: X%`.
 
-## Human Gate (30 sec)
-Final glance and press Deploy / Submit.
+## Human Gate (REQUIRED — 2 min)
+Buy the `.com` domain on Cloudflare Registrar (if not already owned) and approve go-live.
