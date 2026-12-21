@@ -1,25 +1,43 @@
-# Step 8: 5-Layer QA Gate & Complete UI Visual Gallery
+# Step 8: 5-Layer Staging QA Gate (`*.pages.dev`) & Complete UI Visual Gallery
 
 ## Context to Load
-- ONLY Step 2's `Given / When / Then` acceptance criteria + the inline **Core QA Checklist** below (no need to read the full `Processes` Google Doc in autonomous runs):
-  - **Code & Data:** 0 lint warnings, 0 TS errors, 100% BDD + fuzz tests passing, versioned storage + corrupt-JSON fallback, zero secrets in repo/`dist/`.
-  - **Live Browser (Desktop `1440×900` + Mobile `390×844`, Light + Dark):** 0 console errors, 0 uncaught exceptions, 0px mobile horizontal overflow, ≥44px mobile touch targets, all 4 UI states + primary interactions verified live, zero overlapping labels/toasts.
-  - **Performance & SEO:** Bundle gzipped cleanly (lazy-load heavy libs), canonical/OG/JSON-LD/`robots.txt`/`sitemap.xml` present.
+- ONLY Step 2's `SPEC.md` (`Given / When / Then` BDD criteria) + `.studio/drive-manifest.json` + **`skills/post-deploy-qa/SKILL.md`**.
 
 ## Actions
-1. **Layer 1 — Automated Code Gate:** Run full `npm run lint`, `tsc --noEmit`, `npm run build`, and `npm test` (unit + BDD + 200-step fuzz tests).
-2. **Layer 2 — Adversarial "Break My Own App" Browser Pass:** Use live `browser` subagent to verify EVERY `Given / When / Then` acceptance criterion from Step 2 plus blank inputs, huge/corrupt files, rapid double-clicks, mid-flow page refresh, Dark/Light toggles, and mobile thumb scrolling.
-3. **Layer 3 — Staging Preview Verification:** Deploy to free **`<project>.pages.dev`** staging URL on Cloudflare Pages and verify live production build (zero broken assets, zero console errors, backend functions working).
-4. **Layer 4 — Complete Flow-by-Flow Visual Proof PDF (`08-QA-Visual-Gallery.pdf`):** Embed crisp Desktop (`1440×900`, Light + Dark) and Mobile (`390×844`) screenshots proving **EVERY single working flow and state** (Preloaded, Each Primary Action, Empty, Loading, Error, Modals, Export Toast, Mobile) paired with a **BDD Traceability Matrix** (`Given / When / Then` -> Automated Test -> Screenshot #) + raw CI/test/console logs + Dual-Critic revision diff log, rendered via `export-step-pdf.mjs --landscape` and uploaded to Google Drive. Also update `00-Executive-Summary.pdf`.
-5. Fix every P0/P1 defect and log deferred polish in `BACKLOG.md`.
+1. **Layer 1 — Deterministic Code, Fuzz & Dependency Audit Gate:**
+   - Run `npm run lint` (`--max-warnings 0`), `npx tsc --noEmit`, `npm test` (unit + BDD + 200-run `fast-check` fuzz), `npm run build`, and `npm audit --omit=dev --audit-level=high` (all must exit `0`).
+2. **Layer 2 — 1-Command Free Cloudflare Pages Staging Deploy (`*.pages.dev`):**
+   - Create Cloudflare Pages project if first deploy, then deploy compiled `dist/` before spending `$0` on a domain:
+     ```bash
+     npx wrangler pages project create <project-name> --production-branch=main || true
+     npx wrangler pages deploy dist --project-name=<project-name>
+     ```
+   - Verify HTTP `200` + `public/_headers` (CSP/HSTS) + `/privacy/`, `/terms/`, `/about/`, `/contact/`, `/robots.txt`, `/sitemap.xml` on live `https://<project-name>.pages.dev`.
+3. **Layer 3 — Execute `post-deploy-qa` 2-Agent Exhaustive Test Squad on Live `https://<project-name>.pages.dev`:**
+   - Invoke **`skills/post-deploy-qa/SKILL.md`** against the live `https://<project-name>.pages.dev` staging URL:
+     - **Test Agent A (Desktop `1440×900`, Light + Dark):** Executes 100% of Step 2 `Given / When / Then` BDD criteria end-to-end, keyboard navigation (`Tab`/`Enter`/`Escape`), Organic Share Loop URL reload, legal routes, and JSON-LD/CSP checks.
+     - **Test Agent B (Mobile / iOS WebView `390×844`):** Verifies `0px` horizontal overflow across all DOM nodes, `>=44px` touch hitboxes, `>=16px` mobile inputs, `touch-action: none` sliders, `100dvh` safe-area dock, zero desktop keyboard hints, and runs the **Adversarial "Break It" Stress Pass** (blank/malformed inputs, wrong/oversized files, rapid double-clicks, delete -> Empty -> Undo, mid-flow refresh).
+   - Save all numbered Desktop & Mobile PNG screenshots in `docs/screenshots/08/`.
+4. **Layer 4 — Complete Flow-by-Flow Visual Proof Deck (`08-QA-Visual-Gallery.pdf`):**
+   - Write `docs/steps/08-QA-Visual-Gallery.md` containing:
+     1. **BDD Traceability Matrix:** Every Step 2 `Given / When / Then` criterion mapped to `Vitest Test` + `Live Staging Screenshot #` + `PASS`.
+     2. **Every Numbered Desktop (`1440×900` Light + Dark) & Mobile (`390×844`) PNG Screenshot** proving every single working flow, tab, modal/sheet, empty state, error state, share/export toast, and legal page.
+     3. **Raw CI, `curl -I` Header, Browser Console & DOM Measurement Logs** + **Deferred V2 Polish (`BACKLOG.md`)** + **Dual-Critic Round 1 -> Final revision diff log**.
+   - Render in **Landscape** (`--landscape`), upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`:
+     ```bash
+     node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs docs/steps/08-QA-Visual-Gallery.md docs/pdfs/08-QA-Visual-Gallery.pdf "<Product> — 08 QA Visual Gallery" --landscape
+     gdrive mutate upload docs/pdfs/08-QA-Visual-Gallery.pdf --parent <productFolderId>
+     gdrive mutate update <execSummaryFileId> docs/pdfs/00-Executive-Summary.pdf
+     ```
 
 ## Automated Gate (Objective Pass/Fail)
-- Green CI (`lint`, `tsc`, `build`, `test`) + 0 console/page errors + 0 P0/P1 defects on staging `*.pages.dev`.
+- Green CI (`lint`, `tsc`, `test`, `build`, `audit`) + live `https://<project-name>.pages.dev` serving HTTP `200` with **0 console errors**, **0 uncaught page exceptions**, **0px mobile overflow**, and **0 P0/P1 defects**.
+- `gdrive readonly ls <productFolderId>` confirms `08-QA-Visual-Gallery.pdf` exists in Google Drive.
 
 ## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics)
-- **Critic A (Full QA & BDD Rubric):** Audits the 5-Layer QA results, 100% Step 2 `Given / When / Then` pass log, `*.pages.dev` live check, and Visual Gallery completeness -> `Confidence: X%`.
-- **Critic B (Freeform Harsh Real-World User):** Inspects the Visual Gallery & adversarial test log and asks *"Would a real stranger trust this, finish their task on mobile, and recommend it?"* -> `Confidence: X%`.
-- Fix every defect and re-verify until **both critics >=85%** (max 3 loops).
+- **Critic A (5-Layer QA & BDD Traceability Rubric):** Verifies 100% of Step 2 BDD criteria have both an automated test and an embedded live staging screenshot in `08-QA-Visual-Gallery.pdf`, 0 console/CSP errors, and legal/SEO routes live -> `Confidence: X%`.
+- **Critic B (Freeform Harsh Real-World User):** Inspects every screenshot in `08-QA-Visual-Gallery.pdf` and the live `*.pages.dev` URL cold: *"Would a stranger landing from Google or TikTok immediately understand this, finish their task smoothly on an iPhone, and trust it?"* -> `Confidence: X%`.
+- Fix any defect, redeploy to `*.pages.dev`, re-screenshot, and `gdrive mutate update` `08-QA-Visual-Gallery.pdf` until **both critics >=85%** (max 3 loops).
 
-## Human Gate (2 min — Visual Gallery Sign-Off)
-Glance through the **10-Second Visual Gallery** (and optional quick phone check on `*.pages.dev`) before buying the `.com` domain in Step 9.
+## Human Gate (REQUIRED — 2 min Visual Gallery Sign-Off)
+Glance through `08-QA-Visual-Gallery.pdf` in Google Drive (and optional quick phone check on `https://<project-name>.pages.dev`) before purchasing the `.com` domain in Step 9.

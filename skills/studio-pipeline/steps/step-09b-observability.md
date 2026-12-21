@@ -1,37 +1,45 @@
-# Step 9B: Post-Launch Observability, GA4 Measurement Plan & Crash Visibility
+# Step 9B: Live Production Telemetry Audit, AARRR + HEART GA4 Measurement Plan & Crash Visibility
 
 ## Context to Load
-- ONLY Step 2's upfront GA4 event spec + live `.com` domain + `Accounts` sheet (`1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`).
-- Goal: Guarantee complete visibility into **how users acquire, activate, share, convert, and crash** on the live production site with zero PII leaks and `$0/mo` cost.
+- ONLY Step 7's `src/lib/analytics.ts` + live `https://<domain>.com` + `Accounts` sheet (`1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`) + `.studio/drive-manifest.json`.
+- **Strict Cohesion Boundary:** Step 7 wrote the `analytics.ts` and crash-handler code; **Step 9B verifies live production network beacons on `https://<domain>.com` and produces the formal AARRR + HEART Measurement Plan & GA4 Admin Registration Spec** so Day-30 decisions (Step 12) run on trustworthy data at `$0/mo`.
 
-## Mandatory Sections (GA4 Measurement Plan + Observability)
-1. **GA4 Event Data Dictionary (`snake_case`, `object_action`, <=40 chars):**
-   - Use Google-recommended standard events first (`sign_up`, `login`, `begin_checkout`, `purchase`) where applicable.
-   - Define clean `object_action` custom events across all 4 lifecycle stages (e.g., `app_open`, `file_loaded`, `core_action_completed`, `export_completed`, `tab_switched`) using single event names + low-cardinality parameters (never `step_1`, `step_2` explosion; never raw user text, emails, or PII).
-   - List the exact **Custom Dimensions** and **Key Events (Conversions)** to register inside the GA4 Admin UI immediately after deploy.
-2. **Organic Share Loop & Acquisition Attribution:**
-   - Track the built-in viral share loop explicitly: `share_link_created`, `share_link_opened` (capturing `?ref=` / `utm_source` from Reels, TikTok, Slack, or Google), and `export_completed` (with `has_watermark` boolean if applicable) so you can measure true organic word-of-mouth.
-3. **Zero-Cost Production Crash & Error Visibility:**
-   - Wire global `window.onerror`, `window.onunhandledrejection`, and a top-level React `ErrorBoundary` directly to GA4's built-in `exception` event:
-     `gtag('event', 'exception', { description, error_type, error_code, fatal })`
-   - Track 3 failure tiers: **Fatal UI Crashes** (`fatal: true`), **API / Network Failures** (`error_type: 'api_error'`), and **User Validation Blockers** (`error_type: 'validation_error'`, `fatal: false`).
-4. **Edge Traffic & Real-User Core Web Vitals:**
-   - Verify **Cloudflare Web Analytics** (`auto_install: true`, zero cookies) is enabled on the live `.com` zone for edge-level pageviews, referrers, mobile/desktop split, and CrUX Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`).
-5. **Post-Deploy Live Telemetry Verification:**
-   - Confirm `gtag.js` (`G-...`) and `cloudflareinsights.com` beacon load cleanly on live `https://<domain>.com` with zero CSP blocks (`public/_headers` must allow `*.google-analytics.com`, `*.googletagmanager.com`, `static.cloudflareinsights.com`).
+## Mandatory Sections (Expert Frameworks: *Dave McClure's AARRR* + *Google's HEART UX Framework*)
+1. **AARRR Pirate Metrics Funnel & GA4 Data Dictionary (`snake_case`, `object_action`, `<=40` chars, zero PII):**
+   - Prefer Google-recommended standard events (`sign_up`, `login`, `begin_checkout`, `purchase`) where applicable, paired with clean low-cardinality `object_action` events across all 5 AARRR stages:
+     - **Acquisition:** `utm_source` / `?ref=` attribution separating Google Organic SEO, TikTok/IG Reels, Direct, and Viral Share Links (`share_link_opened`).
+     - **Activation (Time-to-First-Value):** `app_open` -> `input_loaded` -> `core_action_completed` -> `export_completed` step conversion rates.
+     - **Retention:** 7-day / 30-day returning users + persisted workspace reload events.
+     - **Referral (Organic Share Loop):** `share_link_created` -> `share_link_opened` K-factor ratio + branded/watermarked export count.
+     - **Revenue:** `pro_paywall_viewed` -> `begin_checkout` -> `purchase` (plus engaged sessions `>=30s` benchmarking future display-ad RPM yield).
+2. **Google HEART UX Quality & Crash-Free Telemetry (`$0/mo`):**
+   - **Task Success & Time-on-Task:** Ratio of `export_completed` (or primary job finished) to `input_loaded`.
+   - **3-Tier Crash & Error Visibility (`gtag('event', 'exception', ...)`):** Verify live coverage of **Tier 1 Fatal UI Crashes** (`window.onerror`, `unhandledrejection`, React `ErrorBoundary` with `fatal: true`), **Tier 2 API / Fetch Failures** (`error_type: 'api_error'`), and **Tier 3 User Input Friction** (`error_type: 'validation_error'`, `fatal: false`) — guaranteeing zero user filenames, text, or emails ever enter `description`.
+3. **GA4 Admin Setup Checklist (Custom Dimensions & Key Events):**
+   - Exact table of **Custom Dimensions** (`event`-scoped low-cardinality parameters) and **Key Events (Conversions)** ready for 60-second registration in GA4 Admin (`G-...`).
+4. **Live Production Beacon, CrUX & CSP Network Verification (`https://<domain>.com`):**
+   - Open live `https://<domain>.com` in a `browser` subagent, perform 1 real primary action + export/share, and inspect network requests + console to prove:
+     - `googletagmanager.com/gtag/js?id=G-...` and `/g/collect` (GA4) return HTTP `200`/`204` with **0 CSP violations**.
+     - `static.cloudflareinsights.com/beacon.min.js` (Cloudflare Web Analytics — zero-cookie edge traffic + CrUX Core Web Vitals `LCP`/`INP`/`CLS`) loads cleanly with **0 CSP blocks**.
 
-## Output Artifact (Google Drive PDF)
-- Export `09B-Observability-and-GA4.pdf` (Data Dictionary table, Custom Dimensions/Key Events checklist, crash-handler code proof, live beacon verification, Dual-Critic scores) and upload to `My Drive > work > Products/<ProductName>/`.
+## Mandatory Step PDF & Drive Upload (NEVER SKIP)
+- Write `docs/steps/09B-Observability-and-GA4.md` containing: the AARRR + HEART Event Data Dictionary table, GA4 Custom Dimensions & Key Events setup table, PII-hygiene audit, **live `https://<domain>.com` browser network beacon & CSP verification log**, and Dual-Critic Round 1 -> Final diff log.
+- Render `09B-Observability-and-GA4.pdf` via `export-step-pdf.mjs`, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`:
+  ```bash
+  node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs docs/steps/09B-Observability-and-GA4.md docs/pdfs/09B-Observability-and-GA4.pdf "<Product> — 09B Observability & GA4"
+  gdrive mutate upload docs/pdfs/09B-Observability-and-GA4.pdf --parent <productFolderId>
+  gdrive mutate update <execSummaryFileId> docs/pdfs/00-Executive-Summary.pdf
+  ```
 
 ## Automated Gate (Objective Pass/Fail)
-- Zero PII passed into any `trackEvent` / `gtag` call.
-- `window.onerror`, `window.onunhandledrejection`, and React `ErrorBoundary` wired to `gtag('event', 'exception', ...)`.
-- Live `https://<domain>.com` serves `gtag` Measurement ID + passes CSP without blocking analytics requests.
+- Zero PII in any `trackEvent` / `exception` payload.
+- Live browser network audit on `https://<domain>.com` confirms GA4 (`G-...`) + Cloudflare Web Analytics beacons fire (`200`/`204`) with **0 console or CSP errors**.
+- `gdrive readonly ls <productFolderId>` confirms `09B-Observability-and-GA4.pdf` exists in Google Drive.
 
 ## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
-- **Critic A (Analytics & Observability Rubric):** Audits `snake_case` naming, cardinality/PII hygiene, share-loop tracking, crash handler coverage, and CSP allowlist -> `Confidence: X%`.
-- **Critic B (Freeform Product Growth Lead):** *"In 30 days, will this exact GA4 dashboard tell me clearly which feature people love, where they drop off, whether Reels or SEO drives better users, and if iOS Safari is crashing?"* -> `Confidence: X%`.
-- Loop revisions (max 3) until **both critics >=80%**, or escalate to human.
+- **Critic A (AARRR/HEART Telemetry & Privacy Rubric):** Audits `snake_case` naming, parameter cardinality, zero-PII guarantee, 3-tier crash taxonomy, and live CSP/beacon proof -> `Confidence: X%`.
+- **Critic B (Freeform Day-30 Portfolio Growth Lead):** *"In 30 days, will this exact GA4 setup tell me unambiguously whether SEO or Reels brings higher-activating users, whether the Share Loop works, where mobile users drop off, and if iOS Safari is silently crashing?"* -> `Confidence: X%`.
+- Loop fixes (max 3) until **both critics >=80%**, append the Round 1 -> Final diff log, and `gdrive mutate update` `09B-Observability-and-GA4.pdf`.
 
 ## Human Gate
-**NONE — 100% Automated** (register Custom Dimensions & Key Events in GA4 UI when reviewing `09B-Observability-and-GA4.pdf`).
+**NONE — 100% Automated** (toggle Custom Dimensions & Key Events in GA4 Admin using the table in `09B-Observability-and-GA4.pdf`).
