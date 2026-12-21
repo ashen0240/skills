@@ -4,7 +4,9 @@
 - ONLY Step 3B's winning UI candidate + locked Light/Dark tokens + `src/core/` public interfaces.
 
 ## Actions
-1. Build every v1 screen strictly from Step 3B's locked CSS tokens (Light + Dark mode parity — in Tailwind v4, include `@custom-variant dark (&:where(.dark, .dark *));` in `index.css` so `dark:` utilities work cleanly, `<300ms ease-out` motion, zero stray hardcoded colors).
+1. **Dedicated Desktop Web vs. Mobile / iOS In-App Shells (Shared `src/core/`):**
+   - Build every v1 screen strictly from Step 3B's locked CSS tokens (Light + Dark mode parity — in Tailwind v4, include `@custom-variant dark (&:where(.dark, .dark *));` in `index.css`, `<300ms ease-out` motion, zero stray hardcoded colors).
+   - Explicitly separate Desktop (`md+`: wide toolbar, side inspector, keyboard shortcuts) from Mobile (`<md`: thumb-first bottom dock with `100dvh` + `pb-[env(safe-area-inset-bottom)]`, bottom sheets, zero desktop keyboard hints like `Hold Space` or `⌘V`) while sharing 100% of `src/core/` logic.
 2. Implement all **4 UI states** (`Empty` / preloaded realistic demo, `Loading`, `Error`, `Populated`) + destructive confirmations + Undo toast.
 3. Enforce **WCAG 2.2 + iOS Safari / In-App WebView Ergonomics**:
    - Full keyboard navigation (`Tab`, `Enter`, `Escape`), semantic `aria-label`s, and **never color-only status indicators** (always icon + text, e.g., `⚠ 2` / `✓ OK`).

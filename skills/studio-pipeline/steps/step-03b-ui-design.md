@@ -20,9 +20,11 @@
    - Transitions **<300ms** using `ease-out` or spring curves (**never `ease-in`**).
    - **Never scale modals/popovers from `0`** (`scale(0.95) -> 1` + opacity fade).
    - Instant visual feedback on every click, toggle, copy, or drag.
-5. **3 Distinct Visual Candidates (Desktop `1440px` + Mobile `390px` + Light/Dark Tokens):**
-   - Generate **exactly 3 genuinely distinct** interactive HTML UI candidates (each with Desktop + Mobile views, Light + Dark WCAG AA tokens, preloaded `<5s` demo, and reserved non-intrusive ad zones).
-   - **HARD RULE:** **ALL 3 options** must independently pass the Automated Gate AND the Dual-Critic >=85% Confidence Gate *before* being presented to the human (no throwaway decoy options).
+5. **Dedicated Desktop Web vs. Mobile / iOS In-App WebView Layouts (NO "Squished Desktop"):**
+   - Every one of the **3 genuinely distinct** interactive HTML UI candidates MUST design **two purposeful, ergonomic layouts** (never just shrinking desktop chrome onto a phone):
+     - **Desktop Web (`1440×900` — Pointer + Keyboard):** Wide horizontal toolbar or 2-pane workbench, keyboard shortcuts (`⌘V`, `⌘Z`, `Space`), hover states, side inspector, and reserved non-intrusive side/below ad zone.
+     - **Mobile Web & iOS In-App WebView (`390×844` — Thumb-First):** Unobstructed hero canvas above the fold, sticky bottom thumb dock (`100dvh` + `env(safe-area-inset-bottom)` safe from Safari/TikTok/IG bottom bars), `>=44px` touch targets, `>=16px` input font-size (prevents iOS auto-zoom), bottom sheets instead of cramped popovers, **zero desktop keyboard hints** (`⌘V` / `Hold Space` hidden on mobile), and Web Share / tap-to-copy fallbacks.
+   - **HARD RULE:** **ALL 3 options** must include Light + Dark WCAG AA tokens, a preloaded `<5s` demo, AND **both Desktop (`1440×900`) and Mobile (`390×844`) screenshots** in `03B-Design-System.pdf`, and **all 3 must independently pass Automated + Dual-Critic >=85%** before human selection.
 
 ## Output
 - Project Doc tab `Design System` + interactive HTML artifact showing all **3 verified UI options** side-by-side.
