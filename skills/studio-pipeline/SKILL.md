@@ -40,12 +40,15 @@ My Drive > work > Products > <ProductName>/
 ├── 12-Post-Launch.pdf
 └── Reels/          <-- Bucket of rendered MP4 Reels (uploaded ONLY after human approval!)
 ```
-- **How to generate & upload every step PDF (2 commands):**
-  1. Render PDF locally from `.md` or `.html`: `node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs <input.md|html> <output.pdf>`
-  2. Create product folder (once) & upload via `gdrive`:
+- **How to generate & upload every step PDF (NEVER skip any executed step — every step 01 through 12 gets its own PDF!):**
+  1. **Text / Spec / Audit Steps (`01, 02, 03A, 04, 05, 07, 09, 10, 11, 12`):** Write a crisp Markdown report (`docs/steps/<NN>-<name>.md`) and render via:
+     `node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs <input.md> <output.pdf>`
+  2. **Visual UI Steps (`03B-Design-System.pdf`, `06-UI-Build.pdf`, `08-QA-Visual-Gallery.pdf`):** **NEVER `--print-to-pdf` a raw interactive HTML page!** Instead, capture crisp PNG screenshots at exact viewports (`1440×900` Desktop Light/Dark + `390×844` Mobile — and each of the 3 UI options separately for `03B`), embed them in a Markdown visual deck (`![Caption](screenshot.png)`), and render in **Landscape** mode with exact color printing:
+     `node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs <visual-deck.md> <output.pdf> "<Title>" --landscape`
+  3. Create product folder (once) & upload EVERY step PDF via `gdrive`:
      - `gdrive mutate mkdir "<ProductName>" --parent 1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`
      - `gdrive mutate mkdir "Reels" --parent <PRODUCT_FOLDER_ID>`
-     - `gdrive mutate upload <output.pdf> --parent <PRODUCT_FOLDER_ID>`
+     - `gdrive mutate upload <output.pdf> --parent <PRODUCT_FOLDER_ID>` (or `gdrive mutate update <FILE_ID> <output.pdf>` to replace in-place)
 - Every step PDF MUST include: (1) deliverable summary/screenshots, (2) exact Automated Gate proof (`exit 0`, test/fuzz counts, live URL checks), and (3) exact Dual-Critic scores & fixes applied.
 
 **Doc vs. Skill Boundary:**

@@ -9,9 +9,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const [, , inputPath, outputPath, customTitle] = process.argv;
+const args = process.argv.slice(2);
+const landscape = args.includes('--landscape');
+const positional = args.filter((a) => a !== '--landscape');
+const [inputPath, outputPath, customTitle] = positional;
 if (!inputPath || !outputPath) {
-  console.error('Usage: node export-step-pdf.mjs <input.md|input.html> <output.pdf> [title]');
+  console.error('Usage: node export-step-pdf.mjs <input.md|input.html> <output.pdf> [title] [--landscape]');
   process.exit(1);
 }
 
@@ -39,15 +42,21 @@ function escapeHtml(s) {
     .replace(/>/g, '&gt;');
 }
 
-function inlineMd(s) {
+function inlineMd(s, baseDir) {
   return escapeHtml(s)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, rawSrc) => {
+      const resolved = rawSrc.startsWith('http') || rawSrc.startsWith('file://')
+        ? rawSrc
+        : `file://${path.resolve(baseDir, rawSrc)}`;
+      return `<figure><img src="${resolved}" alt="${alt}" />${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`;
+    })
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>');
 }
 
-function mdToHtml(md, title) {
+function mdToHtml(md, title, baseDir) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const out = [];
   let inCode = false;
@@ -96,10 +105,10 @@ function mdToHtml(md, title) {
         .map((c) => c.trim());
       if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
       if (!inTable) {
-        out.push('<table><thead><tr>' + cells.map((c) => `<th>${inlineMd(c)}</th>`).join('') + '</tr></thead><tbody>');
+        out.push('<table><thead><tr>' + cells.map((c) => `<th>${inlineMd(c, baseDir)}</th>`).join('') + '</tr></thead><tbody>');
         inTable = true;
       } else {
-        out.push('<tr>' + cells.map((c) => `<td>${inlineMd(c)}</td>`).join('') + '</tr>');
+        out.push('<tr>' + cells.map((c) => `<td>${inlineMd(c, baseDir)}</td>`).join('') + '</tr>');
       }
       continue;
     } else {
@@ -116,7 +125,7 @@ function mdToHtml(md, title) {
     if (heading) {
       closeList();
       const lvl = heading[1].length;
-      out.push(`<h${lvl}>${inlineMd(heading[2])}</h${lvl}>`);
+      out.push(`<h${lvl}>${inlineMd(heading[2], baseDir)}</h${lvl}>`);
       continue;
     }
 
@@ -126,7 +135,7 @@ function mdToHtml(md, title) {
         out.push('<ul>');
         inList = true;
       }
-      out.push(`<li>${inlineMd(bullet[1])}</li>`);
+      out.push(`<li>${inlineMd(bullet[1], baseDir)}</li>`);
       continue;
     }
 
@@ -136,7 +145,7 @@ function mdToHtml(md, title) {
         out.push('<ul>');
         inList = true;
       }
-      out.push(`<li>${inlineMd(ordered[1])}</li>`);
+      out.push(`<li>${inlineMd(ordered[1], baseDir)}</li>`);
       continue;
     }
 
@@ -146,7 +155,11 @@ function mdToHtml(md, title) {
     }
 
     closeList();
-    out.push(`<p>${inlineMd(line)}</p>`);
+    if (/^!\[.*\]\(.*\)$/.test(line.trim())) {
+      out.push(inlineMd(line.trim(), baseDir));
+    } else {
+      out.push(`<p>${inlineMd(line, baseDir)}</p>`);
+    }
   }
   closeList();
   closeTable();
@@ -157,10 +170,11 @@ function mdToHtml(md, title) {
 <meta charset="utf-8" />
 <title>${escapeHtml(title)}</title>
 <style>
-  @page { size: letter; margin: 16mm 14mm; }
+  @page { size: ${landscape ? 'letter landscape' : 'letter'}; margin: 14mm 14mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color: #1c1917; font-size: 11px; line-height: 1.55; max-width: 100%; }
   h1 { font-size: 20px; border-bottom: 2px solid #ea580c; padding-bottom: 6px; margin: 0 0 12px; color: #1c1917; }
-  h2 { font-size: 14px; margin: 18px 0 8px; color: #1c1917; border-bottom: 1px solid #e7e2da; padding-bottom: 3px; page-break-after: avoid; }
+  h2 { font-size: 14px; margin: 16px 0 8px; color: #1c1917; border-bottom: 1px solid #e7e2da; padding-bottom: 3px; page-break-after: avoid; }
   h3 { font-size: 12px; margin: 12px 0 6px; color: #44403c; page-break-after: avoid; }
   p { margin: 5px 0 8px; }
   ul { margin: 4px 0 10px; padding-left: 18px; }
@@ -172,6 +186,9 @@ function mdToHtml(md, title) {
   th, td { border: 1px solid #e7e2da; padding: 6px 8px; text-align: left; vertical-align: top; }
   th { background: #f3efe9; font-weight: 700; }
   tr { page-break-inside: avoid; }
+  figure { margin: 10px 0 16px; page-break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: ${landscape ? '138mm' : '165mm'}; border: 1px solid #e7e2da; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  figcaption { font-size: 10px; color: #78716c; margin-top: 5px; font-weight: 600; }
   hr { border: none; border-top: 1px solid #e7e2da; margin: 14px 0; }
   a { color: #ea580c; text-decoration: none; }
 </style>
@@ -184,7 +201,7 @@ if (ext !== '.html' && ext !== '.htm') {
   const md = fs.readFileSync(absIn, 'utf8');
   const title = customTitle || path.basename(absIn, ext);
   tempHtmlPath = path.join(os.tmpdir(), `splithue-pdf-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
-  fs.writeFileSync(tempHtmlPath, mdToHtml(md, title), 'utf8');
+  fs.writeFileSync(tempHtmlPath, mdToHtml(md, title, path.dirname(absIn)), 'utf8');
   htmlSourcePath = tempHtmlPath;
 }
 
