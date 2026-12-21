@@ -20,27 +20,33 @@ To keep runs fast and high-signal (without spawning 30 subagents), run **two fre
 2. **Critic B — Freeform Devil's Advocate:** Ignores the rubric and attacks from raw user/customer/competitor instinct and outputs its own **Confidence Score (0–100%)**.
 - **Max 3 fix loops:** If either critic remains below threshold after 3 revisions, stop and escalate the exact disagreement to the human.
 
+**Mandatory Per-Step Quality Artifact Rule (v3.2):**
+Every single step (Steps 1–12) MUST produce a standalone, human-inspectable **Quality Audit Artifact** saved BOTH as a named tab in that project's Google Doc (`My Drive > work > Products`, folder `1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`) — or exported as a printable HTML/PDF report in `docs/artifacts/step-0N-*.html` if offline/autonomous — containing:
+1. The step's deliverable summary / links / screenshots (or Visual Gallery).
+2. Exact Automated Gate command results (`exit 0` logs, test/fuzz counts, live URL status codes).
+3. Exact Dual-Critic scores (`Critic A: X%`, `Critic B: Y%`) and key fixes applied during revision loops.
+
 **Doc vs. Skill Boundary:**
 - **`Processes` Google Doc** = High-level **hard requirements & business rules** (human source of truth).
 - **`ashen0240/skills` GitHub Repo** = Lazy-loaded **agent execution procedures, prompts, and automated gates**.
 
 ## Step Router
 
-| Step | Phase | Gate Mode | Read ONLY This File | Output Artifact / Repo Target |
+| Step | Phase | Gate Mode | Read ONLY This File | Mandatory Per-Step Quality Artifact (Google Doc Tab + Local/PDF) |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | Plan | **Human Gate** | `steps/step-01-brief.md` | `Brief` tab + `BRIEF.md` (AI Moat + Hybrid 4-Filter) |
-| **2** | Plan | Automated | `steps/step-02-spec.md` | `Spec & MVP` + `BACKLOG.md` (Kano + BDD) |
-| **3A** | Plan | Automated | `steps/step-03-design.md` | `Architecture` (Unbypassable Server-Side Pro, No UI) |
-| **3B** | Plan | **Human Gate (3 Options)** | `steps/step-03b-ui-design.md` | `Design System` + 3 gate-verified UI options |
-| **4** | Build | Automated | `steps/step-04-scaffold.md` | `~/Desktop/repos/<name>` + Hardened GitHub CI |
-| **5** | Build | Automated | `steps/step-05-core.md` | Decoupled `src/core/` + BDD & Fuzz Tests |
-| **6** | Build | Automated | `steps/step-06-ui.md` | Full UI + 4 States + 2-Round Browser QA |
-| **7** | Build | Automated* | `steps/step-07-prod.md` | Security, GA4, Email (Resend/CF), Payments (Stripe/Paddle) |
-| **8** | Verify | **Human Gate (2m Gallery)** | `steps/step-08-qa.md` | 5-Layer QA on `*.pages.dev` + 10s Visual Gallery |
-| **9** | Ship | **Human Gate (Buy `.com`)** | `steps/step-09-release.md` | Buy `.com` on Cloudflare, Legal, Email Routing, Live Go-Live |
-| **10** | Grow | Automated | `steps/step-10-seo.md` | JSON-LD Schema, CWV, Search Console, pSEO Pilot |
-| **11** | Grow | **Human Gate (Approve)** | `steps/step-11-reels.md` | 3–5 Starter Styles from 20-Reel Anti-AI-Slop Matrix (Local MP4s) |
-| **12** | Grow | **Human Gate (Day 30)** | `steps/step-12-review.md` | Real GA4/CF Metrics -> Double Down / $0 Autopilot / Sunset |
+| **1** | Plan | **Human Gate** | `steps/step-01-brief.md` | Tab `01 Brief` (`BRIEF.md` + Competitor/WHOIS/Cost/Critic scores) |
+| **2** | Plan | Automated | `steps/step-02-spec.md` | Tab `02 Spec & MVP` (`SPEC.md` + Kano Parity + BDD + `BACKLOG.md`) |
+| **3A** | Plan | Automated | `steps/step-03-design.md` | Tab `03A Architecture` (`ARCHITECTURE.md` + Server-Pro & RLS proof) |
+| **3B** | Plan | **Human Gate (3 Options)** | `steps/step-03b-ui-design.md` | Tab `03B Design System` (`ui-candidates.html` + 3-option Critic table) |
+| **4** | Build | Automated | `steps/step-04-scaffold.md` | Tab `04 Scaffold & CI` (Repo tree + green CI / `tsc` / `lint` / `audit` log) |
+| **5** | Build | Automated | `steps/step-05-core.md` | Tab `05 Core & Tests` (`vitest` + `fast-check` fuzz counts + core isolation proof) |
+| **6** | Build | Automated | `steps/step-06-ui.md` | Tab `06 UI Build` (Desktop + Mobile screenshots + 0-error browser QA log) |
+| **7** | Build | Automated* | `steps/step-07-prod.md` | Tab `07 Prod Wiring` (GA4 events, Email/Payments, security & spend-cap proof) |
+| **8** | Verify | **Human Gate (2m Gallery)** | `steps/step-08-qa.md` | Tab `08 QA Visual Gallery` (Complete Desktop/Mobile Visual Gallery + `*.pages.dev`) |
+| **9** | Ship | **Human Gate (Buy `.com`)** | `steps/step-09-release.md` | Tab `09 Release` (Live `.com` HTTP `200` checks, Legal URLs, Email Routing, Rollback) |
+| **10** | Grow | Automated | `steps/step-10-seo.md` | Tab `10 SEO` (JSON-LD, `sitemap.xml`, CWV scores, Search Console, pSEO pilot) |
+| **11** | Grow | **Human Gate (Approve)** | `steps/step-11-reels.md` | Tab `11 Reels` (`REELS-PLAN.md` + 3–5 local MP4 specs + Critic scores) |
+| **12** | Grow | **Human Gate (Day 30)** | `steps/step-12-review.md` | Tab `12 Post-Launch` (Real GA4/CF/GSC metrics + Double Down / Autopilot / Sunset) |
 
 *\*Step 7 is 100% automated for free launches; 30-sec human billing-cap/checkout check only if Paid Pro is enabled in v1.*
 
