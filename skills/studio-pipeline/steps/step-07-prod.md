@@ -22,8 +22,10 @@
 - Every backend endpoint rejects private IPs, oversized payloads, and unauthenticated Pro requests (`401`/`403`).
 - GA4 `gtag` events verified firing in code.
 
-## Quality Gate (v3 — Automated Security Checks + Self-Audit)
-- Machine checks above (zero secrets in git/`dist/`, SSRF/payload/auth checks, GA4 events wired) are authoritative. Spawn a fresh Flash Security Critic ONLY if Paid Pro server endpoints are live in v1.
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (Security & Ops Rubric):** Audits zero secrets in git/`dist/`, RLS policies, unbypassable server-side Pro checks, GA4 events, email SPF/DKIM/DMARC, and billing spend caps -> `Confidence: X%`.
+- **Critic B (Freeform Attacker):** Tries to bypass Pro in DevTools, spam public endpoints, or trigger unbounded API/server costs -> `Confidence: X%`.
+- Loop revisions (max 3) until **both critics >=80%**, or escalate to human.
 
 ## Human Gate
 **NONE for Free launches (Automated).** If Paid Pro is enabled in v1, **30-sec Human Check**: confirm billing caps are ON and run 1 test checkout.

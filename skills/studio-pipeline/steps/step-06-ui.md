@@ -16,8 +16,17 @@
   - **0px horizontal page overflow** on mobile.
   - Mobile touch targets **>=44px**; `touch-action: none` on draggable sliders; zero overlapping toasts/labels/scroll-chevrons.
 
-## Quality Gate (v3 — Live Browser Subagent + Self-Audit)
-- **MANDATORY:** Run a live `browser` subagent (`Model: "flash"`) against the local dev server on Desktop (`1440×900`, Light + Dark) and Mobile (`390×844`), interactively testing every primary control, checking **0 console errors**, **0px mobile overflow**, and **>=44px touch targets**. Fix every defect found and re-verify `tsc + lint + test + build` exit `0`.
+## Real-User Browser QA Protocol (4 Simulated User Personas — Desktop `1440×900` + Mobile `390×844`)
+Launch a live `browser` subagent to simulate real messy users before exiting Step 6:
+1. **Golden-Path First-Timer (Light & Dark):** Exercises every primary flow end-to-end (upload/sample, primary controls, export/download, reload persistence).
+2. **Clumsy Thumb Mobile User (`390×844`):** Verifies `0px` horizontal overflow across all DOM nodes, `>=44px` touch targets, `touch-action: none` on sliders, and zero overlapping toasts/chevrons/docks.
+3. **Adversarial "Break It" User:** Tests blank inputs, malformed strings, wrong/oversized files, rapid double-clicks, delete -> Undo, and mid-flow page refresh (**0 console errors / 0 uncaught exceptions**).
+4. **Keyboard & Accessibility User:** Tests `Tab`/`Enter`/`Escape` on modals and verifies zero color-only status indicators.
+
+## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics)
+- **Critic A (Visual & QA Rubric):** Inspects the Desktop + Mobile screenshots and Browser QA log for alignment, Light/Dark contrast, touch hitboxes, 4-state coverage, and zero console errors -> `Confidence: X%`.
+- **Critic B (Freeform Impatient Real User):** Reviews the rendered UI cold on a phone and attacks anything confusing, cramped, slow, or unpolished -> `Confidence: X%`.
+- Fix every defect and re-verify in browser until **both critics >=85%** (max 3 loops).
 
 ## Human Gate
 **NONE — 100% Automated** (saves screenshots for the consolidated Complete UI Visual Gallery at Step 8).

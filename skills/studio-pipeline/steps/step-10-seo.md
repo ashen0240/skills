@@ -24,8 +24,10 @@
 - `curl` verifies canonical tag, `robots.txt`, `/sitemap.xml`, and valid JSON-LD `SoftwareApplication` + `FAQPage` markup in live production HTML.
 - Lighthouse / CWV check passes LCP <= 2.5s, CLS <= 0.1, SEO score >= 95.
 
-## Quality Gate (v3 — Automated SEO & CWV Checks)
-- Machine checks above (canonical, `robots.txt`, `/sitemap.xml`, valid JSON-LD `SoftwareApplication` + `FAQPage`, lazy-loaded chunks / CWV `LCP <= 2.5s`, `CLS <= 0.1`) are authoritative.
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (Technical SEO Rubric):** Audits canonicals, `robots.txt`, `/sitemap.xml`, JSON-LD `SoftwareApplication` + `FAQPage` validity, Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`), and zero thin pages -> `Confidence: X%`.
+- **Critic B (Freeform Search Intent Critic):** Compares our live page against the current Google #1–#3 competitors for our target keywords and checks if our copy, speed, and utility beat them -> `Confidence: X%`.
+- Loop revisions (max 3) until **both critics >=80%**, or escalate to human.
 
 ## Human Gate
 **NONE — 100% Automated** (except 1-click Google Search Console verify if not automated via DNS).

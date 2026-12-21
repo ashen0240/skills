@@ -15,9 +15,10 @@
 - `grep` confirms zero React/DOM imports inside `src/core/`.
 - `npm run lint` passes with `--max-warnings 0` and `tsc --noEmit` exits `0`.
 
-## Quality Gate (v3 — Automated + Single-Pass Self-Audit)
-- Machine gates above (`vitest` + 200-step `fast-check` + `eslint` core isolation + `tsc`) are authoritative.
-- Perform a focused single-pass adversarial self-audit for `NaN`/`Infinity`, float-money drift, corrupt `localStorage` JSON, and timezone edge cases. *(Only spawn a fresh Flash Critic if a P0/P1 invariant failure persists.)*
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (Rubric Auditor):** Verifies 100% of Step 2 `Given / When / Then` criteria are tested, zero UI/browser-global references in `src/core/`, and 200+ `fast-check` fuzz tests pass -> `Confidence: X%`.
+- **Critic B (Freeform Adversarial Engineer):** Hunts for sneaky bugs (`NaN`/`Infinity`, float-money drift, corrupt `localStorage` JSON, timezone/DST bugs, race conditions, Pro auth bypass) -> `Confidence: X%`.
+- Loop revisions (max 3) until **both critics >=80%**, or escalate to human.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to Step 6 once CI (`lint` + `tsc` + `vitest` + `fast-check`) and the self-audit pass.
