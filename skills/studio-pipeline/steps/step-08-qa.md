@@ -16,9 +16,8 @@
 ## Automated Gate (Objective Pass/Fail)
 - Green CI (`lint`, `tsc`, `build`, `test`) + 0 console/page errors + 0 P0/P1 defects on staging `*.pages.dev`.
 
-## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
-- **Critic A (General Framework Rubric):** Audits every item in `General Framework` (#1–#17) against hard evidence -> `Confidence: X%`.
-- **Critic B (Freeform Harsh QA Tester):** Tries to break edge cases and grades whether a real stranger would trust and recommend the site -> `Confidence: X%`.
+## Quality Gate (v3 — 5-Layer Automated + Live Browser QA)
+- All 5 layers (CI `lint/tsc/test/build`, live `browser` subagent verifying every Step 2 BDD rule on Desktop + Mobile, `*.pages.dev` staging check, and 10-Second Visual Gallery) must pass with 0 P0/P1 defects and 0 console errors.
 
 ## Human Gate (2 min — Visual Gallery Sign-Off)
 Glance through the **10-Second Visual Gallery** (and optional quick phone check on `*.pages.dev`) before buying the `.com` domain in Step 9.
