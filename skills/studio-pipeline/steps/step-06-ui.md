@@ -4,7 +4,7 @@
 - ONLY Step 3B's winning UI candidate + locked Light/Dark tokens + `src/core/` public interfaces.
 
 ## Actions
-1. Build every v1 screen strictly from Step 3B's locked CSS tokens (Light + Dark mode parity, `<300ms ease-out` motion, zero stray hardcoded colors).
+1. Build every v1 screen strictly from Step 3B's locked CSS tokens (Light + Dark mode parity — in Tailwind v4, include `@custom-variant dark (&:where(.dark, .dark *));` in `index.css` so `dark:` utilities work cleanly, `<300ms ease-out` motion, zero stray hardcoded colors).
 2. Implement all **4 UI states** (`Empty` / preloaded realistic demo, `Loading`, `Error`, `Populated`) + destructive confirmations + Undo toast.
 3. Enforce **WCAG 2.2 + Keyboard Accessibility**: full keyboard navigation (`Tab`, `Enter`, `Escape`), semantic `aria-label`s, and **never color-only status indicators** (always icon + text, e.g., `⚠ 2` / `✓ OK`).
 4. Ensure **2-second clarity** (unmistakable title/subtitle telling a first-time visitor what the app does) and reserve clean non-intrusive ad zones (hidden until traffic scales).

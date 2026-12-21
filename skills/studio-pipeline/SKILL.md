@@ -14,11 +14,10 @@ description: >-
 
 **Async Execution Mindset:** Do NOT reject or shrink strong ideas based on "human coding weeks" — agents execute asynchronously. Optimize for **product quality, real moats, High-Traffic Hybrid (Ads + Pro) upside, and clean UX**.
 
-**Dual-Critic Confidence Gate (MANDATORY on all subjective steps):**
-Every subjective step runs **two fresh, isolated critic subagents** with opposite personalities (neither sees the other's review before scoring):
+**Dual-Critic Confidence Gate (Targeted High-Leverage Gates — v2):**
+To keep runs fast and high-signal (without spawning 30 subagents), run **two fresh, isolated critic subagents (`Model: "flash"` recommended)** on the **5 highest-leverage subjective gates**: **Step 1 (Idea, ≥85%)**, **Step 2 (Spec, ≥80%)**, **Step 3A (Architecture/Security, ≥80%)**, **Step 3B (UI — all 3 options graded in ONE paired pass, ≥85%)**, and **Step 11 (Reels, ≥85%)**. On execution steps (**4, 5, 6, 7, 8, 9, 10, 12**), enforce **hard machine/browser automated gates** + a single-pass self-audit unless a P0/P1 defect triggers a fresh critic.
 1. **Critic A — Structured Rubric Auditor:** Grades every required section against explicit criteria and outputs a **Confidence Score (0–100%)** + itemized gaps.
 2. **Critic B — Freeform Devil's Advocate:** Ignores the rubric and attacks from raw user/customer/competitor instinct and outputs its own **Confidence Score (0–100%)**.
-- **Progression Threshold:** **>=85% from BOTH critics** on **Step 1 (Idea Brief)**, **Step 3B (UI Design — all 3 options)**, **Step 6 (UI Build)**, and **Step 11 (Reels)**; **>=80% from BOTH critics** on **Steps 2, 3A, 5, 7, 8, 9, 10, 12**.
 - **Max 3 fix loops:** If either critic remains below threshold after 3 revisions, stop and escalate the exact disagreement to the human.
 
 **Doc vs. Skill Boundary:**

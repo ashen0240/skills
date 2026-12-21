@@ -1,7 +1,10 @@
 # Step 8: 5-Layer QA Gate & Complete UI Visual Gallery
 
 ## Context to Load
-- ONLY `Processes` tab `t.0` (General Framework) + Step 2's `Given / When / Then` acceptance criteria + matching Platform Add-On tab.
+- ONLY Step 2's `Given / When / Then` acceptance criteria + the inline **Core QA Checklist** below (no need to read the full `Processes` Google Doc in autonomous runs):
+  - **Code & Data:** 0 lint warnings, 0 TS errors, 100% BDD + fuzz tests passing, versioned storage + corrupt-JSON fallback, zero secrets in repo/`dist/`.
+  - **Live Browser (Desktop `1440×900` + Mobile `390×844`, Light + Dark):** 0 console errors, 0 uncaught exceptions, 0px mobile horizontal overflow, ≥44px mobile touch targets, all 4 UI states + primary interactions verified live, zero overlapping labels/toasts.
+  - **Performance & SEO:** Bundle gzipped cleanly (lazy-load heavy libs), canonical/OG/JSON-LD/`robots.txt`/`sitemap.xml` present.
 
 ## Actions
 1. **Layer 1 — Automated Code Gate:** Run full `npm run lint`, `tsc --noEmit`, `npm run build`, and `npm test` (unit + BDD + 200-step fuzz tests).

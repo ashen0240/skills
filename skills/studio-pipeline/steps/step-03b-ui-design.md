@@ -32,9 +32,10 @@
 - Locked Light + Dark token table passes WCAG AA contrast for **all 3 candidates**.
 
 ## Dual-Critic Confidence Gate (Required: >=85% from BOTH Critics on ALL 3 Candidates)
-- **Critic A (Design System Rubric):** Audits WCAG AA contrast (Light + Dark), *Refactoring UI* restraint, Fitts's/Hick's Law, 2-second clarity, mobile >=44px targets, and clean reserved ad zones -> `Confidence: X%` per option.
-- **Critic B (Freeform Taste Critic):** *"Does each of these 3 options look like a real $10M product (Linear / Stripe / Coolors), or generic AI-generated template slop?"* -> `Confidence: X%` per option.
-- Revise any candidate scoring `<85%` (max 3 loops) until **all 3 pass >=85% from both critics**.
+- Run **ONE paired critic pass** (`Model: "flash"`) grading the single `ui-candidates.html` file and outputting a **3-row confidence table** (`Option 1: X%`, `Option 2: Y%`, `Option 3: Z%`):
+  - **Critic A (Design System Rubric):** Audits WCAG AA contrast (Light + Dark), *Refactoring UI* restraint, Fitts's/Hick's Law, 2-second clarity, mobile >=44px targets, and clean reserved ad zones.
+  - **Critic B (Freeform Taste Critic):** *"Does each of these 3 options look like a real $10M product (Linear / Stripe / Coolors), or generic AI-generated template slop?"*
+- Revise only candidates scoring `<85%` (max 3 loops) until **all 3 pass >=85% from both critics**.
 
 ## Human Gate (REQUIRED — 60 sec)
 Review the **3 gate-verified UI options** and pick your 1 winner before Step 4 (Scaffolding) begins.

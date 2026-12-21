@@ -8,7 +8,7 @@
 2. Co-locate `.test.ts` files directly next to each domain module (`foo.ts` + `foo.test.ts`).
 3. **Test Behavior, Not Implementation (*Kent C. Dodds* & *Martin Fowler*):** Test public input/output contracts covering EVERY `Given / When / Then` acceptance criterion from Step 2 — zero mocking of internal helpers.
 4. **Property-Based / Fuzz Testing (`fast-check` + Vitest):** Run 200+ randomized input/action sequences on math, parsers, and state transitions asserting core invariants never break (no `NaN`, no corrupt state, lossless save/reload). Lock any shrunk failure as a permanent regression test.
-5. **Server-Side Pro Tests (If Paid):** Unit-test every server-side Pro endpoint's entitlement guard (`unauthenticated -> 401`, `free -> 403`, `active Pro -> 200`).
+5. **Server-Side Pro Tests (If Paid in v1):** Unit-test every server-side Pro endpoint's entitlement guard (`unauthenticated -> 401`, `free -> 403`, `active Pro -> 200`). *(If Pro is deferred to v1.5 for a Free v1 launch, skip server Pro tests here and mark `functions/` as v1.5 stubbed.)*
 
 ## Automated Gate (Objective Pass/Fail)
 - `npm test` passes 100% of unit, BDD, server-Pro, and 200-step fuzz tests.
