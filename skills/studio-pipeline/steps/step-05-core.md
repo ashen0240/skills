@@ -5,7 +5,7 @@
 
 ## Actions
 1. Implement pure domain models, math/algorithms, state reducer, parsers, and versioned storage inside `src/core/` (ZERO React/DOM/UI imports).
-2. Write comprehensive unit tests covering happy paths, invalid inputs, boundary values (`0`, `1`, max, negative, duplicates), and save/reload round-trips.
+2. Write comprehensive unit tests covering every `Given / When / Then` acceptance criterion from Step 2, plus happy paths, invalid inputs, boundary values (`0`, `1`, max, negative, duplicates), and save/reload round-trips.
 3. Add a randomized invariant/fuzz test (200+ random action sequences asserting core state invariants never break).
 
 ## Automated Gate (Objective Pass/Fail)

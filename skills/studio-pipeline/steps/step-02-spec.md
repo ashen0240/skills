@@ -1,23 +1,45 @@
-# Step 2: Feature Spec & MVP Lock
+# Step 2: Feature Spec & Scope Lock
 
 ## Context to Load
 - ONLY Step 1's `Brief` (`BRIEF.md` or `Brief` tab).
+- Goal: Guarantee **(1) Feature Completeness** (no missing expected table-stakes) and **(2) Effortless Usability & Predictable Behavior** (every feature is self-evident and works as expected).
 
-## Actions
-1. Map the end-to-end core user loop (Entry → Aha Moment in <60s → Output/Share Hook).
-2. Build a **CRUD + Undo/Reset** checklist and **State × Action Matrix** for every core entity.
-3. Define all **4 UI States** for every screen: `Empty`, `Loading`, `Error`, `Populated`.
-4. Split features cleanly into **Core v1** (sharp, focused, zero bloat) vs. **V2 (`BACKLOG.md`)** — judge by UX clarity and user value, not artificial human calendar weeks.
-5. Define exact Free vs. Paid (or Traffic-First Free) boundary — recurring subscriptions only if paid.
-6. Save to Project Doc tab `Spec & MVP` + local `BACKLOG.md`.
+## Mandatory Sections
+1. **5-Second First Impression & Core Loop ("Finish the Job"):**
+   - Map the 1 primary user loop: *Land from Google/Reels -> Instant Action (<5s, zero login) -> Complete Deliverable*.
+   - Never stop halfway at a diagnosis — the user must leave with a finished output (downloaded file, copied fix, exported image/PDF).
+2. **Feature Completeness — Kano Model & Competitor Parity Table:**
+   - Pull the top features from the >=3 competitors in Step 1 and explicitly mark every one **`Match`**, **`Beat`**, or **`Intentionally Cut (reason)`** so no table-stakes feature is ever forgotten.
+   - Bucket every v1 feature using **Noriaki Kano's Model**:
+     - **Table Stakes (Must-Haves):** Expected basics (drag-and-drop, paste, undo, mobile touch support, export/download, clear/reset).
+     - **Differentiators:** Where we clearly beat the #1 competitor.
+     - **Delighters:** The shareable "Aha!" hook.
+   - Keep v1 focused (**1–3 clean surfaces**, zero "airplane cockpit" clutter); push extras to `BACKLOG.md`.
+3. **Usability & Expected Behavior (*Don't Make Me Think* + Nielsen + BDD):**
+   - **3-Second Self-Evident Rule (Steve Krug):** Every primary control must be immediately clear without reading instructions or tooltips; preload a realistic demo so there is no dead blank state.
+   - **Nielsen Error Prevention & Forgiveness:** Sensible defaults, instant Undo, confirmation on destructive actions, plain-English recoverable errors.
+   - **Testable Acceptance Criteria (`Given / When / Then`)** for EVERY v1 feature (e.g., *Given a user uploads a PNG on mobile, When they drag the slider, Then vertical scroll locks and the split updates smoothly*). These flow directly into Step 5 unit tests and Step 6/8 browser QA.
+4. **State × Action Matrix & All 4 UI States:**
+   - For every core entity: full CRUD + Undo/Reset + Reload persistence across all states.
+   - Explicitly define `Empty` (or preloaded sample), `Loading`, `Error`, and `Populated` + bad/oversized input handling.
+5. **High-Traffic Hybrid Spec (Ad Slots + Free vs. Pro Boundary):**
+   - Reserve 1–2 clean, non-intrusive ad zones in the layout (turned on only after traffic scales).
+   - Define exact Free (client-side, `$0` cost, zero login) vs. Pro (ad-free + batch/unlimited + Pro exports) split, explicitly flagging which Pro logic runs server-side to prevent DevTools bypass.
+6. **Upfront GA4 Event Spec (5–8 Events):**
+   - Lock exact custom GA4 event names (`app_open`, primary actions, exports, tab switches, errors) before coding.
+
+## Output
+- Project Doc tab `Spec & MVP` + local `BACKLOG.md`.
 
 ## Automated Gate (Objective Pass/Fail)
-- Every entity has all 4 UI states + State × Action coverage documented.
-- Explicit V2 cut list exists (no unbounded scope).
+- Competitor Feature Parity table present with zero unaccounted table-stakes.
+- Every v1 feature has concrete `Given / When / Then` acceptance criteria.
+- Every core entity has all 4 UI states + State × Action coverage + upfront GA4 event list.
 
-## Dual-Critic Confidence Gate (Required: ≥80% from BOTH Critics)
-- **Critic A (Structured Rubric Auditor):** Checks every entity has CRUD, State × Action Matrix, all 4 UI states, and a crisp v1 vs. V2 boundary → `Confidence: X%`.
-- **Critic B (Freeform Devil's Advocate):** Attacks UX bloat, dead-end flows, missing undo paths, and weak Free vs. Paid boundaries → `Confidence: X%`.
+## Dual-Critic Confidence Gate (Required: >=80% from BOTH Critics)
+- **Critic A (Structured Rubric Auditor):** Verifies Kano/competitor parity, complete 4-state + State × Action matrices, concrete `Given/When/Then` criteria, server/client Pro split, and GA4 events -> `Confidence: X%`.
+- **Critic B (Freeform Impatient User — *Don't Make Me Think*):** Walks through the spec as a distracted first-time user on a phone; flags anything confusing, missing, redundant, or half-finished -> `Confidence: X%`.
+- Loop revisions (max 3) until **both critics >=80%**, or escalate exact disagreement to the human.
 
 ## Human Gate (60 sec)
-Approve locked MVP scope (nothing enters v1 without cutting something else).
+Approve locked v1 feature spec before moving to Step 3.
