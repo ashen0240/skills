@@ -7,7 +7,7 @@
 1. Build every v1 screen strictly from Step 3B's locked CSS tokens (Light + Dark mode parity — in Tailwind v4, include `@custom-variant dark (&:where(.dark, .dark *));` in `index.css` so `dark:` utilities work cleanly, `<300ms ease-out` motion, zero stray hardcoded colors).
 2. Implement all **4 UI states** (`Empty` / preloaded realistic demo, `Loading`, `Error`, `Populated`) + destructive confirmations + Undo toast.
 3. Enforce **WCAG 2.2 + Keyboard Accessibility**: full keyboard navigation (`Tab`, `Enter`, `Escape`), semantic `aria-label`s, and **never color-only status indicators** (always icon + text, e.g., `⚠ 2` / `✓ OK`).
-4. Ensure **2-second clarity** (unmistakable title/subtitle telling a first-time visitor what the app does), `whitespace-nowrap` on compact mobile header pills/CTAs, auto-dismiss active Undo toasts when Undo is clicked, lazy-load / `manualChunks` heavy client-side libs (>100kB like `pdf-lib`/`pdfjs-dist`) to avoid Vite `>500kB` chunk warnings, and reserve clean non-intrusive ad zones (hidden until traffic scales).
+4. Ensure **2-second clarity & Exact-Intent SEO visibility** (even if the brand name is abstract like `SplitHue`, visibly display the exact plain-English category/query in the TopBar subtitle and above-the-fold `<h1>` so a stranger and Google know immediately what the app accomplishes), `whitespace-nowrap` on compact mobile header pills/CTAs, auto-dismiss active Undo toasts when Undo is clicked, lazy-load / `manualChunks` heavy client-side libs (>100kB like `pdf-lib`/`pdfjs-dist`) to avoid Vite `>500kB` chunk warnings, and reserve clean non-intrusive ad zones (hidden until traffic scales).
 
 ## Automated Gate (Objective Pass/Fail)
 - `npm run lint`, `tsc --noEmit`, `npm run build`, and `npm test` exit `0`.

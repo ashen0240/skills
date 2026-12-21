@@ -75,6 +75,7 @@ My Drive > work > Products > <ProductName>/
 ## Shared Studio Constants
 - **Local Repos Root:** `~/Desktop/repos/<project-name>` (never hidden `.gemini/`).
 - **Domain Timing & Preference:** Stage free on `*.pages.dev` during Steps 4–8; buy `.com` on Cloudflare Registrar (~$10.44/yr) ONLY at Step 9 once QA passes.
+- **Brandable Name + Exact-Intent SEO Rule (MANDATORY):** Even when the brand name is abstract (e.g., `SplitHue` instead of `ColorBlindSimulator`), every page MUST explicitly state the exact plain-English search query users type in: (1) `<title>`, (2) visible TopBar subtitle + above-the-fold `<h1>`, (3) `<meta description>` + JSON-LD `SoftwareApplication`/`FAQPage`, and (4) a clean below-the-fold SEO/FAQ block — so both humans and Google immediately know what the site accomplishes.
 - **Analytics Default:** Cloudflare Web Analytics (edge traffic) + Google Analytics 4 (`gtag` feature events).
 - **Payments Default:** Recurring subscriptions only via **Stripe** (or **Paddle** as Merchant of Record for hands-off global tax/VAT; note Lemon Squeezy wound down independent sign-ups).
 - **Email Default:** Cloudflare Email Routing (`feedback@<domain>.com` -> Gmail) Day 1; **Resend** (free 3k/mo) for transactional/waitlist; **Loops** later at 1k+ users.

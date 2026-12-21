@@ -5,8 +5,9 @@
 - Goal: Make every web utility rank Top 3 on Google and get cited cleanly by AI answer engines (ChatGPT Search, Perplexity, Google AI Overviews).
 
 ## Actions
-1. **On-Page & Technical SEO Foundation:**
-   - Exact-intent `<title>`, `<meta name="description">`, single crisp `<h1>`, and self-referencing `<link rel="canonical" href="https://<domain>.com/" />` on every route.
+1. **On-Page & Exact-Intent SEO Foundation (Brandable Name Rule):**
+   - Even when the brand name is non-descriptive (e.g., `SplitHue` instead of `ColorBlindSimulator`), explicitly surface the exact primary search queries users type in **all 4 places**: `<title>` (`<Brand> — Free <Exact Primary Query>`), visible above-the-fold `<h1>` + subtitle, `<meta name="description">`, and a clean below-the-fold FAQ/explainer block (without cluttering the hero workspace).
+   - Add a self-referencing `<link rel="canonical" href="https://<domain>.com/" />` on every route.
    - Clean `robots.txt` pointing to `/sitemap.xml` (with explicit AI crawler policy — allow `OAI-SearchBot`/`PerplexityBot` if you want AI search citations).
    - Verify SSR/static HTML renders core headline, description, and schema directly in `index.html` (so Googlebot sees full content without waiting on JS).
 2. **JSON-LD Structured Data (Search + AI Citation Ready):**
