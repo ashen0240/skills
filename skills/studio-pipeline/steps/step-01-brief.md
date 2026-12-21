@@ -19,12 +19,13 @@
      - *Data / Trust Loop* (proprietary benchmarks, verified templates, or trusted compliance reports)
 4. **Competitor Teardown (≥3 Real Rivals):**
    - Live URLs, UX weaknesses, pricing, acquisition surfaces, and the **exact wedge** where we beat them.
-5. **High-Traffic Hybrid Filter (Ads + Pro Subscription Target Profile):**
-   - Evaluate every web utility against the **Photopea / Coolors / Smallpdf** hybrid model (display ads monetize the 98% free visitors; recurring Pro subscription monetizes the 1–2% heavy users):
-     - **Massive Search Volume:** Broad, recurring everyday search intent (target **100k+ monthly Google searches**, not tiny micro-niches).
-     - **ChatGPT-Proof Interactive UI:** Visual editors, file/PDF/image/audio/video tools, interactive calculators/simulators, or tactile workflows a text chat box cannot replace.
-     - **Low Ad-Blocker Audience:** Prioritize everyday consumers, students, creators, teachers, or office workers (~15–25% ad-block rate) over dev-only tools (~60% ad-block rate).
-     - **Near-$0 Marginal Cost per Free User:** Run heavy processing client-side in the browser (Canvas, `pdf.js`, WASM) so massive free traffic stays pure profit.
+5. **High-Traffic Hybrid Web Filter (Ads + Pro — 5 Hard Filters):**
+   - Evaluate every web utility against the **EasyBib / Photopea / Coolors / Smallpdf** hybrid model (display ads monetize the 98% free visitors; recurring Pro subscription monetizes the 1–2% heavy users):
+     - **1. Web-Native Advantage ("Why Browser Beats Download"):** A zero-install browser URL MUST be the genuinely best way to solve this problem — users want an instant 2-minute fix without downloading an app, need instant URL sharing, or work on locked-down office/school laptops. *(Reject ideas that are clearly better as native iOS/desktop apps needing background daemons, camera/push habits, or OS-level hooks.)*
+     - **2. Massive Search Volume:** Broad, recurring everyday search intent (target **100k+ monthly Google searches**, not tiny micro-niches).
+     - **3. ChatGPT-Proof Interactive UI:** Visual editors, file/PDF/image/audio/video tools, interactive calculators/simulators, or tactile workflows a text chat box cannot replace.
+     - **4. Low Ad-Blocker Audience:** Prioritize everyday consumers, students, creators, teachers, or office workers (~15–25% ad-block rate) over dev-only tools (~60% ad-block rate).
+     - **5. Near-$0 Marginal Cost per Free User:** Run heavy processing client-side in the browser (Canvas, `pdf.js`, `pdf-lib`, WASM) so massive free traffic stays pure profit.
    - Include an explicit **Variable Cost & Gross Margin Table** (hosting, AI/API cost per free vs. Pro user, gross margin ceiling).
 6. **Pre-Mortem & Fastest Validation Test (*Shreyas Doshi*):**
    - Top 3 reasons this fails in 60 days + the fastest way to test the riskiest assumption.
