@@ -20,4 +20,4 @@
 - Perform a focused single-pass adversarial self-audit for `NaN`/`Infinity`, float-money drift, corrupt `localStorage` JSON, and timezone edge cases. *(Only spawn a fresh Flash Critic if a P0/P1 invariant failure persists.)*
 
 ## Human Gate
-**NONE — 100% Automated.** Advances directly to Step 6 once CI + Dual-Critic >=80% pass.
+**NONE — 100% Automated.** Advances directly to Step 6 once CI (`lint` + `tsc` + `vitest` + `fast-check`) and the self-audit pass.
