@@ -29,8 +29,8 @@
    - Include an explicit **Variable Cost & Gross Margin Table** (hosting, AI/API cost per free vs. Pro user, gross margin ceiling).
 6. **Pre-Mortem & Fastest Validation Test (*Shreyas Doshi*):**
    - Top 3 reasons this fails in 60 days + the fastest way to test the riskiest assumption.
-7. **Top 5 `.com` Name Candidates:**
-   - Ranked with crisp 2-second subtitles and verified `.com` availability via fast non-hanging Verisign WHOIS: `perl -e 'alarm 4; exec @ARGV' whois -h whois.verisign-grs.com <name>.com | grep -iE "No match|Domain Name:"`.
+7. **Top 5 `.com` Name Candidates + Trademark Check:**
+   - Ranked with crisp 2-second subtitles, verified `.com` availability via fast non-hanging Verisign WHOIS (`perl -e 'alarm 4; exec @ARGV' whois -h whois.verisign-grs.com <name>.com | grep -iE "No match|Domain Name:"`), AND a quick Google/USPTO brand conflict check to ensure no active SaaS trademark collision.
 
 ## Output
 - New Project Google Doc in `My Drive > work > Products` (`1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`) tab `Brief` + local `BRIEF.md` inside `~/Desktop/repos/<project-name>`.

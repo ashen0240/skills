@@ -4,8 +4,9 @@
 - ONLY `Processes` tab `t.advzmr6mttyc` (Backend & Hosting Guide) + `Accounts` sheet (`1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`) + Step 2's upfront GA4 event spec.
 
 ## Actions
-1. **Analytics (Always On Day 1 — $0/mo):**
+1. **Analytics & Zero-Cost Production Crash Visibility (Always On Day 1 — $0/mo):**
    - Wire **Google Analytics 4 (GA4)** via `gtag` firing all Step 2 custom feature events (`app_open`, `tab_switched`, core actions, exports, errors).
+   - Wire global `window.onerror` + `window.onunhandledrejection` to `gtag('event', 'exception', { description, fatal })` so silent browser crashes in production (especially iOS Safari) show up immediately in GA4 at `$0/mo`.
    - Enable **Cloudflare Web Analytics** (auto-injected, zero cookies) once custom domain is attached at Step 9.
 2. **Feedback & Email Infrastructure (Tiered — Don't Overbuild Early):**
    - **Day 1 Free Launch:** Wire free **Cloudflare Email Routing** (`feedback@<domain>.com` -> central Gmail) visible in footer (or Formspree if zero-email-exposure needed).

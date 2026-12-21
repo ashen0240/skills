@@ -22,8 +22,9 @@
 4. **State × Action Matrix & All 4 UI States:**
    - For every core entity: full CRUD + Undo/Reset + Reload persistence across all states.
    - Explicitly define `Empty` (or preloaded sample), `Loading`, `Error`, and `Populated` + bad/oversized input handling.
-5. **High-Traffic Hybrid Spec (Ad Slots + Free vs. Pro Boundary):**
-   - Reserve 1–2 clean, non-intrusive ad zones in the layout (turned on only after traffic scales).
+5. **High-Traffic Hybrid Spec (Ad Slots + Free vs. Pro + Viral Share Loop):**
+   - Reserve 1–2 clean, non-intrusive ad zones in the layout (turned on only after traffic scales; never placed next to primary "Download" buttons per Google AdSense accidental-click policy).
+   - Bake in **1 effortless organic share hook** (shareable URL state like `?z=...`, or a subtle optional `Made with <domain>.com` footer on exported cards).
    - Define exact Free (client-side, `$0` cost, zero login) vs. Pro (ad-free + batch/unlimited + Pro exports) split, explicitly flagging which Pro logic runs server-side to prevent DevTools bypass.
 6. **Upfront GA4 Event Spec (5–8 Events):**
    - Lock exact custom GA4 event names (`app_open`, primary actions, exports, tab switches, errors) before coding.

@@ -10,8 +10,8 @@
    - Add a self-referencing `<link rel="canonical" href="https://<domain>.com/" />` on every route.
    - Clean `robots.txt` pointing to `/sitemap.xml` (with explicit AI crawler policy — allow `OAI-SearchBot`/`PerplexityBot` if you want AI search citations).
    - Verify SSR/static HTML renders core headline, description, and schema directly in `index.html` (so Googlebot sees full content without waiting on JS).
-2. **JSON-LD Structured Data (Search + AI Citation Ready):**
-   - Embed validated JSON-LD for **`SoftwareApplication`** (`name`, `operatingSystem: "All"`, `applicationCategory`, `offers.price: "0.00"`), **`WebSite`**, and **`FAQPage`** (still heavily parsed by LLMs & AI search).
+2. **JSON-LD Structured Data (Search + AI Citation Ready — Zero Spam):**
+   - Embed validated JSON-LD for **`SoftwareApplication`** (`name`, `operatingSystem: "All"`, `applicationCategory`, `offers.price: "0.00"` — **NEVER fabricate `aggregateRating` or `reviewCount`** per Google Search Spam Policy), **`WebSite`**, and **`FAQPage`** (heavily parsed by LLMs & AI search).
 3. **Core Web Vitals (CWV) Gate:**
    - Verify **LCP <= 2.5s**, **INP <= 200ms**, **CLS <= 0.1** (lazy-load heavy libraries like `pdfjs-dist`, optimize images, reserve explicit dimensions for media/ad containers so layout never shifts).
 4. **Search Console & Directory Seeding:**
