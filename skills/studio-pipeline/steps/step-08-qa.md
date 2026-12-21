@@ -10,7 +10,7 @@
 1. **Layer 1 — Automated Code Gate:** Run full `npm run lint`, `tsc --noEmit`, `npm run build`, and `npm test` (unit + BDD + 200-step fuzz tests).
 2. **Layer 2 — Adversarial "Break My Own App" Browser Pass:** Use live `browser` subagent to verify EVERY `Given / When / Then` acceptance criterion from Step 2 plus blank inputs, huge/corrupt files, rapid double-clicks, mid-flow page refresh, Dark/Light toggles, and mobile thumb scrolling.
 3. **Layer 3 — Staging Preview Verification:** Deploy to free **`<project>.pages.dev`** staging URL on Cloudflare Pages and verify live production build (zero broken assets, zero console errors, backend functions working).
-4. **Layer 4 — Complete UI Visual Gallery:** Copy verified Desktop (`1440×900`) and Mobile (`390×844`) screenshots of every tab, modal, empty/error state, and populated state into a single **10-Second Visual Gallery** artifact (`ui-visual-gallery.md` + Project Doc `Checklist Audit` tab) so the human can review 100% of the UI without manually clicking around.
+4. **Layer 4 — Complete Flow-by-Flow Visual Proof PDF (`08-QA-Visual-Gallery.pdf`):** Embed crisp Desktop (`1440×900`, Light + Dark) and Mobile (`390×844`) screenshots proving **EVERY single working flow and state** (Preloaded, Each Primary Action, Empty, Loading, Error, Modals, Export Toast, Mobile) paired with a **BDD Traceability Matrix** (`Given / When / Then` -> Automated Test -> Screenshot #) + raw CI/test/console logs + Dual-Critic revision diff log, rendered via `export-step-pdf.mjs --landscape` and uploaded to Google Drive. Also update `00-Executive-Summary.pdf`.
 5. Fix every P0/P1 defect and log deferred polish in `BACKLOG.md`.
 
 ## Automated Gate (Objective Pass/Fail)

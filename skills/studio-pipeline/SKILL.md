@@ -21,25 +21,32 @@ Because agents run asynchronously, **never sacrifice rigor for speed**. Every si
 - **Progression Threshold:** **>=85% from BOTH critics** on **Step 1 (Idea)**, **Step 3B (UI Design — ALL 3 options)**, **Step 6 (UI Build)**, **Step 8 (Final QA)**, and **Step 11 (Reels)**; **>=80% from BOTH critics** on **Steps 2, 3A, 5, 7, 9, 10, 12**.
 - **Max 3 fix loops:** If either critic remains below threshold after 3 revisions, stop and escalate the exact disagreement to the human.
 
-**Mandatory Per-Step Quality Artifact Rule — Central Google Drive Review Hub (v3.4):**
-At the end of every step (Steps 1–12), export a clean **PDF** and upload it to the product's dedicated folder inside **`My Drive > work > Products`** (Folder ID: `1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`, account `ashen0246@gmail.com`) so the human can review all outputs in one central place at the end of the day:
+**Mandatory Per-Step Quality Artifact Rule — Central Google Drive Audit Hub (v3.8):**
+Every product gets a complete, 100% auditable folder inside **`My Drive > work > Products`** (Folder ID: `1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`, account `ashen0246@gmail.com`):
 ```text
 My Drive > work > Products > <ProductName>/
+├── 00-Executive-Summary.pdf   <-- 1-page Master Index (URLs, 12-step status, all Critic scores, open Human Gates)
 ├── 01-Brief.pdf
 ├── 02-Spec-and-MVP.pdf
 ├── 03A-Architecture.pdf
-├── 03B-Design-System.pdf
+├── 03B-Design-System.pdf      <-- Landscape deck: ALL 3 UI options screenshotted individually (Desktop + Mobile)
 ├── 04-Scaffold-and-CI.pdf
 ├── 05-Core-and-Tests.pdf
-├── 06-UI-Build.pdf
+├── 06-UI-Build.pdf            <-- Landscape deck: Flow-by-flow screenshots of every feature working
 ├── 07-Prod-Wiring.pdf
-├── 08-QA-Visual-Gallery.pdf
+├── 08-QA-Visual-Gallery.pdf   <-- Landscape deck: BDD Traceability Table + screenshots of EVERY flow, state, modal, error & mobile view
 ├── 09-Release.pdf
 ├── 10-SEO.pdf
 ├── 11-Reels-Plan.pdf
 ├── 12-Post-Launch.pdf
-└── Reels/          <-- Bucket of rendered MP4 Reels (uploaded ONLY after human approval!)
+└── Reels/                     <-- Bucket of rendered MP4 Reels (uploaded ONLY after human approval!)
 ```
+- **Absolute Audit Completeness Standard (Every Step PDF MUST Include):**
+  1. **Raw Verifiable Proof:** Exact command outputs (`tsc`, `eslint`, `vitest`/fuzz counts, `vite build` bundle sizes, `npm audit`, live `curl -I` HTTP status codes, `0` browser console errors) — never vague "all good" claims.
+  2. **Flow-by-Flow Visual Proof (`03B`, `06`, `08`):** Screenshot **every single tested UI flow and state** (Preloaded, Each Primary Action Before/After, Empty State, Error State, Modals, Export Toast, Dark Mode, Mobile `390×844`, and all 3 Options separately in `03B`) embedded in Landscape PDFs via `export-step-pdf.mjs --landscape`.
+  3. **BDD Traceability Matrix (`08`):** Table mapping every Step 2 `Given / When / Then` criterion -> passing test name -> numbered screenshot proving it works.
+  4. **Dual-Critic Revision Diff Log:** Exact Round 1 -> Final scores (`Critic A: X%`, `Critic B: Y%`) + bullet list of what the Critics attacked and how it was fixed.
+  5. **Decision & Risk Register:** Explicit One-Way Doors, known limitations, and V2 `BACKLOG.md` cuts.
 - **How to generate & upload every step PDF (NEVER skip any executed step — every step 01 through 12 gets its own PDF!):**
   1. **Text / Spec / Audit Steps (`01, 02, 03A, 04, 05, 07, 09, 10, 11, 12`):** Write a crisp Markdown report (`docs/steps/<NN>-<name>.md`) and render via:
      `node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs <input.md> <output.pdf>`
