@@ -53,8 +53,13 @@ Every UI we ship must be **10/10 operable by autonomous AI agents** (WebMCP brow
 
 ---
 
-## 4. Mandatory Blind "Not Obviously AI UI" Veto Gate (`OBVIOUSLY_AI_UI: NO`)
+## 4. Mandatory Blind "Not Obviously AI UI" + Figma/Notion Pairwise Benchmark Gate
 
-On every UI/QA step (`03B`, `06`, `08`, `11`, `15`), **Critic B** acts as an independent **Blind Human-vs-AI Turing Veto Judge** inspecting rendered screenshots cold:
-- Critic B MUST output **`OBVIOUSLY_AI_UI: YES | NO`** at the top of its report.
-- **Any `OBVIOUSLY_AI_UI: YES` automatically caps Critic B at `<=65%` and VETOES step progression**, forcing a genuine visual/typographic fix before advancing.
+On every UI/QA step (`03B`, `06`, `08`, `11`, `15`), **Critic A & Critic B** enforce two non-negotiable visual gates:
+1. **Pairwise Workspace Benchmark Gate (`MATCHES_BENCHMARK_QUALITY: YES | NO`):**
+   - **Visual / Canvas / Media Utilities** (e.g., `SafeZoneCrop`, `SplitHue`) are graded against **Figma's In-App Editor & Inspector UI** (`28–32px` precision controls, `11–13px` dense labels, `1px` `#E6E6E6` hairlines, `#F5F5F5` unobstructed work stage, floating tool dock, **real photographic/authentic sample files** instead of synthetic SVG placeholder boxes).
+   - **Document / Table / Data / Scheduling Utilities** (e.g., `CleanPage PDF`, `ZoneScrub`) are graded against **Notion's In-App Document & Database UI** (warm stone `#FFFFFF` / `#F7F7F5` surfaces, extreme border restraint without boxes-inside-boxes, calm flat rows, quiet progressive disclosure).
+   - *(Never copy `.com` SaaS marketing homepages or multi-user enterprise sidebar bloat onto a single-purpose tool.)*
+2. **Blind Turing Veto (`OBVIOUSLY_AI_UI: NO`):**
+   - Critic B MUST output both **`OBVIOUSLY_AI_UI: YES | NO`** and **`MATCHES_BENCHMARK_QUALITY: YES | NO`** at the top of its report.
+   - **Any `OBVIOUSLY_AI_UI: YES` or `MATCHES_BENCHMARK_QUALITY: NO` automatically caps the score at `<=65%` and VETOES step progression.**

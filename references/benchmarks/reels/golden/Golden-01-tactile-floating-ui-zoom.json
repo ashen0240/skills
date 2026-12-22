@@ -1,0 +1,62 @@
+{
+  "id": "01-tactile-floating-ui-zoom",
+  "platform": "golden-reference",
+  "url": "https://www.youtube.com/shorts/VrhlLjrgqnw",
+  "title": "Starter Golden #1: Tactile Floating UI + Spring Cursor Zoom",
+  "notes": "Starter placeholder (replace anytime with your own screen-recorded Reel): Warm solid studio color canvas, real floating app window, smooth cursor zoom.",
+  "views": 0,
+  "outlier_multiple": null,
+  "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-tactile-floating-ui-zoom-Reference.mp4",
+  "contact_sheet_png": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-tactile-floating-ui-zoom-Contact-Sheet.png",
+  "frame_timestamps_sec": [
+    0.25,
+    5.47,
+    10.69,
+    15.91,
+    21.12,
+    26.34,
+    31.56,
+    36.78
+  ],
+  "video_metrics": {
+    "duration_sec": 37.13,
+    "resolution": "480x854",
+    "scene_cuts": 8,
+    "avg_sec_per_cut": 4.13,
+    "cut_timestamps": [
+      3.6,
+      7.2,
+      8.8,
+      15.6,
+      26.0,
+      33.6,
+      34.4,
+      36.8
+    ]
+  },
+  "transcript": {
+    "text": "[laughs]",
+    "audio_duration_secs": 37.1286875,
+    "timeline_lines": [
+      "[36.9s] [laughs]"
+    ],
+    "hook_0_3s": ""
+  },
+  "hook_analysis": {
+    "hook_text": "Starter Golden #1: Tactile Floating UI + Spring Cursor Zoom",
+    "formula_id": null,
+    "formula_name": "unclassified",
+    "hook_score": 35.6,
+    "verdict": "WEAK",
+    "flags": [
+      "Hashtag in the hook. Hashtags belong at the bottom of the caption, if anywhere."
+    ]
+  },
+  "beat_summary": {
+    "total_words": 1,
+    "notes": [
+      "Beat 1 has no number and no name in it. Hooks without something checkable are the ones that get scrolled.",
+      "Loops: the last beat repeats \"laughs\" from the hook. Second watches are free reach."
+    ]
+  }
+}

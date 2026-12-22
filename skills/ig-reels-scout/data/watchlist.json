@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "driveHub": {
+    "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
+    "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
+    "weeklyRotatingFolderId": "19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B"
+  },
+  "outlierThresholds": {
+    "minAccountMedianViews": 5000,
+    "minOutlierMultiple": 2.5,
+    "preferredOutlierMultiple": 4.0,
+    "minColdAudienceViews": 50000,
+    "maxDurationSeconds": 65
+  },
+  "accounts": [
+    {
+      "bucket": "direct",
+      "label": "Matty McTech (Powerful Websites)",
+      "instagram": "mattymctech",
+      "youtubeShorts": "SetupSpawn",
+      "notes": "Internet utility & browser tool hooks"
+    },
+    {
+      "bucket": "direct",
+      "label": "Figma",
+      "instagram": "figma",
+      "youtubeShorts": "Figma",
+      "notes": "Tactile Screen-Studio UI zooms, clean color backdrops, design psychology"
+    },
+    {
+      "bucket": "direct",
+      "label": "Framer",
+      "instagram": "framer",
+      "youtubeShorts": "Framer",
+      "notes": " Crisp web UI motion & before/after browser transforms"
+    },
+    {
+      "bucket": "direct",
+      "label": "Canva",
+      "instagram": "canva",
+      "youtubeShorts": "Canva",
+      "notes": "Mass-market creator workflow hooks"
+    },
+    {
+      "bucket": "adjacent",
+      "label": "Hyperplexed",
+      "instagram": "hyperplexed",
+      "youtubeShorts": "Hyperplexed",
+      "notes": "100% faceless live-browser UI roasts, optical magnifiers, deadpan dry wit"
+    },
+    {
+      "bucket": "adjacent",
+      "label": "Fireship",
+      "instagram": "fireship_dev",
+      "youtubeShorts": "Fireship",
+      "notes": "Ultra-dense sub-second technical storytelling & dry humor"
+    },
+    {
+      "bucket": "adjacent",
+      "label": "Flux Academy",
+      "instagram": "flux.academy",
+      "youtubeShorts": "FluxAcademy",
+      "notes": "Web design critique & visual hierarchy breakdowns"
+    },
+    {
+      "bucket": "adjacent",
+      "label": "Notion",
+      "instagram": "notionhq",
+      "youtubeShorts": "Notion",
+      "notes": "Clean calm workspace & productivity storytelling"
+    },
+    {
+      "bucket": "outsized",
+      "label": "Zack D. Films",
+      "instagram": "zackdfilms",
+      "youtubeShorts": "ZackDFilms",
+      "notes": "100% faceless relentless 0.0s visual curiosity hooks & zero dead air"
+    },
+    {
+      "bucket": "outsized",
+      "label": "Vox",
+      "instagram": "voxdotcom",
+      "youtubeShorts": "Vox",
+      "notes": "Editorial motion graphics, paper/map/document visual journalism"
+    },
+    {
+      "bucket": "outsized",
+      "label": "Cleo Abram",
+      "instagram": "cleoabram",
+      "youtubeShorts": "CleoAbram",
+      "notes": "High-clarity tech experiment & visual proof pacing"
+    }
+  ]
+}

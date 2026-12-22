@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-22T05:40:00Z",
+  "activeWeek": "2026-W52",
+  "driveHub": {
+    "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
+    "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
+    "weeklyRotatingFolderId": "19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B"
+  },
+  "uiBenchmarks": [
+    {
+      "id": "ui-01-figma-workspace",
+      "name": "Figma In-App Canvas & Precision Inspector",
+      "appliesTo": "Visual, canvas, media, image/video & color utilities (e.g., SafeZoneCrop, SplitHue)",
+      "keyRules": [
+        "Compact 28-32px precision controls & 11-13px labels (zero puffy p-6 rounded-2xl cards)",
+        "Hairline 1px #E6E6E6 dividers, neutral #F5F5F5 stage owning >=78% of viewport, floating tool dock",
+        "Real photographic/authentic sample files on load — never synthetic CSS/SVG placeholder art"
+      ]
+    },
+    {
+      "id": "ui-02-notion-workspace",
+      "name": "Notion In-App Document, Table & Calm Workspace",
+      "appliesTo": "Document, PDF, data, table, matrix & scheduling utilities (e.g., CleanPage PDF, ZoneScrub)",
+      "keyRules": [
+        "Warm paper/stone neutrals (#FFFFFF / #F7F7F5) instead of sterile default gray/blue",
+        "Extreme border restraint — clean flat rows & whitespace instead of boxes-inside-boxes",
+        "Progressive disclosure: secondary actions stay quiet/tucked away until needed"
+      ]
+    }
+  ],
+  "goldenFormats": [
+    {
+      "slot": "Reel-01",
+      "id": "golden-01-tactile-floating-ui-zoom",
+      "status": "starter-replaceable",
+      "name": "Tactile Floating Real UI + Spring Cursor Zoom",
+      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/golden/Golden-01-tactile-floating-ui-zoom-Contact-Sheet.png",
+      "referenceMp4": "~/repos/skills/references/benchmarks/reels/golden/Golden-01-tactile-floating-ui-zoom-Reference.mp4",
+      "blueprintPdf": "~/repos/skills/references/benchmarks/reels/golden/00-Golden-Formats-Index.pdf"
+    },
+    {
+      "slot": "Reel-02",
+      "id": "golden-02-optical-magnifier-live-fix",
+      "status": "starter-replaceable",
+      "name": "Full-Bleed Live Browser + Optical Magnifier Fix",
+      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/golden/Golden-02-optical-magnifier-live-fix-Contact-Sheet.png",
+      "referenceMp4": "~/repos/skills/references/benchmarks/reels/golden/Golden-02-optical-magnifier-live-fix-Reference.mp4",
+      "blueprintPdf": "~/repos/skills/references/benchmarks/reels/golden/00-Golden-Formats-Index.pdf"
+    }
+  ],
+  "weeklyRotatingFormats": [
+    {
+      "slot": "Reel-03",
+      "id": "2026-W52-format-01-objection-flip-silent-showcase",
+      "name": "Objection Flip -> Silent Beat-Synced Browser Showcase",
+      "sourceAccount": "@framer",
+      "outlierMultiple": 33.05,
+      "views": 195000,
+      "avgSecPerCut": 1.56,
+      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-01-objection-flip-silent-showcase-Contact-Sheet.png",
+      "referenceMp4": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-01-objection-flip-silent-showcase-Reference.mp4",
+      "cardMd": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-01-objection-flip-silent-showcase-Card.md"
+    },
+    {
+      "slot": "Reel-04",
+      "id": "2026-W52-format-02-deadpan-surgical-ui-teardown",
+      "name": "Deadpan Surgical Teardown & Arbitrary Rating",
+      "sourceAccount": "@hyperplexed",
+      "outlierMultiple": 9.75,
+      "views": 8300000,
+      "avgSecPerCut": 2.52,
+      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-02-deadpan-surgical-ui-teardown-Contact-Sheet.png",
+      "referenceMp4": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-02-deadpan-surgical-ui-teardown-Reference.mp4",
+      "cardMd": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-02-deadpan-surgical-ui-teardown-Card.md"
+    },
+    {
+      "slot": "Reel-05",
+      "id": "2026-W52-format-03-anomaly-split-screen-explainer",
+      "name": "Weird Anomaly -> Split-Screen Visual Explainer",
+      "sourceAccount": "@fireship_dev",
+      "outlierMultiple": 6.69,
+      "views": 8700000,
+      "avgSecPerCut": 3.17,
+      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-03-anomaly-split-screen-explainer-Contact-Sheet.png",
+      "referenceMp4": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-03-anomaly-split-screen-explainer-Reference.mp4",
+      "cardMd": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-03-anomaly-split-screen-explainer-Card.md"
+    }
+  ]
+}

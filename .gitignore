@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.pyc
+bin/yt-dlp
+references/benchmarks/reels/**/*.mp4
+references/benchmarks/reels/**/*.pdf
+references/benchmarks/reels/**/*_frames/
+references/benchmarks/reels/**/Candidate-*.png

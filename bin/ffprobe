@@ -1,0 +1,4 @@
+#!/bin/sh
+REMOTION_FFMPEG_DIR="/Users/andy/repos/reels-factory/node_modules/@remotion/compositor-darwin-arm64"
+export DYLD_LIBRARY_PATH="$REMOTION_FFMPEG_DIR"
+exec "$REMOTION_FFMPEG_DIR/ffprobe" "$@"

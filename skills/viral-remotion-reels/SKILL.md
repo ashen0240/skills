@@ -58,8 +58,12 @@ Viewers swipe away in `<0.8s` when a script smells like an ad. **NEVER write "se
 
 ---
 
-## 4. Remotion Engineering Discipline (*`remotion-dev/skills`*)
+## 4. Shared `2 Golden + 3 Weekly Rotating` Benchmark System & Remotion Discipline
 
-- Drive **100%** of motion from `useCurrentFrame()`, `useVideoConfig()`, `interpolate()`, `spring()`, and `Easing.bezier(0.16, 1, 0.3, 1)` — **never** CSS `transition`, CSS `@keyframes`, Tailwind `animate-*`, or `Math.random()`.
-- Isolate `useCurrentFrame()` inside leaf components where practical; keep key text inside the `1080×1920` safe box (`>=80px` left/right, `>=110px` top, `>=400px` bottom).
-- Verify every rendered `.mp4` with `node scripts/audit-reel.mjs` (`1.0s` pixel-delta threshold + audio track check) **AND** visual `read_file` inspection of extracted PNG contact strips before uploading.
+- **Shared Benchmark Manifest (`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`):**
+  - Maintained in shared Google Drive **`My Drive > work > Reels`** (`1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH`) via the **`ig-reels-scout`** skill (`00-Golden-Formats` `1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF` + `01-Weekly-Rotating` `19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`).
+  - Always inspect all 5 benchmark `*-Contact-Sheet.png` grids via `read_file` before building, and match their visual restraint (solid studio slate/editorial backdrops, real live-browser footage, zero fake `[PART 1 | $2K FAIL]` CSS dashboard header pills).
+  - Neither Critic A nor Critic B can pass a Reel unless side-by-side comparison against its paired Benchmark Contact Sheet earns **`MATCHES_BENCHMARK_QUALITY: YES`**.
+- **Remotion Engineering Discipline (*`remotion-dev/skills`*):**
+  - Drive **100%** of motion from `useCurrentFrame()`, `useVideoConfig()`, `interpolate()`, `spring()`, and `Easing.bezier(0.16, 1, 0.3, 1)` — **never** CSS `transition`, CSS `@keyframes`, Tailwind `animate-*`, or `Math.random()`.
+  - Keep key text inside the `1080×1920` safe box (`>=80px` left/right, `>=110px` top, `>=400px` bottom), and verify every `.mp4` with `node scripts/audit-reel.mjs`.
