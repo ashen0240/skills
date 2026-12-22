@@ -1,37 +1,33 @@
-# Step 06: Build UI, Brand/OG Assets, Pre-Rendered SEO Pages & Local 2-Agent QA
+# Step 06: Impeccable UI Build, Zero-View-`useEffect`, Brand/OG Assets & Local 2-Agent QA
 
 ## Context to Load
-- ONLY Step 03B's winning UI option + locked Light/Dark CSS tokens + Step 03A's Static SEO Route Map + `src/core/` public interfaces + `.studio/drive-manifest.json` + **`references/two-agent-browser-qa.md`**.
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/impeccable-ui/SKILL.md` + **`references/two-agent-browser-qa.md`**.
+- ONLY Step 03B's winning Visual World + locked Light/Dark CSS tokens + Step 03A's Static SEO Route Map + `src/core/` public interfaces + `.studio/drive-manifest.json`.
 
 ## Actions
-1. **Dedicated Desktop Web vs. Mobile / iOS In-App WebView Shells (100% Shared `src/core/`):**
-   - Build every v1 screen strictly from Step 03B's locked CSS tokens (Light + Dark parity — in Tailwind v4 include `@custom-variant dark (&:where(.dark, .dark *));` in `index.css`; `<300ms ease-out` motion per *Emil Kowalski*, modals scale `0.95 -> 1`, zero stray hardcoded colors).
-   - Explicitly separate **Desktop Web (`md+` / `1440×900`):** wide toolbar / 2-pane workbench, hover affordances, keyboard shortcuts (`⌘V`, `⌘Z`, `Space`) from **Mobile / iOS WebView (`<md` / `390×844`):** unobstructed hero canvas, thumb-first bottom dock (`100dvh` + `pb-[env(safe-area-inset-bottom)]`), bottom sheets, **zero desktop keyboard hints** (`Hold Space`, `⌘V`).
-2. **All 4 UI States + Built-In Organic Share Loop:**
-   - Implement `Empty` (plus `<2s` preloaded realistic sample), `Loading`, `Error` (inline recovery), and `Populated`, plus destructive confirmations, auto-dismissing Undo toasts, and the 1-click **Organic Share Loop** (`?z=...` URL state or clean branded export).
-3. **WCAG 2.2 + iOS Safari / TikTok & IG WebView Ergonomics:**
-   - Full keyboard navigation (`Tab`, `Enter`, `Escape`), semantic `aria-label`s, **never color-only status indicators** (always icon + text), **`>=44px` touch hitboxes**, **`>=16px` mobile `<input>` font-size** (prevents Safari auto-zoom), `touch-action: none` on draggable sliders, and Web Share / tap-to-copy fallbacks for restricted in-app WebViews.
-4. **Pre-Rendered SEO Spoke Pages, Worked-Example FAQ & Bundle Hygiene:**
-   - Surface the Exact-Intent query in TopBar subtitle + above-the-fold `<h1>` + below-the-fold **Worked Examples, Domain Methodology & FAQ** block across `/` and Step 03A's pre-rendered SEO spoke routes (`/<sub-tool>/`).
-   - Enforce `whitespace-nowrap` on compact mobile pills, lazy-load / `manualChunks` heavy libs (`>100kB` like `pdf-lib`/`pdfjs-dist`) for zero `>500kB` Vite warnings, and reserve zero-CLS ad slots (hidden until `>=10k` visits/mo).
-5. **Brand Identity, PWA Manifest & `1200×630` Open Graph Social Card (`public/og-image.png`):**
-   - Generate crisp token-matched `public/favicon.svg`, `public/apple-touch-icon.png` (`180×180`), `public/manifest.webmanifest`, and a real HTML/CSS-rendered **`1200×630` `public/og-image.png`** via headless Chrome (showing the brand mark, exact-intent headline, and clean UI preview — **never** leave Vite's default icon or a broken/AI-slop social preview!).
-6. **Run Internal 2-Agent Exhaustive Browser QA Squad Locally (`references/two-agent-browser-qa.md`):**
-   - Serve production preview (`npm run build && npx vite preview --port 4173`) and execute **`references/two-agent-browser-qa.md`** (Test Agent A: Desktop `1440×900` Light/Dark + SEO spokes + brand/OG assets; Test Agent B: Mobile `390×844` WebView ergonomics + Adversarial "Break It" pass).
+1. **Impeccable Craft Floor & Zero-View-`useEffect` Architecture (*Paul Bakaus* + *Lauren Tan*):**
+   - Build every screen strictly from Step 03B's winning Visual World tokens and loaded webfont pairing (**zero** blue-navy `#0B0E14`/`#0B0F19`, **zero** Unicode faux-icon glyphs `✓`/`✦`/`⏳`/`★`/`↺`, **zero** numbered ALL-CAPS kickers `1 · SECTION`, **zero** glowing green `"✓ 100% Local"` header pills, **zero** 3-stat-box hero cards!).
+   - Use **recessed segmented tracks** (`<=4` options per group) + progressive disclosure (`<select>` / popover / `<details>` `More options`) + consistent `1.75px`-stroke inline `<svg>` icons + `cubic-bezier(0.22, 1, 0.36, 1)` `<240ms` motion (`@media (hover: hover)`).
+   - **Zero Raw `useEffect` in `src/components/**` & `src/App.tsx`:** Compute derived state in render/`useMemo`, trigger side effects in event handlers, and isolate unavoidable DOM/media/keyboard/URL subscriptions inside audited hooks in `src/lib/hooks/use*.ts` (enforced by `eslint.config.js` + `verify-repo-gates.mjs`).
+2. **Dedicated Desktop Web (`1440×900`) vs. Mobile / iOS WebView (`390×844`) Shells:**
+   - **Desktop (`lg+`):** `78%+` canvas stage, calm `48px` header with plain-English sentence-case subtitle, disciplined `320–356px` inspector rail with sticky single-accent primary Export CTA, keyboard shortcuts (`⌘V`, `⌘Z`, `Space`).
+   - **Mobile / iOS WebView (`<lg`, `100dvh`):** Unobstructed canvas stage, visible 1-line tool subtitle, thumb-first bottom dock (`pb-[env(safe-area-inset-bottom)]`), bottom sheets, `>=44px` touch targets, `>=16px` `<input>` font-size, **zero desktop keyboard hints**.
+3. **All 4 UI States, WCAG 2.2 AA, Organic Share Loop & Editorial Spec Section:**
+   - Implement `Empty` (`<2s` preloaded realistic sample), `Loading`, `Error` (plain recovery copy), and `Populated` + Undo toasts + 1-click **Organic Share Loop**.
+   - Below the fold (`#seo-editorial`), ship an authoritative **Specification Reference Table + Worked Examples + Structured FAQ** across `/` and all SEO spoke routes (allow Google Fonts CSS/font origins in `public/_headers` CSP if loaded from `fonts.googleapis.com` / `fonts.gstatic.com`, or self-host WOFF2 in `public/fonts/`).
+4. **Brand Identity, PWA Manifest & `1200×630` Open Graph Card (`public/og-image.png`):**
+   - Generate token-matched `public/favicon.svg`, `public/apple-touch-icon.png` (`180×180`), `public/manifest.webmanifest`, and an Impeccable-styled **`1200×630` `public/og-image.png`** via headless Chrome.
+5. **Deterministic Gate + Local 2-Agent Exhaustive Browser QA (`references/two-agent-browser-qa.md`):**
+   - Run `npm run lint && npx tsc --noEmit && npm test && npm run build && node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=ui` (must exit `0` **before** browser/critic subagents!).
+   - Serve `npx vite preview --port 4173` and execute **`references/two-agent-browser-qa.md`** (Desktop `1440×900` Light+Dark + Mobile `390×844` WebView + Adversarial Break-It pass).
 
 ## Mandatory Landscape PDF & `QA/Step-06-UI-Build/Turn-N` Bot Reports (NEVER SKIP)
-1. Create `Step-06-UI-Build` inside `<qaFolderId>`. On **every turn `N` (`1..3`)**, upload all **4 verbatim bot report PDFs** into `QA/Step-06-UI-Build/`:
-   - `Turn-<N>-Browser-QA-Desktop.pdf` (`--landscape`) · `Turn-<N>-Browser-QA-Mobile.pdf` (`--landscape`)
-   - `Turn-<N>-Critic-A-Rubric.pdf` · `Turn-<N>-Critic-B-Freeform.pdf`
-2. Embed every Desktop (`1440×900` Light + Dark), Mobile (`390×844`), and `1200×630` `og-image.png` screenshot + DOM measurements in `docs/steps/06-UI-Build.md`, render Landscape `06-UI-Build.pdf` (`--landscape`), upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
+1. On **every turn `N` (`1..3`)**, upload all **4 verbatim bot report PDFs** (`Turn-<N>-Browser-QA-Desktop.pdf`, `Turn-<N>-Browser-QA-Mobile.pdf`, `Turn-<N>-Critic-A-Rubric.pdf`, `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/Step-06-UI-Build/`.
+2. Render Landscape `06-UI-Build.pdf` (`--landscape`) embedding Desktop Light/Dark, Mobile Light/Dark, and `og-image.png` screenshots + `verify-repo-gates.mjs` output, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
 
-## Automated Gate (Objective Pass/Fail)
-- `npm run lint`, `npx tsc --noEmit`, `npm test`, and `npm run build` exit `0`; `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, and `og-image.png` (`1200×630`) exist in `dist/`.
-- Both browser QA agents report **0 console errors**, **0 uncaught exceptions**, **0px mobile overflow**, and **`>=44px` mobile hitboxes**.
-- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `06-UI-Build.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all 4 `Turn-N-*.pdf` bot reports per turn.
-
-## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics)
-- **Critic A (Visual, Brand/OG & Ergonomics Rubric)** + **Critic B (Freeform Impatient Phone User)** inspect every Desktop, Mobile, and `og-image.png` screenshot -> upload `Turn-<N>-Critic-*.pdf` and loop (max 3 turns) until **both `>=85%`**.
+## Automated & Blind Dual-Critic Gate (`>=85%` from BOTH Critics)
+- `npm run lint`, `tsc`, `npm test`, `npm run build`, and `verify-repo-gates.mjs . --stage=ui` exit `0`; 0 console errors, 0px mobile overflow, `>=44px` mobile hitboxes.
+- **Critic A (Impeccable Craft Floor, Brand/OG & Ergonomics Rubric)** + **Critic B (Freeform Design Director & Phone User — rejects any AI-slop UI tell)** loop until **both `>=85%`**.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to `Step 07`.
