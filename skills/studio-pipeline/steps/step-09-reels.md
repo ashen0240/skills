@@ -14,8 +14,8 @@
    - Expressive `[sighs]` opening + `<NotificationDrop />` (`notification.wav`) -> fast comedic monologue + `390×780@2x` mobile `<TouchTapIndicator />` rescue -> `"Sent 8:59 AM"` punchline.
 4. **`04-eye-test-challenge.mp4` — "Bet You Miss It" 3-Second Eye Test *(Voice: `charlie` — fast energetic challenge)***
    - Side-by-side / A-vs-B visual puzzle + `<CountdownQuizBar />` (`tick.wav` × 3) with **ZERO Frame-1 answer spoilers** -> `2.7s` X-ray overlay slam revealing what 90% of people miss.
-5. **`05-anti-paywall-rant.mp4` — Dry "$19/mo Subscription Fatigue" Rant *(Voice: `roger` — laid-back deadpan commentator)***
-   - Relatable internet commentary roasting absurd login/paywall traps (`<RedXStamp />` + `buzzer.wav` + `shutter.wav`) -> whip-pan into `"Anyway, I got annoyed and put a free browser tab together—bookmark <winning-name>.com."`
+5. **`05-workflow-myth-buster.mp4` — Counter-Intuitive Workflow Myth-Buster / Manual-Workaround Roast *(Voice: `roger` — laid-back deadpan commentator)***
+   - Roasts the tedious old manual workaround people still waste 20 minutes doing (`<RedXStamp />` + `buzzer.wav` + `shutter.wav`) -> whip-pan into `"Anyway, I just drop mine into <winning-name>.com before exporting so I don't eyeball it."` (**HARD BAN:** Never run "anti-paywall" rants or claim `"100% free"`, `"unlimited"`, or `"100% local"` — preserve future monetization optionality!)
 
 ## 2. 5-Layer Visual Density, `<1.1s` Pacing, `eleven_v3` Voices & Continuous Music Bed
 - **True CDP `2x` Retina Captures (`540×780@2x`, `390×780@2x`, `1280×800@2x`):** Run `node scripts/capture-app-states.mjs <product> https://<project-name>.pages.dev /` so vertical `9:16` stages fill `>=76%` of the screen with **zero 50% empty black voids** and **zero horizontally sliced words**!

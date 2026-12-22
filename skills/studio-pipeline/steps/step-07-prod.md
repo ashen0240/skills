@@ -9,11 +9,11 @@
    - Stick strictly to GA4 (`gtag.js`, `VITE_GA_MEASUREMENT_ID` — zero Cloudflare Web Analytics or PostHog) + `window.onerror`/`onunhandledrejection`/`ErrorBoundary` -> `gtag('event', 'exception', ...)`.
 2. **Complete Technical SEO, Agent Discovery (`/llms.txt` + `/.well-known/agent.json`), CWV & Sibling Flywheel:**
    - Verify `scripts/prerender-routes.mjs` (`v7.3`) + `seo-routes.json` emit unique `<title>`, `<h1>`, canonical, `<link rel="alternate" type="text/markdown" href="/llms.txt">`, visible `#seo-editorial`, `SoftwareApplication` (`UseAction`) + `BreadcrumbList` + `WebSite` + `FAQPage` JSON-LD (zero fake `aggregateRating`), `dist/llms.txt`, `dist/.well-known/agent.json`, `dist/sitemap.xml`, and AI-welcoming `dist/robots.txt` (`OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `LLMs-Txt:`).
-   - Include 2–3 related live studio `.com` sibling tools in a clean *"More Free Browser Tools"* footer strip.
+   - Include 2–3 related live studio `.com` sibling tools in a clean *"More Browser Tools"* footer strip.
    - Verify `CI=true npx --yes lighthouse@12 --no-enable-error-reporting` passes **SEO `>=95`**, **`LCP <= 2.5s`**, **`INP <= 200ms`**, and **`CLS <= 0.1`**, and run `node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod` (exit `0`).
 3. **OWASP ASVS L1 Security Hardening & Truthful Legal Routes:**
    - `public/_headers`: strict **CSP** (GA4 allowlisted, `font-src 'self'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
-   - Pre-render truthful `/privacy/`, `/terms/`, `/about/`, `/contact/`, and `public/ads.txt`.
+   - Pre-render truthful, **future-proof** `/privacy/`, `/terms/`, `/about/`, `/contact/`, and `public/ads.txt` (**never** promise `"100% free forever"`, `"unlimited usage"`, or `"files never leave your device / 0 bytes uploaded"` — state cleanly that standard browser tasks execute in-session while optional cloud/batch features, usage limits, or paid plans may process data server-side and evolve over time).
 
 ## Mandatory Step PDF & Blind Adversarial `QA/Step-07-Prod-Wiring/Turn-N` Bot Reports
 - Upload `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (`>=80%` both) to `QA/Step-07-Prod-Wiring/` and `07-Prod-and-SEO-Wiring.pdf` to `<productFolderId>`.

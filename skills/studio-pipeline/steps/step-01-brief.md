@@ -8,7 +8,7 @@
 2. **Proof of Real Pain (*Rob Fitzpatrick's The Mom Test* — Zero Hypotheticals):** Concrete evidence people *already* pay money or suffer ugly workarounds today (dated 2008 tools ranking `#1`, paid incumbents, Reddit/X complaints, tedious manual steps).
 3. **AI Tailwind & Structural Anti-Clone Moat (*YC + Hamilton Helmer's 7 Powers*):**
    - **AI Trajectory:** Does this product get **more valuable** or **obsoleted** as AI gets 10x smarter/cheaper over 24 months?
-   - **Anti-Clone Moat:** Commit to `>=1` structural moat (*Default `.com` + Hub-and-Spoke SEO + Reels Brand*, *Workflow/Preset Switching Costs*, *Compliance/Vertical Niche*, or *Trust/Zero-Upload Privacy Moat*).
+   - **Anti-Clone Moat:** Commit to `>=1` structural moat (*Default `.com` + Hub-and-Spoke SEO + Reels Brand*, *Workflow/Preset Switching Costs*, *Compliance/Vertical Niche*, or *Instant Zero-Signup Speed Moat* — **never** market `"100% free forever"`, `"unlimited"`, or `"100% local / never uploaded"`, preserving full optionality to add cloud compute or paid usage limits later).
 4. **Competitor Teardown (`>=3` Live Rivals):** Live URLs, UX weaknesses, pricing, traffic/acquisition surfaces, and exact wedge.
 5. **High-Traffic Hybrid Web Filter (Ads + Server-Pro — 5 Hard Checks):**
    - **1. Web-Native Advantage ("Why Browser Beats Download")** · **2. `100k+/mo` Search Volume** · **3. ChatGPT-Proof Interactive UI** · **4. Low Ad-Block Audience (~15–25%)** · **5. `~$0` Client-Side Free Marginal Cost + Variable Cost & Gross Margin Table**.

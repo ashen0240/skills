@@ -185,10 +185,10 @@ const toolsMdLines =
 const llmsTxt = [
   `# ${brandName}`,
   '',
-  `> ${agentCfg.summary || rootRoute.description || `${brandName} free browser utility (zero login, instant local execution).`}`,
+  `> ${agentCfg.summary || rootRoute.description || `${brandName} browser utility (instant interactive workspace, no login required to start).`}`,
   '',
   '## How AI Agents & Browser Automation Can Use This Tool',
-  `- **Zero Friction:** No login, no CAPTCHA, no cookie blocker, 100% free client-side execution at ${siteUrl}/`,
+  `- **Instant Access:** No login or CAPTCHA required for standard browser tasks at ${siteUrl}/`,
   '- **WebMCP & In-Page JavaScript Tool Interface:** Registers structured tools on `document.modelContext` / `navigator.modelContext` (W3C WebMCP) AND exposes `window.__AGENT_TOOLS__` (`listTools()`, `getState()`, `await callTool(name, args)`).',
   '- **Semantic DOM & File Upload:** Upload files directly via `#agent-file-input` (`input[type="file"]`); read live structured JSON state from `#agent-live-status` (`data-agent-state` attribute) without pixel OCR.',
   '',

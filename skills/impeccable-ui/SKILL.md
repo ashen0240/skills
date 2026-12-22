@@ -40,6 +40,7 @@ Nothing outs an LLM-generated website faster than **overused template fonts** or
 3. **Hard Visual Bans:**
    - **BAN** blue-tinted dark-navy slates (`#0B0E14`, `#0B0F19`, `#0F172A`, `#111827`) + glowing emerald `"✓ 100% Local"` header pills, and **BAN** `#F4F1EA` + `#D97757` Claude cream/terracotta. Use **Daylight Tactile Studio** (`#F4F4F5` / `#FAFAFA` stage, `#FFFFFF` panels, `#E4E4E7` `1px` hairlines, `#18181B` ink) or **True Achromatic Obsidian** (`#0C0C0E` stage, `#161618` panels, `#27272A` hairlines, `#F4F4F5` ink).
    - **BAN** ALL-CAPS eyebrows/kickers, numbered headers (`1 · RATIO`), middle-dot `'A · B · C'` meta strings, Unicode button glyphs (`✓`, `✦`, `⏳`, `★`, `↺`, `⌖`, `→`), 3-stat-box hero rows, gradient text, and nested cards. Draw consistent `1.75px`-stroke inline `<svg>` icons and write calm **sentence-case** labels.
+   - **BAN Future-Locking Copy Claims (Monetization Optionality Rule):** Even when v1 runs client-side for free, **NEVER** display badges, footer lines, or marketing copy claiming `"100% Free"`, `"Free Forever"`, `"Always Free"`, `"Unlimited"`, `"100% Local"`, `"0 bytes uploaded"`, or `"Never leaves your browser/device"`. Lead with capability and speed (*"Instant browser workspace · No account needed to start"*) so future paid limits or cloud processing never contradict past UI promises.
 
 ---
 

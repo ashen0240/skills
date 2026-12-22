@@ -23,8 +23,9 @@ Viewers swipe away in `<0.8s` when a script smells like an ad. **NEVER write "se
   2. **Visual Experiment / Hidden Lore:** Testing something surprising (*"I stacked TikTok, Reels, and Shorts' UI buttons on top of each other—they secretly eat almost forty percent of your phone screen."*).
   3. **Chaotic First-Person Mini-Story:** Self-deprecating creator/developer panic (*"Nothing wakes you up faster than your boss slacking 'why is half the subtitle cut off?' two minutes before the client call."*).
   4. **Genuine 3-Second Eye Test / Bet:** Fast interactive visual challenge with **zero Frame-1 answer spoilers** (*"Quick eye test for editors—one of these two cuts dies on Reels. You've got three seconds."*).
-  5. **Dry Internet Rant:** Calling out an absurd modern annoyance (*"When did checking if text fits on a screen become a nineteen-dollar-a-month subscription with a workspace login?"*).
-- **How the Tool Appears (`<=15%` casual aside in the final 2.5–3.5 seconds):** Mention or show the URL the way a friend shares a bookmark (*"I just toss mine into safezonecrop.com before exporting so I don't embarrass myself."* or *"Anyway, got annoyed and put a free one in a browser tab—bookmark it if you edit."*).
+  5. **Workflow Myth-Buster / Manual-Workaround Roast:** Calling out an absurd manual ritual everyone still tolerates (*"Why are people still exporting four test drafts to their phone just to check if a caption clips?"*).
+- **How the Tool Appears (`<=15%` casual aside in the final 2.5–3.5 seconds):** Mention or show the URL the way a friend shares a bookmark (*"I just toss mine into safezonecrop.com before exporting so I don't embarrass myself."*).
+- **Monetization Optionality Ban (HARD RULE):** **NEVER** mock paid subscriptions/paywalls and **NEVER** advertise `"100% free"`, `"free forever"`, `"unlimited"`, or `"100% local / never uploaded"` in spoken audio, on-screen captions, or end-cards — you may add paid tiers, usage limits, or server processing later!
 - **Write for Spoken Imperfection:** Use contractions, short conversational fragments, abrupt pivots (`"Wait—look at the bottom right."`, `"Yeah, no."`, `"Honestly kinda wild."`), and `8–14` word micro-clips.
 
 ---
@@ -38,7 +39,7 @@ Viewers swipe away in `<0.8s` when a script smells like an ad. **NEVER write "se
      - `chris` (`iP95p4xoKVk53GoZ742B`) — casual, down-to-earth guy-next-door (Experiments & Breakdowns)
      - `will` (`bIHbv24MWmeRgasZH58o`) — chill, dry indie builder (8:58 AM Stories)
      - `charlie` (`IKne3meq5aSn9XLyUdCD`) — fast, energetic Australian creator (3-Second Eye Tests)
-     - `roger` (`CwhRBWXzGAHq8TQ4Fs17`) — laid-back, dry deadpan commentator (Anti-Paywall Rants)
+     - `roger` (`CwhRBWXzGAHq8TQ4Fs17`) — laid-back, dry deadpan commentator (Workflow Myth-Busters)
 2. **Continuous Rhythmic Music/Beat Bed (`-19dB`, Zero Sterile Silence):**
    - Dry TTS voice floating over `0.00` digital silence instantly screams AI. Every Reel MUST layer a continuous rhythmic audio bed (`audio/beds/lofi-groove-bed.wav`, `tense-tick-bed.wav`, or `upbeat-synth-bed.wav` at `volume={0.14}`) underneath the voice + timed foley SFX (`whoosh`, `pop`, `click`, `shutter`, `ding`, `buzzer`, `tick`, `notification`).
 3. **Rapid Creator J-Cuts (`gapFrames: -1` or `0`, `playbackRate: 1.10–1.14`):**
