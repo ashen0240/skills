@@ -14,8 +14,8 @@ Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Stagin
    - Act as a cold autonomous AI agent landing on the domain:
      1. Fetch `/llms.txt` and `/.well-known/agent.json` and confirm a visiting agent can understand every capability, URL deep-link parameter, and callable browser tool without reading source code.
      2. Open a pre-configured **stateless deep-link URL** documented in `/llms.txt` and confirm the workspace hydrates directly into that exact state.
-     3. Invoke **`window.__AGENT_TOOLS__.listTools()`**, **`window.__AGENT_TOOLS__.getState()`**, and execute a real end-to-end configuration/action via **`await window.__AGENT_TOOLS__.callTool(...)`** (and confirm `document.modelContext` / `navigator.modelContext` registration succeeds cleanly without errors).
-     4. Verify `#agent-file-input` accepts programmatic `setInputFiles(...)` and `#agent-live-status` (`data-agent-state`) mirrors accurate structured JSON state after changes so DOM-reading agents never need pixel OCR.
+     3. Where `page.evaluate` is available, invoke `window.__AGENT_TOOLS__.listTools()`, `getState()`, and `await callTool(...)`; in restricted sandboxes without `page.evaluate` (such as `webview_browser`), drive the UI via documented URL deep-links + semantic controls and read `JSON.parse(await locator('#agent-live-status').textContent())`!
+     4. Verify `#agent-file-input` accepts programmatic `setInputFiles(...)` (using realistic dimensions `>=16×16px`) and `#agent-live-status` `.textContent()` mirrors accurate structured JSON state after changes without pixel OCR.
    - Output explicit header **`AGENT_USABILITY_PASS: YES | NO`** (any `NO` blocks step approval!).
 3. **Exhaustive Human Desktop Interactive Flows:**
    - Execute **100% of `Given / When / Then` BDD criteria** from `SPEC.md` end-to-end (`<2s` preloaded sample, upload/paste, every primary tool/tab, modals/drawers, real export/download, Organic Share Loop URL copy & reload restoration, Light <-> Dark toggle, keyboard `Tab`/`Enter`/`Escape`).
