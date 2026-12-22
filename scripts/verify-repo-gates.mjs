@@ -295,6 +295,10 @@ if (!existsSync(seoConfigPath)) {
     if (r.injectEditorial !== false && !html.includes('id="seo-editorial"')) {
       fail(`Route "${r.path}" missing visible #seo-editorial landmark outside <noscript>`);
     }
+    const liveStatusCount = (html.match(/id=["']agent-live-status["']/g) || []).length;
+    if (liveStatusCount > 1) {
+      fail(`Route "${r.path}" contains ${liveStatusCount} duplicate #agent-live-status elements (strict-mode violation for Playwright/browser agents)`);
+    }
   }
   pass(`Verified ${routes.length} pre-rendered static HTML routes + /llms.txt head links + JSON-LD hygiene`);
 }
