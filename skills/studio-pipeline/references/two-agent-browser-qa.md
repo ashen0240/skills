@@ -1,4 +1,4 @@
-# Internal Reference: 2-Agent Exhaustive Browser QA Squad (`two-agent-browser-qa.md` — v7.0)
+# Internal Reference: 2-Agent Exhaustive Browser QA Squad (`two-agent-browser-qa.md` — v7.1)
 
 Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Staging QA)**, **`Step 11` (Live `.com` Post-Deploy QA)**, **`Step 15` (Monetization & Scale QA)**, or standalone post-deploy QA requests.
 
@@ -14,6 +14,9 @@ Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Stagin
    - Execute **100% of `Given / When / Then` BDD criteria** from `SPEC.md` end-to-end (`<2s` preloaded sample, upload/paste, every primary tool/tab, modals/drawers, real export/download, Organic Share Loop URL copy & reload restoration, Light <-> Dark toggle).
    - Verify keyboard-only accessibility (`Tab`, `Enter`, `Escape` on modals) and **zero color-only status badges**.
    - Capture numbered PNG screenshots (`desktop-01-preloaded.png`, `desktop-02-primary-flow.png`, ..., `desktop-dark.png`) and assert **0 console errors** + **0 uncaught page exceptions**.
+   - **`webview_browser` Unclipped Framebuffer & File-Input Rules:**
+     - Assert responsive layout metrics at `1440×900` (Desktop) and `390×844` + `390×670` in-app WebView (Mobile), then set viewport to **`1280×800` (Desktop)** and **`390×780` (Mobile)** before calling `page.screenshot()` so `webview_browser`'s `1280×800` framebuffer ceiling never crops right sidebars or bottom bars! Always capture **fresh screenshots on every turn** (never reuse Turn 1 PNGs on Turn 2), and reset theme/`localStorage` at the end of each script.
+     - For file-upload tests inside `browser` subagents, pass inline `{ name, mimeType, buffer: Buffer.from(...) }` directly to `locator('input[type="file"]').setInputFiles(...)` (works deterministically across nested subagents without `browser_sandbox/uploads` path issues).
 
 ### Test Agent B — Mobile / iOS WebView Ergonomics & Adversarial "Break It" Tester (`390×844`)
 1. **Dedicated Mobile & iOS In-App WebView Ergonomics (No Squished Desktop):**

@@ -2,7 +2,7 @@
 /**
  * Zero-dependency Markdown/HTML -> Editorial PDF converter using local headless Chrome.
  * Usage:
- *   node ~/Desktop/repos/skills/scripts/export-step-pdf.mjs <input.md|input.html> <output.pdf> [title]
+ *   node ~/repos/skills/scripts/export-step-pdf.mjs <input.md|input.html> <output.pdf> [title] [--landscape]
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -200,7 +200,7 @@ function mdToHtml(md, title, baseDir) {
 if (ext !== '.html' && ext !== '.htm') {
   const md = fs.readFileSync(absIn, 'utf8');
   const title = customTitle || path.basename(absIn, ext);
-  tempHtmlPath = path.join(os.tmpdir(), `splithue-pdf-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
+  tempHtmlPath = path.join(os.tmpdir(), `studio-pdf-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
   fs.writeFileSync(tempHtmlPath, mdToHtml(md, title, path.dirname(absIn)), 'utf8');
   htmlSourcePath = tempHtmlPath;
 }

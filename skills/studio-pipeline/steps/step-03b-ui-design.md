@@ -5,7 +5,7 @@
 - **Strict Scope Boundary:** Visual UI design, layout, brand mark/OG template design, typography, tokens, motion, and SEO content placement ONLY — zero backend/schema creep.
 
 ## Mandatory Craft Standards (*Mobbin*, *Don Norman*, *Laws of UX*, *Refactoring UI*, *Emil Kowalski*)
-1. **Real-App Benchmarks First (*Mobbin* + *Jakob's Law*):** Inspect shipped production apps via Mobbin for the core screen pattern before designing from scratch.
+1. **Real-App Benchmarks First (*Mobbin* + *Jakob's Law* — 1-Try Fallback):** Attempt 1 search via Mobbin MCP for the core screen pattern; if Mobbin returns a paid-plan refusal, immediately fall back (0 retries) to inspecting 2–3 live category-leader web apps directly.
 2. **Cognitive Ergonomics (*Don Norman* + *Hick's & Fitts's Law*):** Self-evident clickable/draggable signifiers, progressive disclosure for advanced settings, and **`>=44px` mobile touch targets**.
 3. **Visual Restraint (*Refactoring UI* — Wathan & Schoger):** Tight neutral ramp + 1 primary accent + semantic success/danger; strict type scale (`12/14/16/18/24/32px`, 2–3 weights); subtle surface elevation + hairline `1px` borders; **zero AI slop** (ban purple-gradient hero banners, neon glow blobs, fake filler metrics).
 4. **High-Craft Motion (*Emil Kowalski* / Linear & Stripe):** Transitions **`<300ms`** (`ease-out` or spring, **never `ease-in`**), **never scale modals from `0`** (`scale(0.95) -> 1` + fade), instant tactile feedback.
@@ -17,7 +17,7 @@
    - Cleanly integrate the Exact-Intent TopBar subtitle + above-the-fold `<h1>` (without cluttering the hero tool) AND design the below-the-fold **Worked Examples, Domain Methodology & FAQ** editorial section (satisfies Google E-E-A-T + AdSense content depth) plus a clean geometric vector logo mark (used for `favicon.svg` and the `1200×630` `og-image.png` card in Step 06).
 
 ## Mandatory Landscape Screenshot PDF & `QA/Step-03B-UI-Design/Turn-N` Bot Reports
-1. **NEVER `--print-to-pdf` raw `ui-candidates.html` directly!** Capture **6 crisp PNG screenshots** via headless Chrome (`Option 1 Desktop 1440×900` + `Option 1 Mobile 390×844`, `Option 2 Desktop + Mobile`, `Option 3 Desktop + Mobile`).
+1. **NEVER `--print-to-pdf` raw `ui-candidates.html` directly, and NEVER use `--window-size=390,844` directly on macOS Chrome** (macOS enforces a `500px` minimum window width that right-clips `110px` off mobile!). Capture **6 crisp unclipped `2x` PNG screenshots** using CDP `Emulation.setDeviceMetricsOverride` (`width: 1280, height: 800` Desktop + `width: 390, height: 780` Mobile — see `~/repos/reels-factory/scripts/capture-app-states.mjs`).
 2. Create `Step-03B-UI-Design` inside `<qaFolderId>`. On **every critic turn (`Turn 1..3`)**, both critics inspect `ui-candidates.html` **AND all 6 PNG screenshots** via `read_file`, and upload their verbatim per-turn reports (`Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/Step-03B-UI-Design/`.
 3. Embed all 6 PNG screenshots + Light/Dark WCAG AA token tables + 3-option score matrix into `docs/steps/03B-Design-System.md`, render Landscape `03B-Design-System.pdf` (`--landscape`), upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
 

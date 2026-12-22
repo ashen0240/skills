@@ -19,14 +19,18 @@
 5. **`05-anti-paywall-receipt.mp4` — Greedy Paywall / 2008 Incumbent Call-Out *(Voice: `will` · Drives Switching)***
    - Incumbent paywall trap slammed with `<RedXStamp label="PAYWALL TRAP" />` + `buzzer.wav` + `shutter.wav` -> whip-pan `whoosh.wav` into our `$0` no-login `<winning-name>.com` tool.
 
-## 2. Studio Polish, SHA-256 Cached Voiceovers & Direct-Response Sales Close
-- **Real `2x` Retina Captures:** `node scripts/capture-app-states.mjs <product> https://<project-name>.pages.dev /` (plus interactive before/action/after states into `public/captures/<product>/`).
+## 2. Studio Polish, Portrait-Studio `2x` Captures, SHA-256 Cached Voiceovers & Sales Close
+- **True CDP `2x` Retina Captures (`540×780` Portrait-Studio + `390×780` Mobile + `1280×800` Desktop):** Run `node scripts/capture-app-states.mjs <product> https://<project-name>.pages.dev /` (uses CDP `Emulation.setDeviceMetricsOverride` so `390px` mobile never right-clips and `540×780 @ 2x` fills vertical `9:16` Reels with zero lateral dark voids!).
+- **Split-Deck HUD, Touch Indicators & Zero Quiz Spoilers (Critic-B `>=85%` Rules):**
+  1. Mount HUD headers/badges *outside* `<CameraRig>` using `<SplitDeckStage>` so `200%` camera zooms never slice HUD words off-screen!
+  2. On Mobile/iPhone Story Reels (`Archetype 3`), ALWAYS use `<TouchTapIndicator />` instead of a desktop mouse cursor!
+  3. On `Archetype 4` (3-Second Quiz), **NEVER show the answer/error badge on Frame 1** during the countdown — keep the flaw unlabelled until `>=2.7s` so viewers genuinely play the quiz!
 - **SHA-256 Cached Word-Timestamped Audio (`scripts/generate-vo.mjs`):** Generates ElevenLabs `eleven_multilingual_v2` `/with-timestamps` (`speed: 1.0`, warm `playbackRate: 1.08`) and outputs `<style>-audio-manifest.json` while **caching unchanged `{ voiceId, text }` clips via SHA-256 (`[CACHE HIT — $0]`)** so Turn 2/3 visual tweaks burn `$0` extra ElevenLabs credits!
 - **Word-by-Word `<KineticCaptions />` + `One-Hero-Move` Cadence:** Feed `manifest.clips` into `<KineticCaptions wordsPerChunk={3} />` (`bottom >= 460px`); pair every `<=1.5s` focal move with the 9 WAV SFX (`pop`, `whoosh`, `click`, `ding`, `notification`, `tick`, `buzzer`, `riser`, `shutter`); never use `Math.random()`.
 - **Direct-Response `<EndCardCTA domain="<winning-name>.com" />` (`2.2s` close):** Giant searchable `.com` address bar + `100% Free · No Login · Instant in Browser` chips + `"★ Bookmark & save this for the next time you need it"`.
 
 ## 3. Automated `1.5s` Pixel-Delta Audit, Blind Visual Critics & Drive Upload (`upload-drive-safe.mjs`)
-1. Render all 5 `.mp4`s (`npx remotion render src/index.ts <CompId> out/<product>/<file>.mp4 --codec=h264`) and run **`node scripts/audit-reel.mjs <CompId> out/<product>/<file>.mp4 <totalFrames>`** on **all 5** (extracts `1.5s` PNG contact strips and **fails exit `1` if any `1.5s` interval changes `<2.5%` of pixels**!).
+1. Render all 5 `.mp4`s (`npx remotion render src/index.ts <CompId> out/<product>/<file>.mp4 --codec=h264`) and run **`node scripts/audit-reel.mjs <CompId> out/<product>/<file>.mp4 <totalFrames>`** on **all 5** (uses bundled `ffmpeg` in `<0.4s`/Reel to extract `1.5s` PNG contact strips directly from the encoded `.mp4` and **fails exit `1` if any `1.5s` interval changes `<2.5%` of pixels**!).
 2. Spawn **Blind Adversarial Critic A & Critic B** (never reveal the `85%` threshold!) to visually inspect all 5 Reels' `1.5s` PNG strips via `read_file`, score **all 5 Reels individually**, and upload verbatim `Turn-<N>-Critic-*.pdf` reports to `QA/Step-09-Reels/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`. Re-render any Reel `<85%` (max 3 turns).
 3. Upload Landscape `09-Reels-Plan.pdf` (`--landscape`) to `<productFolderId>`, upload **all 5 `.mp4`s** to `<reelsReviewFolderId>` (`My Drive > work > Products/<ProductName>/Reels/`), and refresh `00-Executive-Summary.pdf`. *(Never copy to `My Drive > work > Reels` until Human Gate #3 approves!)*
 

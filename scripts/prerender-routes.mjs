@@ -3,17 +3,17 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 /**
- * Reusable Zero-Dependency Vite Multi-Route Static SEO Pre-Renderer (`studio-pipeline` v7.0).
+ * Reusable Zero-Dependency Vite Multi-Route Static SEO Pre-Renderer (`studio-pipeline` v7.1).
  * Copy into `<project>/scripts/prerender-routes.mjs` in Step 04 and wire:
  *   "build": "tsc -b && vite build && node scripts/prerender-routes.mjs"
  *
- * Reads `seo-routes.json` from the project root + `VITE_SITE_URL` env override so:
- * 1. Step 08 staging (`*.pages.dev`) and Step 10 production (`https://<domain>.com`) swap canonical
- *    URLs, Open Graph tags, JSON-LD, `sitemap.xml`, and `robots.txt` purely via `VITE_SITE_URL` —
- *    ZERO post-QA HTML/code edits!
- * 2. Googlebot & AI crawlers (`OAI-SearchBot`, `PerplexityBot`) receive unique pre-JS `<title>`,
- *    `<h1>`, `<meta description>`, canonical, worked-example copy, and `SoftwareApplication` + `FAQPage` JSON-LD
- *    on `/` and every Hub-and-Spoke sub-intent URL (`dist/<slug>/index.html`).
+ * v7.1 Upgrades:
+ * - Injects visible crawlable editorial HTML into `<section id="seo-editorial">` outside `<noscript>`
+ *   (supports custom `route.editorialHtml` OR auto-builds semantic worked-methodology + FAQ `<dl>`)
+ *   so Googlebot, AdSense review crawlers, and AI search bots index full content without JS!
+ * - Emits `@graph` with `SoftwareApplication`, `BreadcrumbList`, `WebSite` (on `/`), and `FAQPage`
+ *   (structured for AI answer engines — ChatGPT Search, Perplexity, Google AI Overviews — with zero fake ratings).
+ * - Uses `VITE_SITE_URL` env override so staging `*.pages.dev` -> live `.com` requires ZERO HTML edits!
  */
 
 const cwd = process.cwd();
@@ -49,7 +49,7 @@ function normalizePath(p) {
   return `/${p.replace(/^\/+|\/+$/g, '')}/`;
 }
 
-function buildJsonLd(route, canonicalUrl) {
+function buildJsonLd(route, normPath, canonicalUrl) {
   const graph = [];
   if (route.includeAppSchema !== false) {
     graph.push({
@@ -62,12 +62,19 @@ function buildJsonLd(route, canonicalUrl) {
       description: route.description,
     });
   }
-  if (route.path === '/') {
-    graph.push({
-      '@type': 'WebSite',
-      name: brandName,
-      url: `${siteUrl}/`,
+  const crumbs = [{ '@type': 'ListItem', position: 1, name: brandName, item: `${siteUrl}/` }];
+  if (normPath !== '/') {
+    crumbs.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: route.breadcrumbName || route.h1 || route.title,
+      item: canonicalUrl,
     });
+  }
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
+
+  if (normPath === '/') {
+    graph.push({ '@type': 'WebSite', name: brandName, url: `${siteUrl}/` });
   }
   if (Array.isArray(route.faqs) && route.faqs.length > 0) {
     graph.push({
@@ -102,7 +109,7 @@ for (const route of config.routes || []) {
     `<meta name="twitter:title" content="${escHtml(route.title)}" />`,
     `<meta name="twitter:description" content="${escHtml(route.description)}" />`,
     `<meta name="twitter:image" content="${escHtml(`${siteUrl}/og-image.png`)}" />`,
-    `<script type="application/ld+json">${buildJsonLd(route, canonicalUrl)}</script>`,
+    `<script type="application/ld+json">${buildJsonLd(route, normPath, canonicalUrl)}</script>`,
   ].join('\n    ');
 
   let html = baseHtml
@@ -114,12 +121,25 @@ for (const route of config.routes || []) {
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '')
     .replace('</head>', `    ${headTags}\n  </head>`);
 
-  // Inject pre-JS crawlable semantic summary inside <noscript> so crawlers without JS index H1 + FAQs cleanly
-  const faqHtml = (route.faqs || [])
-    .map((f) => `<section><h2>${escHtml(f.q)}</h2><p>${escHtml(f.a)}</p></section>`)
-    .join('');
-  const noscriptBlock = `<noscript><main><h1>${escHtml(route.h1 || route.title)}</h1><p>${escHtml(route.description)}</p>${faqHtml}</main></noscript>`;
-  html = html.replace('</body>', `  ${noscriptBlock}\n</body>`);
+  // Visible static editorial HTML block outside <noscript> for Google E-E-A-T, AdSense content depth & AI search
+  if (!html.includes('id="seo-editorial"') && route.injectEditorial !== false) {
+    const faqDl =
+      Array.isArray(route.faqs) && route.faqs.length > 0
+        ? `<dl style="display:grid;gap:16px;margin-top:20px">${route.faqs
+            .map(
+              (f) =>
+                `<div><dt style="font-weight:700;margin-bottom:4px">${escHtml(f.q)}</dt><dd style="margin:0;opacity:0.85">${escHtml(f.a)}</dd></div>`,
+            )
+            .join('')}</dl>`
+        : '';
+    const customEditorial = route.editorialHtml || '';
+    const editorialSection =
+      `<section id="seo-editorial" aria-label="Methodology and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:system-ui,-apple-system,sans-serif;line-height:1.6">` +
+      `<h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
+      `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
+      `${customEditorial}${faqDl}</section>`;
+    html = html.replace('</body>', `  ${editorialSection}\n</body>`);
+  }
 
   const targetFile =
     normPath === '/'
@@ -142,4 +162,6 @@ writeFileSync(
   `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
 );
 
-console.log(`[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + sitemap.xml + robots.txt for ${siteUrl}`);
+console.log(
+  `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes (with visible #seo-editorial + BreadcrumbList) for ${siteUrl}`,
+);

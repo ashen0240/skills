@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 
 /**
- * Rate-limit-safe Google Drive CLI wrapper for `studio-pipeline` (v7.0).
- * Prevents 403/429 burst quota failures when uploading multiple QA/Turn-N bot PDFs + step PDFs,
- * adds a 1.5s pacing pause, retries automatically (5s -> 15s -> 30s -> 45s) on quota errors,
- * and prints clean parsed IDs.
+ * Rate-limit-safe Google Drive CLI wrapper for `studio-pipeline` (v7.1).
  *
  * Usage:
  *   node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "<FolderName>" <parentFolderId>
  *   node ~/repos/skills/scripts/upload-drive-safe.mjs upload <localFilePath> <parentFolderId>
- *   node ~/repos/skills/scripts/upload-drive-safe.mjs update <existingFileId> <localFilePath>
+ *   node ~/repos/skills/scripts/upload-drive-safe.mjs upload-many <parentFolderId> <file1> <file2> ...
+ *   node ~/repos/skills/scripts/upload-drive-safe.mjs update <existingFileId> <localFilePath>   (auto-swaps if reversed!)
  *   node ~/repos/skills/scripts/upload-drive-safe.mjs ls <folderId>
+ *   node ~/repos/skills/scripts/upload-drive-safe.mjs trash <fileId>
  */
 
-const BACKOFF_SECONDS = [5, 15, 30, 45];
-const PACING_MS = 1500;
+const BACKOFF_SECONDS = [6, 15, 25, 35, 65];
+const PACING_MS = 2200;
 
 function sleep(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -62,20 +62,23 @@ function extractId(output) {
 }
 
 function main() {
-  const [, , action, arg1, arg2] = process.argv;
+  const [, , action, ...rest] = process.argv;
+  const [arg1, arg2] = rest;
   if (!action || !arg1) {
     console.error(
       'Usage:\n' +
         '  node upload-drive-safe.mjs mkdir "<Name>" <parentFolderId>\n' +
         '  node upload-drive-safe.mjs upload <localFile> <parentFolderId>\n' +
+        '  node upload-drive-safe.mjs upload-many <parentFolderId> <file1> <file2> ...\n' +
         '  node upload-drive-safe.mjs update <fileId> <localFile>\n' +
-        '  node upload-drive-safe.mjs ls <folderId>',
+        '  node upload-drive-safe.mjs ls <folderId>\n' +
+        '  node upload-drive-safe.mjs trash <fileId>',
     );
     process.exit(1);
   }
 
   if (action === 'mkdir') {
-    if (!arg2) throw new Error('mkdir requires <Name> and <parentFolderId>');
+    if (!arg2) throw new Error('mkdir requires "<Name>" and <parentFolderId>');
     const out = runGdriveWithRetry(['mutate', 'mkdir', arg1, '--parent', arg2]);
     const id = extractId(out);
     console.log(out);
@@ -85,27 +88,49 @@ function main() {
 
   if (action === 'upload') {
     if (!arg2) throw new Error('upload requires <localFile> and <parentFolderId>');
-    const out = runGdriveWithRetry(['mutate', 'upload', arg1, '--parent', arg2]);
+    const localFile = existsSync(arg1) ? arg1 : existsSync(arg2) ? arg2 : arg1;
+    const parentId = localFile === arg1 ? arg2 : arg1;
+    const out = runGdriveWithRetry(['mutate', 'upload', localFile, '--parent', parentId]);
     const id = extractId(out);
     console.log(out);
     if (id) console.log(`PARSED_ID=${id}`);
     return;
   }
 
+  if (action === 'upload-many') {
+    const [parentId, ...files] = rest;
+    if (!parentId || files.length === 0) {
+      throw new Error('upload-many requires <parentFolderId> <file1> [file2 ...]');
+    }
+    for (const file of files) {
+      const out = runGdriveWithRetry(['mutate', 'upload', file, '--parent', parentId]);
+      const id = extractId(out);
+      console.log(out);
+      if (id) console.log(`PARSED_ID=${id}`);
+    }
+    return;
+  }
+
   if (action === 'update') {
     if (!arg2) throw new Error('update requires <fileId> and <localFile>');
-    const out = runGdriveWithRetry(['mutate', 'update', arg1, arg2]);
+    // Auto-detect argument order if caller passed <localPath> <fileId>
+    const [fileId, localPath] = existsSync(arg1) && !existsSync(arg2) ? [arg2, arg1] : [arg1, arg2];
+    const out = runGdriveWithRetry(['mutate', 'update', fileId, localPath]);
     console.log(out);
     return;
   }
 
   if (action === 'ls') {
-    const out = runGdriveWithRetry(['readonly', 'ls', arg1]);
-    console.log(out);
+    console.log(runGdriveWithRetry(['readonly', 'ls', arg1]));
     return;
   }
 
-  throw new Error(`Unknown action "${action}". Expected mkdir | upload | update | ls.`);
+  if (action === 'trash') {
+    console.log(runGdriveWithRetry(['mutate', 'trash', arg1]));
+    return;
+  }
+
+  throw new Error(`Unknown action "${action}". Expected mkdir | upload | upload-many | update | ls | trash.`);
 }
 
 main();

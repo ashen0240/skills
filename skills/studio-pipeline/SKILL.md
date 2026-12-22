@@ -9,7 +9,7 @@ description: >-
   rendering Reels, setting up GA4/SEO, or activating ads/Pro.
 ---
 
-# Studio Automated Pipeline v7.0 (Unified Lazy Router)
+# Studio Automated Pipeline v7.1 (Unified Lazy Router)
 
 **Context Budget Rule (MANDATORY):** NEVER load the full `Processes` Google Doc or all step files at once. Read **ONLY** the single `steps/step-*.md` file for the active step (plus `references/two-agent-browser-qa.md` on UI/QA steps `06`, `08`, `11`, `15`), `.studio/drive-manifest.json`, and the immediately required prior step artifact.
 
@@ -25,10 +25,11 @@ Never sacrifice rigor for speed. Every step (except pure deterministic CI scaffo
 - **BLIND ADVERSARIAL PROMPT CONTRACT (ANTI-RUBBER-STAMP RULE):**
   - **NEVER** tell Critic A or Critic B the required passing score (`80%` / `85%`) or say *"please approve my completed step."*
   - Every Critic prompt MUST begin: *"You are an independent adversarial auditor inspecting an unverified draft. Assume at least 3 concrete flaws exist. Identify every real defect, UX friction, missing edge case, security/policy gap, or AI-slop tell before assigning a strict, honest 0–100 score."*
-- **Progression Threshold (Enforced by Router Only):** **`>=85%` from BOTH critics** on **`00` (Discovery)**, **`01` (Brief)**, **`03B` (UI Design — ALL 3 options)**, **`06` (UI Build)**, **`08` (Staging QA)**, **`09` (Reels — ALL 5 MP4s)**, **`11` (Post-Deploy `.com` QA)**, and **`15` (Monetization Scale)**; **`>=80%` from BOTH critics** on **`02`, `03A`, `05`, `07`, `10`, `12`, `13`, `14`** (max 3 turns).
+- **Progression Threshold (Enforced by Router Only):** **`>=85%` from BOTH critics** on **`00` (Discovery)**, **`01` (Brief)**, **`03B` (UI Design — ALL 3 options)**, **`06` (UI Build)**, **`08` (Staging QA)**, **`09` (Reels — ALL 5 MP4s)**, **`11` (Post-Deploy `.com` QA)**, and **`15` (Monetization Scale)**; **`>=80%` from BOTH critics** on **`02`, `03A`, `05`, `07`, `10`, `12`, `13`, `14`** (up to 3 turns; allow Turn 4 when Turn 3 has 1 critic passing and the other within `10%` of threshold).
+- **Anti-Meta-Label Editorial Rule:** NEVER include internal pipeline meta-strings like `(Turn 2 Revision — All Critic Findings Resolved)` in product Markdown/PDF headers; Blind Critics penalize meta-leakage.
 
-**Mandatory `QA/` Google Drive Bot Folder & Rate-Limit-Safe Upload Rule:**
-Always upload via **`node ~/repos/skills/scripts/upload-drive-safe.mjs`** (`mkdir` / `upload` / `update` / `ls`) so Google Drive burst limits (`403`/`429`) are paced and auto-retried. Every spawned Browser-QA and Critic subagent MUST upload its **raw, unedited verbatim report PDF** for **every turn (`Turn 1`, `Turn 2`, `Turn 3`)** inside `QA/<Step-Folder>/` (**NEVER overwrite Turn 1 when uploading Turn 2**), recording `Step`, `Turn #`, `Bot Role`, `Subagent conversationId`, `Timestamp`, and `Score / Verdict`.
+**Mandatory `QA/` Google Drive Bot Folder & Orchestrator Upload Rule:**
+Read-only `research` and sandboxed `browser` subagents return their **unedited verbatim Markdown report** directly to the active Run Orchestrator, which prepends the audit metadata header (`Step`, `Turn #`, `Bot Role`, `Subagent conversationId`, `Timestamp`, `Score / Verdict`), renders PDFs via `export-step-pdf.mjs`, and uploads sequentially via **`node ~/repos/skills/scripts/upload-drive-safe.mjs`** (`mkdir` / `upload` / `upload-many` / `update` / `ls` / `trash`) inside `QA/<Step-Folder>/` (**NEVER overwrite Turn 1 when uploading Turn 2**).
 
 ```text
 My Drive > work > Products > <ProductName>/    (Parent: 1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A)
@@ -80,7 +81,8 @@ My Drive > work > Products > <ProductName>/    (Parent: 1XqSbYB4wNSpYG8qIgADGK1x
 - **Local Repos Root (iCloud-Safe):** Physical storage at `~/repos/<project-name>` (aliased via symlink `~/Desktop/repos/<project-name>` — never inside hidden `.gemini/`).
 - **Turnkey Scripts:**
   - `node ~/repos/skills/scripts/export-step-pdf.mjs <in.md> <out.pdf> "<Title>" [--landscape]`
-  - `node ~/repos/skills/scripts/upload-drive-safe.mjs <mkdir|upload|update|ls> ...`
+  - `node ~/repos/skills/scripts/upload-drive-safe.mjs <mkdir|upload|upload-many|update|ls|trash> ...`
+  - `node ~/repos/skills/scripts/pack-pages-deploy.mjs dist /tmp/<project>-manifest.json --upload-with-jwt "<JWT>"`
   - `~/repos/skills/scripts/prerender-routes.mjs` (copied into `<project>/scripts/` in Step 04)
 - **Analytics Standard:** **100% Google Analytics 4 (`gtag.js` ONLY)** under `ashen0246@gmail.com` (1 GA4 property `G-...` per app; do NOT enable Cloudflare Web Analytics).
 - **Processes Google Doc:** `1Aq354OG02pAtDycmugNkXdXoP6rTLHl3teSgciKX2F4` · **Accounts Sheet:** `1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`.

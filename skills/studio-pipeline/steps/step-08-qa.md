@@ -7,11 +7,13 @@
 ## Actions
 1. **Layer 1 — Deterministic Code, Pre-Render, Fuzz & Dependency Audit Gate:**
    - Run `npm run lint` (`--max-warnings 0`), `npx tsc --noEmit`, `npm test` (unit + BDD + 200-run `fast-check` fuzz), `VITE_SITE_URL=https://<project-name>.pages.dev npm run build`, and `npm audit --omit=dev --audit-level=high` (all exit `0`).
-2. **Layer 2 — 1-Command Free Cloudflare Pages Staging Deploy (`*.pages.dev`):**
-   ```bash
-   npx wrangler pages project create <project-name> --production-branch=main || true
-   npx wrangler pages deploy dist --project-name=<project-name>
-   ```
+2. **Layer 2 — Zero-Token-Bloat Free Cloudflare Pages Staging Deploy (`https://<project-name>.pages.dev`):**
+   - Ensure `public/_headers` includes `X-Robots-Tag: noindex, nofollow` ONLY on staging `*.pages.dev` builds (stripped on `.com` production cutover) so staging previews don't compete with `.com` in Google Search.
+   - **3-Step Zero-Token-Bloat Deploy via `cloudflare_cloudflare` MCP + `pack-pages-deploy.mjs`:**
+     1. Via `cloudflare_cloudflare` MCP `execute`: create project (`POST /accounts/${accountId}/pages/projects` with `{ name: "<project-name>", production_branch: "main" }`, ignoring 409) and `GET /accounts/${accountId}/pages/projects/<project-name>/upload-token` -> copy short-lived `jwt`.
+     2. In local terminal (uploads heavy asset blobs directly from Node — **0 LLM context tokens, `<2s`**!):
+        `node ~/repos/skills/scripts/pack-pages-deploy.mjs dist /tmp/<project>-manifest.json --upload-with-jwt "<JWT>"`
+     3. Via `cloudflare_cloudflare` MCP `execute`: `POST /accounts/${accountId}/pages/projects/<project-name>/deployments` with `FormData` containing only the `2 KB` `manifest` (plus `_headers` / `_redirects` Blobs) from `/tmp/<project>-manifest.json`!
    - Verify HTTP `200` + `public/_headers` (GA4 CSP/HSTS) + `/`, pre-rendered SEO spokes, `/privacy/`, `/terms/`, `/about/`, `/contact/`, `/robots.txt`, `/sitemap.xml`, and `/og-image.png` (`1200×630`) on `https://<project-name>.pages.dev`.
 3. **Layer 3 — Execute Internal 2-Agent Exhaustive Browser QA Squad (`references/two-agent-browser-qa.md`):**
    - Spawn **Test Agent A (Desktop `1440×900` Light + Dark)** and **Test Agent B (Mobile / iOS WebView `390×844` + Adversarial "Break It" Stress Pass)** against live `https://<project-name>.pages.dev`, saving numbered PNG screenshots to `docs/screenshots/08/`.
