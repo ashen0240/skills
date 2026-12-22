@@ -1,4 +1,4 @@
-# Internal Reference: 2-Agent Exhaustive Browser QA Squad (`two-agent-browser-qa.md` — v7.1)
+# Internal Reference: 2-Agent Exhaustive Browser QA, Agent-Operability & Non-AI Veto Squad (`v7.3`)
 
 Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Staging QA)**, **`Step 11` (Live `.com` Post-Deploy QA)**, **`Step 15` (Monetization & Scale QA)**, or standalone post-deploy QA requests.
 
@@ -6,33 +6,39 @@ Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Stagin
 
 ## 1. Spawn Two Independent `browser` Subagents in Parallel (Every Turn)
 
-### Test Agent A — Desktop Exhaustive BDD, SEO, Brand Assets & GA4 Tester (`1440×900`, Light + Dark)
-1. **Infrastructure, Headers, Brand Assets & GA4 Beacon Checks:**
-   - Verify HTTP `200` on `/`, every pre-rendered SEO spoke route in `seo-routes.json`, `/privacy/`, `/terms/`, `/about/`, `/contact/`, `/robots.txt`, `/sitemap.xml`, `/favicon.svg`, `/apple-touch-icon.png`, `/manifest.webmanifest`, and `/og-image.png` (`1200×630`) — testing both apex and `www` redirect on live `.com`.
-   - On deployed URLs (`*.pages.dev` / `.com`): verify `Content-Security-Policy` + `Strict-Transport-Security` headers, valid JSON-LD (`SoftwareApplication` + `FAQPage`, zero fake `aggregateRating`), zero leftover `localhost`/`pages.dev` strings on `.com`, and confirm **GA4 (`googletagmanager.com/gtag/js` + `/g/collect`)** is NOT blocked by CSP.
-2. **Exhaustive Desktop Interactive Flows:**
-   - Execute **100% of `Given / When / Then` BDD criteria** from `SPEC.md` end-to-end (`<2s` preloaded sample, upload/paste, every primary tool/tab, modals/drawers, real export/download, Organic Share Loop URL copy & reload restoration, Light <-> Dark toggle).
-   - Verify keyboard-only accessibility (`Tab`, `Enter`, `Escape` on modals) and **zero color-only status badges**.
-   - Capture numbered PNG screenshots (`desktop-01-preloaded.png`, `desktop-02-primary-flow.png`, ..., `desktop-dark.png`) and assert **0 console errors** + **0 uncaught page exceptions**.
-   - **`webview_browser` Unclipped Framebuffer & File-Input Rules:**
-     - Assert responsive layout metrics at `1440×900` (Desktop) and `390×844` + `390×670` in-app WebView (Mobile), then set viewport to **`1280×800` (Desktop)** and **`390×780` (Mobile)** before calling `page.screenshot()` so `webview_browser`'s `1280×800` framebuffer ceiling never crops right sidebars or bottom bars! Always capture **fresh screenshots on every turn** (never reuse Turn 1 PNGs on Turn 2), and reset theme/`localStorage` at the end of each script.
-     - For file-upload tests inside `browser` subagents, pass inline `{ name, mimeType, buffer: Buffer.from(...) }` directly to `locator('input[type="file"]').setInputFiles(...)` (works deterministically across nested subagents without `browser_sandbox/uploads` path issues).
+### Test Agent A — Desktop Exhaustive BDD, Agent-Operability (`WebMCP` + `/llms.txt`), SEO & GA4 Tester (`1440×900`, Light + Dark)
+1. **Infrastructure, Headers, Brand Assets, GA4 & Agent-Discovery Manifest Checks:**
+   - Verify HTTP `200` on `/`, every pre-rendered SEO spoke route in `seo-routes.json`, `/privacy/`, `/terms/`, `/about/`, `/contact/`, `/robots.txt`, `/sitemap.xml`, **`/llms.txt`**, **`/.well-known/agent.json`**, `/favicon.svg`, `/apple-touch-icon.png`, `/manifest.webmanifest`, and `/og-image.png` (`1200×630`).
+   - Verify `<link rel="alternate" type="text/markdown" href="/llms.txt">` in `<head>`, `LLMs-Txt:` in `/robots.txt`, `Content-Security-Policy` + `Strict-Transport-Security` headers, valid JSON-LD (`SoftwareApplication` + `FAQPage`, zero fake `aggregateRating`), and confirm **GA4 (`googletagmanager.com/gtag/js` + `/g/collect`)** is NOT blocked by CSP.
+2. **Cold AI-Agent Discovery & `WebMCP` / `__AGENT_TOOLS__` Operability Test (`AGENT_USABILITY_PASS: YES | NO`):**
+   - Act as a cold autonomous AI agent landing on the domain:
+     1. Fetch `/llms.txt` and `/.well-known/agent.json` and confirm a visiting agent can understand every capability, URL deep-link parameter, and callable browser tool without reading source code.
+     2. Open a pre-configured **stateless deep-link URL** documented in `/llms.txt` and confirm the workspace hydrates directly into that exact state.
+     3. Invoke **`window.__AGENT_TOOLS__.listTools()`**, **`window.__AGENT_TOOLS__.getState()`**, and execute a real end-to-end configuration/action via **`await window.__AGENT_TOOLS__.callTool(...)`** (and confirm `document.modelContext` / `navigator.modelContext` registration succeeds cleanly without errors).
+     4. Verify `#agent-file-input` accepts programmatic `setInputFiles(...)` and `#agent-live-status` (`data-agent-state`) mirrors accurate structured JSON state after changes so DOM-reading agents never need pixel OCR.
+   - Output explicit header **`AGENT_USABILITY_PASS: YES | NO`** (any `NO` blocks step approval!).
+3. **Exhaustive Human Desktop Interactive Flows:**
+   - Execute **100% of `Given / When / Then` BDD criteria** from `SPEC.md` end-to-end (`<2s` preloaded sample, upload/paste, every primary tool/tab, modals/drawers, real export/download, Organic Share Loop URL copy & reload restoration, Light <-> Dark toggle, keyboard `Tab`/`Enter`/`Escape`).
+   - Set viewport to `1280×800` before `page.screenshot()` so `webview_browser`'s framebuffer never crops right sidebars; capture fresh numbered PNGs (`desktop-01-...png`) and assert **0 console errors** + **0 uncaught page exceptions**.
 
 ### Test Agent B — Mobile / iOS WebView Ergonomics & Adversarial "Break It" Tester (`390×844`)
 1. **Dedicated Mobile & iOS In-App WebView Ergonomics (No Squished Desktop):**
-   - Measure **0px horizontal overflow** across every DOM node (`minLeft >= 0`, `maxRight <= 390`).
-   - Measure primary touch targets (**`>=44px`** height), mobile `<input>`/`<select>`/`<textarea>` computed `font-size` (**`>=16px`** to prevent iOS Safari auto-zoom), `touch-action: none` on draggable sliders, and `100dvh` + `env(safe-area-inset-bottom)` bottom-dock clearance.
-   - Verify **zero desktop keyboard hints** (`Hold Space`, `⌘V`, `Press Esc`) leak onto mobile and zero overlapping toasts/chevrons/docks.
+   - Measure **0px horizontal overflow** across every DOM node (`minLeft >= 0`, `maxRight <= 390`), **`>=44px`** primary touch targets, **`>=16px`** mobile `<input>`/`<select>`/`<textarea>` computed `font-size`, `touch-action: none` sliders, `100dvh` + `env(safe-area-inset-bottom)` dock clearance, and **zero desktop keyboard hints** (`Hold Space`, `⌘V`).
 2. **Adversarial "Break It" Stress Pass:**
-   - Submit blank inputs, malformed strings/URLs, oversized/corrupt/wrong-MIME files, spam rapid double-clicks, delete all items -> verify `Empty` state -> tap `Undo` -> verify restoration + auto-dismissed toast, and refresh mid-flow to confirm state persistence.
-   - Capture numbered mobile PNG screenshots (`mobile-01-initial.png` .. `mobile-06-export-share.png`) and assert **0 console errors** + **0 uncaught page exceptions**.
+   - Submit blank inputs, malformed strings/URLs, oversized/corrupt/wrong-MIME files, spam rapid double-clicks, test `Empty` state + `Undo` toast restoration, and refresh mid-flow to confirm persistence.
+   - Capture fresh numbered `390×780` mobile PNG screenshots (`mobile-01-...png`) and assert **0 console errors** + **0 uncaught page exceptions**.
 
 ---
 
-## 2. Blind Adversarial Critics & Per-Turn Raw Bot PDFs (`upload-drive-safe.mjs`)
+## 2. Blind Adversarial Critics, Mandatory `OBVIOUSLY_AI_UI: NO` Veto Gate & Per-Turn Bot PDFs
 
-1. **Blind Adversarial Critic Rule:** When spawning Critic A & Critic B to inspect the screenshots + QA logs, **NEVER reveal the `85%` passing threshold** — instruct both critics: *"Assume at least 3 concrete UI, mobile-ergonomics, or QA flaws exist in these screenshots and logs; find every one before assigning an honest 0–100 score."*
-2. **Rate-Limit-Safe Per-Turn Bot Uploads:** Use `node ~/repos/skills/scripts/upload-drive-safe.mjs` to create `<Step-Folder>` inside `<qaFolderId>` and upload all **4 verbatim bot report PDFs** on **every turn `N` (`1`, `2`, `3`)** (**NEVER overwrite Turn 1 when uploading Turn 2**):
-   - `Turn-<N>-Browser-QA-Desktop.pdf` (`--landscape`) · `Turn-<N>-Browser-QA-Mobile.pdf` (`--landscape`)
-   - `Turn-<N>-Critic-A-Rubric.pdf` · `Turn-<N>-Critic-B-Freeform.pdf`
-3. Fix every defect and repeat (`Turn N+1`) until **BOTH Critic A and Critic B score `>=85%`** (max 3 turns), then verify with `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>`.
+1. **Blind Adversarial Critic A (Rubric, BDD, WCAG & Agent-Readiness Auditor):**
+   - Prompted blind (never reveal `85%`!); verifies 100% BDD traceability, `AGENT_USABILITY_PASS: YES`, `0` console/CSP errors, and WCAG AA ergonomics.
+2. **Blind Adversarial Critic B (Hard "Human-Studio vs. AI-Generated" Turing Veto Judge):**
+   - Prompted blind (never reveal `85%`!) with mandatory first-line verdict fields:
+     - **`OBVIOUSLY_AI_UI: YES | NO`**
+     - **`AGENT_FRIENDLY_UX: YES | NO`**
+   - **Mandatory Prompt Clause for Critic B:** *"Inspect these Desktop and Mobile screenshots cold as a senior product designer scrolling Product Hunt or X. Be ruthlessly honest: does ANYTHING—the font family (e.g., overused Inter/Jakarta/Space Grotesk or monospace-on-buttons costume), color palette, card layout, button borders, badge clutter, or copy rhythm—make you think 'an AI generated this UI'? You MUST genuinely believe a human design studio crafted this to mark `OBVIOUSLY_AI_UI: NO`. If you detect ANY obvious AI-UI tell, you MUST output `OBVIOUSLY_AI_UI: YES`, cap your score at `<=65%`, and name the exact visual tell(s)."*
+3. **Hard Veto & Rate-Limit-Safe Per-Turn Bot Uploads (`upload-drive-safe.mjs`):**
+   - Upload all **4 verbatim bot report PDFs** (`Turn-<N>-Browser-QA-Desktop.pdf`, `Turn-<N>-Browser-QA-Mobile.pdf`, `Turn-<N>-Critic-A-Rubric.pdf`, `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/<Step-Folder>/` on every turn.
+   - **Progression requires ALL FOUR:** Critic A `>=85%`, Critic B `>=85%`, **`OBVIOUSLY_AI_UI: NO`**, and **`AGENT_USABILITY_PASS: YES`**.

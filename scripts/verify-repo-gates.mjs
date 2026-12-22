@@ -3,11 +3,16 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 /**
- * Deterministic <1s Pre-Critic Verification & Anti-AI-Slop Gate (`studio-pipeline` v7.2).
- * Combines:
- *   - Lauren Tan ("All Code Is Slop (Except Mine)" / Grok Build): Linters & deterministic scripts over prose.
- *   - Paul Bakaus (`Impeccable`) + Anthropic (`frontend-design`) + Subframe (`<design_taste>`):
- *     Mechanical detection of AI-UI slop tells before LLM Critics ever run!
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.3).
+ * Enforces mechanically BEFORE LLM Critics run:
+ *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
+ *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
+ *      - Zero Unicode button faux-icons ("✓ ", ✦, ⏳, ★, ↺, ⌖) or numbered ALL-CAPS kickers ("1 · SECTION")
+ *      - Zero dark-navy `#0b0e14`/`#0b0f19` default background tell
+ *      - Zero overused AI-slop UI fonts (`Plus Jakarta Sans`, `Space Grotesk`, or `JetBrains Mono` on UI buttons)
+ *      - Intentional human-studio sans-serif loaded (`Geist`, `Switzer`, `Satoshi`, `General Sans`, `Manrope`, `Figtree`, etc.)
+ *   3. Agent-First Web (`AEO` + `/llms.txt` + `/.well-known/agent.json` + `WebMCP` / `__AGENT_TOOLS__` + `#agent-live-status`).
+ *   4. Brand/OG exact dimensions (`180x180`, `1200x630`), OWASP CSP/HSTS (`100%` GA4-only), and pre-rendered SEO routes.
  *
  * Usage:
  *   node ~/repos/skills/scripts/verify-repo-gates.mjs <repoDir> [--stage=core|ui|prod]
@@ -45,19 +50,26 @@ function readPngDimensions(pngPath) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
-// 1. Codebase-as-a-Garden, Lauren Tan View-Effect Ban & Meta-Leakage Check
+// 1. Codebase-as-a-Garden, Lauren Tan View-Effect Ban & Agent Interface Presence
 const srcFiles = walkFiles(join(repoDir, 'src'), ['.ts', '.tsx']);
 let rawViewUseEffects = 0;
 let todoMarkers = 0;
 let uiUnicodeIconLeaks = 0;
 let uiNumberedEyebrowLeaks = 0;
+let hasWebMcpRegistration = false;
+let hasAgentLiveStatusDom = false;
 
-// Unicode glyphs commonly abused by LLMs instead of real consistent-stroke <svg> icons
 const FAUX_ICON_GLYPH_RE = /[✦⏳★↺⌖]|['"`]✓\s+|[>}][\s]*✓\s+[A-Za-z0-9]/;
 const NUMBERED_EYEBROW_RE = /[>}][\s]*[1-9]\s*·\s*[A-Z]{3,}/;
 
 for (const file of srcFiles) {
   const text = readFileSync(file, 'utf8');
+  if (text.includes('__AGENT_TOOLS__') && text.includes('modelContext')) {
+    hasWebMcpRegistration = true;
+  }
+  if (text.includes('agent-live-status')) {
+    hasAgentLiveStatusDom = true;
+  }
   if (!file.endsWith('.test.ts') && /\b(TODO|FIXME|HACK)\b/.test(text)) {
     todoMarkers++;
     fail(`Leftover TODO/FIXME/HACK marker in ${file} (Codebase-as-a-Garden rule).`);
@@ -106,7 +118,7 @@ if (stage === 'core') {
   finish();
 }
 
-// 1b. Impeccable CSS & Typography Anti-Slop Checks (`Step 06+`)
+// 1b. Impeccable CSS & Non-AI Typography Checks (`Step 06+`)
 const indexCssPath = join(repoDir, 'src', 'index.css');
 const indexHtmlPath = join(repoDir, 'index.html');
 if (existsSync(indexCssPath)) {
@@ -123,6 +135,20 @@ if (existsSync(indexCssPath)) {
   } else {
     pass('Zero ALL-CAPS .kicker/.eyebrow CSS classes in src/index.css');
   }
+  if (/Plus\s*Jakarta\s*Sans|Space\s*Grotesk/i.test(css)) {
+    fail(
+      'src/index.css uses over-saturated AI-template font ("Plus Jakarta Sans" or "Space Grotesk"). Use a crisp Swiss/human-studio UI family (Geist, Switzer, Satoshi, General Sans, Manrope, Figtree) with tabular-nums.',
+    );
+  } else {
+    pass('Typography free of over-saturated AI-template fonts (Plus Jakarta Sans / Space Grotesk)');
+  }
+  if (/JetBrains\s*Mono/i.test(css)) {
+    fail(
+      'src/index.css loads slashed-zero JetBrains Mono (commonly overused as an AI developer costume on buttons/tables). Use native sans-serif tabular-nums for UI controls and Geist Mono / IBM Plex Mono strictly for literal code/hex.',
+    );
+  } else {
+    pass('Zero slashed-zero JetBrains Mono UI-button costume');
+  }
 }
 
 if (existsSync(indexHtmlPath) && existsSync(indexCssPath)) {
@@ -135,8 +161,25 @@ if (existsSync(indexHtmlPath) && existsSync(indexCssPath)) {
       'No intentional webfont (@font-face or Google Fonts) loaded in index.html or src/index.css — bare system/Inter fallback reads as generic AI output.',
     );
   } else {
-    pass('Intentional typography loaded (@font-face / Google Fonts present)');
+    pass('Intentional human-studio webfont loaded (@font-face present)');
   }
+}
+
+// 1c. In-Browser Agent-Ready Interface Checks (`WebMCP` + `window.__AGENT_TOOLS__` + `#agent-live-status`)
+if (!hasWebMcpRegistration) {
+  fail(
+    'Missing WebMCP (`document.modelContext` / `navigator.modelContext`) + `window.__AGENT_TOOLS__` registration in src/ — required so AI browser agents can operate the website deterministically.',
+  );
+} else {
+  pass('WebMCP (`modelContext`) + `window.__AGENT_TOOLS__` tool interface wired in src/');
+}
+
+if (!hasAgentLiveStatusDom) {
+  fail(
+    'Missing `#agent-live-status` semantic state mirror in src/ — required so DOM-reading AI agents can read live state without pixel OCR.',
+  );
+} else {
+  pass('Semantic `#agent-live-status` (`data-agent-state`) live state mirror wired in src/');
 }
 
 // 2. Brand, PWA & Open Graph Exact Dimension Checks (`Step 06+`)
@@ -175,7 +218,7 @@ if (stage === 'ui') {
   finish();
 }
 
-// 3. Prod Security Headers, GA4-Only Rule & Pre-Rendered Multi-Route SEO (`Step 07+`)
+// 3. Prod Security Headers, GA4-Only Rule, Pre-Rendered Multi-Route SEO & Agent Discovery Files (`Step 07+`)
 const headersFile = join(distDir, '_headers');
 if (!existsSync(headersFile)) {
   fail('Missing dist/_headers (OWASP ASVS L1 CSP + HSTS required)');
@@ -187,6 +230,35 @@ if (!existsSync(headersFile)) {
     fail('dist/_headers references cloudflareinsights.com — studio rule is 100% GA4-only!');
   } else {
     pass('dist/_headers enforces CSP + HSTS with 100% GA4-only hygiene');
+  }
+}
+
+// Agent Discovery Files (`/llms.txt` & `/.well-known/agent.json`)
+const llmsTxtPath = join(distDir, 'llms.txt');
+const agentJsonPath = join(distDir, '.well-known', 'agent.json');
+if (!existsSync(llmsTxtPath)) {
+  fail('Missing dist/llms.txt (Agent Discovery Markdown manifest — emitted by prerender-routes.mjs v7.3)');
+} else {
+  const llms = readFileSync(llmsTxtPath, 'utf8');
+  if (!llms.includes('__AGENT_TOOLS__') || !llms.includes('modelContext')) {
+    fail('dist/llms.txt must document WebMCP (`modelContext`) and `window.__AGENT_TOOLS__` for visiting agents');
+  } else {
+    pass('dist/llms.txt verified with WebMCP & URL deep-link agent documentation');
+  }
+}
+
+if (!existsSync(agentJsonPath)) {
+  fail('Missing dist/.well-known/agent.json (Machine-readable Agent Card & WebMCP tool schema)');
+} else {
+  try {
+    const aj = JSON.parse(readFileSync(agentJsonPath, 'utf8'));
+    if (!Array.isArray(aj.tools) || aj.tools.length === 0) {
+      fail('dist/.well-known/agent.json has empty `tools` array — populate `agentConfig.tools` in seo-routes.json');
+    } else {
+      pass(`dist/.well-known/agent.json verified with ${aj.tools.length} structured agent tool schema(s)`);
+    }
+  } catch (err) {
+    fail(`dist/.well-known/agent.json invalid JSON: ${err.message}`);
   }
 }
 
@@ -214,6 +286,9 @@ if (!existsSync(seoConfigPath)) {
     else seenTitles.add(titleMatch[1]);
 
     if (!/<link\s+rel=["']canonical["']/i.test(html)) fail(`Route "${r.path}" missing canonical tag`);
+    if (!html.includes('href="/llms.txt"')) {
+      fail(`Route "${r.path}" missing <link rel="alternate" type="text/markdown" href="/llms.txt">`);
+    }
     if (/aggregateRating/i.test(html)) {
       fail(`Route "${r.path}" contains prohibited fabricated aggregateRating JSON-LD!`);
     }
@@ -221,22 +296,32 @@ if (!existsSync(seoConfigPath)) {
       fail(`Route "${r.path}" missing visible #seo-editorial landmark outside <noscript>`);
     }
   }
-  pass(`Verified ${routes.length} pre-rendered static HTML routes + unique titles + JSON-LD hygiene`);
+  pass(`Verified ${routes.length} pre-rendered static HTML routes + /llms.txt head links + JSON-LD hygiene`);
 }
 
 if (!existsSync(join(distDir, 'sitemap.xml'))) fail('Missing dist/sitemap.xml');
-if (!existsSync(join(distDir, 'robots.txt'))) fail('Missing dist/robots.txt');
+const robotsPath = join(distDir, 'robots.txt');
+if (!existsSync(robotsPath)) {
+  fail('Missing dist/robots.txt');
+} else {
+  const rb = readFileSync(robotsPath, 'utf8');
+  if (!rb.includes('LLMs-Txt:') || !rb.includes('ClaudeBot') || !rb.includes('ChatGPT-User')) {
+    fail('dist/robots.txt missing AI-agent discovery directives (ChatGPT-User, ClaudeBot, LLMs-Txt)');
+  } else {
+    pass('dist/robots.txt explicitly welcomes AI search & browser agents + points to /llms.txt');
+  }
+}
 
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.3 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);
     for (const f of failures) console.error(' ', f);
     process.exit(1);
   }
-  console.log('ALL DETERMINISTIC GATES PASSED (0 mechanical or AI-slop defects)!\n');
+  console.log('ALL DETERMINISTIC, NON-AI-SLOP & AGENT-READY GATES PASSED!\n');
   process.exit(0);
 }

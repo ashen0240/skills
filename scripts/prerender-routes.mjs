@@ -3,17 +3,17 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 /**
- * Reusable Zero-Dependency Vite Multi-Route Static SEO Pre-Renderer (`studio-pipeline` v7.1).
+ * Reusable Zero-Dependency Vite Multi-Route Static SEO & Agent-Discovery Pre-Renderer (`studio-pipeline` v7.3).
  * Copy into `<project>/scripts/prerender-routes.mjs` in Step 04 and wire:
  *   "build": "tsc -b && vite build && node scripts/prerender-routes.mjs"
  *
- * v7.1 Upgrades:
- * - Injects visible crawlable editorial HTML into `<section id="seo-editorial">` outside `<noscript>`
- *   (supports custom `route.editorialHtml` OR auto-builds semantic worked-methodology + FAQ `<dl>`)
- *   so Googlebot, AdSense review crawlers, and AI search bots index full content without JS!
- * - Emits `@graph` with `SoftwareApplication`, `BreadcrumbList`, `WebSite` (on `/`), and `FAQPage`
- *   (structured for AI answer engines — ChatGPT Search, Perplexity, Google AI Overviews — with zero fake ratings).
- * - Uses `VITE_SITE_URL` env override so staging `*.pages.dev` -> live `.com` requires ZERO HTML edits!
+ * v7.3 Agent-First Web (AEO + WebMCP + /llms.txt) Upgrades:
+ * - Emits `/llms.txt` (Jeremy Howard / llmstxt.org Markdown standard) documenting what the tool solves,
+ *   stateless deep-link URL query parameters, in-browser WebMCP (`document.modelContext` / `window.__AGENT_TOOLS__`)
+ *   tool schemas, and all pre-rendered spoke routes so AI agents discover & operate the site in 1 pass!
+ * - Emits `/.well-known/agent.json` machine-readable Agent Card & tool schema manifest.
+ * - Injects `<link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM & Agent Guide" />` in `<head>`.
+ * - Updates `robots.txt` to explicitly welcome major AI search & browser-action user agents + `LLMs-Txt` pointer.
  */
 
 const cwd = process.cwd();
@@ -58,8 +58,13 @@ function buildJsonLd(route, normPath, canonicalUrl) {
       url: canonicalUrl,
       operatingSystem: 'All',
       applicationCategory: appCategory,
+      isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
       description: route.description,
+      potentialAction: {
+        '@type': 'UseAction',
+        target: canonicalUrl,
+      },
     });
   }
   const crumbs = [{ '@type': 'ListItem', position: 1, name: brandName, item: `${siteUrl}/` }];
@@ -90,16 +95,21 @@ function buildJsonLd(route, normPath, canonicalUrl) {
 }
 
 const sitemapUrls = [];
+const publicToolRoutes = [];
 
 for (const route of config.routes || []) {
   const normPath = normalizePath(route.path);
   const canonicalUrl = `${siteUrl}${normPath}`;
-  if (route.noindex !== true) sitemapUrls.push(canonicalUrl);
+  if (route.noindex !== true) {
+    sitemapUrls.push(canonicalUrl);
+    publicToolRoutes.push({ path: normPath, url: canonicalUrl, title: route.h1 || route.title, description: route.description });
+  }
 
   const headTags = [
     `<title>${escHtml(route.title)}</title>`,
     `<meta name="description" content="${escHtml(route.description)}" />`,
     `<link rel="canonical" href="${escHtml(canonicalUrl)}" />`,
+    `<link rel="alternate" type="text/markdown" href="/llms.txt" title="${escHtml(brandName)} LLM &amp; Agent Guide" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${escHtml(route.title)}" />`,
     `<meta property="og:description" content="${escHtml(route.description)}" />`,
@@ -116,12 +126,12 @@ for (const route of config.routes || []) {
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\s+name=["']description["'][^>]*>/gi, '')
     .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')
+    .replace(/<link\s+rel=["']alternate["']\s+type=["']text\/markdown["'][^>]*>/gi, '')
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '')
     .replace('</head>', `    ${headTags}\n  </head>`);
 
-  // Visible static editorial HTML block outside <noscript> for Google E-E-A-T, AdSense content depth & AI search
   if (!html.includes('id="seo-editorial"') && route.injectEditorial !== false) {
     const faqDl =
       Array.isArray(route.faqs) && route.faqs.length > 0
@@ -134,7 +144,7 @@ for (const route of config.routes || []) {
         : '';
     const customEditorial = route.editorialHtml || '';
     const editorialSection =
-      `<section id="seo-editorial" aria-label="Methodology and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:system-ui,-apple-system,sans-serif;line-height:1.6">` +
+      `<section id="seo-editorial" aria-label="Methodology and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
       `<h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
       `${customEditorial}${faqDl}</section>`;
@@ -157,11 +167,110 @@ const sitemapXml =
   `\n</urlset>\n`;
 
 writeFileSync(resolve(distDir, 'sitemap.xml'), sitemapXml);
+
+// Emit `/llms.txt` (llmstxt.org Markdown map for LLMs, coding agents & browser agents)
+const rootRoute = (config.routes || []).find((r) => normalizePath(r.path) === '/') || config.routes?.[0] || {};
+const agentCfg = config.agentConfig || {};
+const urlParamsLines = Array.isArray(agentCfg.urlParams)
+  ? agentCfg.urlParams.map((p) => `- \`${p.param}\`: ${p.description}${p.example ? ` (e.g. \`${p.example}\`)` : ''}`).join('\n')
+  : '- Supports stateless URL query parameters for deep-linking pre-configured states.';
+const webMcpTools = Array.isArray(agentCfg.tools) ? agentCfg.tools : [];
+const toolsMdLines =
+  webMcpTools.length > 0
+    ? webMcpTools
+        .map((t) => `- \`${t.name}\`: ${t.description}`)
+        .join('\n')
+    : '- `get_state`: Returns deterministic JSON snapshot of current workspace parameters, outputs, and status.\n- `configure`: Applies structured configuration parameters in a single atomic step.';
+
+const llmsTxt = [
+  `# ${brandName}`,
+  '',
+  `> ${agentCfg.summary || rootRoute.description || `${brandName} free browser utility (zero login, instant local execution).`}`,
+  '',
+  '## How AI Agents & Browser Automation Can Use This Tool',
+  `- **Zero Friction:** No login, no CAPTCHA, no cookie blocker, 100% free client-side execution at ${siteUrl}/`,
+  '- **WebMCP & In-Page JavaScript Tool Interface:** Registers structured tools on `document.modelContext` / `navigator.modelContext` (W3C WebMCP) AND exposes `window.__AGENT_TOOLS__` (`listTools()`, `getState()`, `await callTool(name, args)`).',
+  '- **Semantic DOM & File Upload:** Upload files directly via `#agent-file-input` (`input[type="file"]`); read live structured JSON state from `#agent-live-status` (`data-agent-state` attribute) without pixel OCR.',
+  '',
+  '## Callable In-Browser Tools (`WebMCP` & `window.__AGENT_TOOLS__`)',
+  toolsMdLines,
+  '',
+  '## Stateless Deep-Link URL Parameters',
+  urlParamsLines,
+  ...(Array.isArray(agentCfg.deepLinkExamples) && agentCfg.deepLinkExamples.length > 0
+    ? ['', '### Example Pre-Configured Deep Links', ...agentCfg.deepLinkExamples.map((ex) => `- [${ex.label}](${siteUrl}${ex.path})`)]
+    : []),
+  '',
+  '## Routes & Specialized Entry Points',
+  ...publicToolRoutes.map((r) => `- [${r.title}](${r.url}): ${r.description}`),
+  '',
+  `## Machine Manifest: ${siteUrl}/.well-known/agent.json`,
+  '',
+].join('\n');
+
+writeFileSync(resolve(distDir, 'llms.txt'), llmsTxt);
+
+// Emit `/.well-known/agent.json` (Machine-readable Agent Card + WebMCP tool catalog)
+const wellKnownDir = resolve(distDir, '.well-known');
+mkdirSync(wellKnownDir, { recursive: true });
+const agentJson = {
+  schemaVersion: '1.0',
+  name: brandName,
+  url: `${siteUrl}/`,
+  llmsTxtUrl: `${siteUrl}/llms.txt`,
+  description: agentCfg.summary || rootRoute.description || '',
+  authentication: { type: 'none', loginRequired: false, captcha: false },
+  interfaces: {
+    webMcp: {
+      supported: true,
+      contextGlobal: 'document.modelContext || navigator.modelContext',
+      fallbackGlobal: 'window.__AGENT_TOOLS__',
+    },
+    domContract: {
+      fileInputSelector: '#agent-file-input',
+      liveStateSelector: '#agent-live-status',
+      liveStateAttribute: 'data-agent-state',
+    },
+    urlParameters: agentCfg.urlParams || [],
+  },
+  tools: webMcpTools,
+  routes: publicToolRoutes,
+};
+writeFileSync(resolve(wellKnownDir, 'agent.json'), JSON.stringify(agentJson, null, 2));
+
 writeFileSync(
   resolve(distDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+  [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ChatGPT-User',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: Claude-Web',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    'User-agent: Applebot-Extended',
+    'Allow: /',
+    '',
+    `Sitemap: ${siteUrl}/sitemap.xml`,
+    `LLMs-Txt: ${siteUrl}/llms.txt`,
+    '',
+  ].join('\n'),
 );
 
 console.log(
-  `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes (with visible #seo-editorial + BreadcrumbList) for ${siteUrl}`,
+  `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + /llms.txt + /.well-known/agent.json for ${siteUrl}`,
 );

@@ -1,33 +1,29 @@
-# Step 06: Impeccable UI Build, Zero-View-`useEffect`, Brand/OG Assets & Local 2-Agent QA
+# Step 06: Impeccable Non-AI UI Build, Agent-Ready (`WebMCP`) Layer, OG Assets & Local 2-Agent QA
 
 ## Context to Load
-- **MANDATORY FIRST READ:** `~/repos/skills/skills/impeccable-ui/SKILL.md` + **`references/two-agent-browser-qa.md`**.
-- ONLY Step 03B's winning Visual World + locked Light/Dark CSS tokens + Step 03A's Static SEO Route Map + `src/core/` public interfaces + `.studio/drive-manifest.json`.
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/impeccable-ui/SKILL.md` (`v7.3`) + **`references/two-agent-browser-qa.md`** (`v7.3`).
+- ONLY Step 03B's winning Visual World + Step 03A's Static SEO Route Map + `src/core/` public interfaces + `.studio/drive-manifest.json`.
 
 ## Actions
-1. **Impeccable Craft Floor & Zero-View-`useEffect` Architecture (*Paul Bakaus* + *Lauren Tan*):**
-   - Build every screen strictly from Step 03B's winning Visual World tokens and loaded webfont pairing (**zero** blue-navy `#0B0E14`/`#0B0F19`, **zero** Unicode faux-icon glyphs `✓`/`✦`/`⏳`/`★`/`↺`, **zero** numbered ALL-CAPS kickers `1 · SECTION`, **zero** glowing green `"✓ 100% Local"` header pills, **zero** 3-stat-box hero cards!).
-   - Use **recessed segmented tracks** (`<=4` options per group) + progressive disclosure (`<select>` / popover / `<details>` `More options`) + consistent `1.75px`-stroke inline `<svg>` icons + `cubic-bezier(0.22, 1, 0.36, 1)` `<240ms` motion (`@media (hover: hover)`).
-   - **Zero Raw `useEffect` in `src/components/**` & `src/App.tsx`:** Compute derived state in render/`useMemo`, trigger side effects in event handlers, and isolate unavoidable DOM/media/keyboard/URL subscriptions inside audited hooks in `src/lib/hooks/use*.ts` (enforced by `eslint.config.js` + `verify-repo-gates.mjs`).
-2. **Dedicated Desktop Web (`1440×900`) vs. Mobile / iOS WebView (`390×844`) Shells:**
-   - **Desktop (`lg+`):** `78%+` canvas stage, calm `48px` header with plain-English sentence-case subtitle, disciplined `320–356px` inspector rail with sticky single-accent primary Export CTA, keyboard shortcuts (`⌘V`, `⌘Z`, `Space`).
-   - **Mobile / iOS WebView (`<lg`, `100dvh`):** Unobstructed canvas stage, visible 1-line tool subtitle, thumb-first bottom dock (`pb-[env(safe-area-inset-bottom)]`), bottom sheets, `>=44px` touch targets, `>=16px` `<input>` font-size, **zero desktop keyboard hints**.
-3. **All 4 UI States, WCAG 2.2 AA, Organic Share Loop & Editorial Spec Section:**
-   - Implement `Empty` (`<2s` preloaded realistic sample), `Loading`, `Error` (plain recovery copy), and `Populated` + Undo toasts + 1-click **Organic Share Loop**.
-   - Below the fold (`#seo-editorial`), ship an authoritative **Specification Reference Table + Worked Examples + Structured FAQ** across `/` and all SEO spoke routes (allow Google Fonts CSS/font origins in `public/_headers` CSP if loaded from `fonts.googleapis.com` / `fonts.gstatic.com`, or self-host WOFF2 in `public/fonts/`).
-4. **Brand Identity, PWA Manifest & `1200×630` Open Graph Card (`public/og-image.png`):**
-   - Generate token-matched `public/favicon.svg`, `public/apple-touch-icon.png` (`180×180`), `public/manifest.webmanifest`, and an Impeccable-styled **`1200×630` `public/og-image.png`** via headless Chrome.
-5. **Deterministic Gate + Local 2-Agent Exhaustive Browser QA (`references/two-agent-browser-qa.md`):**
-   - Run `npm run lint && npx tsc --noEmit && npm test && npm run build && node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=ui` (must exit `0` **before** browser/critic subagents!).
-   - Serve `npx vite preview --port 4173` and execute **`references/two-agent-browser-qa.md`** (Desktop `1440×900` Light+Dark + Mobile `390×844` WebView + Adversarial Break-It pass).
+1. **Impeccable Non-AI Typography & Zero-View-`useEffect` Build (*Paul Bakaus* + *Lauren Tan*):**
+   - Self-host `.woff2` files in `public/fonts/` for Step 03B's chosen human-studio sans-serif (`Geist`, `Switzer`, `Satoshi`, `General Sans`, `Manrope`, or `Figtree`) with native `font-variant-numeric: tabular-nums` (`tnum`) across all UI controls, sliders, ratios, and tables (**ZERO** `Plus Jakarta Sans`, **ZERO** `Space Grotesk`, **ZERO** `JetBrains Mono` on buttons/tables!).
+   - Build Desktop (`1440×900`, `78%+` canvas) + Mobile/WebView (`390×844`, `100dvh`, `>=44px` targets, `>=16px` inputs, zero keyboard hints) shells with recessed segmented tracks, `<details>` progressive disclosure, `1.75px` inline `<svg>` icons, calm sentence-case labels, and **ZERO raw `useEffect` in `src/components/**` & `src/App.tsx`** (isolate browser subscriptions in `src/lib/hooks/use*.ts`).
+2. **3-Layer Agent-First Website Wiring (`WebMCP` + `window.__AGENT_TOOLS__` + `/llms.txt` + Semantic DOM):**
+   - Create `src/lib/agentTools.ts` and wire via a clean hook in `src/lib/hooks/useAgentTools.ts`:
+     1. Register JSON-Schema tools (`get_state`, `configure`, `load_sample`, `export_result`, plus domain tools) on **`document.modelContext ?? navigator.modelContext` (W3C WebMCP `registerTool`)** when supported AND expose **`window.__AGENT_TOOLS__`** (`listTools()`, `getState()`, `callTool(name, args)`).
+     2. Render a directly addressable `<input type="file" id="agent-file-input" aria-label="...">` and a live semantic state mirror `<output id="agent-live-status" class="sr-only" aria-live="polite" data-agent-state={JSON.stringify(...)}>` so DOM-reading AI agents never need `<canvas>` pixel OCR.
+   - Populate `agentConfig` (`summary`, `urlParams`, `deepLinkExamples`, `tools`) inside `seo-routes.json` so `scripts/prerender-routes.mjs` emits `/llms.txt` and `/.well-known/agent.json` automatically on `npm run build`!
+3. **All 4 UI States, Organic Share Loop, Editorial Spec Section & `1200×630` `og-image.png`:**
+   - Implement `Empty` (`<2s` sample), `Loading`, `Error`, `Populated`, Undo toasts, 1-click Share Loop, below-the-fold Specification Table + Worked Examples + FAQ, and token-matched `favicon.svg`, `apple-touch-icon.png` (`180×180`), `manifest.webmanifest`, and `1200×630` `public/og-image.png`.
+4. **Pre-Critic Deterministic Gate + Local 2-Agent Browser QA & Non-AI Veto Gate:**
+   - Run `npm run lint && npx tsc --noEmit && npm test && npm run build && node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod` (must exit `0`!).
+   - Serve `npx vite preview --port 4173` and run **`references/two-agent-browser-qa.md`** (including Test Agent A's **Cold `/llms.txt` + `WebMCP` / `__AGENT_TOOLS__` Operability Test** -> `AGENT_USABILITY_PASS: YES` and Blind Critic B's **`OBVIOUSLY_AI_UI: NO`** Turing Veto Gate!).
 
-## Mandatory Landscape PDF & `QA/Step-06-UI-Build/Turn-N` Bot Reports (NEVER SKIP)
-1. On **every turn `N` (`1..3`)**, upload all **4 verbatim bot report PDFs** (`Turn-<N>-Browser-QA-Desktop.pdf`, `Turn-<N>-Browser-QA-Mobile.pdf`, `Turn-<N>-Critic-A-Rubric.pdf`, `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/Step-06-UI-Build/`.
-2. Render Landscape `06-UI-Build.pdf` (`--landscape`) embedding Desktop Light/Dark, Mobile Light/Dark, and `og-image.png` screenshots + `verify-repo-gates.mjs` output, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
+## Mandatory Landscape PDF & `QA/Step-06-UI-Build/Turn-N` Bot Reports
+- Upload all **4 verbatim bot PDFs** per turn to `QA/Step-06-UI-Build/`, render Landscape `06-UI-Build.pdf` (`--landscape`), upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
 
-## Automated & Blind Dual-Critic Gate (`>=85%` from BOTH Critics)
-- `npm run lint`, `tsc`, `npm test`, `npm run build`, and `verify-repo-gates.mjs . --stage=ui` exit `0`; 0 console errors, 0px mobile overflow, `>=44px` mobile hitboxes.
-- **Critic A (Impeccable Craft Floor, Brand/OG & Ergonomics Rubric)** + **Critic B (Freeform Design Director & Phone User — rejects any AI-slop UI tell)** loop until **both `>=85%`**.
+## Automated & Blind Dual-Critic Gate (`>=85%` Both + `OBVIOUSLY_AI_UI: NO` + `AGENT_USABILITY_PASS: YES`)
+- Loop (max 3 turns) until all mechanical checks pass, `AGENT_USABILITY_PASS: YES`, `OBVIOUSLY_AI_UI: NO`, and **both critics `>=85%`**.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to `Step 07`.
