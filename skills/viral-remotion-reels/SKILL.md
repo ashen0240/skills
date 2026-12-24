@@ -1,69 +1,147 @@
 ---
 name: viral-remotion-reels
 description: >-
-  High-retention, non-robotic short-form vertical video (1080x1920 @ 30fps) skill
-  for Remotion + ElevenLabs v3. Enforces <1.1s fast-cut visual pacing, 5-layer
-  motion-graphics density, continuous rhythmic background music beds, expressive
-  eleven_v3 conversational voices (zero announcer bots), and 85% character/story/
-  roast/experiment scripts (<=15% casual tool mention — zero infomercial hard-selling).
+  ReelFactory-grade pure-AI vertical motion-UI video engine (1080x1920 @ 30fps)
+  for Remotion + ElevenLabs v3. Implements 4 pinned versioned design systems
+  (Minimalistic, Blueprint, Bouncy, Tech), borderless upper-third editorial
+  word-timed captions with Gaussian focus-snap, Hook Stack scripting, bespoke
+  vector/UI motion primitives, -14 LUFS mastered audio, 0.5s machine QA, and
+  blind pairwise DhSXCN0uq96 benchmark gating.
 ---
 
-# Viral Remotion Reels & Non-Robotic Storytelling Skill
+# Viral Remotion Reels v2.0 — ReelFactory-Grade Motion-UI Engine
 
-You are creating a **scroll-stopping creator Reel (`1080×1920`, `30fps`, `13s–22s`)**, NOT a corporate SaaS product commercial and NOT a static webpage floating in a black rectangle.
+You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`)** at the exact craft bar of `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
 
----
-
-## 1. The Anti-Infomercial Script Law (`85% Story / Curiosity / Roast` · `<=15% Casual Reveal`)
-
-Viewers swipe away in `<0.8s` when a script smells like an ad. **NEVER write "sell, sell, sell" copy!**
-- **BANNED Infomercial Phrases:** *"Stop guessing..."*, *"Introducing..."*, *"Try <Tool> free today!"*, *"With just one click, export in seconds!"*, *"Are you tired of..."*, or listing product features in the first 75% of the video.
-- **What Viral Scripts Actually Do (`85%` of runtime):**
-  1. **Forensic Design Roast / Crime Scene:** Deadpan commentary roasting a funny, painful real-world fail (*"[sighs] Who approved a two-thousand-dollar TikTok ad where the promo code lives directly behind the mute button?"*).
-  2. **Visual Experiment / Hidden Lore:** Testing something surprising (*"I stacked TikTok, Reels, and Shorts' UI buttons on top of each other—they secretly eat almost forty percent of your phone screen."*).
-  3. **Chaotic First-Person Mini-Story:** Self-deprecating creator/developer panic (*"Nothing wakes you up faster than your boss slacking 'why is half the subtitle cut off?' two minutes before the client call."*).
-  4. **Genuine 3-Second Eye Test / Bet:** Fast interactive visual challenge with **zero Frame-1 answer spoilers** (*"Quick eye test for editors—one of these two cuts dies on Reels. You've got three seconds."*).
-  5. **Workflow Myth-Buster / Manual-Workaround Roast:** Calling out an absurd manual ritual everyone still tolerates (*"Why are people still exporting four test drafts to their phone just to check if a caption clips?"*).
-- **How the Tool Appears (`<=15%` casual aside in the final 2.5–3.5 seconds):** Mention or show the URL the way a friend shares a bookmark (*"I just toss mine into safezonecrop.com before exporting so I don't embarrass myself."*).
-- **Monetization Optionality Ban (HARD RULE):** **NEVER** mock paid subscriptions/paywalls and **NEVER** advertise `"100% free"`, `"free forever"`, `"unlimited"`, or `"100% local / never uploaded"` in spoken audio, on-screen captions, or end-cards — you may add paid tiers, usage limits, or server processing later!
-- **Write for Spoken Imperfection:** Use contractions, short conversational fragments, abrupt pivots (`"Wait—look at the bottom right."`, `"Yeah, no."`, `"Honestly kinda wild."`), and `8–14` word micro-clips.
+> **Core Philosophy (Why Most AI Reels Look Like Slop, and How We Fix It):**
+> Amateur AI Reels fail because the LLM invents colors, layouts, and karaoke pill boxes from scratch every session: dark `#0E0E12` floating caption boxes, rotated `#FACC15` yellow stickers, heavy drop shadows, neon glow blobs, and static cards floating in black void.
+> **ReelFactory's secret** is pinning every Reel to a **fixed, versioned Design System (`styleId`)**, placing **borderless editorial captions in the upper third** with a 5-frame Gaussian focus-snap, and driving a **bespoke programmatic UI/diagram stage in the center** from a pre-tested React/Remotion component kit where state mutates on the exact spoken word.
 
 ---
 
-## 2. Killing the "AI Announcer Voice" Tell (`eleven_v3` + Music Bed + J-Cuts)
+## 1. Exact `1080 × 1920` Spatial Anatomy & IG Safe Zones
 
-1. **Use `eleven_v3` (`/with-timestamps`) + Conversational Performance Cues:**
-   - Include subtle inline `eleven_v3` vocal cues where natural (`[sighs]`, `[chuckles]`, `[deadpan]`, `[skeptical]`, `[curious]`) — **strip bracketed cues from visible `<KineticCaptions />`** so captions only show spoken words!
-   - **BAN Overused "AI Bot" Voices:** Never use `Adam` (`pNInz6obpgDQGcFmaJgB`) or `Brian` (`nPczCjzI2devNBz1zQrb`). Rotate authentic casual voices:
-     - `laura` (`FGY2WhTYpPnrIDTdsKH5`) — sassy, quirky creator attitude (Roasts & Callouts)
-     - `chris` (`iP95p4xoKVk53GoZ742B`) — casual, down-to-earth guy-next-door (Experiments & Breakdowns)
-     - `will` (`bIHbv24MWmeRgasZH58o`) — chill, dry indie builder (8:58 AM Stories)
-     - `charlie` (`IKne3meq5aSn9XLyUdCD`) — fast, energetic Australian creator (3-Second Eye Tests)
-     - `roger` (`CwhRBWXzGAHq8TQ4Fs17`) — laid-back, dry deadpan commentator (Workflow Myth-Busters)
-2. **Continuous Rhythmic Music/Beat Bed (`-19dB`, Zero Sterile Silence):**
-   - Dry TTS voice floating over `0.00` digital silence instantly screams AI. Every Reel MUST layer a continuous rhythmic audio bed (`audio/beds/lofi-groove-bed.wav`, `tense-tick-bed.wav`, or `upbeat-synth-bed.wav` at `volume={0.14}`) underneath the voice + timed foley SFX (`whoosh`, `pop`, `click`, `shutter`, `ding`, `buzzer`, `tick`, `notification`).
-3. **Rapid Creator J-Cuts (`gapFrames: -1` or `0`, `playbackRate: 1.10–1.14`):**
-   - Real short-form editors cut out every dead breath between clauses. Set `gapFrames: 0` (or `-1` slight overlap) so sentences snap with momentum.
+Every frame obeys a locked vertical grid so Instagram's HUD never collides with typography or UI:
+
+| Vertical Zone (`y`) | Horizontal Safe (`x`) | Purpose & Craft Spec |
+| :--- | :--- | :--- |
+| **`0 – 245px`** | Full bleed grid | **Top IG HUD Clearance** — pure studio grid only (clears Reels camera, back chevron, and top gradient). |
+| **`278 – 316px`** | Centered (`90 – 990px`) | **Optional `<ChapterPillBar />`** — minimalist progress strip `(01)` `[ 02 · STEP ]` `(03)` `(04)` on multi-step/structured beats (`28px` height, tracked `12px` `Geist Mono`). |
+| **`336 – 500px`** | `90 – 990px` (`900px` max) | **`<EditorialCaptions />` (Upper-Third Anchor)** — borderless `2–5` word phrases (`1–2` lines, `48–56px` `Geist`, `-0.028em` tracking, `1.18` line-height). **ZERO** dark pill containers, **ZERO** `#FACC15` comic stickers, **ZERO** drop shadows! |
+| **`530 – 1520px`** | `84 – 996px` (`912px` stage) | **Programmatic UI & Diagram Stage** — crisp `2–2.5px` vector cards, live sparkline grids, wireframe schematics, or `2x` product UI windows with curved cursor interactions and depth-of-field background blur. |
+| **`1530 – 1920px`** | Full bleed grid | **Bottom IG HUD Clearance (`390px` clean margin)** — pure studio grid so Instagram's account handle, caption lines, and audio marquee never overlap your work. |
+| **Right `955 – 1080px`** | `125px` right margin | Keep critical labels/numbers left of `x = 955px` on `y = 1050..1520px` so IG's Like/Comment/Share rail never covers data. |
 
 ---
 
-## 3. High Visual Density & `<1.1s` (`<=33` Frames) Fast-Cut Choreography
+## 2. The 4 Pinned Versioned Design Systems (`src/shared/reelStyles.ts`)
 
-**NEVER place one static card in the middle of a `50%` empty dark background.** Every composition must orchestrate **5 Simultaneous Visual Layers** and shift camera/angle/annotation **at least once every `0.8s–1.1s` (`24–33` frames)**:
-1. **Layer 1 — `<KineticBackdrop />`:** Full-bleed animated grid/dot-matrix/halftone + drifting radial light + scene-by-scene palette shifts so the background is alive on every frame.
-2. **Layer 2 — Full-Bleed / Split-Deck `2x` Hero Stage (`>=76%` viewport fill):** Edge-to-edge or top/bottom split `540×780@2x` / `390×780@2x` captures with continuous tracking pans, punch-zooms (`1.0x -> 1.85x`), and tilted 3D perspective cards — **zero horizontally sliced UI words**!
-3. **Layer 3 — Staggered Live Graphic Callouts (`3–5` frame stagger):** Frame-driven SVG stroke-draw red circles (`<RoughCircle>`), curved pointer arrows (`<RoughArrow>`), live ticking percentage/pixel meters (`<LiveMetricTicker>`), flashing danger stripes, and floating reaction/receipt chips!
-4. **Layer 4 — Center-Safe `<KineticCaptions />` (`bottom: 420–470px`, `>=80px` side margin):** Word-by-word spring-pop karaoke pills (`48–60px` bold type, active word `1.14x` bounce + highlight pill, bracketed `[sighs]` tags stripped).
-5. **Layer 5 — `<WhipCutFlash />` & Clean `<EndCardCTA />`:** Crisp `4-frame` whip/flash transitions on major scene cuts; **always hide `<AnimatedCursor />` / `<TouchTapIndicator />` before `<EndCardCTA />` enters** so pointers never overlap the `.com` URL card.
+Never invent ad-hoc palettes. Pin every Reel to one of the **4 canonical ReelFactory styles** (60% canvas / 30% structural ink & surface / 10% single hero accent):
+
+1. **`minimalistic` (Flagship `DhSXCN0uq96` Studio Sheet):**
+   - **Canvas:** `#FFFFFF` pure white + `56px` hairline `#EEF2F6` square grid (`1.5px`).
+   - **Palette:** `#0F172A` deep slate ink · `#7C8698` muted caption context · `#2563EB` royal blue hero accent · `#DBEAFE` / `#EFF6FF` ice-blue card fill · `#D97757` terracotta micro-accent (`<=5%` area).
+   - **Caption Treatment:** Soft `#7C8698` context words + bold `#2563EB` or `#0F172A` semantic focus word (or blue italic `Instrument Serif` on key emotional/outcome nouns), arriving with a 5-frame `blur(6px) -> 0px` focus snap.
+   - **Optional Contrast Beat:** May flip **one** dramatic mid-video pivot beat ("But here's the craziest part...") to a `#0B0D13` dark spotlight grid before returning to crisp `#FFFFFF`.
+
+2. **`blueprint` (`made-twice-navy` / `five-agents` Engineering Spec):**
+   - **Canvas:** `#081E3F` deep blueprint navy + `80px` major (`rgba(96, 165, 250, 0.16)`) & `16px` minor (`rgba(96, 165, 250, 0.06)`) technical grid + corner L-crop registration ticks (`┌ ┐ └ ┘`) + `13px` `Geist Mono` headers (`FIG. 01 · SAFE ZONE · REV A 1:1`).
+   - **Palette:** `#FFFFFF` `2.5px` crisp wireframe strokes · `#8DA9C4` muted context · `#38BDF8` sky-cyan & `#2563EB` cobalt active fills.
+   - **Signature Reveal:** Can flip the final payoff beat to a crisp `#EDF4FC` light-blue architectural spec sheet (`REV B · VERIFIED`) with a blue vector selection marquee!
+
+3. **`bouncy` (`overbooking-bouncy` / `opus-56` Warm Drafting Paper):**
+   - **Canvas:** `#F5F4F0` warm drafting paper + `56px` `#E5E3DC` stone grid.
+   - **Palette:** `#18181B` ink · `#78756F` warm muted context · `#EA580C` burnt orange (or `#2563EB` cobalt) hero accent · `#FFFFFF` elevated crisp surface cards (`1.5px solid #E2E0D8`).
+   - **Signature Caption Highlight (`figma-selection-box`):** Keyword is framed inside a **`1.5px` vector selection bounding box** (`rgba(234, 88, 12, 0.09)` fill + **four `6×6px` solid corner vertex handles**), paired with snappy tactile spring physics (`damping: 14, stiffness: 220`).
+
+4. **`tech` (`passwords-tech` Dark Carbon Multi-Surface Camera):**
+   - **Canvas:** `#090A0E` carbon obsidian + `60px` major / `15px` minor `#151821` grid.
+   - **Palette:** `#F8FAFC` white ink · `#8A94A6` muted context · `#BEF264` neon-lime accent + `#22C55E` verified emerald check.
+   - **Signature Caption Highlight (`lime-underline`):** Crisp white bold focus word underlined by a self-drawing **`3.5px` `#BEF264` lime bar**.
+   - **Signature Camera Choreography:** Multiple UI surfaces (white product card, dark `Geist Mono` code/JSON inspector, mobile preview frame) live on one dark spatial canvas; **one calm virtual camera** pans/zooms to the active surface while inactive background surfaces depth-blur (`filter: blur(5px)`, `opacity: 0.36`).
 
 ---
 
-## 4. Shared `2 Golden + 3 Weekly Rotating` Benchmark System & Remotion Discipline
+## 3. Non-Negotiable Visual & Engineering Craft Bans
 
-- **Shared Benchmark Manifest (`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`):**
-  - Maintained in shared Google Drive **`My Drive > work > Reels`** (`1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH`) via the **`ig-reels-scout`** skill (`00-Golden-Formats` `1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF` + `01-Weekly-Rotating` `19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`).
-  - Always inspect all 5 benchmark `*-Contact-Sheet.png` grids via `read_file` before building, and match their visual restraint (solid studio slate/editorial backdrops, real live-browser footage, zero fake `[PART 1 | $2K FAIL]` CSS dashboard header pills).
-  - Neither Critic A nor Critic B can pass a Reel unless side-by-side comparison against its paired Benchmark Contact Sheet earns **`MATCHES_BENCHMARK_QUALITY: YES`**.
-- **Remotion Engineering Discipline (*`remotion-dev/skills`*):**
-  - Drive **100%** of motion from `useCurrentFrame()`, `useVideoConfig()`, `interpolate()`, `spring()`, and `Easing.bezier(0.16, 1, 0.3, 1)` — **never** CSS `transition`, CSS `@keyframes`, Tailwind `animate-*`, or `Math.random()`.
-  - Keep key text inside the `1080×1920` safe box (`>=80px` left/right, `>=110px` top, `>=400px` bottom), and verify every `.mp4` with `node scripts/audit-reel.mjs`.
+ synthesized from `Remocn`, `remotion-dev/skills`, `Vincentwei1021/video-shotcraft`, and `claude-remotion-skill`:
+1. **BANNED Visual Slop:**
+   - **ZERO** dark rounded caption pill boxes (`rgba(14,14,18,0.92)`), **ZERO** rotated yellow karaoke badges, **ZERO** heavy black text-shadows.
+   - **ZERO** neon outer glow blobs (`box-shadow: 0 0 40px ...`), **ZERO** CSS gradient text (`background-clip: text`), **ZERO** decorative ALL-CAPS wide-tracked body labels, **ZERO** raw emoji (`🔥`, `🚀`, `✅`) used as UI icons (always use `2px` crisp inline vector SVGs).
+2. **Sharp Text Under Zoom (`Shotcraft Q2` & `Q11`):**
+   - When zooming into a UI card or screenshot, either build the hero card natively in sharp vector/DOM at target scale, use layout-level CSS `zoom`, or downscale from a `>=2x` (`deviceScaleFactor: 2+`) capture so Chromium never GPU-upscales a low-res raster layer.
+   - Minimum phone-readable sizes on `1080×1920`: **captions `>=48px`** (`50–56px` preferred), **readable card stats/labels `>=26–32px`**; smaller background chrome must clearly read as decorative texture.
+3. **Deterministic Frame Math & Self-Hosted Fonts:**
+   - Load `Geist`, `Geist Mono`, and `Instrument Serif` via `staticFile('fonts/...')` + `delayRender()` so **frame 0 never flashes system Arial/Times**.
+   - Drive **100%** of motion from `useCurrentFrame()`, `interpolate(..., { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })`, and `spring()` — **NEVER** CSS `transition`, CSS `@keyframes`, or `Math.random()`.
+4. **Rhythm & State Mutation (`HIT -> 15–20f Hold -> Build`):**
+   - **One focus at a time.** Mutate what is already on screen (flip a switch, draw sparklines, slide a safe-zone curtain, count a metric up) before cutting to a new scene.
+   - Every major entrance lands swiftly (`8–14` frames, `damping: 18–22, stiffness: 190–240`) and **settles into a crisp `15–20` frame readable hold** while a micro-detail (sparkline, counter, cursor, waveform) stays alive.
+
+---
+
+## 4. The 8-Step Quality-Gated AI Reel Pipeline
+
+Execute every step in sequence; **do not advance past a failed gate**:
+
+### Step 1 — Audience Angle & 3-Formula Hook Stack (`60%` of Performance)
+Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identity`, `Everyone, but nobody`, `Self-proof`, `Don't X until Y`, `The Reason`, `Loss in money`, `Visual Experiment`), then pick the strongest:
+1. **`0 – 3s` The Hook:** Power word + active doing verb in the first clause + foreshadows the payoff. Never open with *"This is..."*, *"Today..."*, or product feature lists.
+2. **`3 – 7s` The Lock-In Zone:** Narrow who it is for (*"If you run paid TikTok ads..."*, *"If you edit vertical video..."*) and twist the concrete pain.
+3. **`<10s` Something to Wait For:** Name a count, milestone, or final payoff (*"Three numbers decide whether your CTA survives..."*, *"Watch what happens to the bottom badge..."*), plus one midway **Rehook** (*"Now look at the right edge."*).
+- **Gate 1:** `python3 ~/repos/skills/skills/ig-reels-scout/scripts/hookscore.py --hook "<first line>"` scores **`>= 70`**.
+
+### Step 2 — Script Anti-Slop, Sentence-Per-Picture & Monetization Optionality Gate
+- Keep utility/product Reels tight (`45–95` words / `16–32s`) or 5-step deep dives (`95–150` words / `32–50s`).
+- **One visual idea per sentence** — every sentence maps to one concrete drawing or UI state transformation. End on the final visual action/URL or comment trigger with zero summary fluff.
+- **Anti-Pitch Rule (`85%` problem/insight/proof · `<=15%` tool reveal):** Teach or prove something visually undeniable first; reveal `<domain>.com` naturally in the final beat as the instrument doing the work.
+- **Monetization Optionality Hard Ban (`v7.4+`):** **NEVER** say or display `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, `"0 bytes uploaded"`, or `"never leaves your browser"`.
+- **Gate 2:** Run `beats.py` (`hook <= 3.0s`, zero static beats `>4.0s`), `detect.py` (`PASS`), and regex-verify zero Monetization Optionality violations.
+
+### Step 3 — Expressive `eleven_v3` Voice & Frame-Exact Word Alignment
+- Run `node scripts/generate-vo.mjs <script.json>` using `eleven_v3` (`/with-timestamps`, SHA-256 cached).
+- Rotate authentic conversational voices (`chris`, `will`, `laura`, `charlie`, `roger` — **never** `Adam` or `Brian`).
+- Subtle `[sighs]`, `[deadpan]`, `[curious]` tags are stripped automatically from `words[]` so they never render in `<EditorialCaptions />`.
+- **Gate 3:** Audio manifest generated with non-empty frame-accurate `words[]` covering 100% of spoken tokens and zero `[tag]` leaks.
+
+### Step 4 — Producer Scene Plan (`storyboard`) & Frame Budget
+- Before writing JSX, map every clip (`clip.startFrame .. clip.startFrame + clip.durationInFrames`) to a concrete visual scene or state mutation:
+  - What is on stage at entry?
+  - Which exact spoken word triggers the state change (toggle flip, bar growth, cursor click, sheet flip)?
+  - How many frames is the readable settle hold (`>=15f`)?
+- **Gate 4:** `100%` of timeline frames (`0 .. totalFrames`) are covered with zero gaps, max `2` concurrent motion groups at once, and Frame `0` already displays the hook typography + active visual subject.
+
+### Step 5 — Pinned-Style Motion-UI Component Build
+- Compose inside `~/repos/reels-factory` using `src/shared/`:
+  - `<ReelFontLoader>` (guarantees self-hosted `Geist`, `Geist Mono`, `Instrument Serif` before frame 0)
+  - `<StudioGridCanvas styleId={...} />`
+  - `<ChapterPillBar steps={...} activeIndex={...} styleId={...} />` (when structured)
+  - `<EditorialCaptions clips={manifest.clips} styleId={...} />`
+  - `<ReelUiPrimitives />` (`TactileTogglePill`, `BentoSparklineGrid`, `AscendingStepBars`, `BlueprintPhoneSchematic`, `DepthFocusStage`, `InteractiveBrowserCard`, `CurvedPointerCursor`, `CleanActionEndCard`) + crisp `2x` real product assets where showing the live web app.
+- **Gate 5:** `npx tsc --noEmit` passes with `0` errors; static grep confirms `0` CSS transitions, `0` `Math.random()`, and `0` legacy dark-pill `KineticCaptions` imports in v2 compositions.
+
+### Step 6 — Pre-Hit Foley & `-14 LUFS` Broadcast Audio Mastering
+- Trigger non-game tactile foley (`click`, `pop`, `whoosh`, `tick`, `shutter`) **`2` frames before** the visual impact (`Math.max(0, hitFrame - 2)`) to compensate for AAC encoder priming (`Shotcraft S5`), alternating samples and stepping volume down (`0.34 -> 0.20`) on rapid cascades (`Shotcraft S2`).
+- Keep subtle music bed at `-20dB` (`volume={0.11–0.13}`) so the voice always leads cleanly.
+- Render H.264 `.mp4`, then run **`node scripts/master-audio.mjs <out.mp4>`** to apply two-pass `ffmpeg loudnorm` (`I=-14:TP=-1.0:LRA=11`).
+- **Gate 6:** Mastered `.mp4` measures `-14.0 ± 1.5 LUFS` integrated loudness, true peak `<= -1.0 dBTP`, and audio stream plays through the final spoken word without clipping or truncation.
+
+### Step 7 — Deterministic `0.5s` Machine QA (`scripts/audit-reel.mjs`)
+- Run:
+  ```bash
+  node scripts/audit-reel.mjs <CompId> out/<product>/<slug>.mp4 <totalFrames> --style=<minimalistic|blueprint|bouncy|tech>
+  ```
+- Automatically extracts frames every **`0.5s` (`15` frames)** plus produces an **8-frame `*-Contact-Sheet.png`**, verifying:
+  1. **Dead-Spot Gate:** No stretch `>1.0s` (2 consecutive `0.5s` intervals) sits frozen below motion threshold (`<0.45%` changed pixels).
+  2. **Too-Busy / Thrash Gate:** Flags chaotic full-frame thrash (`>68%` pixels changing across `>=3` consecutive `0.5s` intervals without a scene cut).
+  3. **Broken/Blank Frame Gate:** Works accurately on both **light** (`#FFFFFF` / `#F5F4F0`) and **dark** (`#081E3F` / `#090A0E`) canvases — fails if any body frame lacks foreground UI/ink contrast (`foregroundInkPct < 2.2%`).
+  4. **IG HUD Safe-Zone Gate:** Verifies high-contrast ink does not invade the top `200px` or bottom `340px` IG chrome danger zones.
+  5. **Audio & Monetization Optionality Gate:** Verifies active audio stream covering full runtime, `-14 LUFS` loudness window, and `0` banned `"100% free / unlimited / 100% local / 0 bytes uploaded"` strings.
+- **Gate 7:** `audit-reel.mjs` exits `0`.
+
+### Step 8 — Independent Blind Pairwise `scene-reviewer` Benchmark Gate (`Critic A` + `Critic B`)
+- Spawn **2 fresh read-only subagents** (`Critic A` Rubric & `Shotcraft/Remocn` Inspector + `Critic B` Pairwise Visual UI Judge) who never wrote the scene code.
+- Both critics MUST open the Reel's `*-Contact-Sheet.png` + sampled `0.5s` stills via `read_file` **side-by-side** against:
+  - `~/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png`
+  - The style's canonical contact sheet (`RF-Library-motion-graphics-Contact-Sheet.png`, `RF-Library-made-twice-navy-Contact-Sheet.png`, `RF-Library-overbooking-bouncy-Contact-Sheet.png`, or `RF-Library-passwords-tech-Contact-Sheet.png`).
+- **Gate 8:** Both critics must return **`MATCHES_BENCHMARK_QUALITY: YES`** and **`confidence >= 85%`**. Any clipped label, muddy downscaled text, visual clutter, weak hierarchy, or off-beat caption forces a concrete fix and re-render (`max 3` rounds).

@@ -1,0 +1,302 @@
+[
+  {
+    "filename": "Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4",
+    "size_kb": 10987.7,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-Contact-Sheet.png",
+    "contact_sheet_16": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png",
+    "video_metrics": {
+      "duration_sec": 65.47,
+      "resolution": "1080x1920",
+      "scene_cuts": 29,
+      "avg_sec_per_cut": 2.18,
+      "cut_timestamps": [
+        5.2,
+        8.8,
+        10.8,
+        14.0,
+        15.2,
+        17.6,
+        19.2,
+        20.4,
+        21.2,
+        23.2,
+        25.2,
+        30.0,
+        30.8,
+        34.0,
+        36.0,
+        37.2,
+        38.0,
+        39.2,
+        43.6,
+        45.2,
+        46.0,
+        46.8,
+        49.6,
+        53.2
+      ]
+    },
+    "transcript": {
+      "text": "Everyone is using Claude to run their business's Instagram and pull in millions of views. And Sonnet 5.6 just made it so much easier for half the price of Opus. But nobody's actually showing you how. So, I'll show you everything, every step you need to let Claude run your reels for you. It all started with one Claude plugin. It makes my reels, posts them, and improves them, so I never have to film or edit again. It's called ReelFactory, and it doesn't do one job, it does five, like a little team living inside Claude. The first one writes your scripts with three different openings for every reel. Another records the voice and lands every caption on its word. One builds every frame in code, so there are no AI video credits to burn, like the one you're watching right now. And one posts for you. It schedules each reel to your Instagram as a trial reel, so it reaches people who don't follow you yet. You never open the app. But here's the craziest one, the one that learns. After every post, it reads the views, the skips, and the comments. It ranks your reels, finds the winners, and makes more like them. So, no more guessing what to post. And the setup is super easy. Open Claude, paste one prompt, and it installs everything. Comment \"app,\" and I'll send you the prompt that sets it up.",
+      "audio_duration_secs": 65.473,
+      "timeline_lines": [
+        "[ 0.1s] Everyone is using Claude to run their business's Instagram and pull in millions of views.",
+        "[ 4.2s] And Sonnet 5.6 just made it so much easier for half the price of Opus.",
+        "[ 8.3s] But nobody's actually showing you how. So, I'll show you everything,",
+        "[12.2s] every step you need to let Claude run your reels for you. It all started with one Claude plugin.",
+        "[16.8s] It makes my reels, posts them, and improves them, so I never have to film or edit again.",
+        "[21.4s] It's called ReelFactory, and it doesn't do one job, it does five,",
+        "[25.1s] like a little team living inside Claude. The first one writes your scripts with three different openings for",
+        "[29.5s] every reel. Another records the voice and lands every caption on its word.",
+        "[33.7s] One builds every frame in code, so there are no AI video credits to burn,",
+        "[37.4s] like the one you're watching right now. And one posts for you. It schedules each reel to your Instagram as",
+        "[42.1s] a trial reel, so it reaches people who don't follow you yet. You never open the app.",
+        "[46.3s] But here's the craziest one, the one that learns. After every post,",
+        "[50.2s] it reads the views, the skips, and the comments. It ranks your reels,",
+        "[53.7s] finds the winners, and makes more like them. So, no more guessing what to post.",
+        "[57.7s] And the setup is super easy. Open Claude, paste one prompt, and it installs everything.",
+        "[62.6s] Comment \"app,\" and I'll send you the prompt that sets it up."
+      ],
+      "hook_0_3s": "Everyone is using Claude to run their business's Instagram and pull in millions"
+    }
+  },
+  {
+    "filename": "RF-Customer-infusionlab.sd.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Customer-infusionlab.sd.mp4",
+    "size_kb": 506.6,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Customer-infusionlab.sd-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 20.17,
+      "resolution": "360x640",
+      "scene_cuts": 1,
+      "avg_sec_per_cut": 10.09,
+      "cut_timestamps": [
+        12.0
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Customer-mrtradesfx.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Customer-mrtradesfx.mp4",
+    "size_kb": 191.7,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Customer-mrtradesfx-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 17.3,
+      "resolution": "360x640",
+      "scene_cuts": 0,
+      "avg_sec_per_cut": 17.3,
+      "cut_timestamps": []
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Customer-radarius_ai.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Customer-radarius_ai.mp4",
+    "size_kb": 686.5,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Customer-radarius_ai-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 23.97,
+      "resolution": "360x640",
+      "scene_cuts": 2,
+      "avg_sec_per_cut": 7.99,
+      "cut_timestamps": [
+        9.6,
+        20.4
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-made-twice-navy.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-made-twice-navy.mp4",
+    "size_kb": 380.7,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-made-twice-navy-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 18.27,
+      "resolution": "360x640",
+      "scene_cuts": 1,
+      "avg_sec_per_cut": 9.13,
+      "cut_timestamps": [
+        14.8
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-motion-graphics.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-motion-graphics.mp4",
+    "size_kb": 346.1,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-motion-graphics-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 19.67,
+      "resolution": "360x640",
+      "scene_cuts": 2,
+      "avg_sec_per_cut": 6.56,
+      "cut_timestamps": [
+        6.8,
+        15.2
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-nobody-knows.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-nobody-knows.mp4",
+    "size_kb": 223.3,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-nobody-knows-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 14.57,
+      "resolution": "360x640",
+      "scene_cuts": 4,
+      "avg_sec_per_cut": 2.91,
+      "cut_timestamps": [
+        0.8,
+        2.0,
+        3.2,
+        10.8
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-overbooking-bouncy.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-overbooking-bouncy.mp4",
+    "size_kb": 466.3,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-overbooking-bouncy-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 16.83,
+      "resolution": "360x640",
+      "scene_cuts": 3,
+      "avg_sec_per_cut": 4.21,
+      "cut_timestamps": [
+        0.8,
+        1.6,
+        3.2
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-passwords-tech.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-passwords-tech.mp4",
+    "size_kb": 394.9,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-passwords-tech-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 15.93,
+      "resolution": "360x640",
+      "scene_cuts": 5,
+      "avg_sec_per_cut": 2.65,
+      "cut_timestamps": [
+        1.6,
+        10.8,
+        12.0,
+        14.0,
+        15.6
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-seven-steps.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-seven-steps.mp4",
+    "size_kb": 330.3,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-seven-steps-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 16.27,
+      "resolution": "360x640",
+      "scene_cuts": 1,
+      "avg_sec_per_cut": 8.13,
+      "cut_timestamps": [
+        8.8
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  },
+  {
+    "filename": "RF-Library-solved-workflow.mp4",
+    "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-solved-workflow.mp4",
+    "size_kb": 479.2,
+    "contact_sheet_8": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-solved-workflow-Contact-Sheet.png",
+    "contact_sheet_16": null,
+    "video_metrics": {
+      "duration_sec": 19.03,
+      "resolution": "360x640",
+      "scene_cuts": 10,
+      "avg_sec_per_cut": 1.73,
+      "cut_timestamps": [
+        1.6,
+        2.4,
+        4.0,
+        4.8,
+        5.6,
+        6.4,
+        7.6,
+        8.4,
+        11.2,
+        14.0
+      ]
+    },
+    "transcript": {
+      "text": "",
+      "audio_duration_secs": null,
+      "timeline_lines": [],
+      "hook_0_3s": ""
+    }
+  }
+]

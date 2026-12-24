@@ -1,37 +1,44 @@
-# Step 09: Create & Render 5 Benchmark-Matched Reels (`2 Golden + 3 Weekly Rotating` · Pairwise Gate)
+# Step 09: Create & Render Benchmark-Matched Pure-AI Reels (`ReelFactory v2 Engine` · 8-Step Quality-Gated Pipeline)
 
 ## Context to Load
-- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` + **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`** (maintained weekly by `ig-reels-scout` in shared Google Drive `My Drive > work > Reels` `1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH`).
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v2.0`) + **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`** (100% AI-generated motion-UI benchmarks maintained in `My Drive > work > Reels` `1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH`).
 - ONLY `.studio/drive-manifest.json` + Step 01's pre-cleared `<winning-name>.com` + live `https://<project-name>.pages.dev` URL + centralized factory `~/repos/reels-factory` (`src/shared/` & `scripts/`).
-- **HARD RULES:** Writing a text plan alone **FAILS Step 09**. Synthetic CSS `<div>` mockups pretending to be websites on a dark dotted grid **FAIL Step 09**. Infomercial "sell, sell, sell" scripts, overused `Brian`/`Adam` voices, or any `"100% free / unlimited / 100% local / 0 bytes uploaded"` claim **FAIL Step 09**.
+- **HARD RULES:**
+  1. Writing a text plan alone **FAILS Step 09**.
+  2. Legacy dark caption pill boxes (`rgba(14,14,18,0.92)`), rotated `#FACC15` yellow karaoke stickers, heavy drop shadows, neon glow blobs, or raw emoji icons **FAIL Step 09**.
+  3. Infomercial "sell, sell, sell" scripts, overused `Brian`/`Adam` narrator voices, or **ANY** `"100% free / free forever / unlimited / 100% local / 0 bytes uploaded"` claim **FAIL Step 09**.
+  4. Every reference benchmark and rendered output MUST be **100% AI/code-rendered motion-UI** (zero human talking-head footage).
 
-## 1. The `2 Golden + 3 Weekly Rotating` Format Lineup (Shared Across All Products)
-Load `~/repos/skills/references/benchmarks/reels/active-benchmarks.json` and call `read_file` on **all 5 benchmark `*-Contact-Sheet.png` files** BEFORE authoring compositions:
-1. **`Reel #1` & `Reel #2` — Shared Evergreen `00-Golden-Formats` (`My Drive > work > Reels > 00-Golden-Formats` `1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF`):**
-   - Implement the 2 permanent Golden Reference Formats in `active-benchmarks.json -> goldenFormats[0..1]` (matching their exact canvas framing, real-browser capture aesthetic, camera zoom physics, and minimalism).
-2. **`Reel #3`, `Reel #4`, & `Reel #5` — Latest `01-Weekly-Rotating` Top 3 Outlier Formats (`My Drive > work > Reels > 01-Weekly-Rotating/<YYYY-Www>` `19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`):**
-   - Implement the 3 current top-performing outlier formats in `active-benchmarks.json -> weeklyRotatingFormats[0..2]` (reading each format's `*-Card.md` + `*-Contact-Sheet.png` for its exact `[0.0s]` hook formula, measured cut cadence, silent-music vs. deadpan-VO signature, and visual layout).
-   - *(If `activeWeek` is `>7` days old, run `ig-reels-scout` first to refresh the week's top 3 rotating outlier formats!)*
-3. **Mechanical Pre-VO Script Verification (`ig-reels-scout/scripts/`):**
-   - For every voiced Reel, lint the script BEFORE calling ElevenLabs `eleven_v3`:
-     - `python3 ~/repos/skills/skills/ig-reels-scout/scripts/hookscore.py --hook "<0-3s line>"`
-     - `python3 ~/repos/skills/skills/ig-reels-scout/scripts/beats.py <script.txt> --target 20` (hook `<=3.0s`, zero beats `>4.0s`)
-     - `python3 ~/repos/skills/skills/ig-reels-scout/scripts/detect.py <script.txt>` (zero AI-slop phrasing)
-   - For silent `[instrumental music]` showcase formats (like `Objection Flip -> Beat-Synced Browser Showcase`), skip VO and sync real browser cuts directly to the music bed (`1.4s–1.8s / cut`).
+## 1. Load & Visually Inspect Pure-AI Reference Benchmarks First
+Call `read_file` on `~/repos/skills/references/benchmarks/reels/active-benchmarks.json` and inspect the **100% AI-generated Golden Contact Sheets** BEFORE writing scripts or JSX:
+- **Primary Anchor:** `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png` (`@reelfactory.dev` flagship Reel).
+- **4 Pinned Style Systems (`src/shared/reelStyles.ts`):**
+  1. **`minimalistic`** (`RF-Library-motion-graphics-Contact-Sheet.png`) — `#FFFFFF` grid, `#2563EB` royal blue + `#0F172A` slate ink, upper-third Gaussian focus-snap editorial captions, bento sparklines & ascending step bars.
+  2. **`blueprint`** (`RF-Library-made-twice-navy-Contact-Sheet.png`) — `#081E3F` technical navy grid, L-crop registration ticks, `FIG. 01` `Geist Mono` callouts, `2.5px` white/cyan wireframe schematics + optional `#EDF4FC` light spec-sheet flip.
+  3. **`bouncy`** (`RF-Library-overbooking-bouncy-Contact-Sheet.png`) — `#F5F4F0` warm paper grid, `#EA580C` burnt orange (or `#2563EB` cobalt), **4-handle Figma selection bounding box** on caption keywords, tactile floating UI cards + curved cursor click & spring physics.
+  4. **`tech`** (`RF-Library-passwords-tech-Contact-Sheet.png`) — `#090A0E` carbon grid, **`3.5px` `#BEF264` lime underline** on caption keywords, multi-window spatial canvas (product UI + dark `Geist Mono` inspector + mobile preview) with depth-of-field background blur (`blur(5px)`).
+- Plus any active `01-Weekly-Rotating` pure-AI outlier formats in `active-benchmarks.json`.
 
-## 2. Real Live-Browser Captures, Benchmark Restraint & Audio Craft
-- **True CDP `2x` Retina Real-Browser Captures (`540×780@2x`, `390×780@2x`, `1280×800@2x`):** Run `node scripts/capture-app-states.mjs <product> https://<project-name>.pages.dev /` using **real photographs/PDFs/datasets** (never synthetic SVG placeholder boxes!) so vertical `9:16` stages fill `>=76%` of the screen with **zero horizontally sliced words**!
-- **Match Benchmark Visual Restraint (Kill AI-Remotion Clutter):**
-  - When a benchmark uses a clean solid `#28282E` or `#EB4A1A` or `#0F1014` studio canvas with borderless typography and hand-drawn white stroke arrows (`@hyperplexed` / `@figma` / `@fireship_dev`), **match that exact clean studio canvas** — do NOT slap `[PART 1 · $2K FAIL]` dashboard header pills or cluttered dotted grids onto it!
-- **`eleven_v3` Expressive Audio + Continuous Rhythmic Music Bed (`scripts/generate-vo.mjs` & `scripts/generate-sfx.mjs`):**
-  - Voiced formats use **`eleven_v3`** (`/with-timestamps`, SHA-256 cached, `gapFrames: 0` J-cut cadence, `playbackRate: 1.11`, inline `[sighs]`/`[deadpan]` cues stripped from visible captions) over a continuous `-19dB` music bed (`audio/beds/*.wav`) + timed foley SFX.
+## 2. Execute the 8-Step Quality-Gated Pipeline Across All Product Reels
+Build **4 to 5 distinct Reels** spanning the pinned styles and Hard / Medium / Subtle sell angles:
+1. **Gates 1 & 2 — Hook Stack + Script Anti-Slop & Monetization Optionality:**
+   - Draft 3 Hook Stacks per Reel (`0–3s` Hook -> `3–7s` Lock-in -> `<10s` Something to wait for) and pick the top scorer (`hookscore.py >= 70`).
+   - Run `beats.py` and `detect.py` (`PASS`), enforce **1 sentence = 1 visual state mutation**, keep product reveal `<=15%` natural payoff, and verify `0` Monetization Optionality violations.
+2. **Gate 3 — Expressive `eleven_v3` Word-Aligned VO:**
+   - Generate via `node scripts/generate-vo.mjs` (`chris`, `will`, `laura`, `charlie`, `roger`), stripping `[sighs]`/`[deadpan]` cues from visible words.
+3. **Gates 4 & 5 — Storyboard Frame Budget + Pinned-Style Motion-UI Build:**
+   - Use `<ReelFontLoader>`, `<StudioGridCanvas>`, `<ChapterPillBar>`, `<EditorialCaptions>`, and `<ReelUiPrimitives>` + `2x` real product captures (`node scripts/capture-app-states.mjs` where live app screens appear).
+   - Obey the `1080×1920` spatial zones (`top 245px` & `bottom 390px` clean IG margins; upper-third captions `y = 336..500px`; center stage `y = 530..1520px`; `HIT -> 15-20f hold -> build`). Verify `npx tsc --noEmit`.
+4. **Gate 6 — Pre-Hit Foley (`hitFrame - 2`) & `-14 LUFS` Audio Mastering:**
+   - Layer subtle `-20dB` rhythmic bed + non-game tactile foley, render `.mp4`, and master loudness via `node scripts/master-audio.mjs <out.mp4>` (`-14 LUFS`, `<= -1.0 dBTP`).
+5. **Gate 7 — Deterministic `0.5s` Machine QA (`scripts/audit-reel.mjs`):**
+   - Run `node scripts/audit-reel.mjs <CompId> out/<product>/<file>.mp4 <totalFrames> --style=<styleId>` on **every** `.mp4` (`0.5s` dead-spot check, thrash check, light/dark foreground-contrast check, IG safe-zone margin check, audio-tail & `-14 LUFS` check, and Monetization Optionality check).
+6. **Gate 8 — Independent Blind Pairwise `scene-reviewer` Gate (`Critic A` & `Critic B`):**
+   - Spawn 2 fresh read-only subagents who open each Reel's `*-Contact-Sheet.png` **side-by-side** against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png` and its paired style contact sheet.
+   - **BOTH** critics must score **`>=85%`** and **`MATCHES_BENCHMARK_QUALITY: YES`** (`max 3` fix-and-rerender rounds, saving verbatim `Turn-<N>-Critic-*.pdf` reports to `QA/Step-09-Reels/`).
 
-## 3. Automated `1.0s` Audit + Hard Pairwise Benchmark Gate (`MATCHES_BENCHMARK_QUALITY: YES`)
-1. Render all 5 `.mp4`s and run **`node scripts/audit-reel.mjs <CompId> out/<product>/<file>.mp4 <totalFrames>`** on **all 5** (`1.0s` pixel-delta gate + audio stream check + Monetization Optionality regex check banning `"100% free / unlimited / 100% local / 0 bytes uploaded"`).
-2. **Hard Pairwise Visual Benchmark Gate (`Critic A` & `Critic B`):**
-   - Both fresh blind critics MUST call `read_file` on **each Reel's extracted `1.0s` PNG frames RIGHT NEXT TO its paired Benchmark `*-Contact-Sheet.png`** from `active-benchmarks.json`.
-   - Every Reel MUST receive **`MATCHES_BENCHMARK_QUALITY: YES`** (and **`>=85%`**) from **BOTH** critics. Any `MATCHES_BENCHMARK_QUALITY: NO` automatically fails that Reel and forces a genuine visual/pacing re-render (max 3 turns, uploading verbatim `Turn-<N>-Critic-*.pdf` reports to `QA/Step-09-Reels/`).
-3. Upload Landscape `09-Reels-Plan.pdf` (`--landscape`) to `<productFolderId>`, upload **all 5 `.mp4`s** to `<reelsReviewFolderId>` (`Products/<ProductName>/Reels/`), and refresh `00-Executive-Summary.pdf`.
+## 3. Deliverables
+Upload Landscape `09-Reels-Plan.pdf` (`--landscape`, embedding all rendered 8-frame contact sheets) to `<productFolderId>`, upload all mastered `.mp4`s to `<reelsReviewFolderId>` (`Products/<ProductName>/Reels/`), and refresh `00-Executive-Summary.pdf`.
 
 ## Human Gate
 **NONE Here — Feeds Directly Into `Step 10` (Unified Go-Live Gate)**!

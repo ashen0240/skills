@@ -1,7 +1,8 @@
 {
-  "version": "1.0",
-  "updatedAt": "2026-12-22T05:40:00Z",
+  "version": "2.0",
+  "updatedAt": "2026-12-24T21:00:00Z",
   "activeWeek": "2026-W52",
+  "benchmarkPolicy": "100% AI_CODE_NATIVE ONLY — Zero human talking heads, webcam overlays, or physical camera recordings allowed in Golden or Weekly Rotating visual benchmarks.",
   "driveHub": {
     "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
     "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
@@ -10,7 +11,7 @@
   "uiBenchmarks": [
     {
       "id": "ui-01-figma-workspace",
-      "name": "Figma In-App Canvas & Precision Inspector",
+      "name": "Figma UI3 In-App Canvas & Precision Inspector",
       "appliesTo": "Visual, canvas, media, image/video & color utilities (e.g., SafeZoneCrop, SplitHue)",
       "keyRules": [
         "Compact 28-32px precision controls & 11-13px labels (zero puffy p-6 rounded-2xl cards)",
@@ -31,60 +32,81 @@
   ],
   "goldenFormats": [
     {
-      "slot": "Reel-01",
-      "id": "golden-01-tactile-floating-ui-zoom",
-      "status": "starter-replaceable",
-      "name": "Tactile Floating Real UI + Spring Cursor Zoom",
-      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/golden/Golden-01-tactile-floating-ui-zoom-Contact-Sheet.png",
-      "referenceMp4": "~/repos/skills/references/benchmarks/reels/golden/Golden-01-tactile-floating-ui-zoom-Reference.mp4",
-      "blueprintPdf": "~/repos/skills/references/benchmarks/reels/golden/00-Golden-Formats-Index.pdf"
+      "slot": "Golden-Anchor",
+      "id": "golden-01-reelfactory-minimalistic-flagship",
+      "styleId": "minimalistic",
+      "sourceUrl": "https://www.instagram.com/reel/DhSXCN0uq96/",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Minimalistic Studio Grid + Bento Sparklines & Chapter Pills (DhSXCN0uq96)",
+      "contactSheet16Png": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-Contact-Sheet.png",
+      "styleLoopContactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-motion-graphics-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4"
     },
     {
-      "slot": "Reel-02",
-      "id": "golden-02-optical-magnifier-live-fix",
-      "status": "starter-replaceable",
-      "name": "Full-Bleed Live Browser + Optical Magnifier Fix",
-      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/golden/Golden-02-optical-magnifier-live-fix-Contact-Sheet.png",
-      "referenceMp4": "~/repos/skills/references/benchmarks/reels/golden/Golden-02-optical-magnifier-live-fix-Reference.mp4",
-      "blueprintPdf": "~/repos/skills/references/benchmarks/reels/golden/00-Golden-Formats-Index.pdf"
+      "slot": "Golden-Style-02",
+      "id": "golden-02-reelfactory-blueprint-schematic",
+      "styleId": "blueprint",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Blueprint Technical Navy Schematic + Wireframe Comparison & Spec-Sheet Flip",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-made-twice-navy-Contact-Sheet.png",
+      "secondaryContactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-five-agents-blueprint-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-made-twice-navy.mp4"
+    },
+    {
+      "slot": "Golden-Style-03",
+      "id": "golden-03-reelfactory-bouncy-figma-box",
+      "styleId": "bouncy",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Bouncy Warm Paper + 4-Handle Figma Selection Captions & Tactile UI Cards",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-overbooking-bouncy-Contact-Sheet.png",
+      "secondaryContactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-05-RF-Opus56-Showcase-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-overbooking-bouncy.mp4"
+    },
+    {
+      "slot": "Golden-Style-04",
+      "id": "golden-04-reelfactory-tech-depth-camera",
+      "styleId": "tech",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Tech Carbon Grid + Lime Underline Captions & Multi-Window Depth-Blur Camera",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-passwords-tech-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-passwords-tech.mp4"
     }
   ],
   "weeklyRotatingFormats": [
     {
-      "slot": "Reel-03",
-      "id": "2026-W52-format-01-objection-flip-silent-showcase",
-      "name": "Objection Flip -> Silent Beat-Synced Browser Showcase",
-      "sourceAccount": "@framer",
-      "outlierMultiple": 33.05,
-      "views": 195000,
-      "avgSecPerCut": 1.56,
-      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-01-objection-flip-silent-showcase-Contact-Sheet.png",
-      "referenceMp4": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-01-objection-flip-silent-showcase-Reference.mp4",
-      "cardMd": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-01-objection-flip-silent-showcase-Card.md"
+      "slot": "Rotating-01",
+      "id": "rf-voiced-guide-what-is-reelfactory",
+      "styleId": "minimalistic",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Voiced Explainer — Single Problem -> Visual Machine Breakdown",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory.mp4"
     },
     {
-      "slot": "Reel-04",
-      "id": "2026-W52-format-02-deadpan-surgical-ui-teardown",
-      "name": "Deadpan Surgical Teardown & Arbitrary Rating",
-      "sourceAccount": "@hyperplexed",
-      "outlierMultiple": 9.75,
-      "views": 8300000,
-      "avgSecPerCut": 2.52,
-      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-02-deadpan-surgical-ui-teardown-Contact-Sheet.png",
-      "referenceMp4": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-02-deadpan-surgical-ui-teardown-Reference.mp4",
-      "cardMd": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-02-deadpan-surgical-ui-teardown-Card.md"
+      "slot": "Rotating-02",
+      "id": "rf-voiced-guide-script-hook-stack",
+      "styleId": "bouncy",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Voiced Hook-Stack Breakdown — Step Pill Progression + Annotated Cards",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts.mp4"
     },
     {
-      "slot": "Reel-05",
-      "id": "2026-W52-format-03-anomaly-split-screen-explainer",
-      "name": "Weird Anomaly -> Split-Screen Visual Explainer",
-      "sourceAccount": "@fireship_dev",
-      "outlierMultiple": 6.69,
-      "views": 8700000,
-      "avgSecPerCut": 3.17,
-      "contactSheetPng": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-03-anomaly-split-screen-explainer-Contact-Sheet.png",
-      "referenceMp4": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-03-anomaly-split-screen-explainer-Reference.mp4",
-      "cardMd": "~/repos/skills/references/benchmarks/reels/weekly/2026-W52/Format-03-anomaly-split-screen-explainer-Card.md"
+      "slot": "Rotating-03",
+      "id": "rf-library-solved-workflow-fast-cuts",
+      "styleId": "minimalistic",
+      "sourceAccount": "@reelfactory.dev",
+      "aiNative": true,
+      "name": "Fast-Cut Workflow Transformation (1.73s/cut State Mutations)",
+      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-solved-workflow-Contact-Sheet.png",
+      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-solved-workflow.mp4"
     }
   ]
 }

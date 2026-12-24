@@ -1,94 +1,88 @@
 {
-  "version": "1.0",
+  "version": "2.0",
+  "aiCodeNativeOnly": true,
+  "policy": "100% AI-generated / code-rendered faceless motion-UI & animated diagram accounts ONLY. Human talking-head creators are excluded from visual benchmarking.",
   "driveHub": {
     "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
     "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
     "weeklyRotatingFolderId": "19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B"
   },
   "outlierThresholds": {
-    "minAccountMedianViews": 5000,
-    "minOutlierMultiple": 2.5,
-    "preferredOutlierMultiple": 4.0,
-    "minColdAudienceViews": 50000,
-    "maxDurationSeconds": 65
+    "minAccountMedianViews": 2000,
+    "minOutlierMultiple": 2.0,
+    "preferredOutlierMultiple": 3.5,
+    "minColdAudienceViews": 25000,
+    "maxDurationSeconds": 68
   },
   "accounts": [
     {
-      "bucket": "direct",
-      "label": "Matty McTech (Powerful Websites)",
-      "instagram": "mattymctech",
-      "youtubeShorts": "SetupSpawn",
-      "notes": "Internet utility & browser tool hooks"
+      "bucket": "ai_native_flagship",
+      "label": "ReelFactory (Code-Rendered Motion-UI Reels)",
+      "instagram": "reelfactory.dev",
+      "aiCodeNative": true,
+      "notes": "100% Remotion/Claude pure-AI motion graphics, upper-third editorial captions, 4 pinned style systems"
     },
     {
-      "bucket": "direct",
+      "bucket": "ai_native_flagship",
+      "label": "Radarius AI (ReelFactory AI Reels)",
+      "instagram": "radarius_ai",
+      "aiCodeNative": true,
+      "notes": "100% pure-AI code-rendered explainers and workflow diagrams"
+    },
+    {
+      "bucket": "ai_native_flagship",
+      "label": "Infusion Lab (ReelFactory AI Reels)",
+      "instagram": "infusionlab.sd",
+      "aiCodeNative": true,
+      "notes": "100% pure-AI motion-UI client & service explainers"
+    },
+    {
+      "bucket": "faceless_product_motion",
       "label": "Figma",
       "instagram": "figma",
       "youtubeShorts": "Figma",
-      "notes": "Tactile Screen-Studio UI zooms, clean color backdrops, design psychology"
+      "aiCodeNative": true,
+      "notes": "Pure UI canvas motion, selection handles, crisp vector animations (filter to 100% UI-only posts)"
     },
     {
-      "bucket": "direct",
+      "bucket": "faceless_product_motion",
       "label": "Framer",
       "instagram": "framer",
       "youtubeShorts": "Framer",
-      "notes": " Crisp web UI motion & before/after browser transforms"
+      "aiCodeNative": true,
+      "notes": "100% UI motion & browser state transitions (filter to 100% UI-only posts)"
     },
     {
-      "bucket": "direct",
-      "label": "Canva",
-      "instagram": "canva",
-      "youtubeShorts": "Canva",
-      "notes": "Mass-market creator workflow hooks"
+      "bucket": "faceless_product_motion",
+      "label": "Raycast",
+      "instagram": "raycastapp",
+      "youtubeShorts": "Raycast",
+      "aiCodeNative": true,
+      "notes": "Crisp dark-mode command-bar & tactile UI motion reels"
     },
     {
-      "bucket": "adjacent",
+      "bucket": "faceless_explainer_motion",
       "label": "Hyperplexed",
       "instagram": "hyperplexed",
       "youtubeShorts": "Hyperplexed",
-      "notes": "100% faceless live-browser UI roasts, optical magnifiers, deadpan dry wit"
+      "aiCodeNative": true,
+      "notes": "100% faceless live-browser UI motion teardowns & optical zoom breakdowns"
     },
     {
-      "bucket": "adjacent",
+      "bucket": "faceless_explainer_motion",
       "label": "Fireship",
       "instagram": "fireship_dev",
       "youtubeShorts": "Fireship",
-      "notes": "Ultra-dense sub-second technical storytelling & dry humor"
+      "aiCodeNative": true,
+      "notes": "100% faceless fast-cut code, diagram & browser visual storytelling"
     },
     {
-      "bucket": "adjacent",
-      "label": "Flux Academy",
-      "instagram": "flux.academy",
-      "youtubeShorts": "FluxAcademy",
-      "notes": "Web design critique & visual hierarchy breakdowns"
-    },
-    {
-      "bucket": "adjacent",
-      "label": "Notion",
-      "instagram": "notionhq",
-      "youtubeShorts": "Notion",
-      "notes": "Clean calm workspace & productivity storytelling"
-    },
-    {
-      "bucket": "outsized",
-      "label": "Zack D. Films",
-      "instagram": "zackdfilms",
-      "youtubeShorts": "ZackDFilms",
-      "notes": "100% faceless relentless 0.0s visual curiosity hooks & zero dead air"
-    },
-    {
-      "bucket": "outsized",
+      "bucket": "faceless_explainer_motion",
       "label": "Vox",
       "instagram": "voxdotcom",
       "youtubeShorts": "Vox",
-      "notes": "Editorial motion graphics, paper/map/document visual journalism"
-    },
-    {
-      "bucket": "outsized",
-      "label": "Cleo Abram",
-      "instagram": "cleoabram",
-      "youtubeShorts": "CleoAbram",
-      "notes": "High-clarity tech experiment & visual proof pacing"
+      "aiCodeNative": true,
+      "notes": "Editorial paper-grid motion graphics & data diagrams (filter to 100% animated chart posts)"
     }
   ]
 }
