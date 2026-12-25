@@ -9,13 +9,16 @@ description: >-
   blind pairwise DhSXCN0uq96 benchmark gating.
 ---
 
-# Viral Remotion Reels v2.0 — ReelFactory-Grade Motion-UI Engine
+# Viral Remotion Reels v2.1 — ReelFactory-Grade Motion-UI Engine & Parallel Scene-Crew
 
-You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`)** at the exact craft bar of `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
+You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`) + `3:4` Profile-Grid Cover PNG** at the exact craft bar of `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
 
 > **Core Philosophy (Why Most AI Reels Look Like Slop, and How We Fix It):**
-> Amateur AI Reels fail because the LLM invents colors, layouts, and karaoke pill boxes from scratch every session: dark `#0E0E12` floating caption boxes, rotated `#FACC15` yellow stickers, heavy drop shadows, neon glow blobs, and static cards floating in black void.
-> **ReelFactory's secret** is pinning every Reel to a **fixed, versioned Design System (`styleId`)**, placing **borderless editorial captions in the upper third** with a 5-frame Gaussian focus-snap, and driving a **bespoke programmatic UI/diagram stage in the center** from a pre-tested React/Remotion component kit where state mutates on the exact spoken word.
+> Amateur AI Reels fail because a single LLM invents colors, layouts, and karaoke pill boxes from scratch in one bloated file: dark `#0E0E12` floating caption boxes, rotated `#FACC15` yellow stickers, heavy drop shadows, neon glow blobs, and static cards floating in black void.
+> **ReelFactory's secret** is three architectural pillars:
+> 1. **4 Pinned Versioned Design Systems (`src/shared/reelStyles.ts`)** + upper-third borderless `<EditorialCaptions />` with a 5-frame Gaussian focus-snap.
+> 2. **43 Pre-Tested Theme-Aware React/Remotion Motion Style Components (`~/repos/reels-factory/COMPONENT_CATALOG.md`)** spanning interactive UI cards, charts/funnels, CAD schematics, code/SQL inspectors, schedule calendars, crowd matrices, tactile stamps, DM comment triggers, and `3:4` grid covers.
+> 3. **Multi-Agent Parallel Scene-Crew Orchestration (`workflows/build_reel.py` via `run_workflow`)** — one `Producer` plans `storyboard.json`, `N` isolated `Scene-Builder` subagents build `Scene01..Scene0N.tsx` in parallel (`0`-based scene-local frames), `Assembler` stitches, renders `.mp4` + `-Cover.png`, masters audio to `-14 LUFS`, and passes `0.5s` machine QA, and **2 blind read-only critics** (`Critic A` + `Critic B`) enforce `>=85%` pairwise parity with `@reelfactory.dev` (`<=3` targeted scene-fix rounds).
 
 ---
 
@@ -104,27 +107,39 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
 - Subtle `[sighs]`, `[deadpan]`, `[curious]` tags are stripped automatically from `words[]` so they never render in `<EditorialCaptions />`.
 - **Gate 3:** Audio manifest generated with non-empty frame-accurate `words[]` covering 100% of spoken tokens and zero `[tag]` leaks.
 
-### Step 4 — Producer Scene Plan (`storyboard`) & Frame Budget
-- Before writing JSX, map every clip (`clip.startFrame .. clip.startFrame + clip.durationInFrames`) to a concrete visual scene or state mutation:
-  - What is on stage at entry?
-  - Which exact spoken word triggers the state change (toggle flip, bar growth, cursor click, sheet flip)?
-  - How many frames is the readable settle hold (`>=15f`)?
-- **Gate 4:** `100%` of timeline frames (`0 .. totalFrames`) are covered with zero gaps, max `2` concurrent motion groups at once, and Frame `0` already displays the hook typography + active visual subject.
+### Step 4 — Multi-Agent Parallel Scene-Crew Orchestration (`workflows/build_reel.py`)
+Once `<slug>-audio-manifest.json` passes Gate 3, launch the **automated Parallel Scene-Crew** via `run_workflow` (or run its 4 agent stages sequentially if debugging a single scene):
 
-### Step 5 — Pinned-Style Motion-UI Component Build
-- Compose inside `~/repos/reels-factory` using `src/shared/`:
-  - `<ReelFontLoader>` (guarantees self-hosted `Geist`, `Geist Mono`, `Instrument Serif` before frame 0)
-  - `<StudioGridCanvas styleId={...} />`
-  - `<ChapterPillBar steps={...} activeIndex={...} styleId={...} />` (when structured)
-  - `<EditorialCaptions clips={manifest.clips} styleId={...} />`
-  - `<ReelUiPrimitives />` (`TactileTogglePill`, `BentoSparklineGrid`, `AscendingStepBars`, `BlueprintPhoneSchematic`, `DepthFocusStage`, `InteractiveBrowserCard`, `CurvedPointerCursor`, `CleanActionEndCard`) + crisp `2x` real product assets where showing the live web app.
-- **Gate 5:** `npx tsc --noEmit` passes with `0` errors; static grep confirms `0` CSS transitions, `0` `Math.random()`, and `0` legacy dark-pill `KineticCaptions` imports in v2 compositions.
+```python
+run_workflow(
+    ScriptPath="/Users/andy/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py",
+    Cwd="/Users/andy/repos/reels-factory",
+    Description="Build, master, and blind-critique a ReelFactory v2 Reel in parallel",
+    Args={
+        "product": "<product-slug>",
+        "compId": "<CompId>",
+        "slug": "<reel-slug>",
+        "styleId": "<minimalistic|blueprint|bouncy|tech>",
+        "manifestPath": "/Users/andy/repos/reels-factory/src/products/<product-slug>/<reel-slug>-audio-manifest.json",
+        "brief": "<angle, real 2x capture paths, and key product payoff>"
+    }
+)
+```
 
-### Step 6 — Pre-Hit Foley & `-14 LUFS` Broadcast Audio Mastering
-- Trigger non-game tactile foley (`click`, `pop`, `whoosh`, `tick`, `shutter`) **`2` frames before** the visual impact (`Math.max(0, hitFrame - 2)`) to compensate for AAC encoder priming (`Shotcraft S5`), alternating samples and stepping volume down (`0.34 -> 0.20`) on rapid cascades (`Shotcraft S2`).
-- Keep subtle music bed at `-20dB` (`volume={0.11–0.13}`) so the voice always leads cleanly.
-- Render H.264 `.mp4`, then run **`node scripts/master-audio.mjs <out.mp4>`** to apply two-pass `ffmpeg loudnorm` (`I=-14:TP=-1.0:LRA=11`).
-- **Gate 6:** Mastered `.mp4` measures `-14.0 ± 1.5 LUFS` integrated loudness, true peak `<= -1.0 dBTP`, and audio stream plays through the final spoken word without clipping or truncation.
+Under the hood, `workflows/build_reel.py` coordinates 4 specialized agent roles using the **43-component catalog** (`/Users/andy/repos/reels-factory/COMPONENT_CATALOG.md`):
+- **Phase 1 — Producer (`agents/producer.md`):**
+  Reads `COMPONENT_CATALOG.md` + `<slug>-audio-manifest.json` and writes `storyboards/<CompId>.storyboard.json`. Maps every sentence clip to an isolated `<Scene0N />` covering `[0 .. totalFrames)` with **zero gaps**, converts word triggers to **scene-local `0`-based frames** (`localFrame = globalWordFrame - scene.startFrame`), selects varied catalog primitives across consecutive beats, and defines `coverSpec` (`3:4` & `1:1` safe).
+  - **Gate 4:** `100%` timeline coverage, varied visual geometry across consecutive beats, Frame `0` already active.
+
+### Step 5 — Parallel Isolated Scene Builders (`agents/scene-builder.md` + `COMPONENT_CATALOG.md`)
+- `workflows/build_reel.py` fans out `parallel()` across all scenes (`Scene01.tsx .. Scene0N.tsx` inside `src/products/<product>/scenes/<CompId>/`).
+- Each Scene-Builder imports from `'../../../../shared'` (`SceneFrame`, `DepthFocusLayer`, `SplitCompareStage`, `MacroZoomCamera`, `SpotlightOverlay`, `WiredNodeDiagram`, `TactileTogglePill`, `BentoSparklineCard`, `MetricBentoGrid`, `PodiumStepBars`, `BigStatCounter`, `HorizontalBarRace`, `ConversionFunnel`, `ProcessFlowNodes`, `TimelineTrack`, `ChecklistCard`, `ComparisonMatrix`, `AudioWaveformBar`, `BlueprintPhoneFrame`, `BlueprintEquivalence`, `SpecSheetMarquee`, `IphonePreviewFrame`, `CodeSqlInspector`, `BeforeAfterSlider`, `LiveScreenshotZoom`, `InteractiveToggleList`, `CalendarScheduleGrid`, `AudienceCrowdMatrix`, `TactileStampBadge`, `ReceiptSpendCard`, `CollisionCalloutModal`, `FloatingCommentTrigger`, `SegmentedPlatformPills`, `CleanPromptEndCard`, `CurvedVectorCursor`, `ReelVectorIcon`).
+- **Gate 5:** Zero shared-file merge conflicts; `npx tsc --noEmit` passes with `0` errors; `0` CSS transitions, `0` `Math.random()`, `0` raw emojis.
+
+### Step 6 — Assembler, `3:4` Grid Cover PNG & `-14 LUFS` ITU-R BS.1770-4 Audio Mastering (`agents/assembler.md`)
+- `Assembler` stitches `<CompId>.tsx` (`<ReelFontLoader>`, `<StudioGridCanvas>`, `<ReelSoundtrack>`, optional `<ChapterPillBar>`, `<EditorialCaptions>`, and `<Sequence>` wrappers for `Scene01..Scene0N`) plus `<CompId>Cover` (`<GridCoverFrame>` centered strictly inside both `3:4` `y = 240..1680` and `1:1` `y = 420..1500` IG profile grid crops).
+- Triggers non-game tactile foley (`click`, `pop`, `whoosh`, `tick`, `shutter`) **`2` frames before** visual impact (`Shotcraft S5`), keeps `-20dB` rhythmic bed subtle (`volume={0.11}`), renders `out/<product>/<slug>.mp4` + `out/<product>/<slug>-Cover.png`, and runs **`node scripts/master-audio.mjs out/<product>/<slug>.mp4`** (ITU-R BS.1770-4 K-weighted `-14.0 LUFS` master + `-1.05 dBFS` soft-knee peak limiter).
+- **Gate 6:** Mastered `.mp4` measures `-14.0 ± 1.5 LUFS` integrated loudness, peak `<= -1.0 dBFS`, and `-Cover.png` exists.
 
 ### Step 7 — Deterministic `0.5s` Machine QA (`scripts/audit-reel.mjs`)
 - Run:
@@ -139,9 +154,9 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
   5. **Audio & Monetization Optionality Gate:** Verifies active audio stream covering full runtime, `-14 LUFS` loudness window, and `0` banned `"100% free / unlimited / 100% local / 0 bytes uploaded"` strings.
 - **Gate 7:** `audit-reel.mjs` exits `0`.
 
-### Step 8 — Independent Blind Pairwise `scene-reviewer` Benchmark Gate (`Critic A` + `Critic B`)
-- Spawn **2 fresh read-only subagents** (`Critic A` Rubric & `Shotcraft/Remocn` Inspector + `Critic B` Pairwise Visual UI Judge) who never wrote the scene code.
-- Both critics MUST open the Reel's `*-Contact-Sheet.png` + sampled `0.5s` stills via `read_file` **side-by-side** against:
+### Step 8 — Independent Blind Pairwise `scene-reviewer` Benchmark Gate (`agents/scene-reviewer.md`)
+- `workflows/build_reel.py` automatically spawns **2 fresh read-only `research` subagents in parallel** (`Critic A` 6-Pillar Rubric & Full-Res Still Inspector + `Critic B` Pairwise `@reelfactory.dev` Showcase Judge) who never wrote the scene code.
+- Both critics open the Reel's `*-Contact-Sheet.png`, `*-Cover.png`, and `>=6` full-resolution `1080×1920` stills (`out/<product>/frames/<CompId>/frame-*.png`) via `read_file` **side-by-side** against:
   - `~/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png`
   - The style's canonical contact sheet (`RF-Library-motion-graphics-Contact-Sheet.png`, `RF-Library-made-twice-navy-Contact-Sheet.png`, `RF-Library-overbooking-bouncy-Contact-Sheet.png`, or `RF-Library-passwords-tech-Contact-Sheet.png`).
-- **Gate 8:** Both critics must return **`MATCHES_BENCHMARK_QUALITY: YES`** and **`confidence >= 85%`**. Any clipped label, muddy downscaled text, visual clutter, weak hierarchy, or off-beat caption forces a concrete fix and re-render (`max 3` rounds).
+- **Gate 8:** Both critics must return **`matchesBenchmarkQuality: true`**, **`obviouslyAiSlop: false`**, and **`score >= 85`**. Any scene-attributed defect triggers Phase 5 (`parallel()` targeted scene fixers ONLY on flagged `Scene0N.tsx` files) and re-renders automatically (`max 3` rounds).
