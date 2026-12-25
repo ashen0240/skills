@@ -1,0 +1,40 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf03-bouncy",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.09,
+  "gapFrames": 1,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "upbeat-synth-bed",
+  "clips": [
+    {
+      "id": "rf03-c1",
+      "text": "[sighs] One mute button killed your two-thousand-dollar TikTok ad.",
+      "highlightWords": ["two-thousand-dollar", "mute", "killed"]
+    },
+    {
+      "id": "rf03-c2",
+      "text": "Brutal. Your promo code sat right behind the mute icon because you checked it on a clean Mac monitor instead of a phone.",
+      "highlightWords": ["Brutal", "promo", "monitor"]
+    },
+    {
+      "id": "rf03-c3",
+      "text": "Watch SafeZoneCrop fix it.",
+      "highlightWords": ["SafeZoneCrop", "fix"]
+    },
+    {
+      "id": "rf03-c4",
+      "text": "One click pads the blur and lifts your offer above the four-twenty-pixel bar. Zero clipped text.",
+      "highlightWords": ["lifts", "offer", "Zero"]
+    },
+    {
+      "id": "rf03-c5",
+      "text": "Save your TikTok ad at safezonecrop dot com.",
+      "highlightWords": ["safezonecrop", "TikTok"]
+    }
+  ]
+}

@@ -5,17 +5,17 @@ Features:
 - Automatic transient-network retry (`agent_retry`, 3 attempts with backoff) on every subagent call.
 - Automatic on-disk checkpoint resumption (`storyboards/<compId>.storyboard.json` and `scenes/<compId>/Scene*.tsx`), overridable via `forceRebuild: True`.
 
-Usage via `run_workflow`:
+Usage via `run_workflow` (resolve `~` to absolute home path when passing `ScriptPath`/`Cwd` if required by tool):
   run_workflow(
-      ScriptPath="/Users/andy/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py",
-      Cwd="/Users/andy/repos/reels-factory",
+      ScriptPath=os.path.expanduser("~/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py"),
+      Cwd=os.path.expanduser("~/repos/reels-factory"),
       Description="Build, master, and blind-critique a ReelFactory v2 Reel in parallel",
       Args={
           "product": "safezonecrop-rf",
           "compId": "RF05KitShowcase",
           "slug": "05-kit-showcase",
           "styleId": "minimalistic",
-          "manifestPath": "/Users/andy/repos/reels-factory/src/products/safezonecrop-rf/05-kit-showcase-audio-manifest.json",
+          "manifestPath": "src/products/safezonecrop-rf/05-kit-showcase-audio-manifest.json",
           "brief": "High-level product & angle brief...",
           "forceRebuild": False
       }
@@ -26,9 +26,11 @@ import asyncio
 import json
 import os
 
-REELS_ROOT = "/Users/andy/repos/reels-factory"
-SKILLS_ROOT = "/Users/andy/repos/skills/skills/viral-remotion-reels"
-GOLDEN_DIR = "/Users/andy/repos/skills/references/benchmarks/reels/golden"
+HOME_DIR = os.path.expanduser("~")
+REELS_ROOT = os.path.expanduser(args.get("reelsRoot") or "~/repos/reels-factory")
+SKILLS_REPO = os.path.expanduser(args.get("skillsRepo") or "~/repos/skills")
+SKILLS_ROOT = os.path.join(SKILLS_REPO, "skills", "viral-remotion-reels")
+GOLDEN_DIR = os.path.join(SKILLS_REPO, "references", "benchmarks", "reels", "golden")
 
 STYLE_BENCHMARK_MAP = {
     "minimalistic": f"{GOLDEN_DIR}/RF-Library-motion-graphics-Contact-Sheet.png",
@@ -41,7 +43,8 @@ product = args["product"]
 comp_id = args["compId"]
 slug = args["slug"]
 style_id = args.get("styleId", "minimalistic")
-manifest_path = args["manifestPath"]
+raw_manifest = os.path.expanduser(args["manifestPath"])
+manifest_path = raw_manifest if os.path.isabs(raw_manifest) else os.path.join(REELS_ROOT, raw_manifest)
 brief = args.get("brief", "")
 force_rebuild = bool(args.get("forceRebuild", False))
 style_ref_png = STYLE_BENCHMARK_MAP.get(style_id, STYLE_BENCHMARK_MAP["minimalistic"])

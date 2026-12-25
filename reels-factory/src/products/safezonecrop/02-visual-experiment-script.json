@@ -1,0 +1,29 @@
+{
+  "product": "safezonecrop",
+  "styleId": "02-visual-experiment",
+  "voice": "chris",
+  "musicBed": "tense-tick-bed",
+  "modelId": "eleven_v3",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "clips": [
+    {
+      "id": "v72-exp-01-hook",
+      "text": "[curious] I stacked TikTok, Reels, and YouTube Shorts' buttons on top of each other—and it's kinda wild how little screen you actually own.",
+      "highlightWords": ["stacked", "TikTok", "Reels", "wild"]
+    },
+    {
+      "id": "v72-exp-02-tight",
+      "text": "Right rails, top search bars, and shop drawers block almost forty percent of your frame.",
+      "highlightWords": ["forty", "percent", "frame", "block"]
+    },
+    {
+      "id": "v72-exp-03-tight",
+      "text": "Only that green box survives every feed—I test mine on safezonecrop.com.",
+      "highlightWords": ["green", "survives", "safezonecrop.com"]
+    }
+  ]
+}

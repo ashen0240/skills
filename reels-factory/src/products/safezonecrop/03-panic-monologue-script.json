@@ -1,0 +1,29 @@
+{
+  "product": "safezonecrop",
+  "styleId": "03-panic-monologue",
+  "voice": "will",
+  "musicBed": "lofi-groove-bed",
+  "modelId": "eleven_v3",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 21,
+  "clips": [
+    {
+      "id": "v72-panic-01-hook",
+      "text": "[sighs] Nothing wakes you up faster than your boss slacking 'love the cut, why is half the headline missing?' two minutes before the client call.",
+      "highlightWords": ["boss", "headline", "missing", "client"]
+    },
+    {
+      "id": "v72-panic-02-tight",
+      "text": "Zero time for Premiere—tapped blur-pad fit on my phone in ten seconds.",
+      "highlightWords": ["Premiere", "blur-pad", "phone", "ten"]
+    },
+    {
+      "id": "v72-panic-04-short",
+      "text": "[chuckles] Slacked back 'must've been an IG cache glitch' at 8:59—keep safezonecrop.com bookmarked.",
+      "highlightWords": ["cache", "glitch", "8:59", "safezonecrop.com"]
+    }
+  ]
+}

@@ -1,4 +1,15 @@
 #!/bin/sh
-REMOTION_FFMPEG_DIR="/Users/andy/repos/reels-factory/node_modules/@remotion/compositor-darwin-arm64"
-export DYLD_LIBRARY_PATH="$REMOTION_FFMPEG_DIR"
-exec "$REMOTION_FFMPEG_DIR/ffmpeg" "$@"
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+REPO_ROOT="$(dirname "$SCRIPT_DIR")"
+
+for base in "$REPO_ROOT/reels-factory" "$HOME/repos/reels-factory"; do
+  for dir in "$base/node_modules/@remotion"/compositor-*; do
+    if [ -x "$dir/ffmpeg" ]; then
+      export DYLD_LIBRARY_PATH="$dir"
+      export LD_LIBRARY_PATH="$dir"
+      exec "$dir/ffmpeg" "$@"
+    fi
+  done
+done
+
+exec /usr/bin/env ffmpeg "$@"

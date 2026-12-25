@@ -1,0 +1,330 @@
+{
+  "product": "safezonecrop",
+  "styleId": "01-forensic-roast",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+  "musicBed": "lofi-groove-bed",
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 42,
+  "totalFrames": 582,
+  "clips": [
+    {
+      "id": "v72-roast-01-hook",
+      "text": "Okay, who approved a two-thousand-dollar ad spend where the promo code lives directly behind the TikTok mute button?",
+      "highlightWords": [
+        "two-thousand-dollar",
+        "promo",
+        "code",
+        "mute"
+      ],
+      "audioFile": "audio/safezonecrop/v72-roast-01-hook.mp3",
+      "rawDurationSec": 7.158,
+      "playbackRate": 1.1,
+      "startFrame": 2,
+      "durationInFrames": 196,
+      "words": [
+        {
+          "word": "Okay,",
+          "startFrame": 20,
+          "endFrame": 33
+        },
+        {
+          "word": "who",
+          "startFrame": 34,
+          "endFrame": 37
+        },
+        {
+          "word": "approved",
+          "startFrame": 39,
+          "endFrame": 52
+        },
+        {
+          "word": "a",
+          "startFrame": 54,
+          "endFrame": 57
+        },
+        {
+          "word": "two-thousand-dollar",
+          "startFrame": 58,
+          "endFrame": 81
+        },
+        {
+          "word": "ad",
+          "startFrame": 83,
+          "endFrame": 89
+        },
+        {
+          "word": "spend",
+          "startFrame": 91,
+          "endFrame": 98
+        },
+        {
+          "word": "where",
+          "startFrame": 99,
+          "endFrame": 102
+        },
+        {
+          "word": "the",
+          "startFrame": 103,
+          "endFrame": 107
+        },
+        {
+          "word": "promo",
+          "startFrame": 109,
+          "endFrame": 118
+        },
+        {
+          "word": "code",
+          "startFrame": 119,
+          "endFrame": 126
+        },
+        {
+          "word": "lives",
+          "startFrame": 128,
+          "endFrame": 135
+        },
+        {
+          "word": "directly",
+          "startFrame": 137,
+          "endFrame": 150
+        },
+        {
+          "word": "behind",
+          "startFrame": 152,
+          "endFrame": 161
+        },
+        {
+          "word": "the",
+          "startFrame": 162,
+          "endFrame": 163
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 165,
+          "endFrame": 177
+        },
+        {
+          "word": "mute",
+          "startFrame": 178,
+          "endFrame": 183
+        },
+        {
+          "word": "button?",
+          "startFrame": 185,
+          "endFrame": 196
+        }
+      ]
+    },
+    {
+      "id": "v72-roast-02-zoom",
+      "text": "And wait—the right half of the headline is literally playing hide-and-seek behind forty thousand likes.",
+      "highlightWords": [
+        "headline",
+        "hide-and-seek",
+        "forty",
+        "likes"
+      ],
+      "audioFile": "audio/safezonecrop/v72-roast-02-zoom.mp3",
+      "rawDurationSec": 5.956,
+      "playbackRate": 1.1,
+      "startFrame": 198,
+      "durationInFrames": 163,
+      "words": [
+        {
+          "word": "And",
+          "startFrame": 198,
+          "endFrame": 200
+        },
+        {
+          "word": "wait—",
+          "startFrame": 202,
+          "endFrame": 214
+        },
+        {
+          "word": "the",
+          "startFrame": 214,
+          "endFrame": 222
+        },
+        {
+          "word": "right",
+          "startFrame": 224,
+          "endFrame": 233
+        },
+        {
+          "word": "half",
+          "startFrame": 234,
+          "endFrame": 239
+        },
+        {
+          "word": "of",
+          "startFrame": 240,
+          "endFrame": 242
+        },
+        {
+          "word": "the",
+          "startFrame": 242,
+          "endFrame": 244
+        },
+        {
+          "word": "headline",
+          "startFrame": 246,
+          "endFrame": 259
+        },
+        {
+          "word": "is",
+          "startFrame": 262,
+          "endFrame": 268
+        },
+        {
+          "word": "literally",
+          "startFrame": 270,
+          "endFrame": 285
+        },
+        {
+          "word": "playing",
+          "startFrame": 286,
+          "endFrame": 294
+        },
+        {
+          "word": "hide-and-seek",
+          "startFrame": 296,
+          "endFrame": 314
+        },
+        {
+          "word": "behind",
+          "startFrame": 315,
+          "endFrame": 322
+        },
+        {
+          "word": "forty",
+          "startFrame": 324,
+          "endFrame": 331
+        },
+        {
+          "word": "thousand",
+          "startFrame": 332,
+          "endFrame": 342
+        },
+        {
+          "word": "likes.",
+          "startFrame": 344,
+          "endFrame": 359
+        }
+      ]
+    },
+    {
+      "id": "v72-roast-04-closer",
+      "text": "I just toss mine in safezonecrop.com before I export so I don't end up on a marketing cringe thread.",
+      "highlightWords": [
+        "safezonecrop.com",
+        "export",
+        "cringe"
+      ],
+      "audioFile": "audio/safezonecrop/v72-roast-04-closer.mp3",
+      "rawDurationSec": 6.531,
+      "playbackRate": 1.1,
+      "startFrame": 361,
+      "durationInFrames": 179,
+      "words": [
+        {
+          "word": "I",
+          "startFrame": 361,
+          "endFrame": 363
+        },
+        {
+          "word": "just",
+          "startFrame": 364,
+          "endFrame": 370
+        },
+        {
+          "word": "toss",
+          "startFrame": 371,
+          "endFrame": 378
+        },
+        {
+          "word": "mine",
+          "startFrame": 380,
+          "endFrame": 387
+        },
+        {
+          "word": "in",
+          "startFrame": 389,
+          "endFrame": 394
+        },
+        {
+          "word": "safezonecrop.com",
+          "startFrame": 396,
+          "endFrame": 433
+        },
+        {
+          "word": "before",
+          "startFrame": 434,
+          "endFrame": 442
+        },
+        {
+          "word": "I",
+          "startFrame": 444,
+          "endFrame": 446
+        },
+        {
+          "word": "export",
+          "startFrame": 448,
+          "endFrame": 461
+        },
+        {
+          "word": "so",
+          "startFrame": 465,
+          "endFrame": 472
+        },
+        {
+          "word": "I",
+          "startFrame": 473,
+          "endFrame": 474
+        },
+        {
+          "word": "don't",
+          "startFrame": 476,
+          "endFrame": 481
+        },
+        {
+          "word": "end",
+          "startFrame": 482,
+          "endFrame": 485
+        },
+        {
+          "word": "up",
+          "startFrame": 487,
+          "endFrame": 490
+        },
+        {
+          "word": "on",
+          "startFrame": 491,
+          "endFrame": 494
+        },
+        {
+          "word": "a",
+          "startFrame": 495,
+          "endFrame": 496
+        },
+        {
+          "word": "marketing",
+          "startFrame": 498,
+          "endFrame": 509
+        },
+        {
+          "word": "cringe",
+          "startFrame": 512,
+          "endFrame": 522
+        },
+        {
+          "word": "thread.",
+          "startFrame": 524,
+          "endFrame": 542
+        }
+      ]
+    }
+  ]
+}

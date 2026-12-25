@@ -1,0 +1,369 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf02-blueprint",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "voiceId": "bIHbv24MWmeRgasZH58o",
+  "musicBed": "tense-tick-bed",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 1,
+  "outroTailFrames": 36,
+  "totalFrames": 727,
+  "clips": [
+    {
+      "id": "rf02-c1",
+      "text": "Reels kills six-hundred-seventy pixels of your nineteen-twenty frame.",
+      "highlightWords": [
+        "six-hundred-seventy",
+        "pixels",
+        "nineteen-twenty"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf02-c1.mp3",
+      "rawDurationSec": 4.049,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 113,
+      "words": [
+        {
+          "word": "Reels",
+          "startFrame": 2,
+          "endFrame": 15
+        },
+        {
+          "word": "kills",
+          "startFrame": 17,
+          "endFrame": 24
+        },
+        {
+          "word": "six-hundred-seventy",
+          "startFrame": 26,
+          "endFrame": 56
+        },
+        {
+          "word": "pixels",
+          "startFrame": 58,
+          "endFrame": 64
+        },
+        {
+          "word": "of",
+          "startFrame": 65,
+          "endFrame": 66
+        },
+        {
+          "word": "your",
+          "startFrame": 67,
+          "endFrame": 71
+        },
+        {
+          "word": "nineteen-twenty",
+          "startFrame": 72,
+          "endFrame": 91
+        },
+        {
+          "word": "frame.",
+          "startFrame": 93,
+          "endFrame": 113
+        }
+      ]
+    },
+    {
+      "id": "rf02-c2",
+      "text": "Count them. Instagram eats two-fifty on top and four-twenty at the bottom.",
+      "highlightWords": [
+        "Count",
+        "two-fifty",
+        "four-twenty"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf02-c2.mp3",
+      "rawDurationSec": 6.113,
+      "playbackRate": 1.08,
+      "startFrame": 116,
+      "durationInFrames": 170,
+      "words": [
+        {
+          "word": "Count",
+          "startFrame": 116,
+          "endFrame": 123
+        },
+        {
+          "word": "them.",
+          "startFrame": 124,
+          "endFrame": 132
+        },
+        {
+          "word": "Instagram",
+          "startFrame": 136,
+          "endFrame": 176
+        },
+        {
+          "word": "eats",
+          "startFrame": 178,
+          "endFrame": 185
+        },
+        {
+          "word": "two-fifty",
+          "startFrame": 187,
+          "endFrame": 200
+        },
+        {
+          "word": "on",
+          "startFrame": 202,
+          "endFrame": 205
+        },
+        {
+          "word": "top",
+          "startFrame": 208,
+          "endFrame": 216
+        },
+        {
+          "word": "and",
+          "startFrame": 218,
+          "endFrame": 223
+        },
+        {
+          "word": "four-twenty",
+          "startFrame": 224,
+          "endFrame": 238
+        },
+        {
+          "word": "at",
+          "startFrame": 240,
+          "endFrame": 243
+        },
+        {
+          "word": "the",
+          "startFrame": 243,
+          "endFrame": 245
+        },
+        {
+          "word": "bottom.",
+          "startFrame": 246,
+          "endFrame": 285
+        }
+      ]
+    },
+    {
+      "id": "rf02-c3",
+      "text": "Then TikTok's right rail carves another hundred-forty off the side, leaving you a tight seven-twenty by nine-forty safe window across every app.",
+      "highlightWords": [
+        "hundred-forty",
+        "seven-twenty",
+        "nine-forty"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf02-c3.mp3",
+      "rawDurationSec": 8.594,
+      "playbackRate": 1.08,
+      "startFrame": 287,
+      "durationInFrames": 239,
+      "words": [
+        {
+          "word": "Then",
+          "startFrame": 287,
+          "endFrame": 294
+        },
+        {
+          "word": "TikTok's",
+          "startFrame": 296,
+          "endFrame": 309
+        },
+        {
+          "word": "right",
+          "startFrame": 310,
+          "endFrame": 316
+        },
+        {
+          "word": "rail",
+          "startFrame": 317,
+          "endFrame": 323
+        },
+        {
+          "word": "carves",
+          "startFrame": 324,
+          "endFrame": 334
+        },
+        {
+          "word": "another",
+          "startFrame": 335,
+          "endFrame": 345
+        },
+        {
+          "word": "hundred-forty",
+          "startFrame": 346,
+          "endFrame": 367
+        },
+        {
+          "word": "off",
+          "startFrame": 368,
+          "endFrame": 369
+        },
+        {
+          "word": "the",
+          "startFrame": 370,
+          "endFrame": 374
+        },
+        {
+          "word": "side,",
+          "startFrame": 376,
+          "endFrame": 400
+        },
+        {
+          "word": "leaving",
+          "startFrame": 401,
+          "endFrame": 409
+        },
+        {
+          "word": "you",
+          "startFrame": 410,
+          "endFrame": 411
+        },
+        {
+          "word": "a",
+          "startFrame": 414,
+          "endFrame": 416
+        },
+        {
+          "word": "tight",
+          "startFrame": 417,
+          "endFrame": 423
+        },
+        {
+          "word": "seven-twenty",
+          "startFrame": 424,
+          "endFrame": 440
+        },
+        {
+          "word": "by",
+          "startFrame": 443,
+          "endFrame": 449
+        },
+        {
+          "word": "nine-forty",
+          "startFrame": 451,
+          "endFrame": 467
+        },
+        {
+          "word": "safe",
+          "startFrame": 468,
+          "endFrame": 474
+        },
+        {
+          "word": "window",
+          "startFrame": 475,
+          "endFrame": 485
+        },
+        {
+          "word": "across",
+          "startFrame": 486,
+          "endFrame": 496
+        },
+        {
+          "word": "every",
+          "startFrame": 498,
+          "endFrame": 507
+        },
+        {
+          "word": "app.",
+          "startFrame": 509,
+          "endFrame": 525
+        }
+      ]
+    },
+    {
+      "id": "rf02-c4",
+      "text": "That's it. Lock headlines inside.",
+      "highlightWords": [
+        "Lock",
+        "headlines",
+        "inside"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf02-c4.mp3",
+      "rawDurationSec": 2.926,
+      "playbackRate": 1.08,
+      "startFrame": 527,
+      "durationInFrames": 82,
+      "words": [
+        {
+          "word": "That's",
+          "startFrame": 527,
+          "endFrame": 534
+        },
+        {
+          "word": "it.",
+          "startFrame": 537,
+          "endFrame": 556
+        },
+        {
+          "word": "Lock",
+          "startFrame": 559,
+          "endFrame": 569
+        },
+        {
+          "word": "headlines",
+          "startFrame": 571,
+          "endFrame": 583
+        },
+        {
+          "word": "inside.",
+          "startFrame": 585,
+          "endFrame": 607
+        }
+      ]
+    },
+    {
+      "id": "rf02-c5",
+      "text": "Check your nineteen-twenty frame at safezonecrop dot com.",
+      "highlightWords": [
+        "nineteen-twenty",
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf02-c5.mp3",
+      "rawDurationSec": 2.847,
+      "playbackRate": 1.08,
+      "startFrame": 610,
+      "durationInFrames": 80,
+      "words": [
+        {
+          "word": "Check",
+          "startFrame": 610,
+          "endFrame": 617
+        },
+        {
+          "word": "your",
+          "startFrame": 617,
+          "endFrame": 619
+        },
+        {
+          "word": "nineteen-twenty",
+          "startFrame": 620,
+          "endFrame": 634
+        },
+        {
+          "word": "frame",
+          "startFrame": 636,
+          "endFrame": 646
+        },
+        {
+          "word": "at",
+          "startFrame": 647,
+          "endFrame": 650
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 652,
+          "endFrame": 666
+        },
+        {
+          "word": "dot",
+          "startFrame": 667,
+          "endFrame": 670
+        },
+        {
+          "word": "com.",
+          "startFrame": 673,
+          "endFrame": 688
+        }
+      ]
+    }
+  ]
+}

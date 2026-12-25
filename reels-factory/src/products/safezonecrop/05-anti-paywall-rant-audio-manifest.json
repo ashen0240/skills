@@ -1,0 +1,310 @@
+{
+  "product": "safezonecrop",
+  "styleId": "05-anti-paywall-rant",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+  "musicBed": "upbeat-synth-bed",
+  "fps": 30,
+  "playbackRate": 1.14,
+  "gapFrames": 0,
+  "outroTailFrames": 22,
+  "totalFrames": 624,
+  "clips": [
+    {
+      "id": "v72-rant-01-short",
+      "text": "Genuine question—when did checking if text fits on a phone screen become a nineteen-dollar-a-month subscription with a mandatory login?",
+      "highlightWords": [
+        "nineteen-dollar-a-month",
+        "subscription",
+        "mandatory",
+        "login"
+      ],
+      "audioFile": "audio/safezonecrop/v72-rant-01-short.mp3",
+      "rawDurationSec": 8.359,
+      "playbackRate": 1.14,
+      "startFrame": 2,
+      "durationInFrames": 220,
+      "words": [
+        {
+          "word": "Genuine",
+          "startFrame": 11,
+          "endFrame": 13
+        },
+        {
+          "word": "question—",
+          "startFrame": 14,
+          "endFrame": 40
+        },
+        {
+          "word": "when",
+          "startFrame": 40,
+          "endFrame": 44
+        },
+        {
+          "word": "did",
+          "startFrame": 45,
+          "endFrame": 48
+        },
+        {
+          "word": "checking",
+          "startFrame": 50,
+          "endFrame": 61
+        },
+        {
+          "word": "if",
+          "startFrame": 62,
+          "endFrame": 65
+        },
+        {
+          "word": "text",
+          "startFrame": 68,
+          "endFrame": 80
+        },
+        {
+          "word": "fits",
+          "startFrame": 82,
+          "endFrame": 88
+        },
+        {
+          "word": "on",
+          "startFrame": 90,
+          "endFrame": 93
+        },
+        {
+          "word": "a",
+          "startFrame": 94,
+          "endFrame": 95
+        },
+        {
+          "word": "phone",
+          "startFrame": 96,
+          "endFrame": 103
+        },
+        {
+          "word": "screen",
+          "startFrame": 105,
+          "endFrame": 116
+        },
+        {
+          "word": "become",
+          "startFrame": 117,
+          "endFrame": 122
+        },
+        {
+          "word": "a",
+          "startFrame": 123,
+          "endFrame": 124
+        },
+        {
+          "word": "nineteen-dollar-a-month",
+          "startFrame": 126,
+          "endFrame": 160
+        },
+        {
+          "word": "subscription",
+          "startFrame": 162,
+          "endFrame": 181
+        },
+        {
+          "word": "with",
+          "startFrame": 182,
+          "endFrame": 185
+        },
+        {
+          "word": "a",
+          "startFrame": 186,
+          "endFrame": 187
+        },
+        {
+          "word": "mandatory",
+          "startFrame": 189,
+          "endFrame": 204
+        },
+        {
+          "word": "login?",
+          "startFrame": 207,
+          "endFrame": 221
+        }
+      ]
+    },
+    {
+      "id": "v72-rant-02-tight",
+      "text": "Plus a slow cloud upload queue—just to slap a giant watermark over basic pixel math?",
+      "highlightWords": [
+        "cloud",
+        "watermark",
+        "pixel",
+        "math"
+      ],
+      "audioFile": "audio/safezonecrop/v72-rant-02-tight.mp3",
+      "rawDurationSec": 7.549,
+      "playbackRate": 1.14,
+      "startFrame": 222,
+      "durationInFrames": 199,
+      "words": [
+        {
+          "word": "Plus",
+          "startFrame": 235,
+          "endFrame": 243
+        },
+        {
+          "word": "a",
+          "startFrame": 247,
+          "endFrame": 251
+        },
+        {
+          "word": "slow",
+          "startFrame": 254,
+          "endFrame": 264
+        },
+        {
+          "word": "cloud",
+          "startFrame": 267,
+          "endFrame": 279
+        },
+        {
+          "word": "upload",
+          "startFrame": 281,
+          "endFrame": 294
+        },
+        {
+          "word": "queue—",
+          "startFrame": 295,
+          "endFrame": 317
+        },
+        {
+          "word": "just",
+          "startFrame": 317,
+          "endFrame": 323
+        },
+        {
+          "word": "to",
+          "startFrame": 325,
+          "endFrame": 329
+        },
+        {
+          "word": "slap",
+          "startFrame": 331,
+          "endFrame": 338
+        },
+        {
+          "word": "a",
+          "startFrame": 339,
+          "endFrame": 340
+        },
+        {
+          "word": "giant",
+          "startFrame": 342,
+          "endFrame": 353
+        },
+        {
+          "word": "watermark",
+          "startFrame": 354,
+          "endFrame": 371
+        },
+        {
+          "word": "over",
+          "startFrame": 373,
+          "endFrame": 380
+        },
+        {
+          "word": "basic",
+          "startFrame": 382,
+          "endFrame": 395
+        },
+        {
+          "word": "pixel",
+          "startFrame": 397,
+          "endFrame": 409
+        },
+        {
+          "word": "math?",
+          "startFrame": 411,
+          "endFrame": 420
+        }
+      ]
+    },
+    {
+      "id": "v72-rant-04-closer",
+      "text": "Anyway, I got annoyed and put a free tab at safezonecrop.com—zero uploads.",
+      "highlightWords": [
+        "free",
+        "safezonecrop.com",
+        "zero"
+      ],
+      "audioFile": "audio/safezonecrop/v72-rant-04-closer.mp3",
+      "rawDurationSec": 6.844,
+      "playbackRate": 1.14,
+      "startFrame": 421,
+      "durationInFrames": 181,
+      "words": [
+        {
+          "word": "Anyway,",
+          "startFrame": 421,
+          "endFrame": 444
+        },
+        {
+          "word": "I",
+          "startFrame": 446,
+          "endFrame": 448
+        },
+        {
+          "word": "got",
+          "startFrame": 449,
+          "endFrame": 453
+        },
+        {
+          "word": "annoyed",
+          "startFrame": 454,
+          "endFrame": 465
+        },
+        {
+          "word": "and",
+          "startFrame": 467,
+          "endFrame": 472
+        },
+        {
+          "word": "put",
+          "startFrame": 473,
+          "endFrame": 476
+        },
+        {
+          "word": "a",
+          "startFrame": 478,
+          "endFrame": 480
+        },
+        {
+          "word": "free",
+          "startFrame": 481,
+          "endFrame": 486
+        },
+        {
+          "word": "tab",
+          "startFrame": 489,
+          "endFrame": 497
+        },
+        {
+          "word": "at",
+          "startFrame": 500,
+          "endFrame": 505
+        },
+        {
+          "word": "safezonecrop.com—",
+          "startFrame": 509,
+          "endFrame": 570
+        },
+        {
+          "word": "zero",
+          "startFrame": 570,
+          "endFrame": 579
+        },
+        {
+          "word": "uploads.",
+          "startFrame": 581,
+          "endFrame": 600
+        }
+      ]
+    }
+  ]
+}

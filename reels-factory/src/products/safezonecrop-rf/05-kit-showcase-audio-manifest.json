@@ -1,0 +1,398 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf05-kit-showcase",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "voiceId": "bIHbv24MWmeRgasZH58o",
+  "musicBed": "lofi-groove-bed",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 1,
+  "outroTailFrames": 36,
+  "totalFrames": 685,
+  "clips": [
+    {
+      "id": "rf05-c1",
+      "text": "Schedule fourteen Reels without checking the grid, and half your titles die.",
+      "highlightWords": [
+        "fourteen",
+        "titles",
+        "die"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf05-c1.mp3",
+      "rawDurationSec": 4.833,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 135,
+      "words": [
+        {
+          "word": "Schedule",
+          "startFrame": 2,
+          "endFrame": 13
+        },
+        {
+          "word": "fourteen",
+          "startFrame": 15,
+          "endFrame": 29
+        },
+        {
+          "word": "Reels",
+          "startFrame": 32,
+          "endFrame": 44
+        },
+        {
+          "word": "without",
+          "startFrame": 45,
+          "endFrame": 51
+        },
+        {
+          "word": "checking",
+          "startFrame": 52,
+          "endFrame": 62
+        },
+        {
+          "word": "the",
+          "startFrame": 63,
+          "endFrame": 64
+        },
+        {
+          "word": "grid,",
+          "startFrame": 66,
+          "endFrame": 86
+        },
+        {
+          "word": "and",
+          "startFrame": 88,
+          "endFrame": 91
+        },
+        {
+          "word": "half",
+          "startFrame": 93,
+          "endFrame": 100
+        },
+        {
+          "word": "your",
+          "startFrame": 101,
+          "endFrame": 104
+        },
+        {
+          "word": "titles",
+          "startFrame": 106,
+          "endFrame": 115
+        },
+        {
+          "word": "die.",
+          "startFrame": 118,
+          "endFrame": 135
+        }
+      ]
+    },
+    {
+      "id": "rf05-c2",
+      "text": "Watch twenty viewers scroll past when Instagram's crop chops your headline in half.",
+      "highlightWords": [
+        "twenty",
+        "chops",
+        "headline"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf05-c2.mp3",
+      "rawDurationSec": 5.068,
+      "playbackRate": 1.08,
+      "startFrame": 138,
+      "durationInFrames": 141,
+      "words": [
+        {
+          "word": "Watch",
+          "startFrame": 147,
+          "endFrame": 149
+        },
+        {
+          "word": "twenty",
+          "startFrame": 150,
+          "endFrame": 156
+        },
+        {
+          "word": "viewers",
+          "startFrame": 157,
+          "endFrame": 169
+        },
+        {
+          "word": "scroll",
+          "startFrame": 170,
+          "endFrame": 178
+        },
+        {
+          "word": "past",
+          "startFrame": 181,
+          "endFrame": 194
+        },
+        {
+          "word": "when",
+          "startFrame": 194,
+          "endFrame": 198
+        },
+        {
+          "word": "Instagram's",
+          "startFrame": 200,
+          "endFrame": 216
+        },
+        {
+          "word": "crop",
+          "startFrame": 218,
+          "endFrame": 227
+        },
+        {
+          "word": "chops",
+          "startFrame": 229,
+          "endFrame": 238
+        },
+        {
+          "word": "your",
+          "startFrame": 238,
+          "endFrame": 240
+        },
+        {
+          "word": "headline",
+          "startFrame": 241,
+          "endFrame": 251
+        },
+        {
+          "word": "in",
+          "startFrame": 252,
+          "endFrame": 254
+        },
+        {
+          "word": "half.",
+          "startFrame": 257,
+          "endFrame": 278
+        }
+      ]
+    },
+    {
+      "id": "rf05-c3",
+      "text": "Your voice hook lands cleanly, yet the bottom bar still hides the proof.",
+      "highlightWords": [
+        "voice",
+        "hides",
+        "proof"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf05-c3.mp3",
+      "rawDurationSec": 4.598,
+      "playbackRate": 1.08,
+      "startFrame": 280,
+      "durationInFrames": 128,
+      "words": [
+        {
+          "word": "Your",
+          "startFrame": 280,
+          "endFrame": 282
+        },
+        {
+          "word": "voice",
+          "startFrame": 284,
+          "endFrame": 291
+        },
+        {
+          "word": "hook",
+          "startFrame": 292,
+          "endFrame": 296
+        },
+        {
+          "word": "lands",
+          "startFrame": 297,
+          "endFrame": 307
+        },
+        {
+          "word": "cleanly,",
+          "startFrame": 309,
+          "endFrame": 340
+        },
+        {
+          "word": "yet",
+          "startFrame": 341,
+          "endFrame": 344
+        },
+        {
+          "word": "the",
+          "startFrame": 345,
+          "endFrame": 347
+        },
+        {
+          "word": "bottom",
+          "startFrame": 348,
+          "endFrame": 356
+        },
+        {
+          "word": "bar",
+          "startFrame": 357,
+          "endFrame": 362
+        },
+        {
+          "word": "still",
+          "startFrame": 364,
+          "endFrame": 373
+        },
+        {
+          "word": "hides",
+          "startFrame": 375,
+          "endFrame": 382
+        },
+        {
+          "word": "the",
+          "startFrame": 383,
+          "endFrame": 384
+        },
+        {
+          "word": "proof.",
+          "startFrame": 387,
+          "endFrame": 407
+        }
+      ]
+    },
+    {
+      "id": "rf05-c4",
+      "text": "Lock every frame inside all three safe zones, and hold rates jump fast.",
+      "highlightWords": [
+        "three",
+        "jump"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf05-c4.mp3",
+      "rawDurationSec": 5.068,
+      "playbackRate": 1.08,
+      "startFrame": 409,
+      "durationInFrames": 141,
+      "words": [
+        {
+          "word": "Lock",
+          "startFrame": 409,
+          "endFrame": 418
+        },
+        {
+          "word": "every",
+          "startFrame": 419,
+          "endFrame": 427
+        },
+        {
+          "word": "frame",
+          "startFrame": 429,
+          "endFrame": 438
+        },
+        {
+          "word": "inside",
+          "startFrame": 439,
+          "endFrame": 447
+        },
+        {
+          "word": "all",
+          "startFrame": 450,
+          "endFrame": 458
+        },
+        {
+          "word": "three",
+          "startFrame": 459,
+          "endFrame": 467
+        },
+        {
+          "word": "safe",
+          "startFrame": 469,
+          "endFrame": 476
+        },
+        {
+          "word": "zones,",
+          "startFrame": 478,
+          "endFrame": 498
+        },
+        {
+          "word": "and",
+          "startFrame": 499,
+          "endFrame": 502
+        },
+        {
+          "word": "hold",
+          "startFrame": 504,
+          "endFrame": 511
+        },
+        {
+          "word": "rates",
+          "startFrame": 513,
+          "endFrame": 522
+        },
+        {
+          "word": "jump",
+          "startFrame": 524,
+          "endFrame": 531
+        },
+        {
+          "word": "fast.",
+          "startFrame": 534,
+          "endFrame": 549
+        }
+      ]
+    },
+    {
+      "id": "rf05-c5",
+      "text": "Preview your grid and safe cut at safezonecrop dot com.",
+      "highlightWords": [
+        "safezonecrop",
+        "Preview"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf05-c5.mp3",
+      "rawDurationSec": 3.474,
+      "playbackRate": 1.08,
+      "startFrame": 551,
+      "durationInFrames": 97,
+      "words": [
+        {
+          "word": "Preview",
+          "startFrame": 551,
+          "endFrame": 562
+        },
+        {
+          "word": "your",
+          "startFrame": 563,
+          "endFrame": 567
+        },
+        {
+          "word": "grid",
+          "startFrame": 568,
+          "endFrame": 575
+        },
+        {
+          "word": "and",
+          "startFrame": 576,
+          "endFrame": 578
+        },
+        {
+          "word": "safe",
+          "startFrame": 580,
+          "endFrame": 589
+        },
+        {
+          "word": "cut",
+          "startFrame": 591,
+          "endFrame": 598
+        },
+        {
+          "word": "at",
+          "startFrame": 599,
+          "endFrame": 602
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 604,
+          "endFrame": 622
+        },
+        {
+          "word": "dot",
+          "startFrame": 623,
+          "endFrame": 624
+        },
+        {
+          "word": "com.",
+          "startFrame": 628,
+          "endFrame": 647
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "product": "safezonecrop",
+  "styleId": "02-split-shock",
+  "voice": "brian",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "clips": [
+    {
+      "id": "split-01-hook",
+      "text": "Why do vertical ads lose half their clicks on day one?",
+      "highlightWords": ["vertical", "half", "clicks", "day"]
+    },
+    {
+      "id": "split-02-pixels",
+      "text": "Meta's Sponsored drawer eats six hundred seventy-two pixels at the bottom while TikTok's rail blocks three hundred on the right.",
+      "highlightWords": ["Sponsored", "six", "seventy-two", "three", "hundred"]
+    },
+    {
+      "id": "split-03-rescue",
+      "text": "SafeZoneCrop sweeps every platform mask over your ad and rescues flat creatives with ambient blur in one click.",
+      "highlightWords": ["SafeZoneCrop", "rescues", "ambient", "blur", "one"]
+    },
+    {
+      "id": "split-04-cta",
+      "text": "Verify every placement free at safezonecrop dot com.",
+      "highlightWords": ["Verify", "free", "safezonecrop"]
+    }
+  ]
+}

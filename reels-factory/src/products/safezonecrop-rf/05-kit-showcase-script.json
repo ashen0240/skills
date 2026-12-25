@@ -1,0 +1,40 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf05-kit-showcase",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 1,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "lofi-groove-bed",
+  "clips": [
+    {
+      "id": "rf05-c1",
+      "text": "Schedule fourteen Reels without checking the grid, and half your titles die.",
+      "highlightWords": ["fourteen", "titles", "die"]
+    },
+    {
+      "id": "rf05-c2",
+      "text": "[curious] Watch twenty viewers scroll past when Instagram's crop chops your headline in half.",
+      "highlightWords": ["twenty", "chops", "headline"]
+    },
+    {
+      "id": "rf05-c3",
+      "text": "Your voice hook lands cleanly, yet the bottom bar still hides the proof.",
+      "highlightWords": ["voice", "hides", "proof"]
+    },
+    {
+      "id": "rf05-c4",
+      "text": "Lock every frame inside all three safe zones, and hold rates jump fast.",
+      "highlightWords": ["three", "jump"]
+    },
+    {
+      "id": "rf05-c5",
+      "text": "Preview your grid and safe cut at safezonecrop dot com.",
+      "highlightWords": ["safezonecrop", "Preview"]
+    }
+  ]
+}

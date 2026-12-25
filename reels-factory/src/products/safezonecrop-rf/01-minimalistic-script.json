@@ -1,0 +1,45 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf01-minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 1,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "lofi-groove-bed",
+  "clips": [
+    {
+      "id": "rf01-c1",
+      "text": "TikTok buttons kill forty percent of your screen.",
+      "highlightWords": ["forty", "percent", "kill"]
+    },
+    {
+      "id": "rf01-c2",
+      "text": "[deadpan] Dead serious. Turn on Reels and Shorts masks, and you'll see paid ad captions vanish behind the chrome.",
+      "highlightWords": ["serious", "masks", "vanish"]
+    },
+    {
+      "id": "rf01-c3",
+      "text": "One hidden badge ruins your clicks.",
+      "highlightWords": ["hidden", "ruins", "clicks"]
+    },
+    {
+      "id": "rf01-c4",
+      "text": "Three steps fix it.",
+      "highlightWords": ["Three", "steps", "fix"]
+    },
+    {
+      "id": "rf01-c5",
+      "text": "We stack all three app masks into one seven-twenty safe box, and snap your cut cleanly inside.",
+      "highlightWords": ["stack", "seven-twenty", "snap"]
+    },
+    {
+      "id": "rf01-c6",
+      "text": "Test your screen at safezonecrop dot com.",
+      "highlightWords": ["safezonecrop", "screen"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "product": "safezonecrop",
+  "styleId": "04-eye-test-challenge",
+  "voice": "charlie",
+  "musicBed": "tense-tick-bed",
+  "modelId": "eleven_v3",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "clips": [
+    {
+      "id": "v72-quiz-01-hook",
+      "text": "[excited] Quick eye test if you edit short-form—one of these two frames gets buried on Reels. You've got three seconds.",
+      "highlightWords": ["eye", "test", "buried", "three", "seconds"]
+    },
+    {
+      "id": "v72-quiz-02-tight",
+      "text": "Time's up—Cut A dies under the caption drawer while Cut B clears every pixel.",
+      "highlightWords": ["Cut", "dies", "caption", "clears"]
+    },
+    {
+      "id": "v72-quiz-03-closer",
+      "text": "Cut A gets me every time—I check mine on safezonecrop.com.",
+      "highlightWords": ["Cut", "check", "safezonecrop.com"]
+    }
+  ]
+}

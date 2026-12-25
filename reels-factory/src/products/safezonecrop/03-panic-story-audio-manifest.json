@@ -1,0 +1,367 @@
+{
+  "product": "safezonecrop",
+  "styleId": "03-panic-story",
+  "voice": "jessica",
+  "voiceId": "cgSgspJ2msm6clMCkdW9",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "totalFrames": 738,
+  "clips": [
+    {
+      "id": "panic-01-ping",
+      "text": "Eight fifty-eight AM: your media buyer pings Slack because your Reels offer is cut off on iPhone.",
+      "highlightWords": [
+        "Eight",
+        "fifty-eight",
+        "Slack",
+        "cut",
+        "iPhone"
+      ],
+      "audioFile": "audio/safezonecrop/panic-01-ping.mp3",
+      "rawDurationSec": 6.687,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 186,
+      "words": [
+        {
+          "word": "Eight",
+          "startFrame": 2,
+          "endFrame": 9
+        },
+        {
+          "word": "fifty-eight",
+          "startFrame": 11,
+          "endFrame": 27
+        },
+        {
+          "word": "AM:",
+          "startFrame": 28,
+          "endFrame": 46
+        },
+        {
+          "word": "your",
+          "startFrame": 55,
+          "endFrame": 59
+        },
+        {
+          "word": "media",
+          "startFrame": 61,
+          "endFrame": 68
+        },
+        {
+          "word": "buyer",
+          "startFrame": 70,
+          "endFrame": 79
+        },
+        {
+          "word": "pings",
+          "startFrame": 82,
+          "endFrame": 90
+        },
+        {
+          "word": "Slack",
+          "startFrame": 91,
+          "endFrame": 101
+        },
+        {
+          "word": "because",
+          "startFrame": 103,
+          "endFrame": 112
+        },
+        {
+          "word": "your",
+          "startFrame": 113,
+          "endFrame": 116
+        },
+        {
+          "word": "Reels",
+          "startFrame": 118,
+          "endFrame": 126
+        },
+        {
+          "word": "offer",
+          "startFrame": 128,
+          "endFrame": 136
+        },
+        {
+          "word": "is",
+          "startFrame": 138,
+          "endFrame": 141
+        },
+        {
+          "word": "cut",
+          "startFrame": 143,
+          "endFrame": 148
+        },
+        {
+          "word": "off",
+          "startFrame": 149,
+          "endFrame": 153
+        },
+        {
+          "word": "on",
+          "startFrame": 155,
+          "endFrame": 157
+        },
+        {
+          "word": "iPhone.",
+          "startFrame": 158,
+          "endFrame": 186
+        }
+      ]
+    },
+    {
+      "id": "panic-02-solve",
+      "text": "Don't reopen Premiere. Open safezonecrop dot com on your phone, tap twenty-by-nine clip, and hit Auto-Fit.",
+      "highlightWords": [
+        "Premiere",
+        "safezonecrop",
+        "twenty-by-nine",
+        "Auto-Fit"
+      ],
+      "audioFile": "audio/safezonecrop/panic-02-solve.mp3",
+      "rawDurationSec": 7.549,
+      "playbackRate": 1.08,
+      "startFrame": 192,
+      "durationInFrames": 210,
+      "words": [
+        {
+          "word": "Don't",
+          "startFrame": 192,
+          "endFrame": 199
+        },
+        {
+          "word": "reopen",
+          "startFrame": 200,
+          "endFrame": 211
+        },
+        {
+          "word": "Premiere.",
+          "startFrame": 213,
+          "endFrame": 228
+        },
+        {
+          "word": "Open",
+          "startFrame": 240,
+          "endFrame": 249
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 251,
+          "endFrame": 270
+        },
+        {
+          "word": "dot",
+          "startFrame": 272,
+          "endFrame": 276
+        },
+        {
+          "word": "com",
+          "startFrame": 277,
+          "endFrame": 284
+        },
+        {
+          "word": "on",
+          "startFrame": 286,
+          "endFrame": 287
+        },
+        {
+          "word": "your",
+          "startFrame": 288,
+          "endFrame": 291
+        },
+        {
+          "word": "phone,",
+          "startFrame": 292,
+          "endFrame": 305
+        },
+        {
+          "word": "tap",
+          "startFrame": 308,
+          "endFrame": 314
+        },
+        {
+          "word": "twenty-by-nine",
+          "startFrame": 316,
+          "endFrame": 332
+        },
+        {
+          "word": "clip,",
+          "startFrame": 333,
+          "endFrame": 346
+        },
+        {
+          "word": "and",
+          "startFrame": 348,
+          "endFrame": 353
+        },
+        {
+          "word": "hit",
+          "startFrame": 355,
+          "endFrame": 359
+        },
+        {
+          "word": "Auto-Fit.",
+          "startFrame": 361,
+          "endFrame": 401
+        }
+      ]
+    },
+    {
+      "id": "panic-03-proof",
+      "text": "Send the verified QA Proof back to Slack by eight fifty-nine with zero bytes uploaded.",
+      "highlightWords": [
+        "verified",
+        "QA",
+        "Proof",
+        "zero",
+        "uploaded"
+      ],
+      "audioFile": "audio/safezonecrop/panic-03-proof.mp3",
+      "rawDurationSec": 5.46,
+      "playbackRate": 1.08,
+      "startFrame": 406,
+      "durationInFrames": 152,
+      "words": [
+        {
+          "word": "Send",
+          "startFrame": 406,
+          "endFrame": 412
+        },
+        {
+          "word": "the",
+          "startFrame": 413,
+          "endFrame": 415
+        },
+        {
+          "word": "verified",
+          "startFrame": 417,
+          "endFrame": 430
+        },
+        {
+          "word": "QA",
+          "startFrame": 431,
+          "endFrame": 439
+        },
+        {
+          "word": "Proof",
+          "startFrame": 441,
+          "endFrame": 449
+        },
+        {
+          "word": "back",
+          "startFrame": 451,
+          "endFrame": 456
+        },
+        {
+          "word": "to",
+          "startFrame": 457,
+          "endFrame": 459
+        },
+        {
+          "word": "Slack",
+          "startFrame": 460,
+          "endFrame": 470
+        },
+        {
+          "word": "by",
+          "startFrame": 472,
+          "endFrame": 476
+        },
+        {
+          "word": "eight",
+          "startFrame": 478,
+          "endFrame": 483
+        },
+        {
+          "word": "fifty-nine",
+          "startFrame": 485,
+          "endFrame": 502
+        },
+        {
+          "word": "with",
+          "startFrame": 503,
+          "endFrame": 507
+        },
+        {
+          "word": "zero",
+          "startFrame": 508,
+          "endFrame": 515
+        },
+        {
+          "word": "bytes",
+          "startFrame": 516,
+          "endFrame": 524
+        },
+        {
+          "word": "uploaded.",
+          "startFrame": 525,
+          "endFrame": 557
+        }
+      ]
+    },
+    {
+      "id": "panic-04-cta",
+      "text": "Bookmark safezonecrop dot com before your next ad launch.",
+      "highlightWords": [
+        "Bookmark",
+        "safezonecrop",
+        "launch"
+      ],
+      "audioFile": "audio/safezonecrop/panic-04-cta.mp3",
+      "rawDurationSec": 3.709,
+      "playbackRate": 1.08,
+      "startFrame": 562,
+      "durationInFrames": 104,
+      "words": [
+        {
+          "word": "Bookmark",
+          "startFrame": 562,
+          "endFrame": 576
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 579,
+          "endFrame": 601
+        },
+        {
+          "word": "dot",
+          "startFrame": 603,
+          "endFrame": 607
+        },
+        {
+          "word": "com",
+          "startFrame": 608,
+          "endFrame": 615
+        },
+        {
+          "word": "before",
+          "startFrame": 616,
+          "endFrame": 625
+        },
+        {
+          "word": "your",
+          "startFrame": 626,
+          "endFrame": 629
+        },
+        {
+          "word": "next",
+          "startFrame": 630,
+          "endFrame": 637
+        },
+        {
+          "word": "ad",
+          "startFrame": 638,
+          "endFrame": 643
+        },
+        {
+          "word": "launch.",
+          "startFrame": 644,
+          "endFrame": 664
+        }
+      ]
+    }
+  ]
+}

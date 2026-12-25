@@ -1,0 +1,315 @@
+{
+  "product": "safezonecrop",
+  "styleId": "02-visual-experiment",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "voiceId": "iP95p4xoKVk53GoZ742B",
+  "musicBed": "tense-tick-bed",
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "totalFrames": 532,
+  "clips": [
+    {
+      "id": "v72-exp-01-hook",
+      "text": "I stacked TikTok, Reels, and YouTube Shorts' buttons on top of each other—and it's kinda wild how little screen you actually own.",
+      "highlightWords": [
+        "stacked",
+        "TikTok",
+        "Reels",
+        "wild"
+      ],
+      "audioFile": "audio/safezonecrop/v72-exp-01-hook.mp3",
+      "rawDurationSec": 6.348,
+      "playbackRate": 1.1,
+      "startFrame": 2,
+      "durationInFrames": 174,
+      "words": [
+        {
+          "word": "I",
+          "startFrame": 6,
+          "endFrame": 6
+        },
+        {
+          "word": "stacked",
+          "startFrame": 7,
+          "endFrame": 15
+        },
+        {
+          "word": "TikTok,",
+          "startFrame": 17,
+          "endFrame": 30
+        },
+        {
+          "word": "Reels,",
+          "startFrame": 31,
+          "endFrame": 39
+        },
+        {
+          "word": "and",
+          "startFrame": 40,
+          "endFrame": 41
+        },
+        {
+          "word": "YouTube",
+          "startFrame": 43,
+          "endFrame": 54
+        },
+        {
+          "word": "Shorts'",
+          "startFrame": 56,
+          "endFrame": 65
+        },
+        {
+          "word": "buttons",
+          "startFrame": 66,
+          "endFrame": 74
+        },
+        {
+          "word": "on",
+          "startFrame": 75,
+          "endFrame": 78
+        },
+        {
+          "word": "top",
+          "startFrame": 80,
+          "endFrame": 85
+        },
+        {
+          "word": "of",
+          "startFrame": 86,
+          "endFrame": 87
+        },
+        {
+          "word": "each",
+          "startFrame": 88,
+          "endFrame": 91
+        },
+        {
+          "word": "other—",
+          "startFrame": 93,
+          "endFrame": 102
+        },
+        {
+          "word": "and",
+          "startFrame": 102,
+          "endFrame": 113
+        },
+        {
+          "word": "it's",
+          "startFrame": 114,
+          "endFrame": 118
+        },
+        {
+          "word": "kinda",
+          "startFrame": 119,
+          "endFrame": 124
+        },
+        {
+          "word": "wild",
+          "startFrame": 125,
+          "endFrame": 131
+        },
+        {
+          "word": "how",
+          "startFrame": 132,
+          "endFrame": 137
+        },
+        {
+          "word": "little",
+          "startFrame": 138,
+          "endFrame": 142
+        },
+        {
+          "word": "screen",
+          "startFrame": 144,
+          "endFrame": 155
+        },
+        {
+          "word": "you",
+          "startFrame": 155,
+          "endFrame": 157
+        },
+        {
+          "word": "actually",
+          "startFrame": 158,
+          "endFrame": 166
+        },
+        {
+          "word": "own.",
+          "startFrame": 168,
+          "endFrame": 174
+        }
+      ]
+    },
+    {
+      "id": "v72-exp-02-tight",
+      "text": "Right rails, top search bars, and shop drawers block almost forty percent of your frame.",
+      "highlightWords": [
+        "forty",
+        "percent",
+        "frame",
+        "block"
+      ],
+      "audioFile": "audio/safezonecrop/v72-exp-02-tight.mp3",
+      "rawDurationSec": 5.721,
+      "playbackRate": 1.1,
+      "startFrame": 176,
+      "durationInFrames": 157,
+      "words": [
+        {
+          "word": "Right",
+          "startFrame": 176,
+          "endFrame": 183
+        },
+        {
+          "word": "rails,",
+          "startFrame": 184,
+          "endFrame": 196
+        },
+        {
+          "word": "top",
+          "startFrame": 198,
+          "endFrame": 204
+        },
+        {
+          "word": "search",
+          "startFrame": 206,
+          "endFrame": 213
+        },
+        {
+          "word": "bars,",
+          "startFrame": 215,
+          "endFrame": 233
+        },
+        {
+          "word": "and",
+          "startFrame": 234,
+          "endFrame": 237
+        },
+        {
+          "word": "shop",
+          "startFrame": 239,
+          "endFrame": 246
+        },
+        {
+          "word": "drawers",
+          "startFrame": 247,
+          "endFrame": 259
+        },
+        {
+          "word": "block",
+          "startFrame": 260,
+          "endFrame": 268
+        },
+        {
+          "word": "almost",
+          "startFrame": 269,
+          "endFrame": 276
+        },
+        {
+          "word": "forty",
+          "startFrame": 278,
+          "endFrame": 287
+        },
+        {
+          "word": "percent",
+          "startFrame": 289,
+          "endFrame": 298
+        },
+        {
+          "word": "of",
+          "startFrame": 299,
+          "endFrame": 300
+        },
+        {
+          "word": "your",
+          "startFrame": 301,
+          "endFrame": 305
+        },
+        {
+          "word": "frame.",
+          "startFrame": 307,
+          "endFrame": 331
+        }
+      ]
+    },
+    {
+      "id": "v72-exp-03-tight",
+      "text": "Only that green box survives every feed—I test mine on safezonecrop.com.",
+      "highlightWords": [
+        "green",
+        "survives",
+        "safezonecrop.com"
+      ],
+      "audioFile": "audio/safezonecrop/v72-exp-03-tight.mp3",
+      "rawDurationSec": 5.956,
+      "playbackRate": 1.1,
+      "startFrame": 333,
+      "durationInFrames": 163,
+      "words": [
+        {
+          "word": "Only",
+          "startFrame": 333,
+          "endFrame": 340
+        },
+        {
+          "word": "that",
+          "startFrame": 340,
+          "endFrame": 344
+        },
+        {
+          "word": "green",
+          "startFrame": 345,
+          "endFrame": 353
+        },
+        {
+          "word": "box",
+          "startFrame": 355,
+          "endFrame": 361
+        },
+        {
+          "word": "survives",
+          "startFrame": 363,
+          "endFrame": 377
+        },
+        {
+          "word": "every",
+          "startFrame": 378,
+          "endFrame": 383
+        },
+        {
+          "word": "feed—",
+          "startFrame": 385,
+          "endFrame": 403
+        },
+        {
+          "word": "I",
+          "startFrame": 403,
+          "endFrame": 412
+        },
+        {
+          "word": "test",
+          "startFrame": 413,
+          "endFrame": 418
+        },
+        {
+          "word": "mine",
+          "startFrame": 420,
+          "endFrame": 427
+        },
+        {
+          "word": "on",
+          "startFrame": 428,
+          "endFrame": 431
+        },
+        {
+          "word": "safezonecrop.com.",
+          "startFrame": 435,
+          "endFrame": 494
+        }
+      ]
+    }
+  ]
+}

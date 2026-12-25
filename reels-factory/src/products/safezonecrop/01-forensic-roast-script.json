@@ -1,0 +1,29 @@
+{
+  "product": "safezonecrop",
+  "styleId": "01-forensic-roast",
+  "voice": "laura",
+  "musicBed": "lofi-groove-bed",
+  "modelId": "eleven_v3",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 42,
+  "clips": [
+    {
+      "id": "v72-roast-01-hook",
+      "text": "[sighs] Okay, who approved a two-thousand-dollar ad spend where the promo code lives directly behind the TikTok mute button?",
+      "highlightWords": ["two-thousand-dollar", "promo", "code", "mute"]
+    },
+    {
+      "id": "v72-roast-02-zoom",
+      "text": "And wait—the right half of the headline is literally playing hide-and-seek behind forty thousand likes.",
+      "highlightWords": ["headline", "hide-and-seek", "forty", "likes"]
+    },
+    {
+      "id": "v72-roast-04-closer",
+      "text": "I just toss mine in safezonecrop.com before I export so I don't end up on a marketing cringe thread.",
+      "highlightWords": ["safezonecrop.com", "export", "cringe"]
+    }
+  ]
+}

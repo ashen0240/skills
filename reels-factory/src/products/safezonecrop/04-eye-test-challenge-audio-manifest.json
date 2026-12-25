@@ -1,0 +1,296 @@
+{
+  "product": "safezonecrop",
+  "styleId": "04-eye-test-challenge",
+  "modelId": "eleven_v3",
+  "voice": "charlie",
+  "voiceId": "IKne3meq5aSn9XLyUdCD",
+  "musicBed": "tense-tick-bed",
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "totalFrames": 533,
+  "clips": [
+    {
+      "id": "v72-quiz-01-hook",
+      "text": "Quick eye test if you edit short-form—one of these two frames gets buried on Reels. You've got three seconds.",
+      "highlightWords": [
+        "eye",
+        "test",
+        "buried",
+        "three",
+        "seconds"
+      ],
+      "audioFile": "audio/safezonecrop/v72-quiz-01-hook.mp3",
+      "rawDurationSec": 7.628,
+      "playbackRate": 1.1,
+      "startFrame": 2,
+      "durationInFrames": 209,
+      "words": [
+        {
+          "word": "Quick",
+          "startFrame": 6,
+          "endFrame": 6
+        },
+        {
+          "word": "eye",
+          "startFrame": 8,
+          "endFrame": 13
+        },
+        {
+          "word": "test",
+          "startFrame": 15,
+          "endFrame": 24
+        },
+        {
+          "word": "if",
+          "startFrame": 25,
+          "endFrame": 28
+        },
+        {
+          "word": "you",
+          "startFrame": 29,
+          "endFrame": 30
+        },
+        {
+          "word": "edit",
+          "startFrame": 32,
+          "endFrame": 39
+        },
+        {
+          "word": "short-form—",
+          "startFrame": 40,
+          "endFrame": 60
+        },
+        {
+          "word": "one",
+          "startFrame": 60,
+          "endFrame": 72
+        },
+        {
+          "word": "of",
+          "startFrame": 73,
+          "endFrame": 76
+        },
+        {
+          "word": "these",
+          "startFrame": 77,
+          "endFrame": 83
+        },
+        {
+          "word": "two",
+          "startFrame": 84,
+          "endFrame": 87
+        },
+        {
+          "word": "frames",
+          "startFrame": 89,
+          "endFrame": 98
+        },
+        {
+          "word": "gets",
+          "startFrame": 100,
+          "endFrame": 107
+        },
+        {
+          "word": "buried",
+          "startFrame": 110,
+          "endFrame": 126
+        },
+        {
+          "word": "on",
+          "startFrame": 128,
+          "endFrame": 131
+        },
+        {
+          "word": "Reels.",
+          "startFrame": 133,
+          "endFrame": 154
+        },
+        {
+          "word": "You've",
+          "startFrame": 156,
+          "endFrame": 163
+        },
+        {
+          "word": "got",
+          "startFrame": 165,
+          "endFrame": 170
+        },
+        {
+          "word": "three",
+          "startFrame": 172,
+          "endFrame": 183
+        },
+        {
+          "word": "seconds.",
+          "startFrame": 185,
+          "endFrame": 198
+        }
+      ]
+    },
+    {
+      "id": "v72-quiz-02-tight",
+      "text": "Time's up—Cut A dies under the caption drawer while Cut B clears every pixel.",
+      "highlightWords": [
+        "Cut",
+        "dies",
+        "caption",
+        "clears"
+      ],
+      "audioFile": "audio/safezonecrop/v72-quiz-02-tight.mp3",
+      "rawDurationSec": 5.642,
+      "playbackRate": 1.1,
+      "startFrame": 211,
+      "durationInFrames": 154,
+      "words": [
+        {
+          "word": "Time's",
+          "startFrame": 211,
+          "endFrame": 220
+        },
+        {
+          "word": "up—",
+          "startFrame": 222,
+          "endFrame": 237
+        },
+        {
+          "word": "Cut",
+          "startFrame": 237,
+          "endFrame": 244
+        },
+        {
+          "word": "A",
+          "startFrame": 247,
+          "endFrame": 250
+        },
+        {
+          "word": "dies",
+          "startFrame": 252,
+          "endFrame": 261
+        },
+        {
+          "word": "under",
+          "startFrame": 262,
+          "endFrame": 268
+        },
+        {
+          "word": "the",
+          "startFrame": 268,
+          "endFrame": 270
+        },
+        {
+          "word": "caption",
+          "startFrame": 271,
+          "endFrame": 281
+        },
+        {
+          "word": "drawer",
+          "startFrame": 282,
+          "endFrame": 290
+        },
+        {
+          "word": "while",
+          "startFrame": 291,
+          "endFrame": 300
+        },
+        {
+          "word": "Cut",
+          "startFrame": 303,
+          "endFrame": 309
+        },
+        {
+          "word": "B",
+          "startFrame": 315,
+          "endFrame": 320
+        },
+        {
+          "word": "clears",
+          "startFrame": 322,
+          "endFrame": 335
+        },
+        {
+          "word": "every",
+          "startFrame": 336,
+          "endFrame": 342
+        },
+        {
+          "word": "pixel.",
+          "startFrame": 344,
+          "endFrame": 364
+        }
+      ]
+    },
+    {
+      "id": "v72-quiz-03-closer",
+      "text": "Cut A gets me every time—I check mine on safezonecrop.com.",
+      "highlightWords": [
+        "Cut",
+        "check",
+        "safezonecrop.com"
+      ],
+      "audioFile": "audio/safezonecrop/v72-quiz-03-closer.mp3",
+      "rawDurationSec": 4.833,
+      "playbackRate": 1.1,
+      "startFrame": 365,
+      "durationInFrames": 132,
+      "words": [
+        {
+          "word": "Cut",
+          "startFrame": 365,
+          "endFrame": 369
+        },
+        {
+          "word": "A",
+          "startFrame": 373,
+          "endFrame": 376
+        },
+        {
+          "word": "gets",
+          "startFrame": 377,
+          "endFrame": 382
+        },
+        {
+          "word": "me",
+          "startFrame": 384,
+          "endFrame": 387
+        },
+        {
+          "word": "every",
+          "startFrame": 389,
+          "endFrame": 400
+        },
+        {
+          "word": "time—",
+          "startFrame": 402,
+          "endFrame": 417
+        },
+        {
+          "word": "I",
+          "startFrame": 417,
+          "endFrame": 426
+        },
+        {
+          "word": "check",
+          "startFrame": 428,
+          "endFrame": 435
+        },
+        {
+          "word": "mine",
+          "startFrame": 437,
+          "endFrame": 444
+        },
+        {
+          "word": "on",
+          "startFrame": 447,
+          "endFrame": 454
+        },
+        {
+          "word": "safezonecrop.com.",
+          "startFrame": 457,
+          "endFrame": 496
+        }
+      ]
+    }
+  ]
+}

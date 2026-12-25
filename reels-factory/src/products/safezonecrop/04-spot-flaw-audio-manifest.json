@@ -1,0 +1,337 @@
+{
+  "product": "safezonecrop",
+  "styleId": "04-spot-flaw",
+  "voice": "liam",
+  "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "totalFrames": 802,
+  "clips": [
+    {
+      "id": "quiz-01-prompt",
+      "text": "Three-second editor test: spot the two hidden flaws that tank this YouTube thumbnail.",
+      "highlightWords": [
+        "Three-second",
+        "two",
+        "flaws",
+        "YouTube"
+      ],
+      "audioFile": "audio/safezonecrop/quiz-01-prompt.mp3",
+      "rawDurationSec": 5.512,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 154,
+      "words": [
+        {
+          "word": "Three-second",
+          "startFrame": 2,
+          "endFrame": 21
+        },
+        {
+          "word": "editor",
+          "startFrame": 23,
+          "endFrame": 30
+        },
+        {
+          "word": "test:",
+          "startFrame": 32,
+          "endFrame": 44
+        },
+        {
+          "word": "spot",
+          "startFrame": 50,
+          "endFrame": 59
+        },
+        {
+          "word": "the",
+          "startFrame": 60,
+          "endFrame": 62
+        },
+        {
+          "word": "two",
+          "startFrame": 64,
+          "endFrame": 69
+        },
+        {
+          "word": "hidden",
+          "startFrame": 71,
+          "endFrame": 76
+        },
+        {
+          "word": "flaws",
+          "startFrame": 78,
+          "endFrame": 86
+        },
+        {
+          "word": "that",
+          "startFrame": 87,
+          "endFrame": 90
+        },
+        {
+          "word": "tank",
+          "startFrame": 91,
+          "endFrame": 98
+        },
+        {
+          "word": "this",
+          "startFrame": 100,
+          "endFrame": 106
+        },
+        {
+          "word": "YouTube",
+          "startFrame": 109,
+          "endFrame": 120
+        },
+        {
+          "word": "thumbnail.",
+          "startFrame": 121,
+          "endFrame": 154
+        }
+      ]
+    },
+    {
+      "id": "quiz-02-reveal",
+      "text": "Time's up! YouTube's duration badge covers the bottom-right hook, and the five-megabyte PNG fails the two-megabyte limit.",
+      "highlightWords": [
+        "duration",
+        "covers",
+        "five-megabyte",
+        "two-megabyte",
+        "fails"
+      ],
+      "audioFile": "audio/safezonecrop/quiz-02-reveal.mp3",
+      "rawDurationSec": 8.176,
+      "playbackRate": 1.08,
+      "startFrame": 160,
+      "durationInFrames": 228,
+      "words": [
+        {
+          "word": "Time's",
+          "startFrame": 160,
+          "endFrame": 170
+        },
+        {
+          "word": "up!",
+          "startFrame": 172,
+          "endFrame": 179
+        },
+        {
+          "word": "YouTube's",
+          "startFrame": 190,
+          "endFrame": 201
+        },
+        {
+          "word": "duration",
+          "startFrame": 202,
+          "endFrame": 214
+        },
+        {
+          "word": "badge",
+          "startFrame": 215,
+          "endFrame": 223
+        },
+        {
+          "word": "covers",
+          "startFrame": 224,
+          "endFrame": 231
+        },
+        {
+          "word": "the",
+          "startFrame": 232,
+          "endFrame": 234
+        },
+        {
+          "word": "bottom-right",
+          "startFrame": 234,
+          "endFrame": 247
+        },
+        {
+          "word": "hook,",
+          "startFrame": 248,
+          "endFrame": 258
+        },
+        {
+          "word": "and",
+          "startFrame": 268,
+          "endFrame": 272
+        },
+        {
+          "word": "the",
+          "startFrame": 273,
+          "endFrame": 275
+        },
+        {
+          "word": "five-megabyte",
+          "startFrame": 276,
+          "endFrame": 296
+        },
+        {
+          "word": "PNG",
+          "startFrame": 297,
+          "endFrame": 311
+        },
+        {
+          "word": "fails",
+          "startFrame": 316,
+          "endFrame": 325
+        },
+        {
+          "word": "the",
+          "startFrame": 327,
+          "endFrame": 329
+        },
+        {
+          "word": "two-megabyte",
+          "startFrame": 330,
+          "endFrame": 349
+        },
+        {
+          "word": "limit.",
+          "startFrame": 350,
+          "endFrame": 386
+        }
+      ]
+    },
+    {
+      "id": "quiz-03-fix",
+      "text": "SafeZoneCrop flags the timestamp zone and binary-searches a crisp one-point-eight megabyte JPEG automatically.",
+      "highlightWords": [
+        "SafeZoneCrop",
+        "timestamp",
+        "one-point-eight",
+        "JPEG",
+        "automatically"
+      ],
+      "audioFile": "audio/safezonecrop/quiz-03-fix.mp3",
+      "rawDurationSec": 8.385,
+      "playbackRate": 1.08,
+      "startFrame": 392,
+      "durationInFrames": 233,
+      "words": [
+        {
+          "word": "SafeZoneCrop",
+          "startFrame": 392,
+          "endFrame": 417
+        },
+        {
+          "word": "flags",
+          "startFrame": 419,
+          "endFrame": 430
+        },
+        {
+          "word": "the",
+          "startFrame": 431,
+          "endFrame": 433
+        },
+        {
+          "word": "timestamp",
+          "startFrame": 435,
+          "endFrame": 449
+        },
+        {
+          "word": "zone",
+          "startFrame": 451,
+          "endFrame": 459
+        },
+        {
+          "word": "and",
+          "startFrame": 464,
+          "endFrame": 469
+        },
+        {
+          "word": "binary-searches",
+          "startFrame": 471,
+          "endFrame": 494
+        },
+        {
+          "word": "a",
+          "startFrame": 496,
+          "endFrame": 497
+        },
+        {
+          "word": "crisp",
+          "startFrame": 500,
+          "endFrame": 509
+        },
+        {
+          "word": "one-point-eight",
+          "startFrame": 514,
+          "endFrame": 537
+        },
+        {
+          "word": "megabyte",
+          "startFrame": 538,
+          "endFrame": 550
+        },
+        {
+          "word": "JPEG",
+          "startFrame": 551,
+          "endFrame": 565
+        },
+        {
+          "word": "automatically.",
+          "startFrame": 573,
+          "endFrame": 624
+        }
+      ]
+    },
+    {
+      "id": "quiz-04-cta",
+      "text": "Test your thumbnails free at safezonecrop dot com.",
+      "highlightWords": [
+        "Test",
+        "free",
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop/quiz-04-cta.mp3",
+      "rawDurationSec": 3.605,
+      "playbackRate": 1.08,
+      "startFrame": 629,
+      "durationInFrames": 101,
+      "words": [
+        {
+          "word": "Test",
+          "startFrame": 629,
+          "endFrame": 638
+        },
+        {
+          "word": "your",
+          "startFrame": 639,
+          "endFrame": 642
+        },
+        {
+          "word": "thumbnails",
+          "startFrame": 643,
+          "endFrame": 656
+        },
+        {
+          "word": "free",
+          "startFrame": 658,
+          "endFrame": 667
+        },
+        {
+          "word": "at",
+          "startFrame": 669,
+          "endFrame": 673
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 676,
+          "endFrame": 700
+        },
+        {
+          "word": "dot",
+          "startFrame": 702,
+          "endFrame": 707
+        },
+        {
+          "word": "com.",
+          "startFrame": 709,
+          "endFrame": 728
+        }
+      ]
+    }
+  ]
+}

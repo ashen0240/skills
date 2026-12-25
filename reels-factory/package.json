@@ -1,0 +1,23 @@
+{
+  "name": "reels-factory",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "sfx": "node scripts/generate-sfx.mjs",
+    "vo:splithue-kanban": "node scripts/generate-vo.mjs src/products/splithue/kanban-script.json",
+    "render:splithue-kanban": "remotion render src/index.ts KanbanSplitHue out/splithue/kanban-splithue-reel.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.150",
+    "@types/three": "^0.188.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.150",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.3"
+  }
+}

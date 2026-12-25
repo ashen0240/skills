@@ -1,0 +1,31 @@
+{
+  "product": "safezonecrop",
+  "styleId": "03-panic-story",
+  "voice": "jessica",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "clips": [
+    {
+      "id": "panic-01-ping",
+      "text": "Eight fifty-eight AM: your media buyer pings Slack because your Reels offer is cut off on iPhone.",
+      "highlightWords": ["Eight", "fifty-eight", "Slack", "cut", "iPhone"]
+    },
+    {
+      "id": "panic-02-solve",
+      "text": "Don't reopen Premiere. Open safezonecrop dot com on your phone, tap twenty-by-nine clip, and hit Auto-Fit.",
+      "highlightWords": ["Premiere", "safezonecrop", "twenty-by-nine", "Auto-Fit"]
+    },
+    {
+      "id": "panic-03-proof",
+      "text": "Send the verified QA Proof back to Slack by eight fifty-nine with zero bytes uploaded.",
+      "highlightWords": ["verified", "QA", "Proof", "zero", "uploaded"]
+    },
+    {
+      "id": "panic-04-cta",
+      "text": "Bookmark safezonecrop dot com before your next ad launch.",
+      "highlightWords": ["Bookmark", "safezonecrop", "launch"]
+    }
+  ]
+}

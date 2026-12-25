@@ -1,0 +1,374 @@
+{
+  "product": "safezonecrop",
+  "styleId": "05-anti-paywall",
+  "voice": "will",
+  "voiceId": "bIHbv24MWmeRgasZH58o",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "totalFrames": 829,
+  "clips": [
+    {
+      "id": "paywall-01-trap",
+      "text": "Why do online croppers upload your private client video just to lock clean export behind a nineteen-dollar watermark paywall?",
+      "highlightWords": [
+        "upload",
+        "private",
+        "nineteen-dollar",
+        "watermark",
+        "paywall"
+      ],
+      "audioFile": "audio/safezonecrop/paywall-01-trap.mp3",
+      "rawDurationSec": 6.949,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 194,
+      "words": [
+        {
+          "word": "Why",
+          "startFrame": 2,
+          "endFrame": 8
+        },
+        {
+          "word": "do",
+          "startFrame": 10,
+          "endFrame": 12
+        },
+        {
+          "word": "online",
+          "startFrame": 14,
+          "endFrame": 23
+        },
+        {
+          "word": "croppers",
+          "startFrame": 24,
+          "endFrame": 35
+        },
+        {
+          "word": "upload",
+          "startFrame": 37,
+          "endFrame": 47
+        },
+        {
+          "word": "your",
+          "startFrame": 48,
+          "endFrame": 51
+        },
+        {
+          "word": "private",
+          "startFrame": 52,
+          "endFrame": 61
+        },
+        {
+          "word": "client",
+          "startFrame": 62,
+          "endFrame": 70
+        },
+        {
+          "word": "video",
+          "startFrame": 71,
+          "endFrame": 81
+        },
+        {
+          "word": "just",
+          "startFrame": 84,
+          "endFrame": 89
+        },
+        {
+          "word": "to",
+          "startFrame": 90,
+          "endFrame": 91
+        },
+        {
+          "word": "lock",
+          "startFrame": 94,
+          "endFrame": 99
+        },
+        {
+          "word": "clean",
+          "startFrame": 100,
+          "endFrame": 106
+        },
+        {
+          "word": "export",
+          "startFrame": 108,
+          "endFrame": 119
+        },
+        {
+          "word": "behind",
+          "startFrame": 120,
+          "endFrame": 127
+        },
+        {
+          "word": "a",
+          "startFrame": 129,
+          "endFrame": 130
+        },
+        {
+          "word": "nineteen-dollar",
+          "startFrame": 132,
+          "endFrame": 150
+        },
+        {
+          "word": "watermark",
+          "startFrame": 151,
+          "endFrame": 163
+        },
+        {
+          "word": "paywall?",
+          "startFrame": 165,
+          "endFrame": 194
+        }
+      ]
+    },
+    {
+      "id": "paywall-02-local",
+      "text": "Switch to safezonecrop dot com. Every pixel renders locally in your browser RAM with zero server upload.",
+      "highlightWords": [
+        "safezonecrop",
+        "locally",
+        "RAM",
+        "zero",
+        "upload"
+      ],
+      "audioFile": "audio/safezonecrop/paywall-02-local.mp3",
+      "rawDurationSec": 7.34,
+      "playbackRate": 1.08,
+      "startFrame": 200,
+      "durationInFrames": 204,
+      "words": [
+        {
+          "word": "Switch",
+          "startFrame": 200,
+          "endFrame": 209
+        },
+        {
+          "word": "to",
+          "startFrame": 211,
+          "endFrame": 213
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 215,
+          "endFrame": 238
+        },
+        {
+          "word": "dot",
+          "startFrame": 241,
+          "endFrame": 246
+        },
+        {
+          "word": "com.",
+          "startFrame": 247,
+          "endFrame": 261
+        },
+        {
+          "word": "Every",
+          "startFrame": 280,
+          "endFrame": 288
+        },
+        {
+          "word": "pixel",
+          "startFrame": 290,
+          "endFrame": 300
+        },
+        {
+          "word": "renders",
+          "startFrame": 303,
+          "endFrame": 312
+        },
+        {
+          "word": "locally",
+          "startFrame": 314,
+          "endFrame": 323
+        },
+        {
+          "word": "in",
+          "startFrame": 324,
+          "endFrame": 326
+        },
+        {
+          "word": "your",
+          "startFrame": 327,
+          "endFrame": 329
+        },
+        {
+          "word": "browser",
+          "startFrame": 330,
+          "endFrame": 340
+        },
+        {
+          "word": "RAM",
+          "startFrame": 341,
+          "endFrame": 347
+        },
+        {
+          "word": "with",
+          "startFrame": 349,
+          "endFrame": 352
+        },
+        {
+          "word": "zero",
+          "startFrame": 354,
+          "endFrame": 364
+        },
+        {
+          "word": "server",
+          "startFrame": 366,
+          "endFrame": 374
+        },
+        {
+          "word": "upload.",
+          "startFrame": 375,
+          "endFrame": 403
+        }
+      ]
+    },
+    {
+      "id": "paywall-03-nle",
+      "text": "Scrub two-gigabyte MP4s, copy exact Premiere and Resolve coordinates, or download transparent guides free.",
+      "highlightWords": [
+        "two-gigabyte",
+        "Premiere",
+        "Resolve",
+        "transparent",
+        "free"
+      ],
+      "audioFile": "audio/safezonecrop/paywall-03-nle.mp3",
+      "rawDurationSec": 8.673,
+      "playbackRate": 1.08,
+      "startFrame": 408,
+      "durationInFrames": 241,
+      "words": [
+        {
+          "word": "Scrub",
+          "startFrame": 408,
+          "endFrame": 419
+        },
+        {
+          "word": "two-gigabyte",
+          "startFrame": 421,
+          "endFrame": 441
+        },
+        {
+          "word": "MP4s,",
+          "startFrame": 441,
+          "endFrame": 467
+        },
+        {
+          "word": "copy",
+          "startFrame": 476,
+          "endFrame": 486
+        },
+        {
+          "word": "exact",
+          "startFrame": 487,
+          "endFrame": 499
+        },
+        {
+          "word": "Premiere",
+          "startFrame": 501,
+          "endFrame": 515
+        },
+        {
+          "word": "and",
+          "startFrame": 516,
+          "endFrame": 519
+        },
+        {
+          "word": "Resolve",
+          "startFrame": 521,
+          "endFrame": 531
+        },
+        {
+          "word": "coordinates,",
+          "startFrame": 532,
+          "endFrame": 557
+        },
+        {
+          "word": "or",
+          "startFrame": 570,
+          "endFrame": 574
+        },
+        {
+          "word": "download",
+          "startFrame": 576,
+          "endFrame": 589
+        },
+        {
+          "word": "transparent",
+          "startFrame": 590,
+          "endFrame": 607
+        },
+        {
+          "word": "guides",
+          "startFrame": 608,
+          "endFrame": 616
+        },
+        {
+          "word": "free.",
+          "startFrame": 618,
+          "endFrame": 648
+        }
+      ]
+    },
+    {
+      "id": "paywall-04-cta",
+      "text": "No login, no watermark. Save safezonecrop dot com.",
+      "highlightWords": [
+        "No",
+        "login",
+        "watermark",
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop/paywall-04-cta.mp3",
+      "rawDurationSec": 3.709,
+      "playbackRate": 1.08,
+      "startFrame": 653,
+      "durationInFrames": 104,
+      "words": [
+        {
+          "word": "No",
+          "startFrame": 653,
+          "endFrame": 658
+        },
+        {
+          "word": "login,",
+          "startFrame": 660,
+          "endFrame": 672
+        },
+        {
+          "word": "no",
+          "startFrame": 673,
+          "endFrame": 676
+        },
+        {
+          "word": "watermark.",
+          "startFrame": 678,
+          "endFrame": 695
+        },
+        {
+          "word": "Save",
+          "startFrame": 700,
+          "endFrame": 708
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 709,
+          "endFrame": 729
+        },
+        {
+          "word": "dot",
+          "startFrame": 731,
+          "endFrame": 735
+        },
+        {
+          "word": "com.",
+          "startFrame": 737,
+          "endFrame": 755
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "compId": "RF05KitShowcase",
+  "styleId": "minimalistic",
+  "totalFrames": 685,
+  "serifWords": [
+    "die",
+    "headline",
+    "cleanly",
+    "proof",
+    "jump",
+    "Preview"
+  ],
+  "chapters": [
+    {
+      "num": "01",
+      "label": "SCHEDULE"
+    },
+    {
+      "num": "02",
+      "label": "AUDIENCE"
+    },
+    {
+      "num": "03",
+      "label": "COLLISION"
+    },
+    {
+      "num": "04",
+      "label": "FUNNEL"
+    },
+    {
+      "num": "05",
+      "label": "PREVIEW"
+    }
+  ],
+  "sfxEvents": [
+    {
+      "frame": 4,
+      "sfx": "pop",
+      "volume": 0.22
+    },
+    {
+      "frame": 16,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 28,
+      "sfx": "pop",
+      "volume": 0.2
+    },
+    {
+      "frame": 66,
+      "sfx": "click",
+      "volume": 0.28
+    },
+    {
+      "frame": 106,
+      "sfx": "shutter",
+      "volume": 0.28
+    },
+    {
+      "frame": 138,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 150,
+      "sfx": "pop",
+      "volume": 0.2
+    },
+    {
+      "frame": 218,
+      "sfx": "shutter",
+      "volume": 0.28
+    },
+    {
+      "frame": 230,
+      "sfx": "buzzer",
+      "volume": 0.18
+    },
+    {
+      "frame": 280,
+      "sfx": "whoosh",
+      "volume": 0.26
+    },
+    {
+      "frame": 297,
+      "sfx": "ding",
+      "volume": 0.2
+    },
+    {
+      "frame": 348,
+      "sfx": "click",
+      "volume": 0.3
+    },
+    {
+      "frame": 409,
+      "sfx": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "frame": 459,
+      "sfx": "click",
+      "volume": 0.32
+    },
+    {
+      "frame": 504,
+      "sfx": "pop",
+      "volume": 0.22
+    },
+    {
+      "frame": 524,
+      "sfx": "ding",
+      "volume": 0.24
+    },
+    {
+      "frame": 551,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 604,
+      "sfx": "tick",
+      "volume": 0.2
+    },
+    {
+      "frame": 623,
+      "sfx": "click",
+      "volume": 0.28
+    }
+  ],
+  "coverSpec": {
+    "kicker": "9:16 · 3:4 · 1:1 SAFE ZONES",
+    "headline": "Stop Losing Reels Titles to the Grid",
+    "accentWord": "Titles"
+  },
+  "scenes": [
+    {
+      "sceneId": "Scene01",
+      "startFrame": 0,
+      "durationInFrames": 138,
+      "chapterIndex": 0,
+      "components": [
+        "SceneFrame",
+        "CalendarScheduleGrid",
+        "SegmentedPlatformPills",
+        "TactileStampBadge",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Pinned style 'minimalistic'. Scene-local frames 0..137 (VO: 'Schedule fourteen Reels without checking the grid, and half your titles die.'). Wrap inside <SceneFrame align=\"stretch\" paddingRight={16}> with a centered vertical flex stack (gap: 18, total height <= 780px inside the 912x984 safe stage, keeping right-side labels left of x=955px). 1) Primary Stage Component (active from localFrame 0): <CalendarScheduleGrid title=\"Weekly Reels Queue · 14 Posts\" filledSlotsCount={14} startPopFrame={2} styleId=\"minimalistic\" /> so 14 scheduled Reels checkmarks pop sequentially across the 7-column MON-SUN grid from localFrame 2..28 (matching 'Schedule fourteen Reels' at localFrame 2..44) while 7 slots remain unscheduled dashed boxes. 2) Below the calendar, mount <SegmentedPlatformPills styleId=\"minimalistic\" activeIndex={activeIdx} items={[{ label: '9:16 Reels Feed', status: '14 / 14 QUEUED', isHealthy: true }, { label: '3:4 Profile Grid Crop', status: localFrame >= 66 ? '7 TITLES CHOPPED' : 'UNCHECKED', isHealthy: false }, { label: '1:1 Square Grid Crop', status: localFrame >= 93 ? '7 HEADLINES DIE' : 'UNCHECKED', isHealthy: false }]} /> where activeIdx = localFrame < 52 ? 0 : localFrame < 84 ? 1 : (Math.floor((localFrame - 84) / 13) % 2) + 1 (smoothly shifts focus at 'checking the grid' localFrame 52..86 and cycles every 13 frames afterward so zero 0.5s window sits static). 3) <CurvedVectorCursor fromX={760} fromY={300} toX={640} toY={555} moveStartFrame={46} moveDurationFrames={20} clickFrame={66} accentColor=\"#2563EB\" hideAfterFrame={112} /> arcs from the calendar onto the 3:4 Profile Grid row and clicks at localFrame 66 ('grid,'). 4) Below the pills, render a dedicated 72px-tall non-overlapping footer bar (display: 'flex', justifyContent: 'space-between', alignItems: 'center') with left Geist Mono label 'PROFILE GRID AUDIT' and right <TactileStampBadge text=\"7 / 14 TITLES CUT\" angleDeg={-3} variant=\"danger\" slamFrame={106} styleId=\"minimalistic\" /> slamming cleanly on 'titles' (localFrame 106) for a 32-frame readable hold. Zero emojis, zero CSS transitions, zero overlap."
+    },
+    {
+      "sceneId": "Scene02",
+      "startFrame": 138,
+      "durationInFrames": 142,
+      "chapterIndex": 1,
+      "components": [
+        "SceneFrame",
+        "AudienceCrowdMatrix",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic'. Scene-local frames 0..141 (VO: 'Watch twenty viewers scroll past when Instagram's crop chops your headline in half.'). Wrap inside <SceneFrame align=\"stretch\" paddingRight={16}> with a 2-card centered vertical flex column (gap: 20, total height <= 780px, zero text overlap). 1) Top Compact Headline-Crop Preview Card (132px tall, #FFFFFF surface, 2px solid #CBD5E1 border, borderRadius: 24, overflow: 'hidden', position: 'relative'): displays sample Reel headline '7 HOOKS FOR VERTICAL VIDEO' (28px weight 800 #0F172A Geist) with top and bottom dashed #DC2626 3:4 crop mask bars sliding inward smoothly via interpolate(localFrame, [42, 94], [0, 34], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) as 'Instagram's crop chops' lands (localFrame 62..100), paired with a right status pill (using <ReelVectorIcon kind=\"crop\" size={18} />) flipping from '9:16 FULL HEADLINE' to '3:4 HEADLINE CHOPPED' at localFrame 91 ('chops'). 2) Hero Stage Component: <AudienceCrowdMatrix badgeLabel={localFrame < 80 ? '20 REELS VIEWERS · INITIAL IMPRESSIONS' : 'IG 3:4 CROP · 8 VIEWERS DROPPED OFF'} totalCount={20} activeCount={activeViewers} counterLabel=\"ACTIVE VIEWERS STAYING\" counterValue={`${activeViewers} / 20 STAY`} styleId=\"minimalistic\" startFrame={0} />. From localFrame 0..38 ('Watch twenty viewers' at localFrame 9..31), startFrame={0} lights up all 20 vector audience avatars sequentially (4x5 matrix) in #2563EB royal blue with activeViewers = 20. When 'crop chops your headline' hits at localFrame 80..112 (global 218..250), compute activeViewers = Math.round(interpolate(localFrame, [80, 112], [20, 12], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) so 8 avatars (indices 12..19) drop off to muted grey inactive state while 12 active royal-blue viewers stay! Include a slim 10px animated retention bar at the bottom of the top preview card smoothly interpolating width from 100% -> 60% across localFrame 80..136 so 12 / 20 STAY holds rock-steady and readable for 30 frames while maintaining clean micro-motion through localFrame 141."
+    },
+    {
+      "sceneId": "Scene03",
+      "startFrame": 280,
+      "durationInFrames": 129,
+      "styleOverride": "minimalistic-dark-spotlight",
+      "chapterIndex": 2,
+      "components": [
+        "SceneFrame",
+        "SpotlightOverlay",
+        "AudioWaveformBar",
+        "CollisionCalloutModal"
+      ],
+      "visualPlan": "Mid-reel polarity contrast beat: styleOverride 'minimalistic-dark-spotlight' (#0B0D13 dark studio grid). Scene-local frames 0..128 (VO: 'Your voice hook lands cleanly, yet the bottom bar still hides the proof.'). Wrap inside <SceneFrame align=\"center\"> containing <SpotlightOverlay accentColor=\"rgba(59, 130, 246, 0.24)\" diameter={860}>. Inside SpotlightOverlay, render a 700px-wide vertical flex column (width: 700, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24) stacking AudioWaveformBar cleanly above CollisionCalloutModal (total height 289 + 24 + 421 = 734px inside the 984px safe stage — ZERO card overlap). 1) Top Card (active from localFrame 0): <AudioWaveformBar label=\"Voice Hook · 0.0s–3.0s\" sublabel=\"CLEAN AUDIO LANDING · LOCKED\" barCount={32} styleId=\"minimalistic-dark-spotlight\" /> — deterministic harmonic bars oscillate continuously across all 129 frames, visualizing 'Your voice hook lands cleanly' (localFrame 0..60) and keeping every 0.5s window alive. 2) Bottom Card: <CollisionCalloutModal headerTag=\"IG BOTTOM BAR COLLISION · 390PX\" targetBadgeText=\"PROOF CTA\" obstructionIcon=\"layers\" obstructionLabel=\"BOTTOM BAR\" footerLabel=\"Bottom Proof Visibility\" footerStat={localFrame >= 68 ? 'HIDDEN' : 'AT RISK'} enterFrame={68} />. CRITICAL ZERO-TEXT-OVERLAP INVARIANT: Keep targetBadgeText strictly 'PROOF CTA' (9 chars) so inside the 700px modal it occupies x=52..310px while the 144px opaque #DC2626 red 'BOTTOM BAR' obstruction disc sits at right=108 (x=372..516px) — 62px clean gap with zero glyph overlap or clipping! At localFrame 68 ('bottom bar', global 348), enterFrame={68} springs the modal 0.88 -> 1.0 and slides the red 'BOTTOM BAR' disc into place, holding cleanly from localFrame 86..128 (42-frame readable hold)."
+    },
+    {
+      "sceneId": "Scene04",
+      "startFrame": 409,
+      "durationInFrames": 142,
+      "chapterIndex": 3,
+      "components": [
+        "SceneFrame",
+        "TactileTogglePill",
+        "ConversionFunnel",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Returns to crisp light 'minimalistic' (#FFFFFF studio grid). Scene-local frames 0..141 (VO: 'Lock every frame inside all three safe zones, and hold rates jump fast.'). Wrap inside <SceneFrame align=\"stretch\" paddingRight={20}> with a centered vertical flex column (gap: 20, total height ~565px inside 984px stage, keeping right-aligned metrics strictly left of x=955px). 1) Top Header Switch: <TactileTogglePill label=\"3-Zone Safe Lock\" subBadge={localFrame >= 50 ? '9:16 · 3:4 · 1:1 ON' : 'UNLOCKED'} flipFrame={50} styleId=\"minimalistic\" leadingIcon=\"shield\" width={872} /> flipping OFF -> ON at localFrame 50 ('three safe zones', global 459), clicked by <CurvedVectorCursor fromX={720} fromY={470} toX={790} toY={210} moveStartFrame={30} moveDurationFrames={18} clickFrame={50} accentColor=\"#2563EB\" hideAfterFrame={96} />. 2) Middle 3-Zone Verification Strip (3-column grid, gap: 14, height: 54px): three compact architectural ratio pills ('9:16 REELS', '3:4 GRID', '1:1 SQUARE') with <ReelVectorIcon kind=\"check\" size={20} /> that lock into active #DBEAFE fill + 2px solid #2563EB border sequentially at localFrame 18, 38, and 56 ('every frame inside all three safe zones'). 3) Hero Stage Component: <ConversionFunnel styleId=\"minimalistic\" enterFrame={4} stages={[...]} /> with the exact 3 briefed stages: Stage 1 { icon: 'eye', label: 'Impressions', subtext: 'Full 9:16 vertical feed reach', metric: '100%', highlight: localFrame < 50 }, Stage 2 { icon: 'shield', label: 'Safe-Zone Hold', subtext: 'Titles clear across 9:16, 3:4 & 1:1 crops', metric: `${holdPct}%`, highlight: localFrame >= 50 }, Stage 3 { icon: 'bolt', label: 'Profile Clicks', subtext: 'Uncropped grid headline + visible proof', metric: `${clickMult.toFixed(1)}x`, highlight: localFrame >= 95 }. Compute holdPct = Math.round(interpolate(localFrame, [50, 102], [41, 74], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) (reaches 74% on 'hold rates' at localFrame 95..113) and clickMult = interpolate(localFrame, [92, 122], [1.0, 3.2], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) (reaches 3.2x on 'jump fast.' at localFrame 115..125), plus a slim bottom verification progress bar completing smoothly through localFrame 138 so all 3 final metrics (100% -> 74% -> 3.2x) enjoy a >=20f readable hold with zero dead spots."
+    },
+    {
+      "sceneId": "Scene05",
+      "startFrame": 551,
+      "durationInFrames": 134,
+      "chapterIndex": 4,
+      "components": [
+        "SceneFrame",
+        "CleanPromptEndCard",
+        "SegmentedPlatformPills",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Pinned style 'minimalistic'. Scene-local frames 0..133 (VO: 'Preview your grid and safe cut at safezonecrop dot com.' ending at localFrame 96, followed by 37 outro tail frames 97..133). Wrap inside <SceneFrame align=\"stretch\" paddingRight={16}> with a centered vertical flex column (gap: 26, total height ~610px inside 984px safe stage). 1) Hero End-Card Component: <CleanPromptEndCard domain=\"safezonecrop.com\" tagline=\"Preview 9:16, 3:4 & 1:1 safe zones before posting\" chips={[{ icon: 'reels', label: '9:16 Reels HUD' }, { icon: 'crop', label: '3:4 Grid Crop' }, { icon: 'layers', label: '1:1 Square Safe' }]} styleId=\"minimalistic\" enterFrame={0} /> — enters immediately on localFrame 0, types 'safezonecrop.com' cleanly with blinking royal-blue caret, and springs in the 3 crisp vector capability chips. 2) Live Ratio Preview Selector (below CleanPromptEndCard — guarantees >=2% purposeful pixel change across every 0.5s sample interval including the 36-frame outro tail): <SegmentedPlatformPills styleId=\"minimalistic\" activeIndex={Math.floor(localFrame / 13) % 3} items={[{ label: '9:16 Reels HUD Overlay', status: 'SAFE · CLEAR', isHealthy: true }, { label: '3:4 Profile Grid Preview', status: 'CENTERED', isHealthy: true }, { label: '1:1 Square Feed Bounds', status: 'VERIFIED', isHealthy: true }]} /> cycling activeIndex every 13 frames through localFrame 133 while 'safezonecrop.com' stays rock-steady and readable above. 3) <CurvedVectorCursor fromX={760} fromY={650} toX={540} toY={335} moveStartFrame={46} moveDurationFrames={22} clickFrame={72} accentColor=\"#2563EB\" hideAfterFrame={126} /> arcs smoothly onto the safezonecrop.com URL box and clicks at localFrame 72 ('safezonecrop dot com', global 623). Cover uses <GridCoverFrame kicker=\"9:16 · 3:4 · 1:1 SAFE ZONES\" headline=\"Stop Losing Reels Titles to the Grid\" accentWord=\"Titles\" styleId=\"minimalistic\" visualNode={...} /> strictly centered inside 3:4 (y=240..1680) and 1:1 (y=420..1500) safe bounds. Zero banned monetization claims anywhere."
+    }
+  ]
+}

@@ -28,7 +28,7 @@ Build **4 to 5 distinct Reels** spanning the pinned styles and Hard / Medium / S
    - Generate via `node scripts/generate-vo.mjs` (`chris`, `will`, `laura`, `charlie`, `roger`), stripping `[sighs]`/`[deadpan]` cues from visible words.
 3. **Gates 4–8 — Automated Multi-Agent Parallel Scene-Crew (`workflows/build_reel.py` via `run_workflow`):**
    - First capture sharp `2x` real product states (`node scripts/capture-app-states.mjs`) where live web app screens appear.
-   - For each Reel, invoke **`run_workflow`** on `/Users/andy/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py` (`Cwd="/Users/andy/repos/reels-factory"`), which automatically orchestrates:
+   - For each Reel, invoke **`run_workflow`** on `~/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py` (`Cwd="~/repos/reels-factory"`), which automatically orchestrates:
      - **Phase 1 (`agents/producer.md`):** Plans `storyboards/<CompId>.storyboard.json` using the **43-component catalog** (`COMPONENT_CATALOG.md`) with scene-local `0`-based frame triggers and `coverSpec`.
      - **Phase 2 (`agents/scene-builder.md` in `parallel()`):** Builds isolated `scenes/<CompId>/Scene01..Scene0N.tsx` concurrently with zero merge conflicts.
      - **Phase 3 (`agents/assembler.md`):** Stitches `<CompId>.tsx` + `<CompId>Cover` (`3:4` & `1:1` profile-grid safe `<GridCoverFrame />`), verifies `npx tsc --noEmit`, renders `.mp4` + `-Cover.png`, masters audio to **`-14.0 LUFS`** (`node scripts/master-audio.mjs`), and passes deterministic **`0.5s` Machine QA** (`node scripts/audit-reel.mjs`).

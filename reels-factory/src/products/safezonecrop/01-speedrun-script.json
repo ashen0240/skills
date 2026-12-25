@@ -1,0 +1,31 @@
+{
+  "product": "safezonecrop",
+  "styleId": "01-speedrun",
+  "voice": "liam",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "clips": [
+    {
+      "id": "speedrun-01-hook",
+      "text": "Stop guessing where TikTok and Reels Ads bury your captions.",
+      "highlightWords": ["TikTok", "Reels", "bury", "captions"]
+    },
+    {
+      "id": "speedrun-02-toggle",
+      "text": "Drop your clip into SafeZoneCrop, toggle Meta Ads or TikTok, and spot every UI clash instantly.",
+      "highlightWords": ["SafeZoneCrop", "Meta", "clash", "instantly"]
+    },
+    {
+      "id": "speedrun-03-autofit",
+      "text": "Click Auto-Fit Safe to blur-pad inside the green polygon and export with zero upload.",
+      "highlightWords": ["Auto-Fit", "blur-pad", "green", "zero", "upload"]
+    },
+    {
+      "id": "speedrun-04-cta",
+      "text": "Try it free right now at safezonecrop dot com.",
+      "highlightWords": ["free", "safezonecrop"]
+    }
+  ]
+}

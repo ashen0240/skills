@@ -1,10 +1,26 @@
 .DS_Store
+**/.DS_Store
 .env
+**/.env
 .env.*
+**/.env.*
+!.env.example
+!**/.env.example
 __pycache__/
+**/__pycache__/
 *.pyc
 bin/yt-dlp
 references/benchmarks/reels/**/*.mp4
 references/benchmarks/reels/**/*.pdf
 references/benchmarks/reels/**/*_frames/
 references/benchmarks/reels/**/Candidate-*.png
+
+# Reels Factory runtime & heavy local caches
+reels-factory/node_modules/
+reels-factory/out/
+reels-factory/public/stories/
+reels-factory/public/captures/safezonecrop/
+reels-factory/public/audio/beds/
+reels-factory/public/audio/sfx/
+reels-factory/public/audio/safezonecrop/
+reels-factory/public/audio/splithue/

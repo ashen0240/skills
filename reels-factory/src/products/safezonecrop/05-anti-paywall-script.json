@@ -1,0 +1,31 @@
+{
+  "product": "safezonecrop",
+  "styleId": "05-anti-paywall",
+  "voice": "will",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "clips": [
+    {
+      "id": "paywall-01-trap",
+      "text": "Why do online croppers upload your private client video just to lock clean export behind a nineteen-dollar watermark paywall?",
+      "highlightWords": ["upload", "private", "nineteen-dollar", "watermark", "paywall"]
+    },
+    {
+      "id": "paywall-02-local",
+      "text": "Switch to safezonecrop dot com. Every pixel renders locally in your browser RAM with zero server upload.",
+      "highlightWords": ["safezonecrop", "locally", "RAM", "zero", "upload"]
+    },
+    {
+      "id": "paywall-03-nle",
+      "text": "Scrub two-gigabyte MP4s, copy exact Premiere and Resolve coordinates, or download transparent guides free.",
+      "highlightWords": ["two-gigabyte", "Premiere", "Resolve", "transparent", "free"]
+    },
+    {
+      "id": "paywall-04-cta",
+      "text": "No login, no watermark. Save safezonecrop dot com.",
+      "highlightWords": ["No", "login", "watermark", "safezonecrop"]
+    }
+  ]
+}

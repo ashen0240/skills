@@ -112,21 +112,21 @@ Once `<slug>-audio-manifest.json` passes Gate 3, launch the **automated Parallel
 
 ```python
 run_workflow(
-    ScriptPath="/Users/andy/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py",
-    Cwd="/Users/andy/repos/reels-factory",
+    ScriptPath="~/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py",
+    Cwd="~/repos/reels-factory",
     Description="Build, master, and blind-critique a ReelFactory v2 Reel in parallel",
     Args={
         "product": "<product-slug>",
         "compId": "<CompId>",
         "slug": "<reel-slug>",
         "styleId": "<minimalistic|blueprint|bouncy|tech>",
-        "manifestPath": "/Users/andy/repos/reels-factory/src/products/<product-slug>/<reel-slug>-audio-manifest.json",
+        "manifestPath": "~/repos/reels-factory/src/products/<product-slug>/<reel-slug>-audio-manifest.json",
         "brief": "<angle, real 2x capture paths, and key product payoff>"
     }
 )
 ```
 
-Under the hood, `workflows/build_reel.py` coordinates 4 specialized agent roles using the **43-component catalog** (`/Users/andy/repos/reels-factory/COMPONENT_CATALOG.md`):
+Under the hood, `workflows/build_reel.py` coordinates 4 specialized agent roles using the **43-component catalog** (`~/repos/reels-factory/COMPONENT_CATALOG.md`):
 - **Phase 1 — Producer (`agents/producer.md`):**
   Reads `COMPONENT_CATALOG.md` + `<slug>-audio-manifest.json` and writes `storyboards/<CompId>.storyboard.json`. Maps every sentence clip to an isolated `<Scene0N />` covering `[0 .. totalFrames)` with **zero gaps**, converts word triggers to **scene-local `0`-based frames** (`localFrame = globalWordFrame - scene.startFrame`), selects varied catalog primitives across consecutive beats, and defines `coverSpec` (`3:4` & `1:1` safe).
   - **Gate 4:** `100%` timeline coverage, varied visual geometry across consecutive beats, Frame `0` already active.

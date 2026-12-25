@@ -1,0 +1,35 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf04-tech",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.09,
+  "gapFrames": 1,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "lofi-groove-bed",
+  "clips": [
+    {
+      "id": "rf04-c1",
+      "text": "Stop exporting four test drafts to your phone.",
+      "highlightWords": ["four", "drafts", "Stop"]
+    },
+    {
+      "id": "rf04-c2",
+      "text": "Total waste. TikTok and Reels masks follow fixed pixel math, so you don't need trial exports on every timeline edit.",
+      "highlightWords": ["waste", "pixel", "math"]
+    },
+    {
+      "id": "rf04-c3",
+      "text": "SafeZoneCrop gives you the exact point-eight-two scale and Y-offset for Premiere or FFmpeg.",
+      "highlightWords": ["point-eight-two", "scale", "Y-offset"]
+    },
+    {
+      "id": "rf04-c4",
+      "text": "Nailed first try. Check your phone crop at safezonecrop dot com.",
+      "highlightWords": ["first", "safezonecrop", "crop"]
+    }
+  ]
+}

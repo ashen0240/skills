@@ -1,0 +1,316 @@
+{
+  "product": "safezonecrop",
+  "styleId": "03-panic-monologue",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "voiceId": "bIHbv24MWmeRgasZH58o",
+  "musicBed": "lofi-groove-bed",
+  "fps": 30,
+  "playbackRate": 1.1,
+  "gapFrames": 0,
+  "outroTailFrames": 21,
+  "totalFrames": 600,
+  "clips": [
+    {
+      "id": "v72-panic-01-hook",
+      "text": "Nothing wakes you up faster than your boss slacking 'love the cut, why is half the headline missing?' two minutes before the client call.",
+      "highlightWords": [
+        "boss",
+        "headline",
+        "missing",
+        "client"
+      ],
+      "audioFile": "audio/safezonecrop/v72-panic-01-hook.mp3",
+      "rawDurationSec": 8.594,
+      "playbackRate": 1.1,
+      "startFrame": 2,
+      "durationInFrames": 235,
+      "words": [
+        {
+          "word": "Nothing",
+          "startFrame": 19,
+          "endFrame": 35
+        },
+        {
+          "word": "wakes",
+          "startFrame": 36,
+          "endFrame": 43
+        },
+        {
+          "word": "you",
+          "startFrame": 44,
+          "endFrame": 46
+        },
+        {
+          "word": "up",
+          "startFrame": 46,
+          "endFrame": 48
+        },
+        {
+          "word": "faster",
+          "startFrame": 50,
+          "endFrame": 63
+        },
+        {
+          "word": "than",
+          "startFrame": 64,
+          "endFrame": 67
+        },
+        {
+          "word": "your",
+          "startFrame": 68,
+          "endFrame": 72
+        },
+        {
+          "word": "boss",
+          "startFrame": 74,
+          "endFrame": 81
+        },
+        {
+          "word": "slacking",
+          "startFrame": 82,
+          "endFrame": 98
+        },
+        {
+          "word": "'love",
+          "startFrame": 102,
+          "endFrame": 109
+        },
+        {
+          "word": "the",
+          "startFrame": 110,
+          "endFrame": 113
+        },
+        {
+          "word": "cut,",
+          "startFrame": 116,
+          "endFrame": 131
+        },
+        {
+          "word": "why",
+          "startFrame": 132,
+          "endFrame": 137
+        },
+        {
+          "word": "is",
+          "startFrame": 139,
+          "endFrame": 142
+        },
+        {
+          "word": "half",
+          "startFrame": 143,
+          "endFrame": 146
+        },
+        {
+          "word": "the",
+          "startFrame": 147,
+          "endFrame": 148
+        },
+        {
+          "word": "headline",
+          "startFrame": 150,
+          "endFrame": 161
+        },
+        {
+          "word": "missing?'",
+          "startFrame": 163,
+          "endFrame": 180
+        },
+        {
+          "word": "two",
+          "startFrame": 182,
+          "endFrame": 187
+        },
+        {
+          "word": "minutes",
+          "startFrame": 189,
+          "endFrame": 196
+        },
+        {
+          "word": "before",
+          "startFrame": 197,
+          "endFrame": 205
+        },
+        {
+          "word": "the",
+          "startFrame": 205,
+          "endFrame": 207
+        },
+        {
+          "word": "client",
+          "startFrame": 209,
+          "endFrame": 218
+        },
+        {
+          "word": "call.",
+          "startFrame": 220,
+          "endFrame": 235
+        }
+      ]
+    },
+    {
+      "id": "v72-panic-02-tight",
+      "text": "Zero time for Premiere—tapped blur-pad fit on my phone in ten seconds.",
+      "highlightWords": [
+        "Premiere",
+        "blur-pad",
+        "phone",
+        "ten"
+      ],
+      "audioFile": "audio/safezonecrop/v72-panic-02-tight.mp3",
+      "rawDurationSec": 4.676,
+      "playbackRate": 1.1,
+      "startFrame": 237,
+      "durationInFrames": 128,
+      "words": [
+        {
+          "word": "Zero",
+          "startFrame": 237,
+          "endFrame": 244
+        },
+        {
+          "word": "time",
+          "startFrame": 245,
+          "endFrame": 252
+        },
+        {
+          "word": "for",
+          "startFrame": 253,
+          "endFrame": 254
+        },
+        {
+          "word": "Premiere—",
+          "startFrame": 256,
+          "endFrame": 285
+        },
+        {
+          "word": "tapped",
+          "startFrame": 285,
+          "endFrame": 292
+        },
+        {
+          "word": "blur-pad",
+          "startFrame": 293,
+          "endFrame": 307
+        },
+        {
+          "word": "fit",
+          "startFrame": 308,
+          "endFrame": 313
+        },
+        {
+          "word": "on",
+          "startFrame": 314,
+          "endFrame": 316
+        },
+        {
+          "word": "my",
+          "startFrame": 317,
+          "endFrame": 320
+        },
+        {
+          "word": "phone",
+          "startFrame": 321,
+          "endFrame": 329
+        },
+        {
+          "word": "in",
+          "startFrame": 330,
+          "endFrame": 333
+        },
+        {
+          "word": "ten",
+          "startFrame": 335,
+          "endFrame": 340
+        },
+        {
+          "word": "seconds.",
+          "startFrame": 341,
+          "endFrame": 364
+        }
+      ]
+    },
+    {
+      "id": "v72-panic-04-short",
+      "text": "Slacked back 'must've been an IG cache glitch' at 8:59—keep safezonecrop.com bookmarked.",
+      "highlightWords": [
+        "cache",
+        "glitch",
+        "8:59",
+        "safezonecrop.com"
+      ],
+      "audioFile": "audio/safezonecrop/v72-panic-04-short.mp3",
+      "rawDurationSec": 7.811,
+      "playbackRate": 1.1,
+      "startFrame": 365,
+      "durationInFrames": 214,
+      "words": [
+        {
+          "word": "Slacked",
+          "startFrame": 384,
+          "endFrame": 396
+        },
+        {
+          "word": "back",
+          "startFrame": 397,
+          "endFrame": 404
+        },
+        {
+          "word": "'must've",
+          "startFrame": 408,
+          "endFrame": 420
+        },
+        {
+          "word": "been",
+          "startFrame": 420,
+          "endFrame": 424
+        },
+        {
+          "word": "an",
+          "startFrame": 425,
+          "endFrame": 426
+        },
+        {
+          "word": "IG",
+          "startFrame": 430,
+          "endFrame": 439
+        },
+        {
+          "word": "cache",
+          "startFrame": 441,
+          "endFrame": 450
+        },
+        {
+          "word": "glitch'",
+          "startFrame": 452,
+          "endFrame": 463
+        },
+        {
+          "word": "at",
+          "startFrame": 465,
+          "endFrame": 468
+        },
+        {
+          "word": "8:59—",
+          "startFrame": 470,
+          "endFrame": 518
+        },
+        {
+          "word": "keep",
+          "startFrame": 518,
+          "endFrame": 522
+        },
+        {
+          "word": "safezonecrop.com",
+          "startFrame": 525,
+          "endFrame": 557
+        },
+        {
+          "word": "bookmarked.",
+          "startFrame": 558,
+          "endFrame": 577
+        }
+      ]
+    }
+  ]
+}

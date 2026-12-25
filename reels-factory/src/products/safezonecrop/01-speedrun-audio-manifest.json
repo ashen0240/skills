@@ -1,0 +1,325 @@
+{
+  "product": "safezonecrop",
+  "styleId": "01-speedrun",
+  "voice": "liam",
+  "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "totalFrames": 689,
+  "clips": [
+    {
+      "id": "speedrun-01-hook",
+      "text": "Stop guessing where TikTok and Reels Ads bury your captions.",
+      "highlightWords": [
+        "TikTok",
+        "Reels",
+        "bury",
+        "captions"
+      ],
+      "audioFile": "audio/safezonecrop/speedrun-01-hook.mp3",
+      "rawDurationSec": 4.206,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 117,
+      "words": [
+        {
+          "word": "Stop",
+          "startFrame": 2,
+          "endFrame": 11
+        },
+        {
+          "word": "guessing",
+          "startFrame": 13,
+          "endFrame": 21
+        },
+        {
+          "word": "where",
+          "startFrame": 22,
+          "endFrame": 27
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 28,
+          "endFrame": 42
+        },
+        {
+          "word": "and",
+          "startFrame": 43,
+          "endFrame": 45
+        },
+        {
+          "word": "Reels",
+          "startFrame": 47,
+          "endFrame": 56
+        },
+        {
+          "word": "Ads",
+          "startFrame": 58,
+          "endFrame": 65
+        },
+        {
+          "word": "bury",
+          "startFrame": 67,
+          "endFrame": 74
+        },
+        {
+          "word": "your",
+          "startFrame": 75,
+          "endFrame": 78
+        },
+        {
+          "word": "captions.",
+          "startFrame": 79,
+          "endFrame": 118
+        }
+      ]
+    },
+    {
+      "id": "speedrun-02-toggle",
+      "text": "Drop your clip into SafeZoneCrop, toggle Meta Ads or TikTok, and spot every UI clash instantly.",
+      "highlightWords": [
+        "SafeZoneCrop",
+        "Meta",
+        "clash",
+        "instantly"
+      ],
+      "audioFile": "audio/safezonecrop/speedrun-02-toggle.mp3",
+      "rawDurationSec": 7.471,
+      "playbackRate": 1.08,
+      "startFrame": 123,
+      "durationInFrames": 208,
+      "words": [
+        {
+          "word": "Drop",
+          "startFrame": 123,
+          "endFrame": 130
+        },
+        {
+          "word": "your",
+          "startFrame": 131,
+          "endFrame": 134
+        },
+        {
+          "word": "clip",
+          "startFrame": 135,
+          "endFrame": 141
+        },
+        {
+          "word": "into",
+          "startFrame": 143,
+          "endFrame": 148
+        },
+        {
+          "word": "SafeZoneCrop,",
+          "startFrame": 149,
+          "endFrame": 178
+        },
+        {
+          "word": "toggle",
+          "startFrame": 183,
+          "endFrame": 193
+        },
+        {
+          "word": "Meta",
+          "startFrame": 195,
+          "endFrame": 201
+        },
+        {
+          "word": "Ads",
+          "startFrame": 203,
+          "endFrame": 210
+        },
+        {
+          "word": "or",
+          "startFrame": 212,
+          "endFrame": 217
+        },
+        {
+          "word": "TikTok,",
+          "startFrame": 219,
+          "endFrame": 235
+        },
+        {
+          "word": "and",
+          "startFrame": 242,
+          "endFrame": 245
+        },
+        {
+          "word": "spot",
+          "startFrame": 247,
+          "endFrame": 255
+        },
+        {
+          "word": "every",
+          "startFrame": 257,
+          "endFrame": 264
+        },
+        {
+          "word": "UI",
+          "startFrame": 266,
+          "endFrame": 273
+        },
+        {
+          "word": "clash",
+          "startFrame": 275,
+          "endFrame": 285
+        },
+        {
+          "word": "instantly.",
+          "startFrame": 287,
+          "endFrame": 329
+        }
+      ]
+    },
+    {
+      "id": "speedrun-03-autofit",
+      "text": "Click Auto-Fit Safe to blur-pad inside the green polygon and export with zero upload.",
+      "highlightWords": [
+        "Auto-Fit",
+        "blur-pad",
+        "green",
+        "zero",
+        "upload"
+      ],
+      "audioFile": "audio/safezonecrop/speedrun-03-autofit.mp3",
+      "rawDurationSec": 6.87,
+      "playbackRate": 1.08,
+      "startFrame": 335,
+      "durationInFrames": 191,
+      "words": [
+        {
+          "word": "Click",
+          "startFrame": 335,
+          "endFrame": 343
+        },
+        {
+          "word": "Auto-Fit",
+          "startFrame": 345,
+          "endFrame": 364
+        },
+        {
+          "word": "Safe",
+          "startFrame": 383,
+          "endFrame": 391
+        },
+        {
+          "word": "to",
+          "startFrame": 392,
+          "endFrame": 393
+        },
+        {
+          "word": "blur-pad",
+          "startFrame": 395,
+          "endFrame": 410
+        },
+        {
+          "word": "inside",
+          "startFrame": 412,
+          "endFrame": 426
+        },
+        {
+          "word": "the",
+          "startFrame": 426,
+          "endFrame": 428
+        },
+        {
+          "word": "green",
+          "startFrame": 429,
+          "endFrame": 435
+        },
+        {
+          "word": "polygon",
+          "startFrame": 437,
+          "endFrame": 452
+        },
+        {
+          "word": "and",
+          "startFrame": 454,
+          "endFrame": 458
+        },
+        {
+          "word": "export",
+          "startFrame": 460,
+          "endFrame": 474
+        },
+        {
+          "word": "with",
+          "startFrame": 475,
+          "endFrame": 479
+        },
+        {
+          "word": "zero",
+          "startFrame": 480,
+          "endFrame": 489
+        },
+        {
+          "word": "upload.",
+          "startFrame": 492,
+          "endFrame": 525
+        }
+      ]
+    },
+    {
+      "id": "speedrun-04-cta",
+      "text": "Try it free right now at safezonecrop dot com.",
+      "highlightWords": [
+        "free",
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop/speedrun-04-cta.mp3",
+      "rawDurationSec": 3.109,
+      "playbackRate": 1.08,
+      "startFrame": 530,
+      "durationInFrames": 87,
+      "words": [
+        {
+          "word": "Try",
+          "startFrame": 530,
+          "endFrame": 538
+        },
+        {
+          "word": "it",
+          "startFrame": 539,
+          "endFrame": 541
+        },
+        {
+          "word": "free",
+          "startFrame": 543,
+          "endFrame": 548
+        },
+        {
+          "word": "right",
+          "startFrame": 549,
+          "endFrame": 555
+        },
+        {
+          "word": "now",
+          "startFrame": 555,
+          "endFrame": 559
+        },
+        {
+          "word": "at",
+          "startFrame": 562,
+          "endFrame": 564
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 567,
+          "endFrame": 589
+        },
+        {
+          "word": "dot",
+          "startFrame": 591,
+          "endFrame": 596
+        },
+        {
+          "word": "com.",
+          "startFrame": 598,
+          "endFrame": 615
+        }
+      ]
+    }
+  ]
+}

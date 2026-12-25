@@ -1,0 +1,40 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf02-blueprint",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 1,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "tense-tick-bed",
+  "clips": [
+    {
+      "id": "rf02-c1",
+      "text": "Reels kills six-hundred-seventy pixels of your nineteen-twenty frame.",
+      "highlightWords": ["six-hundred-seventy", "pixels", "nineteen-twenty"]
+    },
+    {
+      "id": "rf02-c2",
+      "text": "Count them. Instagram eats two-fifty on top and four-twenty at the bottom.",
+      "highlightWords": ["Count", "two-fifty", "four-twenty"]
+    },
+    {
+      "id": "rf02-c3",
+      "text": "Then TikTok's right rail carves another hundred-forty off the side, leaving you a tight seven-twenty by nine-forty safe window across every app.",
+      "highlightWords": ["hundred-forty", "seven-twenty", "nine-forty"]
+    },
+    {
+      "id": "rf02-c4",
+      "text": "That's it. Lock headlines inside.",
+      "highlightWords": ["Lock", "headlines", "inside"]
+    },
+    {
+      "id": "rf02-c5",
+      "text": "Check your nineteen-twenty frame at safezonecrop dot com.",
+      "highlightWords": ["nineteen-twenty", "safezonecrop"]
+    }
+  ]
+}

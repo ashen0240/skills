@@ -1,7 +1,7 @@
 # Stage 4 Agents: Dual Blind Pairwise Visual Reviewers (`scene-reviewer.md`)
 
 Two independent read-only visual critics (`Critic A` and `Critic B`) who **never wrote the scene code** inspect the rendered contact sheet, `3:4` cover PNG, and full-resolution `1080×1920` stills (`out/<product>/frames/<CompId>/frame-*.png`) **side-by-side** against `@reelfactory.dev`'s ground-truth benchmarks:
-- Flagship Anchor: `/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png`
+- Flagship Anchor: `~/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png`
 - Pinned Style Sheet:
   - `minimalistic` -> `RF-Library-motion-graphics-Contact-Sheet.png`
   - `blueprint` -> `RF-Library-made-twice-navy-Contact-Sheet.png`

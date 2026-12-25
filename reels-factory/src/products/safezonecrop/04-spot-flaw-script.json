@@ -1,0 +1,31 @@
+{
+  "product": "safezonecrop",
+  "styleId": "04-spot-flaw",
+  "voice": "liam",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "clips": [
+    {
+      "id": "quiz-01-prompt",
+      "text": "Three-second editor test: spot the two hidden flaws that tank this YouTube thumbnail.",
+      "highlightWords": ["Three-second", "two", "flaws", "YouTube"]
+    },
+    {
+      "id": "quiz-02-reveal",
+      "text": "Time's up! YouTube's duration badge covers the bottom-right hook, and the five-megabyte PNG fails the two-megabyte limit.",
+      "highlightWords": ["duration", "covers", "five-megabyte", "two-megabyte", "fails"]
+    },
+    {
+      "id": "quiz-03-fix",
+      "text": "SafeZoneCrop flags the timestamp zone and binary-searches a crisp one-point-eight megabyte JPEG automatically.",
+      "highlightWords": ["SafeZoneCrop", "timestamp", "one-point-eight", "JPEG", "automatically"]
+    },
+    {
+      "id": "quiz-04-cta",
+      "text": "Test your thumbnails free at safezonecrop dot com.",
+      "highlightWords": ["Test", "free", "safezonecrop"]
+    }
+  ]
+}

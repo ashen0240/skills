@@ -1,0 +1,367 @@
+{
+  "product": "safezonecrop",
+  "styleId": "02-split-shock",
+  "voice": "brian",
+  "voiceId": "nPczCjzI2devNBz1zQrb",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 4,
+  "outroTailFrames": 68,
+  "totalFrames": 729,
+  "clips": [
+    {
+      "id": "split-01-hook",
+      "text": "Why do vertical ads lose half their clicks on day one?",
+      "highlightWords": [
+        "vertical",
+        "half",
+        "clicks",
+        "day"
+      ],
+      "audioFile": "audio/safezonecrop/split-01-hook.mp3",
+      "rawDurationSec": 3.892,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 109,
+      "words": [
+        {
+          "word": "Why",
+          "startFrame": 2,
+          "endFrame": 9
+        },
+        {
+          "word": "do",
+          "startFrame": 10,
+          "endFrame": 12
+        },
+        {
+          "word": "vertical",
+          "startFrame": 15,
+          "endFrame": 27
+        },
+        {
+          "word": "ads",
+          "startFrame": 29,
+          "endFrame": 38
+        },
+        {
+          "word": "lose",
+          "startFrame": 40,
+          "endFrame": 46
+        },
+        {
+          "word": "half",
+          "startFrame": 47,
+          "endFrame": 53
+        },
+        {
+          "word": "their",
+          "startFrame": 55,
+          "endFrame": 58
+        },
+        {
+          "word": "clicks",
+          "startFrame": 60,
+          "endFrame": 68
+        },
+        {
+          "word": "on",
+          "startFrame": 69,
+          "endFrame": 71
+        },
+        {
+          "word": "day",
+          "startFrame": 73,
+          "endFrame": 77
+        },
+        {
+          "word": "one?",
+          "startFrame": 80,
+          "endFrame": 109
+        }
+      ]
+    },
+    {
+      "id": "split-02-pixels",
+      "text": "Meta's Sponsored drawer eats six hundred seventy-two pixels at the bottom while TikTok's rail blocks three hundred on the right.",
+      "highlightWords": [
+        "Sponsored",
+        "six",
+        "seventy-two",
+        "three",
+        "hundred"
+      ],
+      "audioFile": "audio/safezonecrop/split-02-pixels.mp3",
+      "rawDurationSec": 8.202,
+      "playbackRate": 1.08,
+      "startFrame": 115,
+      "durationInFrames": 228,
+      "words": [
+        {
+          "word": "Meta's",
+          "startFrame": 115,
+          "endFrame": 125
+        },
+        {
+          "word": "Sponsored",
+          "startFrame": 126,
+          "endFrame": 142
+        },
+        {
+          "word": "drawer",
+          "startFrame": 143,
+          "endFrame": 153
+        },
+        {
+          "word": "eats",
+          "startFrame": 155,
+          "endFrame": 159
+        },
+        {
+          "word": "six",
+          "startFrame": 161,
+          "endFrame": 169
+        },
+        {
+          "word": "hundred",
+          "startFrame": 170,
+          "endFrame": 179
+        },
+        {
+          "word": "seventy-two",
+          "startFrame": 182,
+          "endFrame": 199
+        },
+        {
+          "word": "pixels",
+          "startFrame": 201,
+          "endFrame": 212
+        },
+        {
+          "word": "at",
+          "startFrame": 213,
+          "endFrame": 215
+        },
+        {
+          "word": "the",
+          "startFrame": 216,
+          "endFrame": 218
+        },
+        {
+          "word": "bottom",
+          "startFrame": 220,
+          "endFrame": 229
+        },
+        {
+          "word": "while",
+          "startFrame": 238,
+          "endFrame": 244
+        },
+        {
+          "word": "TikTok's",
+          "startFrame": 245,
+          "endFrame": 260
+        },
+        {
+          "word": "rail",
+          "startFrame": 263,
+          "endFrame": 271
+        },
+        {
+          "word": "blocks",
+          "startFrame": 273,
+          "endFrame": 281
+        },
+        {
+          "word": "three",
+          "startFrame": 283,
+          "endFrame": 290
+        },
+        {
+          "word": "hundred",
+          "startFrame": 291,
+          "endFrame": 300
+        },
+        {
+          "word": "on",
+          "startFrame": 302,
+          "endFrame": 306
+        },
+        {
+          "word": "the",
+          "startFrame": 308,
+          "endFrame": 309
+        },
+        {
+          "word": "right.",
+          "startFrame": 311,
+          "endFrame": 342
+        }
+      ]
+    },
+    {
+      "id": "split-03-rescue",
+      "text": "SafeZoneCrop sweeps every platform mask over your ad and rescues flat creatives with ambient blur in one click.",
+      "highlightWords": [
+        "SafeZoneCrop",
+        "rescues",
+        "ambient",
+        "blur",
+        "one"
+      ],
+      "audioFile": "audio/safezonecrop/split-03-rescue.mp3",
+      "rawDurationSec": 7.471,
+      "playbackRate": 1.08,
+      "startFrame": 347,
+      "durationInFrames": 208,
+      "words": [
+        {
+          "word": "SafeZoneCrop",
+          "startFrame": 347,
+          "endFrame": 373
+        },
+        {
+          "word": "sweeps",
+          "startFrame": 375,
+          "endFrame": 384
+        },
+        {
+          "word": "every",
+          "startFrame": 387,
+          "endFrame": 394
+        },
+        {
+          "word": "platform",
+          "startFrame": 395,
+          "endFrame": 407
+        },
+        {
+          "word": "mask",
+          "startFrame": 409,
+          "endFrame": 417
+        },
+        {
+          "word": "over",
+          "startFrame": 418,
+          "endFrame": 423
+        },
+        {
+          "word": "your",
+          "startFrame": 424,
+          "endFrame": 428
+        },
+        {
+          "word": "ad",
+          "startFrame": 430,
+          "endFrame": 439
+        },
+        {
+          "word": "and",
+          "startFrame": 445,
+          "endFrame": 452
+        },
+        {
+          "word": "rescues",
+          "startFrame": 454,
+          "endFrame": 465
+        },
+        {
+          "word": "flat",
+          "startFrame": 466,
+          "endFrame": 473
+        },
+        {
+          "word": "creatives",
+          "startFrame": 474,
+          "endFrame": 489
+        },
+        {
+          "word": "with",
+          "startFrame": 491,
+          "endFrame": 494
+        },
+        {
+          "word": "ambient",
+          "startFrame": 496,
+          "endFrame": 505
+        },
+        {
+          "word": "blur",
+          "startFrame": 507,
+          "endFrame": 513
+        },
+        {
+          "word": "in",
+          "startFrame": 514,
+          "endFrame": 516
+        },
+        {
+          "word": "one",
+          "startFrame": 517,
+          "endFrame": 521
+        },
+        {
+          "word": "click.",
+          "startFrame": 522,
+          "endFrame": 553
+        }
+      ]
+    },
+    {
+      "id": "split-04-cta",
+      "text": "Verify every placement free at safezonecrop dot com.",
+      "highlightWords": [
+        "Verify",
+        "free",
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop/split-04-cta.mp3",
+      "rawDurationSec": 3.527,
+      "playbackRate": 1.08,
+      "startFrame": 559,
+      "durationInFrames": 98,
+      "words": [
+        {
+          "word": "Verify",
+          "startFrame": 559,
+          "endFrame": 574
+        },
+        {
+          "word": "every",
+          "startFrame": 576,
+          "endFrame": 583
+        },
+        {
+          "word": "placement",
+          "startFrame": 584,
+          "endFrame": 598
+        },
+        {
+          "word": "free",
+          "startFrame": 600,
+          "endFrame": 605
+        },
+        {
+          "word": "at",
+          "startFrame": 606,
+          "endFrame": 608
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 609,
+          "endFrame": 630
+        },
+        {
+          "word": "dot",
+          "startFrame": 632,
+          "endFrame": 636
+        },
+        {
+          "word": "com.",
+          "startFrame": 637,
+          "endFrame": 656
+        }
+      ]
+    }
+  ]
+}

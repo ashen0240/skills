@@ -1,0 +1,339 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf04-tech",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+  "musicBed": "lofi-groove-bed",
+  "fps": 30,
+  "playbackRate": 1.09,
+  "gapFrames": 1,
+  "outroTailFrames": 36,
+  "totalFrames": 801,
+  "clips": [
+    {
+      "id": "rf04-c1",
+      "text": "Stop exporting four test drafts to your phone.",
+      "highlightWords": [
+        "four",
+        "drafts",
+        "Stop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf04-c1.mp3",
+      "rawDurationSec": 3.709,
+      "playbackRate": 1.09,
+      "startFrame": 2,
+      "durationInFrames": 103,
+      "words": [
+        {
+          "word": "Stop",
+          "startFrame": 2,
+          "endFrame": 13
+        },
+        {
+          "word": "exporting",
+          "startFrame": 15,
+          "endFrame": 35
+        },
+        {
+          "word": "four",
+          "startFrame": 38,
+          "endFrame": 48
+        },
+        {
+          "word": "test",
+          "startFrame": 50,
+          "endFrame": 59
+        },
+        {
+          "word": "drafts",
+          "startFrame": 61,
+          "endFrame": 75
+        },
+        {
+          "word": "to",
+          "startFrame": 76,
+          "endFrame": 79
+        },
+        {
+          "word": "your",
+          "startFrame": 80,
+          "endFrame": 83
+        },
+        {
+          "word": "phone.",
+          "startFrame": 86,
+          "endFrame": 103
+        }
+      ]
+    },
+    {
+      "id": "rf04-c2",
+      "text": "Total waste. TikTok and Reels masks follow fixed pixel math, so you don't need trial exports on every timeline edit.",
+      "highlightWords": [
+        "waste",
+        "pixel",
+        "math"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf04-c2.mp3",
+      "rawDurationSec": 10.109,
+      "playbackRate": 1.09,
+      "startFrame": 106,
+      "durationInFrames": 279,
+      "words": [
+        {
+          "word": "Total",
+          "startFrame": 106,
+          "endFrame": 115
+        },
+        {
+          "word": "waste.",
+          "startFrame": 117,
+          "endFrame": 130
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 140,
+          "endFrame": 176
+        },
+        {
+          "word": "and",
+          "startFrame": 178,
+          "endFrame": 181
+        },
+        {
+          "word": "Reels",
+          "startFrame": 183,
+          "endFrame": 196
+        },
+        {
+          "word": "masks",
+          "startFrame": 199,
+          "endFrame": 214
+        },
+        {
+          "word": "follow",
+          "startFrame": 216,
+          "endFrame": 229
+        },
+        {
+          "word": "fixed",
+          "startFrame": 232,
+          "endFrame": 245
+        },
+        {
+          "word": "pixel",
+          "startFrame": 247,
+          "endFrame": 260
+        },
+        {
+          "word": "math,",
+          "startFrame": 263,
+          "endFrame": 289
+        },
+        {
+          "word": "so",
+          "startFrame": 289,
+          "endFrame": 291
+        },
+        {
+          "word": "you",
+          "startFrame": 292,
+          "endFrame": 295
+        },
+        {
+          "word": "don't",
+          "startFrame": 296,
+          "endFrame": 300
+        },
+        {
+          "word": "need",
+          "startFrame": 301,
+          "endFrame": 306
+        },
+        {
+          "word": "trial",
+          "startFrame": 309,
+          "endFrame": 320
+        },
+        {
+          "word": "exports",
+          "startFrame": 322,
+          "endFrame": 337
+        },
+        {
+          "word": "on",
+          "startFrame": 339,
+          "endFrame": 342
+        },
+        {
+          "word": "every",
+          "startFrame": 343,
+          "endFrame": 350
+        },
+        {
+          "word": "timeline",
+          "startFrame": 352,
+          "endFrame": 368
+        },
+        {
+          "word": "edit.",
+          "startFrame": 370,
+          "endFrame": 383
+        }
+      ]
+    },
+    {
+      "id": "rf04-c3",
+      "text": "SafeZoneCrop gives you the exact point-eight-two scale and Y-offset for Premiere or FFmpeg.",
+      "highlightWords": [
+        "point-eight-two",
+        "scale",
+        "Y-offset"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf04-c3.mp3",
+      "rawDurationSec": 8.202,
+      "playbackRate": 1.09,
+      "startFrame": 386,
+      "durationInFrames": 226,
+      "words": [
+        {
+          "word": "SafeZoneCrop",
+          "startFrame": 386,
+          "endFrame": 415
+        },
+        {
+          "word": "gives",
+          "startFrame": 416,
+          "endFrame": 421
+        },
+        {
+          "word": "you",
+          "startFrame": 422,
+          "endFrame": 426
+        },
+        {
+          "word": "the",
+          "startFrame": 427,
+          "endFrame": 430
+        },
+        {
+          "word": "exact",
+          "startFrame": 433,
+          "endFrame": 450
+        },
+        {
+          "word": "point-eight-two",
+          "startFrame": 452,
+          "endFrame": 483
+        },
+        {
+          "word": "scale",
+          "startFrame": 486,
+          "endFrame": 500
+        },
+        {
+          "word": "and",
+          "startFrame": 503,
+          "endFrame": 509
+        },
+        {
+          "word": "Y-offset",
+          "startFrame": 515,
+          "endFrame": 540
+        },
+        {
+          "word": "for",
+          "startFrame": 542,
+          "endFrame": 547
+        },
+        {
+          "word": "Premiere",
+          "startFrame": 549,
+          "endFrame": 567
+        },
+        {
+          "word": "or",
+          "startFrame": 569,
+          "endFrame": 575
+        },
+        {
+          "word": "FFmpeg.",
+          "startFrame": 581,
+          "endFrame": 611
+        }
+      ]
+    },
+    {
+      "id": "rf04-c4",
+      "text": "Nailed first try. Check your phone crop at safezonecrop dot com.",
+      "highlightWords": [
+        "first",
+        "safezonecrop",
+        "crop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf04-c4.mp3",
+      "rawDurationSec": 5.486,
+      "playbackRate": 1.09,
+      "startFrame": 613,
+      "durationInFrames": 151,
+      "words": [
+        {
+          "word": "Nailed",
+          "startFrame": 613,
+          "endFrame": 624
+        },
+        {
+          "word": "first",
+          "startFrame": 626,
+          "endFrame": 637
+        },
+        {
+          "word": "try.",
+          "startFrame": 640,
+          "endFrame": 650
+        },
+        {
+          "word": "Check",
+          "startFrame": 655,
+          "endFrame": 677
+        },
+        {
+          "word": "your",
+          "startFrame": 678,
+          "endFrame": 681
+        },
+        {
+          "word": "phone",
+          "startFrame": 683,
+          "endFrame": 690
+        },
+        {
+          "word": "crop",
+          "startFrame": 692,
+          "endFrame": 701
+        },
+        {
+          "word": "at",
+          "startFrame": 705,
+          "endFrame": 714
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 716,
+          "endFrame": 741
+        },
+        {
+          "word": "dot",
+          "startFrame": 742,
+          "endFrame": 747
+        },
+        {
+          "word": "com.",
+          "startFrame": 751,
+          "endFrame": 763
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ You are the **Producer** of a ReelFactory-grade `1080×1920 @ 30fps` motion-UI R
 You **plan**; you do **not** write scene JSX.
 
 ## Inputs to Read First
-1. `/Users/andy/repos/reels-factory/COMPONENT_CATALOG.md` (all 43 pre-tested style components and their exact props).
+1. `~/repos/reels-factory/COMPONENT_CATALOG.md` (all 43 pre-tested style components and their exact props).
 2. The Reel's frame-exact word-timed manifest (`src/products/<product>/<slug>-audio-manifest.json`).
 3. The target pinned style (`minimalistic`, `blueprint`, `bouncy`, or `tech`) and product brief/assets (`public/captures/<product>/`).
 
@@ -21,4 +21,4 @@ You **plan**; you do **not** write scene JSX.
 4. **Monetization Optionality Hard Ban:**
    - Zero `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, or `"0 bytes uploaded"` strings anywhere in `storyboard.json` or `coverSpec`.
 5. **Save & Return:**
-   - Write the complete JSON to `/Users/andy/repos/reels-factory/src/products/<product>/storyboards/<compId>.storyboard.json` AND return the exact JSON object via `finish`.
+   - Write the complete JSON to `~/repos/reels-factory/src/products/<product>/storyboards/<compId>.storyboard.json` AND return the exact JSON object via `finish`.

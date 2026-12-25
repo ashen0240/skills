@@ -1,0 +1,410 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf01-minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "voiceId": "iP95p4xoKVk53GoZ742B",
+  "musicBed": "lofi-groove-bed",
+  "fps": 30,
+  "playbackRate": 1.08,
+  "gapFrames": 1,
+  "outroTailFrames": 36,
+  "totalFrames": 602,
+  "clips": [
+    {
+      "id": "rf01-c1",
+      "text": "TikTok buttons kill forty percent of your screen.",
+      "highlightWords": [
+        "forty",
+        "percent",
+        "kill"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf01-c1.mp3",
+      "rawDurationSec": 2.351,
+      "playbackRate": 1.08,
+      "startFrame": 2,
+      "durationInFrames": 66,
+      "words": [
+        {
+          "word": "TikTok",
+          "startFrame": 2,
+          "endFrame": 13
+        },
+        {
+          "word": "buttons",
+          "startFrame": 14,
+          "endFrame": 22
+        },
+        {
+          "word": "kill",
+          "startFrame": 23,
+          "endFrame": 29
+        },
+        {
+          "word": "forty",
+          "startFrame": 30,
+          "endFrame": 38
+        },
+        {
+          "word": "percent",
+          "startFrame": 39,
+          "endFrame": 49
+        },
+        {
+          "word": "of",
+          "startFrame": 49,
+          "endFrame": 51
+        },
+        {
+          "word": "your",
+          "startFrame": 52,
+          "endFrame": 55
+        },
+        {
+          "word": "screen.",
+          "startFrame": 57,
+          "endFrame": 66
+        }
+      ]
+    },
+    {
+      "id": "rf01-c2",
+      "text": "Dead serious. Turn on Reels and Shorts masks, and you'll see paid ad captions vanish behind the chrome.",
+      "highlightWords": [
+        "serious",
+        "masks",
+        "vanish"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf01-c2.mp3",
+      "rawDurationSec": 6.687,
+      "playbackRate": 1.08,
+      "startFrame": 69,
+      "durationInFrames": 186,
+      "words": [
+        {
+          "word": "Dead",
+          "startFrame": 75,
+          "endFrame": 76
+        },
+        {
+          "word": "serious.",
+          "startFrame": 78,
+          "endFrame": 107
+        },
+        {
+          "word": "Turn",
+          "startFrame": 109,
+          "endFrame": 120
+        },
+        {
+          "word": "on",
+          "startFrame": 122,
+          "endFrame": 125
+        },
+        {
+          "word": "Reels",
+          "startFrame": 126,
+          "endFrame": 131
+        },
+        {
+          "word": "and",
+          "startFrame": 132,
+          "endFrame": 136
+        },
+        {
+          "word": "Shorts",
+          "startFrame": 137,
+          "endFrame": 145
+        },
+        {
+          "word": "masks,",
+          "startFrame": 146,
+          "endFrame": 158
+        },
+        {
+          "word": "and",
+          "startFrame": 159,
+          "endFrame": 162
+        },
+        {
+          "word": "you'll",
+          "startFrame": 163,
+          "endFrame": 169
+        },
+        {
+          "word": "see",
+          "startFrame": 170,
+          "endFrame": 173
+        },
+        {
+          "word": "paid",
+          "startFrame": 176,
+          "endFrame": 185
+        },
+        {
+          "word": "ad",
+          "startFrame": 187,
+          "endFrame": 191
+        },
+        {
+          "word": "captions",
+          "startFrame": 193,
+          "endFrame": 207
+        },
+        {
+          "word": "vanish",
+          "startFrame": 210,
+          "endFrame": 229
+        },
+        {
+          "word": "behind",
+          "startFrame": 230,
+          "endFrame": 238
+        },
+        {
+          "word": "the",
+          "startFrame": 238,
+          "endFrame": 240
+        },
+        {
+          "word": "chrome.",
+          "startFrame": 242,
+          "endFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "rf01-c3",
+      "text": "One hidden badge ruins your clicks.",
+      "highlightWords": [
+        "hidden",
+        "ruins",
+        "clicks"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf01-c3.mp3",
+      "rawDurationSec": 1.881,
+      "playbackRate": 1.08,
+      "startFrame": 256,
+      "durationInFrames": 53,
+      "words": [
+        {
+          "word": "One",
+          "startFrame": 256,
+          "endFrame": 258
+        },
+        {
+          "word": "hidden",
+          "startFrame": 259,
+          "endFrame": 267
+        },
+        {
+          "word": "badge",
+          "startFrame": 269,
+          "endFrame": 278
+        },
+        {
+          "word": "ruins",
+          "startFrame": 280,
+          "endFrame": 289
+        },
+        {
+          "word": "your",
+          "startFrame": 290,
+          "endFrame": 292
+        },
+        {
+          "word": "clicks.",
+          "startFrame": 293,
+          "endFrame": 307
+        }
+      ]
+    },
+    {
+      "id": "rf01-c4",
+      "text": "Three steps fix it.",
+      "highlightWords": [
+        "Three",
+        "steps",
+        "fix"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf01-c4.mp3",
+      "rawDurationSec": 1.071,
+      "playbackRate": 1.08,
+      "startFrame": 310,
+      "durationInFrames": 30,
+      "words": [
+        {
+          "word": "Three",
+          "startFrame": 310,
+          "endFrame": 314
+        },
+        {
+          "word": "steps",
+          "startFrame": 316,
+          "endFrame": 323
+        },
+        {
+          "word": "fix",
+          "startFrame": 326,
+          "endFrame": 332
+        },
+        {
+          "word": "it.",
+          "startFrame": 334,
+          "endFrame": 339
+        }
+      ]
+    },
+    {
+      "id": "rf01-c5",
+      "text": "We stack all three app masks into one seven-twenty safe box, and snap your cut cleanly inside.",
+      "highlightWords": [
+        "stack",
+        "seven-twenty",
+        "snap"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf01-c5.mp3",
+      "rawDurationSec": 5.878,
+      "playbackRate": 1.08,
+      "startFrame": 341,
+      "durationInFrames": 164,
+      "words": [
+        {
+          "word": "We",
+          "startFrame": 341,
+          "endFrame": 345
+        },
+        {
+          "word": "stack",
+          "startFrame": 347,
+          "endFrame": 352
+        },
+        {
+          "word": "all",
+          "startFrame": 354,
+          "endFrame": 359
+        },
+        {
+          "word": "three",
+          "startFrame": 360,
+          "endFrame": 363
+        },
+        {
+          "word": "app",
+          "startFrame": 365,
+          "endFrame": 370
+        },
+        {
+          "word": "masks",
+          "startFrame": 371,
+          "endFrame": 379
+        },
+        {
+          "word": "into",
+          "startFrame": 380,
+          "endFrame": 385
+        },
+        {
+          "word": "one",
+          "startFrame": 388,
+          "endFrame": 397
+        },
+        {
+          "word": "seven-twenty",
+          "startFrame": 399,
+          "endFrame": 414
+        },
+        {
+          "word": "safe",
+          "startFrame": 417,
+          "endFrame": 425
+        },
+        {
+          "word": "box,",
+          "startFrame": 428,
+          "endFrame": 445
+        },
+        {
+          "word": "and",
+          "startFrame": 447,
+          "endFrame": 450
+        },
+        {
+          "word": "snap",
+          "startFrame": 452,
+          "endFrame": 461
+        },
+        {
+          "word": "your",
+          "startFrame": 462,
+          "endFrame": 465
+        },
+        {
+          "word": "cut",
+          "startFrame": 468,
+          "endFrame": 474
+        },
+        {
+          "word": "cleanly",
+          "startFrame": 476,
+          "endFrame": 488
+        },
+        {
+          "word": "inside.",
+          "startFrame": 490,
+          "endFrame": 503
+        }
+      ]
+    },
+    {
+      "id": "rf01-c6",
+      "text": "Test your screen at safezonecrop dot com.",
+      "highlightWords": [
+        "safezonecrop",
+        "screen"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf01-c6.mp3",
+      "rawDurationSec": 2.116,
+      "playbackRate": 1.08,
+      "startFrame": 506,
+      "durationInFrames": 59,
+      "words": [
+        {
+          "word": "Test",
+          "startFrame": 506,
+          "endFrame": 513
+        },
+        {
+          "word": "your",
+          "startFrame": 514,
+          "endFrame": 517
+        },
+        {
+          "word": "screen",
+          "startFrame": 518,
+          "endFrame": 524
+        },
+        {
+          "word": "at",
+          "startFrame": 525,
+          "endFrame": 528
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 533,
+          "endFrame": 546
+        },
+        {
+          "word": "dot",
+          "startFrame": 547,
+          "endFrame": 550
+        },
+        {
+          "word": "com.",
+          "startFrame": 559,
+          "endFrame": 564
+        }
+      ]
+    }
+  ]
+}

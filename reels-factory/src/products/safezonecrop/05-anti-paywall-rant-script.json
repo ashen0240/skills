@@ -1,0 +1,29 @@
+{
+  "product": "safezonecrop",
+  "styleId": "05-anti-paywall-rant",
+  "voice": "roger",
+  "musicBed": "upbeat-synth-bed",
+  "modelId": "eleven_v3",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.14,
+  "gapFrames": 0,
+  "outroTailFrames": 22,
+  "clips": [
+    {
+      "id": "v72-rant-01-short",
+      "text": "[deadpan] Genuine question—when did checking if text fits on a phone screen become a nineteen-dollar-a-month subscription with a mandatory login?",
+      "highlightWords": ["nineteen-dollar-a-month", "subscription", "mandatory", "login"]
+    },
+    {
+      "id": "v72-rant-02-tight",
+      "text": "[sighs] Plus a slow cloud upload queue—just to slap a giant watermark over basic pixel math?",
+      "highlightWords": ["cloud", "watermark", "pixel", "math"]
+    },
+    {
+      "id": "v72-rant-04-closer",
+      "text": "Anyway, I got annoyed and put a free tab at safezonecrop.com—zero uploads.",
+      "highlightWords": ["free", "safezonecrop.com", "zero"]
+    }
+  ]
+}

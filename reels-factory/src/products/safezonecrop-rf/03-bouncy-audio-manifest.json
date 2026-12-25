@@ -1,0 +1,388 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "rf03-bouncy",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+  "musicBed": "upbeat-synth-bed",
+  "fps": 30,
+  "playbackRate": 1.09,
+  "gapFrames": 1,
+  "outroTailFrames": 36,
+  "totalFrames": 685,
+  "clips": [
+    {
+      "id": "rf03-c1",
+      "text": "One mute button killed your two-thousand-dollar TikTok ad.",
+      "highlightWords": [
+        "two-thousand-dollar",
+        "mute",
+        "killed"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf03-c1.mp3",
+      "rawDurationSec": 4.441,
+      "playbackRate": 1.09,
+      "startFrame": 2,
+      "durationInFrames": 123,
+      "words": [
+        {
+          "word": "One",
+          "startFrame": 21,
+          "endFrame": 26
+        },
+        {
+          "word": "mute",
+          "startFrame": 28,
+          "endFrame": 33
+        },
+        {
+          "word": "button",
+          "startFrame": 34,
+          "endFrame": 42
+        },
+        {
+          "word": "killed",
+          "startFrame": 44,
+          "endFrame": 57
+        },
+        {
+          "word": "your",
+          "startFrame": 58,
+          "endFrame": 61
+        },
+        {
+          "word": "two-thousand-dollar",
+          "startFrame": 63,
+          "endFrame": 83
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 86,
+          "endFrame": 99
+        },
+        {
+          "word": "ad.",
+          "startFrame": 102,
+          "endFrame": 110
+        }
+      ]
+    },
+    {
+      "id": "rf03-c2",
+      "text": "Brutal. Your promo code sat right behind the mute icon because you checked it on a clean Mac monitor instead of a phone.",
+      "highlightWords": [
+        "Brutal",
+        "promo",
+        "monitor"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf03-c2.mp3",
+      "rawDurationSec": 7.314,
+      "playbackRate": 1.09,
+      "startFrame": 126,
+      "durationInFrames": 202,
+      "words": [
+        {
+          "word": "Brutal.",
+          "startFrame": 126,
+          "endFrame": 139
+        },
+        {
+          "word": "Your",
+          "startFrame": 142,
+          "endFrame": 155
+        },
+        {
+          "word": "promo",
+          "startFrame": 156,
+          "endFrame": 163
+        },
+        {
+          "word": "code",
+          "startFrame": 166,
+          "endFrame": 174
+        },
+        {
+          "word": "sat",
+          "startFrame": 177,
+          "endFrame": 183
+        },
+        {
+          "word": "right",
+          "startFrame": 184,
+          "endFrame": 190
+        },
+        {
+          "word": "behind",
+          "startFrame": 192,
+          "endFrame": 203
+        },
+        {
+          "word": "the",
+          "startFrame": 204,
+          "endFrame": 207
+        },
+        {
+          "word": "mute",
+          "startFrame": 209,
+          "endFrame": 214
+        },
+        {
+          "word": "icon",
+          "startFrame": 218,
+          "endFrame": 236
+        },
+        {
+          "word": "because",
+          "startFrame": 238,
+          "endFrame": 249
+        },
+        {
+          "word": "you",
+          "startFrame": 250,
+          "endFrame": 252
+        },
+        {
+          "word": "checked",
+          "startFrame": 253,
+          "endFrame": 260
+        },
+        {
+          "word": "it",
+          "startFrame": 261,
+          "endFrame": 263
+        },
+        {
+          "word": "on",
+          "startFrame": 263,
+          "endFrame": 265
+        },
+        {
+          "word": "a",
+          "startFrame": 267,
+          "endFrame": 269
+        },
+        {
+          "word": "clean",
+          "startFrame": 270,
+          "endFrame": 276
+        },
+        {
+          "word": "Mac",
+          "startFrame": 278,
+          "endFrame": 285
+        },
+        {
+          "word": "monitor",
+          "startFrame": 286,
+          "endFrame": 296
+        },
+        {
+          "word": "instead",
+          "startFrame": 297,
+          "endFrame": 304
+        },
+        {
+          "word": "of",
+          "startFrame": 305,
+          "endFrame": 307
+        },
+        {
+          "word": "a",
+          "startFrame": 308,
+          "endFrame": 309
+        },
+        {
+          "word": "phone.",
+          "startFrame": 311,
+          "endFrame": 326
+        }
+      ]
+    },
+    {
+      "id": "rf03-c3",
+      "text": "Watch SafeZoneCrop fix it.",
+      "highlightWords": [
+        "SafeZoneCrop",
+        "fix"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf03-c3.mp3",
+      "rawDurationSec": 1.802,
+      "playbackRate": 1.09,
+      "startFrame": 329,
+      "durationInFrames": 50,
+      "words": [
+        {
+          "word": "Watch",
+          "startFrame": 329,
+          "endFrame": 336
+        },
+        {
+          "word": "SafeZoneCrop",
+          "startFrame": 337,
+          "endFrame": 358
+        },
+        {
+          "word": "fix",
+          "startFrame": 360,
+          "endFrame": 366
+        },
+        {
+          "word": "it.",
+          "startFrame": 369,
+          "endFrame": 377
+        }
+      ]
+    },
+    {
+      "id": "rf03-c4",
+      "text": "One click pads the blur and lifts your offer above the four-twenty-pixel bar. Zero clipped text.",
+      "highlightWords": [
+        "lifts",
+        "offer",
+        "Zero"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf03-c4.mp3",
+      "rawDurationSec": 6.609,
+      "playbackRate": 1.09,
+      "startFrame": 380,
+      "durationInFrames": 182,
+      "words": [
+        {
+          "word": "One",
+          "startFrame": 380,
+          "endFrame": 384
+        },
+        {
+          "word": "click",
+          "startFrame": 386,
+          "endFrame": 393
+        },
+        {
+          "word": "pads",
+          "startFrame": 395,
+          "endFrame": 404
+        },
+        {
+          "word": "the",
+          "startFrame": 405,
+          "endFrame": 409
+        },
+        {
+          "word": "blur",
+          "startFrame": 411,
+          "endFrame": 420
+        },
+        {
+          "word": "and",
+          "startFrame": 421,
+          "endFrame": 424
+        },
+        {
+          "word": "lifts",
+          "startFrame": 426,
+          "endFrame": 435
+        },
+        {
+          "word": "your",
+          "startFrame": 436,
+          "endFrame": 439
+        },
+        {
+          "word": "offer",
+          "startFrame": 441,
+          "endFrame": 448
+        },
+        {
+          "word": "above",
+          "startFrame": 450,
+          "endFrame": 461
+        },
+        {
+          "word": "the",
+          "startFrame": 463,
+          "endFrame": 466
+        },
+        {
+          "word": "four-twenty-pixel",
+          "startFrame": 467,
+          "endFrame": 490
+        },
+        {
+          "word": "bar.",
+          "startFrame": 493,
+          "endFrame": 512
+        },
+        {
+          "word": "Zero",
+          "startFrame": 515,
+          "endFrame": 525
+        },
+        {
+          "word": "clipped",
+          "startFrame": 527,
+          "endFrame": 536
+        },
+        {
+          "word": "text.",
+          "startFrame": 539,
+          "endFrame": 561
+        }
+      ]
+    },
+    {
+      "id": "rf03-c5",
+      "text": "Save your TikTok ad at safezonecrop dot com.",
+      "highlightWords": [
+        "safezonecrop",
+        "TikTok"
+      ],
+      "audioFile": "audio/safezonecrop-rf/rf03-c5.mp3",
+      "rawDurationSec": 3.082,
+      "playbackRate": 1.09,
+      "startFrame": 563,
+      "durationInFrames": 85,
+      "words": [
+        {
+          "word": "Save",
+          "startFrame": 563,
+          "endFrame": 570
+        },
+        {
+          "word": "your",
+          "startFrame": 570,
+          "endFrame": 574
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 576,
+          "endFrame": 589
+        },
+        {
+          "word": "ad",
+          "startFrame": 592,
+          "endFrame": 598
+        },
+        {
+          "word": "at",
+          "startFrame": 601,
+          "endFrame": 607
+        },
+        {
+          "word": "safezonecrop",
+          "startFrame": 610,
+          "endFrame": 622
+        },
+        {
+          "word": "dot",
+          "startFrame": 627,
+          "endFrame": 627
+        },
+        {
+          "word": "com.",
+          "startFrame": 631,
+          "endFrame": 647
+        }
+      ]
+    }
+  ]
+}
