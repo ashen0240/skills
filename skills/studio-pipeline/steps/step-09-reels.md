@@ -1,13 +1,14 @@
-# Step 09: Create & Render Benchmark-Matched Pure-AI Reels (`ReelFactory v4.0` · 3-Act Persistent Worlds · 49-Component Catalog · 10-Dimension Mute-Test Rubric)
+# Step 09: Create & Render Benchmark-Matched Pure-AI Reels (`ReelFactory v5.0` · 100% ElevenLabs · Progressive Word Blur-In · Blind Pairwise `DhSXCN0uq96.mp4` Gate)
 
 ## Context to Load
-- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v4.0`), **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`100`-pt 10-dimension rubric), **`~/repos/reels-factory/COMPONENT_CATALOG.md`** (49 theme-aware motion & literal real-world stage primitives), and **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`**.
-- ONLY `.studio/drive-manifest.json` + Step 01's pre-cleared `<winning-name>.com` + live `https://<project-name>.pages.dev` URL + centralized factory `~/repos/reels-factory` (`src/shared/` & `scripts/`).
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v5.0`), **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`v5.0` calibrated pairwise rubric with hard `<= 6.0` / `0.0` defect score caps), **`~/repos/reels-factory/src/products/product-registry.json`** (canonical brand & ordered verbal domain sequence), **`~/repos/reels-factory/COMPONENT_CATALOG.md`** (49 zero-micro-chrome motion & stage primitives), and **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`**.
+- ONLY `.studio/drive-manifest.json` + Step 01's pre-cleared `<winning-name>.com` (register it in `src/products/product-registry.json` BEFORE generating VO!) + live `https://<project-name>.pages.dev` URL + centralized factory `~/repos/reels-factory`.
 - **HARD RULES:**
   1. Writing a text plan alone **FAILS Step 09**.
-  2. Legacy dark caption pill boxes (`rgba(14,14,18,0.92)`), rotated `#FACC15` yellow karaoke stickers, heavy drop shadows, neon glow blobs, or raw emoji icons **FAIL Step 09**.
-  3. Infomercial "sell, sell, sell" scripts, overused `Brian`/`Adam` narrator voices, or **ANY** `"100% free / free forever / unlimited / 100% local / 0 bytes uploaded"` claim **FAIL Step 09**.
-  4. Every reference benchmark and rendered output MUST be **100% AI/code-rendered motion-UI** (zero human talking-head footage).
+  2. **100% Real ElevenLabs Required (`ttsProvider === "elevenlabs"`):** Any non-ElevenLabs TTS fallback, `> 18`-word breathless run-on sentence, or **any** visual spelling / spoken syllable-order mismatch against `product-registry.json` (`D10 = 0/10`) **FAILS Step 09**.
+  3. Legacy dark caption pill boxes, pre-parked blurry ghost caption blocks, mixed italic serif caption clutter, `< 22px` phone micro-chrome, `> 2.5s` static outer framing holds, off-camera "teleported" fixes, rainbow wireframe pastel boxes, or raw emoji icons **FAIL Step 09**.
+  4. Infomercial "sell, sell, sell" scripts, overused `Brian`/`Adam` narrator voices, or **ANY** `"100% free / free forever / unlimited / 100% local / 0 bytes uploaded"` claim **FAIL Step 09**.
+  5. Every reference benchmark and rendered output MUST be **100% AI/code-rendered motion-UI** (zero human talking-head footage).
 
 ## 1. Load & Visually Inspect Pure-AI Reference Benchmarks First
 Call `read_file` on `~/repos/skills/references/benchmarks/reels/active-benchmarks.json` and inspect the **100% AI-generated Golden Contact Sheets** BEFORE writing scripts or JSX:
@@ -28,10 +29,10 @@ Build **4 to 5 distinct Reels** spanning the pinned styles and Hard / Medium / S
    - Generate via `node scripts/generate-vo.mjs` (`chris`, `will`, `laura`, `charlie`, `roger`), stripping `[sighs]`/`[deadpan]` cues from visible words.
 3. **Gates 4–8 — Automated Multi-Reel Parallel Batch (`workflows/build_batch.py` or `workflows/build_reel.py` via `run_workflow`):**
    - Invoke **`run_workflow`** on `~/repos/skills/skills/viral-remotion-reels/workflows/build_batch.py` (`Cwd="~/repos/reels-factory"`), which orchestrates all 5 product Reels in parallel across:
-     - **Phase 0 (`agents/scripter.md`):** Writes `4–5` flowing plain-English sentences (zero choppy 2-word fragments, zero cryptic pixel jargon), synthesizes native **`1.0x` continuous single-take studio VO**, and verifies pronunciation via `scribe_v1` ASR.
-     - **Phase 1 (`agents/world-director.md` in `parallel()`):** Builds unified **3-Act Persistent Visual Story Worlds** (`LiteralSocialPhoneStage`, `LiteralProfileGridStage`, `LiteralColorblindStage`, `SpatialWorldCamera`) that pass the **Sound-Off Mute Test** without 9-widget whiplash.
-     - **Phase 2:** Registers in `src/Root.tsx`, renders `.mp4` + `3:4` `-Cover.png`, masters audio to **`-14.0 LUFS`**, and passes **`0.5s` Machine QA** (`scripts/audit-reel.mjs`).
-     - **Phases 3 & 4 (`agents/scene-reviewer.md` + `RUBRIC.md` in `parallel()`):** Spawns **2 blind multimodal `.mp4` critics per Reel** (`Critic A` Comprehension & Voice Flow + `Critic B` 3-Act Continuity & `@reelfactory.dev` Parity), looping targeted repairs (`<=4` rounds) until **BOTH** score **`totalScore >= 90/100`** and **`minDimensionScore >= 8/10`** across all 10 dimensions.
+     - **Phase 0 (`agents/scripter.md` v5.0):** Writes `5–6` crisp `<= 16`-word conversational beats, synthesizes **100% real ElevenLabs `1.0x` continuous single-take studio VO**, and verifies exact ordered spoken brand/domain syllables via `scribe_v1` ASR against `product-registry.json`.
+     - **Phase 1 (`agents/world-director.md` v5.0 in `parallel()`):** Builds fluid zero-micro-chrome vector story worlds (`1.5s–2.4s` scale/morph cadence, live on-camera healing with staggered physics, and `<EditorialCaptions />` progressive word-by-word Gaussian blur-in pure `Geist` sans).
+     - **Phase 2:** Registers in `src/Root.tsx`, renders `.mp4` + `3:4` `-Cover.png`, masters audio to **`-14.0 LUFS`**, and passes **v5.0 Machine QA** (`scripts/audit-reel.mjs` enforcing `ttsProvider === "elevenlabs"` + canonical brand/verbal match + `0.5s` motion gates).
+     - **Phases 3 & 4 (`agents/scene-reviewer.md` + `RUBRIC.md` v5.0 in `parallel()`):** Spawns **2 true blind side-by-side `.mp4` pairwise critics per Reel** (`Video X` vs. `Video Y` against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` video+audio!), enforcing hard `<= 6.0` / `0.0` defect caps and `<= 1.5`-pt max gap per category vs `DhSXCN0uq96` until **BOTH** pass (`>= 90/100`, `min >= 8/10`, exact visual & verbal brand match).
 
 ## 3. Deliverables & Clean Folder Hygiene (`ONLY Final MP4s at Top Level`)
 - Trash/remove any non-final draft renders so **only** final `>=90/100` passing versions remain.
