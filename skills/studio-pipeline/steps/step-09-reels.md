@@ -33,8 +33,10 @@ Build **4 to 5 distinct Reels** spanning the pinned styles and Hard / Medium / S
      - **Phase 2:** Registers in `src/Root.tsx`, renders `.mp4` + `3:4` `-Cover.png`, masters audio to **`-14.0 LUFS`**, and passes **`0.5s` Machine QA** (`scripts/audit-reel.mjs`).
      - **Phases 3 & 4 (`agents/scene-reviewer.md` + `RUBRIC.md` in `parallel()`):** Spawns **2 blind multimodal `.mp4` critics per Reel** (`Critic A` Comprehension & Voice Flow + `Critic B` 3-Act Continuity & `@reelfactory.dev` Parity), looping targeted repairs (`<=4` rounds) until **BOTH** score **`totalScore >= 90/100`** and **`minDimensionScore >= 8/10`** across all 10 dimensions.
 
-## 3. Deliverables
-Upload Landscape `09-Reels-Plan.pdf` (`--landscape`, embedding all rendered 8-frame contact sheets and `3:4` cover PNGs) to `<productFolderId>`, upload all mastered `.mp4`s and `-Cover.png`s to `<reelsReviewFolderId>` (`Products/<ProductName>/Reels/`), and refresh `00-Executive-Summary.pdf`.
+## 3. Deliverables & Clean Folder Hygiene (`ONLY Final MP4s at Top Level`)
+- Trash/remove any non-final draft renders so **only** final `>=90/100` passing versions remain.
+- Inside `<reelsReviewFolderId>` (`Products/<ProductName>/Reels/`), keep **ONLY the final mastered `.mp4` files at the top level**; put all 8-frame Contact Sheets (`*-Contact-Sheet.png`), `3:4` Cover PNGs (`*-Cover.png`), and Storyboard/Rubric artifacts inside a `Storyboards/` subfolder (`Products/<ProductName>/Reels/Storyboards/`).
+- Upload Landscape `09-Reels-Plan.pdf` (`--landscape`) to `<productFolderId>` and refresh `00-Executive-Summary.pdf`.
 
 ## Human Gate
 **NONE Here — Feeds Directly Into `Step 10` (Unified Go-Live Gate)**!
