@@ -528,3 +528,298 @@ export const GridCoverFrame: React.FC<{
     </div>
   );
 };
+
+/**
+ * 33. MonumentalNumberStage — Borderless grid-native giant architectural numeral (`360px`) with orbiting vector badges
+ * (DhSXCN0uq96 #09 "5" & #11 "0" / made-twice-navy #04 "3"). Zero dashboard box clutter; 0.2s mobile squint clarity.
+ */
+export const MonumentalNumberStage: React.FC<{
+  numeral: string;
+  caption: string;
+  badges?: Array<{ icon: VectorIconKind; label: string }>;
+  useAccentNumeral?: boolean;
+  enterFrame?: number;
+  styleId: ReelStyleId;
+}> = ({ numeral, caption, badges = [], useAccentNumeral = false, enterFrame = 0, styleId }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const tokens = REEL_STYLES[styleId];
+  const local = Math.max(0, frame - enterFrame);
+  const pop = spring({ frame: local, fps, config: { damping: 16, stiffness: 210, mass: 0.6 } });
+
+  return (
+    <div
+      style={{
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 24,
+      }}
+    >
+      <div
+        style={{
+          position: 'relative',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: `scale(${0.84 + 0.16 * pop})`,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: REEL_FONTS.sans,
+            fontSize: 360,
+            fontWeight: 900,
+            lineHeight: 0.88,
+            letterSpacing: '-0.055em',
+            color: useAccentNumeral ? tokens.accent : tokens.ink,
+            fontVariantNumeric: 'tabular-nums',
+          }}
+        >
+          {numeral}
+        </span>
+      </div>
+
+      <div
+        style={{
+          fontFamily: REEL_FONTS.sans,
+          fontSize: 38,
+          fontWeight: 780,
+          letterSpacing: '-0.025em',
+          color: tokens.ink,
+          textAlign: 'center',
+        }}
+      >
+        {caption}
+      </div>
+
+      {badges.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, marginTop: 8 }}>
+          {badges.map((b, idx) => {
+            const bPop = spring({
+              frame: Math.max(0, local - 6 - idx * 4),
+              fps,
+              config: { damping: 17, stiffness: 230 },
+            });
+            return (
+              <div
+                key={`${b.label}-${idx}`}
+                style={{
+                  padding: '14px 24px',
+                  borderRadius: 999,
+                  backgroundColor: tokens.surfaceBg,
+                  border: `2.5px solid ${tokens.accent}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 12,
+                  transform: `scale(${0.85 + 0.15 * bPop})`,
+                  opacity: Math.min(1, bPop * 1.3),
+                }}
+              >
+                <ReelVectorIcon kind={b.icon} size={26} color={tokens.accent} />
+                <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 25, fontWeight: 760, color: tokens.ink }}>
+                  {b.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/**
+ * 34. SplitFlapBoard — Tactile mechanical split-flap departure / verdict sign (overbooking-bouncy 00:16).
+ * Letters cycle deterministically and lock left-to-right onto `line1` and `line2`.
+ */
+export const SplitFlapBoard: React.FC<{
+  kickerLeft: string;
+  kickerRight: string;
+  line1: string;
+  line2?: string;
+  lockStartFrame?: number;
+  styleId: ReelStyleId;
+}> = ({ kickerLeft, kickerRight, line1, line2, lockStartFrame = 4, styleId }) => {
+  const frame = useCurrentFrame();
+  const tokens = REEL_STYLES[styleId];
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+
+  const renderFlapLine = (text: string, rowOffset: number) => {
+    const chars = text.toUpperCase().split('');
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 6, flexWrap: 'nowrap' }}>
+        {chars.map((ch, idx) => {
+          const lockAt = lockStartFrame + rowOffset * 8 + idx * 2;
+          const locked = frame >= lockAt || ch === ' ' || ch === '·';
+          const flapChar = locked
+            ? ch
+            : alphabet[(frame * 3 + idx * 7 + rowOffset * 11) % alphabet.length]!;
+          if (ch === ' ') {
+            return <span key={idx} style={{ width: 18 }} />;
+          }
+          return (
+            <span
+              key={idx}
+              style={{
+                minWidth: 46,
+                height: 68,
+                padding: '0 6px',
+                borderRadius: 10,
+                backgroundColor: locked ? tokens.accentSoft : tokens.surfaceBg,
+                border: `2px solid ${locked ? tokens.accent : tokens.surfaceBorder}`,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: REEL_FONTS.mono,
+                fontSize: 44,
+                fontWeight: 850,
+                color: locked ? tokens.accent : tokens.mutedInk,
+              }}
+            >
+              {flapChar}
+            </span>
+          );
+        })}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      style={{
+        width: '100%',
+        borderRadius: 28,
+        backgroundColor: tokens.surfaceBg,
+        border: `2.5px solid ${tokens.ink}`,
+        padding: '32px 32px 38px 32px',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 24,
+        boxShadow: tokens.cardShadow,
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingBottom: 14,
+          borderBottom: `1.5px solid ${tokens.surfaceBorder}`,
+        }}
+      >
+        <span style={{ fontFamily: REEL_FONTS.mono, fontSize: 18, fontWeight: 750, color: tokens.mutedInk }}>
+          {kickerLeft}
+        </span>
+        <span style={{ fontFamily: REEL_FONTS.mono, fontSize: 18, fontWeight: 800, color: tokens.accent }}>
+          {kickerRight}
+        </span>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {renderFlapLine(line1, 0)}
+        {line2 && renderFlapLine(line2, 1)}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 35. TicketCascadePile — Physical scattering cards/tickets that burst onto the grid and snap into a clean sorted matrix at `sortFrame`
+ * (overbooking-bouncy 00:01–00:02 & DhSXCN0uq96 00:40).
+ */
+export const TicketCascadePile: React.FC<{
+  tickets: Array<{ code: string; label: string; isFlagged?: boolean }>;
+  sortFrame: number;
+  styleId: ReelStyleId;
+}> = ({ tickets, sortFrame, styleId }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const tokens = REEL_STYLES[styleId];
+  const enter = spring({ frame, fps, config: { damping: 15, stiffness: 190 } });
+  const sorted =
+    frame >= sortFrame
+      ? spring({ frame: frame - sortFrame, fps, config: { damping: 18, stiffness: 200 } })
+      : 0;
+
+  const cols = 3;
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: 840,
+        height: 540,
+      }}
+    >
+      {tickets.slice(0, 9).map((t, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const gridX = col * 284;
+        const gridY = row * 176;
+
+        // Deterministic scattered offsets before `sortFrame`
+        const scatterX = 280 + ((idx * 137) % 260) - 130;
+        const scatterY = 180 + ((idx * 97) % 210) - 105;
+        const scatterRot = (((idx * 53) % 34) - 17) * (1 - sorted);
+
+        const x = (scatterX * (1 - sorted) + gridX * sorted) * enter;
+        const y = (scatterY * (1 - sorted) + gridY * sorted) * enter;
+        const showDanger = Boolean(t.isFlagged) && sorted > 0.55;
+
+        return (
+          <div
+            key={`${t.code}-${idx}`}
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: 264,
+              height: 152,
+              borderRadius: 20,
+              backgroundColor: showDanger ? 'rgba(220, 38, 38, 0.12)' : tokens.surfaceBg,
+              border: `2.5px solid ${showDanger ? '#DC2626' : tokens.accent}`,
+              padding: '18px 20px',
+              boxSizing: 'border-box',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              boxShadow: tokens.cardShadow,
+              transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${scatterRot.toFixed(1)}deg)`,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span
+                style={{
+                  fontFamily: REEL_FONTS.mono,
+                  fontSize: 22,
+                  fontWeight: 850,
+                  color: showDanger ? '#DC2626' : tokens.accent,
+                }}
+              >
+                {t.code}
+              </span>
+              <ReelVectorIcon
+                kind={showDanger ? 'alert' : 'check'}
+                size={24}
+                color={showDanger ? '#DC2626' : tokens.accent}
+              />
+            </div>
+            <div
+              style={{
+                fontFamily: REEL_FONTS.sans,
+                fontSize: 25,
+                fontWeight: 780,
+                color: tokens.ink,
+              }}
+            >
+              {t.label}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};

@@ -1,0 +1,293 @@
+{
+  "hash": "73dc01c8584d14cceec4bed097b56ad8bc5ab7b72c9e7b1b38734fa5317fcdf7",
+  "provider": "neural-studio",
+  "fullText": "Your Reel still looks great in feeds, until someone taps your Instagram profile. On your profile grid, square borders slice the top and bottom words of every cover title in half, so snap on the crop guide and center every square. That way you'll keep all your Reels titles saved. Open safe zone crop dot com.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Your",
+      "startSec": 0.0825,
+      "endSec": 0.2594
+    },
+    {
+      "text": "Reel",
+      "startSec": 0.2712,
+      "endSec": 0.5306
+    },
+    {
+      "text": "still",
+      "startSec": 0.5425,
+      "endSec": 0.8372
+    },
+    {
+      "text": "looks",
+      "startSec": 0.849,
+      "endSec": 1.0613
+    },
+    {
+      "text": "great",
+      "startSec": 1.0731,
+      "endSec": 1.3679
+    },
+    {
+      "text": "in",
+      "startSec": 1.3797,
+      "endSec": 1.4976
+    },
+    {
+      "text": "feeds",
+      "startSec": 1.5094,
+      "endSec": 1.9929
+    },
+    {
+      "text": "until",
+      "startSec": 2.5236,
+      "endSec": 2.783
+    },
+    {
+      "text": "someone",
+      "startSec": 2.7948,
+      "endSec": 3.125
+    },
+    {
+      "text": "taps",
+      "startSec": 3.1368,
+      "endSec": 3.5024
+    },
+    {
+      "text": "your",
+      "startSec": 3.5142,
+      "endSec": 3.6085
+    },
+    {
+      "text": "Instagram",
+      "startSec": 3.6203,
+      "endSec": 4.1156
+    },
+    {
+      "text": "profile",
+      "startSec": 4.1274,
+      "endSec": 4.6934
+    },
+    {
+      "text": "On",
+      "startSec": 5.0708,
+      "endSec": 5.1887
+    },
+    {
+      "text": "your",
+      "startSec": 5.2005,
+      "endSec": 5.3066
+    },
+    {
+      "text": "profile",
+      "startSec": 5.3184,
+      "endSec": 5.7901
+    },
+    {
+      "text": "grid",
+      "startSec": 5.8019,
+      "endSec": 6.0849
+    },
+    {
+      "text": "square",
+      "startSec": 6.6392,
+      "endSec": 6.9576
+    },
+    {
+      "text": "borders",
+      "startSec": 6.9693,
+      "endSec": 7.3467
+    },
+    {
+      "text": "slice",
+      "startSec": 7.3585,
+      "endSec": 7.6769
+    },
+    {
+      "text": "the",
+      "startSec": 7.6887,
+      "endSec": 7.7712
+    },
+    {
+      "text": "top",
+      "startSec": 7.783,
+      "endSec": 8.125
+    },
+    {
+      "text": "and",
+      "startSec": 8.1368,
+      "endSec": 8.2547
+    },
+    {
+      "text": "bottom",
+      "startSec": 8.2665,
+      "endSec": 8.5731
+    },
+    {
+      "text": "words",
+      "startSec": 8.5849,
+      "endSec": 8.8915
+    },
+    {
+      "text": "of",
+      "startSec": 8.9033,
+      "endSec": 9.0448
+    },
+    {
+      "text": "every",
+      "startSec": 9.1274,
+      "endSec": 9.3632
+    },
+    {
+      "text": "cover",
+      "startSec": 9.375,
+      "endSec": 9.6226
+    },
+    {
+      "text": "title",
+      "startSec": 9.6344,
+      "endSec": 9.9646
+    },
+    {
+      "text": "in",
+      "startSec": 9.9764,
+      "endSec": 10.0472
+    },
+    {
+      "text": "half",
+      "startSec": 10.059,
+      "endSec": 10.4127
+    },
+    {
+      "text": "so",
+      "startSec": 10.9906,
+      "endSec": 11.1203
+    },
+    {
+      "text": "snap",
+      "startSec": 11.1321,
+      "endSec": 11.5212
+    },
+    {
+      "text": "on",
+      "startSec": 11.533,
+      "endSec": 11.6273
+    },
+    {
+      "text": "the",
+      "startSec": 11.6392,
+      "endSec": 11.7099
+    },
+    {
+      "text": "crop",
+      "startSec": 11.7217,
+      "endSec": 12.0047
+    },
+    {
+      "text": "guide",
+      "startSec": 12.0165,
+      "endSec": 12.3113
+    },
+    {
+      "text": "and",
+      "startSec": 12.3231,
+      "endSec": 12.4057
+    },
+    {
+      "text": "center",
+      "startSec": 12.4175,
+      "endSec": 12.842
+    },
+    {
+      "text": "every",
+      "startSec": 12.8538,
+      "endSec": 13.0542
+    },
+    {
+      "text": "square",
+      "startSec": 13.066,
+      "endSec": 13.4906
+    },
+    {
+      "text": "That",
+      "startSec": 13.8561,
+      "endSec": 14.0212
+    },
+    {
+      "text": "way",
+      "startSec": 14.033,
+      "endSec": 14.2099
+    },
+    {
+      "text": "you'll",
+      "startSec": 14.2217,
+      "endSec": 14.3632
+    },
+    {
+      "text": "keep",
+      "startSec": 14.375,
+      "endSec": 14.6226
+    },
+    {
+      "text": "all",
+      "startSec": 14.6462,
+      "endSec": 14.8585
+    },
+    {
+      "text": "your",
+      "startSec": 14.8703,
+      "endSec": 15.0472
+    },
+    {
+      "text": "Reels",
+      "startSec": 15.059,
+      "endSec": 15.3774
+    },
+    {
+      "text": "titles",
+      "startSec": 15.3892,
+      "endSec": 15.7547
+    },
+    {
+      "text": "saved",
+      "startSec": 15.7665,
+      "endSec": 16.2264
+    },
+    {
+      "text": "Open",
+      "startSec": 16.6038,
+      "endSec": 16.8632
+    },
+    {
+      "text": "safe",
+      "startSec": 16.875,
+      "endSec": 17.1816
+    },
+    {
+      "text": "zone",
+      "startSec": 17.1934,
+      "endSec": 17.5354
+    },
+    {
+      "text": "crop",
+      "startSec": 17.5472,
+      "endSec": 17.8892
+    },
+    {
+      "text": "dot",
+      "startSec": 17.901,
+      "endSec": 18.1132
+    },
+    {
+      "text": "com",
+      "startSec": 18.125,
+      "endSec": 18.5024
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

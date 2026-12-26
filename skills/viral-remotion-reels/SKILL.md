@@ -9,16 +9,16 @@ description: >-
   blind pairwise DhSXCN0uq96 benchmark gating.
 ---
 
-# Viral Remotion Reels v2.1 — ReelFactory-Grade Motion-UI Engine & Parallel Scene-Crew
+# Viral Remotion Reels v3.0 — Complete ReelFactory-Parity 6-Agent System (`Script -> Single-Take Voice -> Parallel Build -> Multimodal Rubric QA -> Post -> Learn`)
 
-You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`) + `3:4` Profile-Grid Cover PNG** at the exact craft bar of `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
+You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`) + `3:4` Profile-Grid Cover PNG** at 1:1 quality and feature parity with `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
 
-> **Core Philosophy (Why Most AI Reels Look Like Slop, and How We Fix It):**
-> Amateur AI Reels fail because a single LLM invents colors, layouts, and karaoke pill boxes from scratch in one bloated file: dark `#0E0E12` floating caption boxes, rotated `#FACC15` yellow stickers, heavy drop shadows, neon glow blobs, and static cards floating in black void.
-> **ReelFactory's secret** is three architectural pillars:
-> 1. **4 Pinned Versioned Design Systems (`src/shared/reelStyles.ts`)** + upper-third borderless `<EditorialCaptions />` with a 5-frame Gaussian focus-snap.
-> 2. **43 Pre-Tested Theme-Aware React/Remotion Motion Style Components (`~/repos/reels-factory/COMPONENT_CATALOG.md`)** spanning interactive UI cards, charts/funnels, CAD schematics, code/SQL inspectors, schedule calendars, crowd matrices, tactile stamps, DM comment triggers, and `3:4` grid covers.
-> 3. **Multi-Agent Parallel Scene-Crew Orchestration (`workflows/build_reel.py` via `run_workflow`)** — one `Producer` plans `storyboard.json`, `N` isolated `Scene-Builder` subagents build `Scene01..Scene0N.tsx` in parallel (`0`-based scene-local frames), `Assembler` stitches, renders `.mp4` + `-Cover.png`, masters audio to `-14 LUFS`, and passes `0.5s` machine QA, and **2 blind read-only critics** (`Critic A` + `Critic B`) enforce `>=85%` pairwise parity with `@reelfactory.dev` (`<=3` targeted scene-fix rounds).
+> **Core Philosophy (Why v3 Matches `@reelfactory.dev` Frame-for-Frame and Syllable-for-Syllable):**
+> 1. **Continuous Single-Take Studio Voice + `scribe_v1` ASR Pronunciation Gate (`scripts/generate-vo.mjs`):** Synthesizes the entire script in **one continuous `eleven_v3` studio recording** (zero clip-stitch pitch jumps, dry studio mix `musicBed: "none"` + crisp `-2f` physical foley), expands compound domains phonetically (`"safe zone crop dot com"` -> displayed as `"safezonecrop.com"`), and verifies pronunciation via ElevenLabs `scribe_v1` ASR before rendering frame 0.
+> 2. **Layout-Locked Optical Focus-Pull Captions (`EditorialCaptions.tsx`):** Tight `2–4` word upper-third phrases mounted from frame 0 of each phrase (zero horizontal flex-reflow jumping!) where upcoming words sit softly optical-blurred (`blur(6.5px)`) and snap into razor focus (`blur(0px)`) on speech.
+> 3. **46 Theme-Aware Motion Components + Connected Film Continuity (`COMPONENT_CATALOG.md`):** Bold, grid-native visuals (`<=6–8` big words `>=28px` per beat, zero `12px` SaaS dashboard boilerplate) linked across beats by directional **`whip-left` / `whip-up` / `zoom-in` velocity transitions** or **`SpatialWorldCamera`** persistent multi-surface choreography.
+> 4. **10-Dimension Multimodal `.mp4` Double-Critic Loop (`RUBRIC.md` + `workflows/build_reel.py`):** Two independent critics (`Critic A` + `Critic B`) **watch & listen to the rendered `.mp4` video+audio** AND full-res `1080×1920` stills (`totalScore >= 90/100` AND `minDimensionScore >= 8/10` across all 10 dimensions required to pass).
+> 5. **Closed-Loop Publishing & Analytics (`04 · POST` + `05 · LEARN`):** Automated Meta Graph API Trial-Reel / Feed publisher (`scripts/publish-ig-reel.mjs`) + own-account & theme-matched competitor performance analyzer (`skills/ig-reels-scout/scripts/analyze_accounts.py`).
 
 ---
 
@@ -154,9 +154,19 @@ Under the hood, `workflows/build_reel.py` coordinates 4 specialized agent roles 
   5. **Audio & Monetization Optionality Gate:** Verifies active audio stream covering full runtime, `-14 LUFS` loudness window, and `0` banned `"100% free / unlimited / 100% local / 0 bytes uploaded"` strings.
 - **Gate 7:** `audit-reel.mjs` exits `0`.
 
-### Step 8 — Independent Blind Pairwise `scene-reviewer` Benchmark Gate (`agents/scene-reviewer.md`)
-- `workflows/build_reel.py` automatically spawns **2 fresh read-only `research` subagents in parallel** (`Critic A` 6-Pillar Rubric & Full-Res Still Inspector + `Critic B` Pairwise `@reelfactory.dev` Showcase Judge) who never wrote the scene code.
-- Both critics open the Reel's `*-Contact-Sheet.png`, `*-Cover.png`, and `>=6` full-resolution `1080×1920` stills (`out/<product>/frames/<CompId>/frame-*.png`) via `read_file` **side-by-side** against:
-  - `~/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png`
-  - The style's canonical contact sheet (`RF-Library-motion-graphics-Contact-Sheet.png`, `RF-Library-made-twice-navy-Contact-Sheet.png`, `RF-Library-overbooking-bouncy-Contact-Sheet.png`, or `RF-Library-passwords-tech-Contact-Sheet.png`).
-- **Gate 8:** Both critics must return **`matchesBenchmarkQuality: true`**, **`obviouslyAiSlop: false`**, and **`score >= 85`**. Any scene-attributed defect triggers Phase 5 (`parallel()` targeted scene fixers ONLY on flagged `Scene0N.tsx` files) and re-renders automatically (`max 3` rounds).
+### Step 8 — Independent Multimodal `.mp4` Double-Critic `RUBRIC.md` Gate (`agents/scene-reviewer.md`)
+- `workflows/build_reel.py` spawns **2 fresh read-only `research` subagents in parallel** (`Critic A` Audio-Visual Forensic Auditor + `Critic B` Pairwise `@reelfactory.dev` Creative Director) who **watch & listen to the actual `.mp4` video+audio** AND inspect `*-Contact-Sheet.png`, `*-Cover.png`, and `>=6` full-res `1080×1920` stills against [RUBRIC.md](file:///Users/andy/repos/skills/skills/viral-remotion-reels/RUBRIC.md) (`10` orthogonal dimensions, `0–10` each = `100` pts).
+- **Gate 8:** Both critics must return **`totalScore >= 90`**, **`minDimensionScore >= 8`** (hard veto on any dimension `<8`), **`pronunciationClean: true`**, **`obviouslyAiSlop: false`**, and **`matchesBenchmarkQuality: true`**.
+
+### Step 9 — Optional Automated Trial-Reel Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
+- **Publish / Schedule (`scripts/publish-ig-reel.mjs`):**
+  ```bash
+  node ~/repos/skills/skills/viral-remotion-reels/scripts/publish-ig-reel.mjs \
+    --mp4 ~/repos/reels-factory/out/<product>/<slug>.mp4 \
+    --cover ~/repos/reels-factory/out/<product>/<slug>-Cover.png \
+    --caption "<hook + value + CTA>" --trial --dry-run
+  ```
+- **Own-Account & Theme-Matched Competitor Analysis (`analyze_accounts.py`):**
+  ```bash
+  python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py own --limit 25
+  ```

@@ -1,6 +1,6 @@
 # ReelFactory v2 Motion-UI Component Catalog (`~/repos/reels-factory/src/shared`)
 
-All **43** components below are exported from `'../../shared'` (in `src/products/<product>/<CompId>.tsx`) or `'../../../../shared'` (inside `src/products/<product>/scenes/<compId>/Scene0N.tsx`).
+All **49** components below are exported from `'../../shared'` (in `src/products/<product>/<CompId>.tsx`) or `'../../../../shared'` (inside `src/products/<product>/scenes/<compId>/Scene0N.tsx`).
 Every visual component accepts **`styleId: ReelStyleId`** (`'minimalistic' | 'minimalistic-dark-spotlight' | 'blueprint' | 'blueprint-light-sheet' | 'bouncy' | 'tech'`) and obeys the `1080×1920` spatial grid (`top 245px` & `bottom 390px` IG HUD margins; center stage `912×984` at `x = 84..996, y = 524..1508`).
 
 > **Hard Rules for Scene Builders:**
@@ -18,7 +18,7 @@ Every visual component accepts **`styleId: ReelStyleId`** (`'minimalistic' | 'mi
 | 2 | `StudioGridCanvas` | Renders pinned architectural grid + Blueprint corner L-crop marks & `FIG. 01` header | `{ styleId, blueprintFigLabel?, blueprintRevLabel?, subtleGridDrift?, children }` |
 | 3 | `ChapterPillBar` | Minimalist `01` `[ 02 · STEP ]` `03` progress strip at `y = 280px` | `{ steps: {num,label}[], activeIndex, styleId, top? }` |
 | 4 | `EditorialCaptions` | Upper-third borderless word-timed captions with 5-frame Gaussian focus-snap & phonetic numeral/URL normalizer | `{ clips, styleId, serifWords?, maxWordsPerPhrase?, hasChapterPill? }` |
-| 5 | `ReelSoundtrack` | Plays `clips` `<Audio>`, `-20dB` rhythmic bed, and `-2f` AAC-compensated foley `sfxEvents` | `{ clips, musicBed?, bedVolume?, sfxEvents?: {frame, sfx, volume?}[] }` |
+| 5 | `ReelSoundtrack` | Plays continuous single-take `fullVoAudioFile` (or per-clip fallback), dry studio mix (`musicBed='none'` default), and `-2f` AAC-compensated foley `sfxEvents` | `{ clips, fullVoAudioFile?, fullVoStartFrame?, fullVoPlaybackRate?, musicBed?, bedVolume?, sfxEvents?: {frame, sfx, volume?}[] }` |
 | 6 | `ReelVectorIcon` | `2.2px` crisp architectural inline SVG icon (`25` kinds, zero emojis) | `{ kind: VectorIconKind, size?, color?, strokeWidth? }` (`tiktok, reels, shorts, shield, crop, check, alert, code, sliders, spark, eye, download, layers, mute, calendar, mic, users, magnet, clock, terminal, arrow-right, globe, file, bolt, chart, lock`) |
 
 ---
@@ -27,8 +27,9 @@ Every visual component accepts **`styleId: ReelStyleId`** (`'minimalistic' | 'mi
 
 | # | Component | Best For | Key Props |
 | :- | :--- | :--- | :--- |
-| 7 | `SceneFrame` | Standard wrapper for every `<Scene0N />` (`912×984` safe stage, zero-blank-flash `0.88->1.0` spring entrance) | `{ enterDelayFrames?, align?: 'center'\|'stretch'\|'space-between', paddingRight?, children }` |
-| 8 | `DepthFocusLayer` | 1–2 recognizable miniature Z-depth blurred background windows above/below active card (`passwords-tech`) | `{ windows: {title, subtitle, badgeText?, badgeColor?, isLightSurface?}[], placement?: 'top'\|'bottom', blurPx?, opacity? }` |
+| 7 | `SceneFrame` | Standard wrapper for `<Scene0N />` (`912×984` safe stage) with directional velocity whip-pan / zoom transitions (`whip-left`, `whip-up`, `zoom-in`) | `{ enterDelayFrames?, align?, paddingRight?, enterTransition?: 'soft-rise'\|'whip-left'\|'whip-right'\|'whip-up'\|'zoom-in'\|'zoom-out'\|'none', exitTransition?, sceneDurationInFrames?, children }` |
+| 8 | `SpatialWorldCamera` | Persistent multi-surface world camera (`passwords-tech` & `made-twice-navy`): pans/zooms smoothly across 2–4 connected surfaces while unfocused surfaces depth-blur (`blur(5px)`) | `{ surfaces: {id, cx, cy, width, content}[], shots: {startFrame, focusId: string\|'all', scale?, offsetX?, offsetY?}[], wires?, styleId }` |
+| 9 | `DepthFocusLayer` | 1–2 recognizable miniature Z-depth blurred background windows above/below active card (`passwords-tech`) | `{ windows: {title, subtitle, badgeText?, badgeColor?, isLightSurface?}[], placement?: 'top'\|'bottom', blurPx?, opacity? }` |
 | 9 | `SplitCompareStage` | Side-by-side 2-column comparison where focus shifts smoothly from right->left or left->right | `{ left, right, initialFocus?: 'left'\|'right'\|'both', switchFocusFrame?, gap? }` |
 | 10 | `MacroZoomCamera` | Smooth shake-free spring camera push-in (`1.0x -> targetScale`) onto a detail | `{ zoomStartFrame, zoomEndFrame?, targetScale?, panX?, panY?, children }` |
 | 11 | `SpotlightOverlay` | Soft radial spotlight glow over dimmed stage for dramatic dark pivot beats (`DhSXCN0uq96 #12`) | `{ accentColor?, diameter?, children }` |
@@ -92,3 +93,16 @@ Every visual component accepts **`styleId: ReelStyleId`** (`'minimalistic' | 'mi
 | 41 | `FloatingCommentTrigger` | `DhSXCN0uq96 #16` DM-automation keyword card (`APP|`) + surrounding circular vector capability icons | `{ keyword, subtitle, surroundingIcons?, enterFrame?, styleId }` |
 | 42 | `SegmentedPlatformPills` | Live cycling preset selector rows (`TikTok 9:16`, `IG Reels`, `YT Shorts`) | `{ items: {label, status, isHealthy?}[], activeIndex, styleId }` |
 | 43 | `GridCoverFrame` | Dedicated `1080×1920` Instagram Cover composition strictly inside `3:4` (`1080×1440`) & `1:1` (`1080×1080`) profile-grid safe crops | `{ kicker, headline, accentWord?, visualNode, styleId }` |
+| 44 | `MonumentalNumberStage` | Borderless grid-native `360px` architectural numeral + orbiting vector badges (`DhSXCN0uq96` `"5"` & `"0"`, zero box clutter) | `{ numeral, caption, badges?: {icon, label}[], useAccentNumeral?, enterFrame?, styleId }` |
+| 45 | `SplitFlapBoard` | Tactile mechanical split-flap departure / verdict sign (`overbooking-bouncy 00:16`) locking characters left-to-right | `{ kickerLeft, kickerRight, line1, line2?, lockStartFrame?, styleId }` |
+| 46 | `TicketCascadePile` | Physical scattering cards/tickets that burst onto the grid and snap into a sorted matrix at `sortFrame` (`overbooking-bouncy 00:01`) | `{ tickets: {code, label, isFlagged?}[], sortFrame, styleId }` |
+
+---
+
+## G. Self-Explanatory Real-World Visual Story Stages (`Sound-Off Mute Test` · `src/shared/kit/RealWorldStages.tsx`)
+
+| # | Component | Best For (100% Clear on Mute!) | Key Props |
+| :- | :--- | :--- | :--- |
+| 47 | `LiteralSocialPhoneStage` | Recognizable TikTok/Reels/Shorts phone playing a real photo post where Heart/Comment/Share buttons & `@yourbrand` bar visibly cover the headline & CTA (`fixProgress=0`), then physically glide into the clean center Safe Zone (`fixProgress -> 1`) | `{ appMode?: 'TikTok'\|'Reels'\|'Shorts'\|'All 3 Apps', postHeadline?, postCtaText?, fixProgress: 0..1, imageSrc?, statusLabelBroken?, statusLabelFixed?, styleId }` |
+| 48 | `LiteralProfileGridStage` | Recognizable Instagram `@handle` profile page with `3×2` thumbnail grid where cover titles are visibly sliced in half at top/bottom (`fixProgress=0`), then center cleanly inside every grid square (`fixProgress -> 1`) | `{ handle?, fixProgress: 0..1, cropModeLabel?, styleId }` |
+| 49 | `LiteralColorblindStage` | Recognizable `"Publish Changes?"` modal with Red `Delete All` vs Green `Save Work` buttons; sliding `"Colorblind View (1 in 12 Men)"` wipe lens (`lensProgress: 0..1`) turns both buttons identical olive-brown, then `fixProgress: 0..1` shifts them to distinct Crimson Outline vs Solid Cobalt | `{ lensProgress: 0..1, fixProgress: 0..1, styleId }` |

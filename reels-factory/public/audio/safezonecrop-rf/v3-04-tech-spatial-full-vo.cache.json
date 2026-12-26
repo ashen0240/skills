@@ -1,0 +1,308 @@
+{
+  "hash": "7c07aa1f859956562099ff301c3c44694ccf813c2bfc398965e818bcf1107ebc",
+  "provider": "neural-studio",
+  "fullText": "Why your four K Reels still get cut. Sharp export, ruined frame. Bitrate isn't the problem. Here's why. TikTok and Shorts re-encode every vertical upload, then clamp a four twenty pixel HUD crop over captions. Lock your layout inside seven twenty pixel bounds, and you'll see all 3 views clear. Open safe zone crop dot com. Fix your Reels.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Why",
+      "startSec": 0.05,
+      "endSec": 0.3625
+    },
+    {
+      "text": "your",
+      "startSec": 0.3625,
+      "endSec": 0.5788
+    },
+    {
+      "text": "four",
+      "startSec": 0.5788,
+      "endSec": 0.8432
+    },
+    {
+      "text": "K",
+      "startSec": 0.8433,
+      "endSec": 1.0596
+    },
+    {
+      "text": "Reels",
+      "startSec": 1.0596,
+      "endSec": 1.4322
+    },
+    {
+      "text": "still",
+      "startSec": 1.4322,
+      "endSec": 1.7327
+    },
+    {
+      "text": "get",
+      "startSec": 1.7327,
+      "endSec": 1.901
+    },
+    {
+      "text": "cut",
+      "startSec": 1.901,
+      "endSec": 2.2856
+    },
+    {
+      "text": "Sharp",
+      "startSec": 2.6101,
+      "endSec": 3.0067
+    },
+    {
+      "text": "export",
+      "startSec": 3.0067,
+      "endSec": 3.5356
+    },
+    {
+      "text": "ruined",
+      "startSec": 3.7399,
+      "endSec": 4.1125
+    },
+    {
+      "text": "frame",
+      "startSec": 4.1125,
+      "endSec": 4.6293
+    },
+    {
+      "text": "Bitrate",
+      "startSec": 4.9538,
+      "endSec": 5.4947
+    },
+    {
+      "text": "isn't",
+      "startSec": 5.4947,
+      "endSec": 5.8553
+    },
+    {
+      "text": "the",
+      "startSec": 5.8553,
+      "endSec": 5.9274
+    },
+    {
+      "text": "problem",
+      "startSec": 5.9274,
+      "endSec": 6.4562
+    },
+    {
+      "text": "Here's",
+      "startSec": 6.7808,
+      "endSec": 7.1413
+    },
+    {
+      "text": "why",
+      "startSec": 7.1413,
+      "endSec": 7.574
+    },
+    {
+      "text": "TikTok",
+      "startSec": 7.8985,
+      "endSec": 8.3432
+    },
+    {
+      "text": "and",
+      "startSec": 8.3432,
+      "endSec": 8.4995
+    },
+    {
+      "text": "Shorts",
+      "startSec": 8.4995,
+      "endSec": 8.9442
+    },
+    {
+      "text": "re-encode",
+      "startSec": 8.9443,
+      "endSec": 9.5933
+    },
+    {
+      "text": "every",
+      "startSec": 9.5932,
+      "endSec": 9.8336
+    },
+    {
+      "text": "vertical",
+      "startSec": 9.8337,
+      "endSec": 10.2062
+    },
+    {
+      "text": "upload",
+      "startSec": 10.2063,
+      "endSec": 10.711
+    },
+    {
+      "text": "then",
+      "startSec": 10.9995,
+      "endSec": 11.1918
+    },
+    {
+      "text": "clamp",
+      "startSec": 11.1918,
+      "endSec": 11.4923
+    },
+    {
+      "text": "a",
+      "startSec": 11.4923,
+      "endSec": 11.5523
+    },
+    {
+      "text": "four",
+      "startSec": 11.5404,
+      "endSec": 11.7928
+    },
+    {
+      "text": "twenty",
+      "startSec": 11.7928,
+      "endSec": 12.0332
+    },
+    {
+      "text": "pixel",
+      "startSec": 12.0332,
+      "endSec": 12.3577
+    },
+    {
+      "text": "HUD",
+      "startSec": 12.3577,
+      "endSec": 12.538
+    },
+    {
+      "text": "crop",
+      "startSec": 12.538,
+      "endSec": 12.8385
+    },
+    {
+      "text": "over",
+      "startSec": 12.8385,
+      "endSec": 13.0668
+    },
+    {
+      "text": "captions",
+      "startSec": 13.0668,
+      "endSec": 13.6798
+    },
+    {
+      "text": "Lock",
+      "startSec": 14.0043,
+      "endSec": 14.3409
+    },
+    {
+      "text": "your",
+      "startSec": 14.3409,
+      "endSec": 14.413
+    },
+    {
+      "text": "layout",
+      "startSec": 14.413,
+      "endSec": 14.8216
+    },
+    {
+      "text": "inside",
+      "startSec": 14.8216,
+      "endSec": 15.2663
+    },
+    {
+      "text": "seven",
+      "startSec": 15.2663,
+      "endSec": 15.6029
+    },
+    {
+      "text": "twenty",
+      "startSec": 15.6029,
+      "endSec": 15.7952
+    },
+    {
+      "text": "pixel",
+      "startSec": 15.7952,
+      "endSec": 16.0957
+    },
+    {
+      "text": "bounds",
+      "startSec": 16.0957,
+      "endSec": 16.5885
+    },
+    {
+      "text": "and",
+      "startSec": 16.8769,
+      "endSec": 16.9971
+    },
+    {
+      "text": "you'll",
+      "startSec": 16.9971,
+      "endSec": 17.1173
+    },
+    {
+      "text": "see",
+      "startSec": 17.1173,
+      "endSec": 17.4178
+    },
+    {
+      "text": "all",
+      "startSec": 17.4178,
+      "endSec": 17.6822
+    },
+    {
+      "text": "3",
+      "startSec": 17.6822,
+      "endSec": 17.9707
+    },
+    {
+      "text": "views",
+      "startSec": 17.9707,
+      "endSec": 18.2231
+    },
+    {
+      "text": "clear",
+      "startSec": 18.2231,
+      "endSec": 18.6317
+    },
+    {
+      "text": "Open",
+      "startSec": 18.9563,
+      "endSec": 19.3168
+    },
+    {
+      "text": "safe",
+      "startSec": 19.3168,
+      "endSec": 19.5932
+    },
+    {
+      "text": "zone",
+      "startSec": 19.5933,
+      "endSec": 19.8817
+    },
+    {
+      "text": "crop",
+      "startSec": 19.8818,
+      "endSec": 20.1582
+    },
+    {
+      "text": "dot",
+      "startSec": 20.1582,
+      "endSec": 20.3505
+    },
+    {
+      "text": "com",
+      "startSec": 20.3505,
+      "endSec": 20.7471
+    },
+    {
+      "text": "Fix",
+      "startSec": 20.7952,
+      "endSec": 21.1197
+    },
+    {
+      "text": "your",
+      "startSec": 21.1197,
+      "endSec": 21.2279
+    },
+    {
+      "text": "Reels",
+      "startSec": 21.2279,
+      "endSec": 21.7567
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

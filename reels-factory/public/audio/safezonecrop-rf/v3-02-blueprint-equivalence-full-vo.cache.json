@@ -1,0 +1,318 @@
+{
+  "hash": "6e475aaee42ed17ed238cb15c4b6b3edb95ad84af14dc05252b4b544f75b1c7d",
+  "provider": "neural-studio",
+  "fullText": "We actually ran our paid Reel ad twice. Exact same cut. Ad A ran uncropped, so Instagram's four twenty pixel bottom bar buried our button, and viewers couldn't tap, wasting two thousand dollars. Watch Ad B. It's locked in our seven twenty pixel spec, so nothing's blocked and Reels clicks doubled. Open safe zone crop dot com before your next ad.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "We",
+      "startSec": 0.0981,
+      "endSec": 0.3144
+    },
+    {
+      "text": "actually",
+      "startSec": 0.3265,
+      "endSec": 0.7471
+    },
+    {
+      "text": "ran",
+      "startSec": 0.7591,
+      "endSec": 0.9995
+    },
+    {
+      "text": "our",
+      "startSec": 1.0115,
+      "endSec": 1.1197
+    },
+    {
+      "text": "paid",
+      "startSec": 1.1318,
+      "endSec": 1.4323
+    },
+    {
+      "text": "Reel",
+      "startSec": 1.4443,
+      "endSec": 1.7568
+    },
+    {
+      "text": "ad",
+      "startSec": 1.7688,
+      "endSec": 1.9731
+    },
+    {
+      "text": "twice",
+      "startSec": 1.9851,
+      "endSec": 2.55
+    },
+    {
+      "text": "Exact",
+      "startSec": 3.3894,
+      "endSec": 3.9303
+    },
+    {
+      "text": "same",
+      "startSec": 3.9423,
+      "endSec": 4.2428
+    },
+    {
+      "text": "cut",
+      "startSec": 4.2548,
+      "endSec": 4.6394
+    },
+    {
+      "text": "Ad",
+      "startSec": 5.4807,
+      "endSec": 5.7692
+    },
+    {
+      "text": "A",
+      "startSec": 5.7812,
+      "endSec": 5.8412
+    },
+    {
+      "text": "ran",
+      "startSec": 5.8413,
+      "endSec": 6.1418
+    },
+    {
+      "text": "uncropped",
+      "startSec": 6.1538,
+      "endSec": 6.7428
+    },
+    {
+      "text": "so",
+      "startSec": 6.9591,
+      "endSec": 7.1394
+    },
+    {
+      "text": "Instagram's",
+      "startSec": 7.1515,
+      "endSec": 7.8005
+    },
+    {
+      "text": "four",
+      "startSec": 7.8125,
+      "endSec": 8.0649
+    },
+    {
+      "text": "twenty",
+      "startSec": 8.0769,
+      "endSec": 8.3654
+    },
+    {
+      "text": "pixel",
+      "startSec": 8.3774,
+      "endSec": 8.7861
+    },
+    {
+      "text": "bottom",
+      "startSec": 8.7981,
+      "endSec": 9.1106
+    },
+    {
+      "text": "bar",
+      "startSec": 9.1226,
+      "endSec": 9.399
+    },
+    {
+      "text": "buried",
+      "startSec": 9.411,
+      "endSec": 9.7115
+    },
+    {
+      "text": "our",
+      "startSec": 9.7235,
+      "endSec": 9.8317
+    },
+    {
+      "text": "button",
+      "startSec": 9.8438,
+      "endSec": 10.1923
+    },
+    {
+      "text": "and",
+      "startSec": 10.4567,
+      "endSec": 10.601
+    },
+    {
+      "text": "viewers",
+      "startSec": 10.613,
+      "endSec": 11.0337
+    },
+    {
+      "text": "couldn't",
+      "startSec": 11.0457,
+      "endSec": 11.3341
+    },
+    {
+      "text": "tap",
+      "startSec": 11.3462,
+      "endSec": 11.6947
+    },
+    {
+      "text": "wasting",
+      "startSec": 11.9832,
+      "endSec": 12.4279
+    },
+    {
+      "text": "two",
+      "startSec": 12.4399,
+      "endSec": 12.5962
+    },
+    {
+      "text": "thousand",
+      "startSec": 12.6082,
+      "endSec": 12.9687
+    },
+    {
+      "text": "dollars",
+      "startSec": 12.9808,
+      "endSec": 13.5216
+    },
+    {
+      "text": "Watch",
+      "startSec": 14.363,
+      "endSec": 14.6755
+    },
+    {
+      "text": "Ad",
+      "startSec": 14.6875,
+      "endSec": 14.9399
+    },
+    {
+      "text": "B",
+      "startSec": 14.9519,
+      "endSec": 15.3125
+    },
+    {
+      "text": "It's",
+      "startSec": 16.1538,
+      "endSec": 16.3582
+    },
+    {
+      "text": "locked",
+      "startSec": 16.3702,
+      "endSec": 16.6827
+    },
+    {
+      "text": "in",
+      "startSec": 16.6947,
+      "endSec": 16.7668
+    },
+    {
+      "text": "our",
+      "startSec": 16.7788,
+      "endSec": 16.911
+    },
+    {
+      "text": "seven",
+      "startSec": 16.9231,
+      "endSec": 17.2596
+    },
+    {
+      "text": "twenty",
+      "startSec": 17.2716,
+      "endSec": 17.5601
+    },
+    {
+      "text": "pixel",
+      "startSec": 17.5721,
+      "endSec": 17.9327
+    },
+    {
+      "text": "spec",
+      "startSec": 17.9447,
+      "endSec": 18.3293
+    },
+    {
+      "text": "so",
+      "startSec": 18.5938,
+      "endSec": 18.75
+    },
+    {
+      "text": "nothing's",
+      "startSec": 18.762,
+      "endSec": 19.2428
+    },
+    {
+      "text": "blocked",
+      "startSec": 19.2548,
+      "endSec": 19.6635
+    },
+    {
+      "text": "and",
+      "startSec": 19.6755,
+      "endSec": 19.8077
+    },
+    {
+      "text": "Reels",
+      "startSec": 19.8197,
+      "endSec": 20.1442
+    },
+    {
+      "text": "clicks",
+      "startSec": 20.1562,
+      "endSec": 20.5048
+    },
+    {
+      "text": "doubled",
+      "startSec": 20.5168,
+      "endSec": 20.9856
+    },
+    {
+      "text": "Open",
+      "startSec": 21.8269,
+      "endSec": 22.1755
+    },
+    {
+      "text": "safe",
+      "startSec": 22.1875,
+      "endSec": 22.464
+    },
+    {
+      "text": "zone",
+      "startSec": 22.476,
+      "endSec": 22.8005
+    },
+    {
+      "text": "crop",
+      "startSec": 22.8125,
+      "endSec": 23.149
+    },
+    {
+      "text": "dot",
+      "startSec": 23.161,
+      "endSec": 23.3774
+    },
+    {
+      "text": "com",
+      "startSec": 23.3894,
+      "endSec": 23.7139
+    },
+    {
+      "text": "before",
+      "startSec": 23.726,
+      "endSec": 24.0385
+    },
+    {
+      "text": "your",
+      "startSec": 24.0505,
+      "endSec": 24.1587
+    },
+    {
+      "text": "next",
+      "startSec": 24.1707,
+      "endSec": 24.4832
+    },
+    {
+      "text": "ad",
+      "startSec": 24.4952,
+      "endSec": 24.8437
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

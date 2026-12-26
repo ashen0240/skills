@@ -1,0 +1,252 @@
+{
+  "compId": "RFV304Tech",
+  "styleId": "tech",
+  "totalFrames": 671,
+  "serifWords": [],
+  "sfxEvents": [
+    {
+      "frame": 19,
+      "sfx": "pop",
+      "volume": 0.2
+    },
+    {
+      "frame": 56,
+      "sfx": "shutter",
+      "volume": 0.25
+    },
+    {
+      "frame": 77,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 109,
+      "sfx": "shutter",
+      "volume": 0.26
+    },
+    {
+      "frame": 140,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 159,
+      "sfx": "click",
+      "volume": 0.24
+    },
+    {
+      "frame": 171,
+      "sfx": "pop",
+      "volume": 0.2
+    },
+    {
+      "frame": 196,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 216,
+      "sfx": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "frame": 260,
+      "sfx": "pop",
+      "volume": 0.22
+    },
+    {
+      "frame": 339,
+      "sfx": "shutter",
+      "volume": 0.24
+    },
+    {
+      "frame": 369,
+      "sfx": "click",
+      "volume": 0.22
+    },
+    {
+      "frame": 412,
+      "sfx": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "frame": 448,
+      "sfx": "click",
+      "volume": 0.25
+    },
+    {
+      "frame": 504,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 515,
+      "sfx": "ding",
+      "volume": 0.22
+    },
+    {
+      "frame": 554,
+      "sfx": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "frame": 572,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 605,
+      "sfx": "click",
+      "volume": 0.25
+    }
+  ],
+  "coverSpec": {
+    "kicker": "9:16 RE-ENCODE & HUD CROP",
+    "headline": "Why 4K Reels Still Get Cut",
+    "accentWord": "4K"
+  },
+  "scenes": [
+    {
+      "sceneId": "Scene01",
+      "startFrame": 0,
+      "durationInFrames": 77,
+      "enterTransition": "soft-rise",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Opens on Surface 1 — a crisp high-contrast white 4K Reels export card on the #090A0E carbon grid — where a rose HUD crop shutter clamps across the bottom frame on 'cut', handing directly into Scene02's macro '4K · Ruined Frame' diagnosis.",
+      "components": [
+        "SceneFrame",
+        "DepthFocusLayer",
+        "CrispBrowserCard",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'tech' (#090A0E carbon obsidian grid, 1:1 parity with RF-Library-passwords-tech #01). Scene-local frames 0..76 (VO: 'Why your four K Reels still get cut.'; local triggers: 'four K' = 17..30, 'Reels' = 30..41, 'cut.' = 54..65). Wrap inside <SceneFrame enterTransition=\"soft-rise\" exitTransition=\"zoom-in\" sceneDurationInFrames={83} align=\"center\">. 1) Background Z-Depth Cue: mount <DepthFocusLayer placement=\"bottom\" blurPx={5} opacity={0.34} windows={[{ title: 'crop_inspector', subtitle: '420px HUD Crop', badgeText: 'PENDING', badgeColor: '#334155', isLightSurface: false }]} /> so the dark inspector surface is softly foreshortened below from frame 0. 2) Foreground Hero Surface 1 (centered above ghost layer, zIndex: 5, width: 780): <CrispBrowserCard url=\"export_4k.mp4\" styleId=\"minimalistic\" width={780}> (crisp #FFFFFF light card body contrasting against the #090A0E dark carbon grid, exactly like passwords-tech #01). Inside, render a clean 2-column flex row (padding: 28, gap: 28, alignItems: 'center', zero 12px boilerplate): Left column is a 250x400 rounded-20px 9:16 preview (<Img src={staticFile('captures/safezonecrop-rf/atelier-carafe-35mm.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> with border '2.5px solid #0F172A', position: 'relative', overflow: 'hidden') featuring a sweeping 2.5px #BEF264 scanline (top interpolated via (localFrame * 7) % 390), a top-left #090A0E pill '4K' (fontSize: 30, Geist Mono weight 850, color: '#BEF264') springing in at localFrame 17 ('four K'), and a physical bottom rose crop shutter (height: 136 * clampSpring, backgroundColor: 'rgba(244, 63, 94, 0.88)', borderTop: '3.5px solid #FFFFFF') clamping upward via spring at localFrame 52 ('cut.') to slice across a bold white bottom caption bar. Right column stacks ONLY 4 bold words (>=32px): monumental '4K' (76px Geist weight 900 #0F172A), 'Reels Export' (34px Geist weight 750 #475569), and a bold status badge with <ReelVectorIcon kind={localFrame >= 54 ? 'crop' : 'check'} size={28} /> flipping at localFrame 54 from 'SHARP' (#0F172A) to 'FRAME CUT' (32px Geist Mono weight 900 #FFFFFF on #F43F5E pill). Keep total stage words <= 6, zero emojis, zero CSS transitions."
+    },
+    {
+      "sceneId": "Scene02",
+      "startFrame": 77,
+      "durationInFrames": 63,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-left",
+      "visualBaton": "Zooms directly into Surface 1 to lock the stark '4K · Ruined Frame' verdict stamp on 'ruined frame', then whip-pans left across the carbon grid to rule out bitrate.",
+      "components": [
+        "SceneFrame",
+        "DepthFocusLayer",
+        "MacroZoomCamera",
+        "CrispBrowserCard",
+        "TactileStampBadge",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'tech'. Scene-local frames 0..62 (VO: 'Sharp export, ruined frame.'; local triggers: 'Sharp' = 0..11, 'export,' = 11..26, 'ruined' = 32..43, 'frame.' = 43..57). Wrap inside <SceneFrame enterTransition=\"zoom-in\" exitTransition=\"whip-left\" sceneDurationInFrames={69} align=\"center\">. Mount <DepthFocusLayer placement=\"bottom\" blurPx={5} opacity={0.34} windows={[{ title: 'crop_inspector', subtitle: 'Re-encode 9:16', isLightSurface: false }]} /> in background, and wrap foreground in <MacroZoomCamera zoomStartFrame={28} targetScale={1.07} panY={-6}>. Render Surface 1 <CrispBrowserCard url=\"export_4k.mp4\" styleId=\"minimalistic\" width={800}> containing ONLY the bold two-part '4K · Ruined Frame' split (padding: '34px 36px', display: 'flex', flexDirection: 'column', gap: 26, zero small chrome): 1) Top verified row (springs in at localFrame 0 on 'Sharp export'): emerald circle badge (<ReelVectorIcon kind=\"check\" size={34} color=\"#16A34A\" />) + '4K · Sharp' (46px Geist weight 850 #0F172A). 2) Crisp 2px dashed #CBD5E1 divider with animated rose progress wipe (0% -> 100% across localFrame 24..38). 3) Bottom failure row (reveals via spring at localFrame 30, 2f before 'ruined' at 32): <ReelVectorIcon kind=\"crop\" size={40} color=\"#F43F5E\" /> + 'Ruined Frame' (56px Geist weight 900 #F43F5E, letterSpacing: '-0.03em') paired on the right (kept strictly left of x=940px) with the Reel's SINGLE <TactileStampBadge text=\"RUINED\" angleDeg={-4} variant=\"danger\" slamFrame={32} styleId=\"tech\" /> slamming on 'ruined' and holding rock-steady through localFrame 62. Total stage words = 6 ('4K · Sharp', 'Ruined Frame', 'RUINED'), all >= 26-56px."
+    },
+    {
+      "sceneId": "Scene03",
+      "startFrame": 140,
+      "durationInFrames": 56,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-left",
+      "visualBaton": "Surface 1 recedes into a Z-blurred top ghost window while the foreground strikes through '60 Mbps Bitrate' and points to 'Crop Math', whipping left into the 3-surface SpatialWorldCamera.",
+      "components": [
+        "SceneFrame",
+        "DepthFocusLayer",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'tech'. Scene-local frames 0..55 (VO: 'Bitrate isn't the problem.'; local triggers: 'Bitrate' = 4..19, 'isn't' = 19..29, 'problem.' = 31..46). Wrap inside <SceneFrame enterTransition=\"whip-left\" exitTransition=\"whip-left\" sceneDurationInFrames={62} align=\"center\">. 1) Top Z-Depth Continuity: <DepthFocusLayer placement=\"top\" blurPx={5} opacity={0.34} windows={[{ title: 'export_4k.mp4', subtitle: '4K · Ruined Frame', badgeText: 'RUINED', badgeColor: '#F43F5E', isLightSurface: true }]} /> keeping Surface 1 visible out-of-focus above. 2) Foreground Dark Carbon Verdict Card (zIndex: 5, marginTop: 84, width: 810, borderRadius: 28, backgroundColor: '#12151E', border: '2.5px solid rgba(255,255,255,0.18)', padding: '38px 40px', display: 'flex', flexDirection: 'column', gap: 28): Row A (active from localFrame 0 on 'Bitrate'): inline-block text '60 Mbps Bitrate' (44px Geist Mono weight 850, color shifts #F8FAFC -> #8A93A5 at localFrame 19) with an inline-bounded 4px #F43F5E strike-through bar (position: 'absolute', left: 0, top: '52%', height: 4, backgroundColor: '#F43F5E') interpolating width 0% -> 100% over localFrame 17..26 ('isn't'). Row B (springs in at localFrame 29 on 'problem.'): #BEF264 neon-lime pill row (padding: '18px 24px', borderRadius: 18, backgroundColor: 'rgba(190, 242, 100, 0.14)', border: '2.5px solid #BEF264', display: 'flex', alignItems: 'center', gap: 16) showing <ReelVectorIcon kind=\"arrow-right\" size={34} color=\"#BEF264\" /> + 'HUD Crop Math' (44px Geist weight 850 #BEF264). 3) <CurvedVectorCursor fromX={720} fromY={640} toX={460} toY={440} moveStartFrame={4} moveDurationFrames={15} clickFrame={19} accentColor=\"#BEF264\" hideAfterFrame={50} /> clicks '60 Mbps Bitrate' at localFrame 19 ('isn't'). Total stage words = 6, all >= 44px."
+    },
+    {
+      "sceneId": "Scene04",
+      "startFrame": 196,
+      "durationInFrames": 62,
+      "enterTransition": "whip-left",
+      "exitTransition": "none",
+      "visualBaton": "Enters the persistent 3-surface SpatialWorldCamera on Surface 1 ('4K · Ruined Frame') and smoothly pans right across #BEF264 Bezier wires to Surface 2 (CodeSqlInspector) on 'TikTok and Shorts' while Surface 1 blurs to 5px.",
+      "components": [
+        "SpatialWorldCamera",
+        "CrispBrowserCard",
+        "CodeSqlInspector",
+        "IphonePreviewFrame",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'tech'. Scene-local frames 0..61 (VO: 'Here's why. TikTok and Shorts'; local triggers: 'Here's why.' = 0..22, 'TikTok' = 32..44, 'Shorts' = 49..62). CRITICAL LAYOUT RULE: Do NOT wrap <SpatialWorldCamera> inside <SceneFrame> (SpatialWorldCamera already positions itself at stageTop=524, stageLeft=84!). Instead, wrap <SpatialWorldCamera> inside a root <div style={{ position: 'absolute', inset: 0, clipPath: 'inset(504px 0px 384px 0px)', opacity: 0.88 + 0.12 * enterSpring, transform: `translateX(${((1 - enterSpring) * 680).toFixed(1)}px)`, filter: enterBlur > 0.3 ? `blur(${enterBlur.toFixed(1)}px)` : 'none' }}> where enterSpring uses spring({ frame, fps, config: { damping: 21, stiffness: 290, mass: 0.52 } }) for the incoming 'whip-left' transition and ZERO exit offset (exitTransition='none' hands seamlessly into Scene05!). Mount <SpatialWorldCamera styleId=\"tech\" wires={[{ fromX: 390, fromY: 160, toX: 492, toY: 160 }, { fromX: 620, fromY: 390, toX: 522, toY: 470 }, { fromX: 290, fromY: 390, toX: 390, toY: 470, dashed: true }]} shots={[{ startFrame: 0, focusId: 'export-card', scale: 1.06 }, { startFrame: 18, focusId: 'inspector-card', scale: 1.04 }]} surfaces={[...]} /> using the EXACT 3 canonical surfaces shared across Scene04..Scene08: Surface 1 { id: 'export-card', cx: 60, cy: 160, width: 660 } = <CrispBrowserCard url=\"export_4k.mp4\" styleId=\"minimalistic\"><div style={{ padding: 26, height: 340, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 24 }}><div style={{ width: 180, height: 284, borderRadius: 16, overflow: 'hidden', position: 'relative', border: '2.5px solid #0F172A', flexShrink: 0 }}><Img src={staticFile('captures/safezonecrop-rf/atelier-carafe-35mm.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /><div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 92, backgroundColor: 'rgba(244,63,94,0.88)', borderTop: '3px solid #FFFFFF' }} /></div><div><div style={{ fontSize: 58, fontWeight: 900, color: '#0F172A', lineHeight: 1 }}>4K</div><div style={{ fontSize: 36, fontWeight: 850, color: '#F43F5E', marginTop: 10 }}>Ruined Frame</div></div></div></CrispBrowserCard>; Surface 2 { id: 'inspector-card', cx: 852, cy: 160, width: 720 } = <CodeSqlInspector windowTitle=\"crop_inspector\" queryLine=\"TikTok · Shorts\" footerPills={[]} styleId=\"tech\" rows={[{ key: 'PASS_01', value: 'Re-encode 9:16', pill: 'TIKTOK · SHORTS', highlightAtFrame: 48 }, { key: 'PASS_02', value: '420px HUD Crop', pill: 'PENDING', highlightAtFrame: 999 }, { key: 'TARGET', value: 'Captions Cut', pill: 'PENDING', highlightAtFrame: 999 }]} />; Surface 3 { id: 'iphone-card', cx: 456, cy: 810, width: 440 } = <IphonePreviewFrame width={440} height={680} imageSrc=\"captures/safezonecrop-rf/atelier-carafe-35mm.jpg\" badgeLeftText=\"720PX SAFE\" badgeRightText=\"3 VIEWS\" styleId=\"tech\" />. Camera starts on Surface 1, then smoothly glides right at localFrame 18 onto Surface 2 while Surface 1 & Surface 3 optical-blur (blur(5px), opacity 0.34), pre-highlighting Row 1 as 'Shorts' lands at localFrame 48."
+    },
+    {
+      "sceneId": "Scene05",
+      "startFrame": 258,
+      "durationInFrames": 64,
+      "enterTransition": "none",
+      "exitTransition": "none",
+      "visualBaton": "Continues seamlessly from Scene04's exact SpatialWorldCamera position on Surface 2 (scale 1.04) and pushes in to scale 1.15 as Row 1 ('Re-encode 9:16') locks bright #BEF264 neon lime on 're-encode'.",
+      "components": [
+        "SpatialWorldCamera",
+        "CrispBrowserCard",
+        "CodeSqlInspector",
+        "IphonePreviewFrame",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Pinned style 'tech'. Scene-local frames 0..63 (VO: 're-encode every vertical upload,'; local triggers: 're-encode' = 0..25, 'every' = 25..36, 'vertical' = 36..50, 'upload,' = 58..64). Do NOT wrap in <SceneFrame>; render inside <div style={{ position: 'absolute', inset: 0, clipPath: 'inset(504px 0px 384px 0px)' }}> with enterTransition='none' and exitTransition='none' for 100% seamless sub-pixel continuity from Scene04 into Scene06. Mount <SpatialWorldCamera styleId=\"tech\" wires={[{ fromX: 390, fromY: 160, toX: 492, toY: 160 }, { fromX: 620, fromY: 390, toX: 522, toY: 470 }, { fromX: 290, fromY: 390, toX: 390, toY: 470, dashed: true }]} shots={[{ startFrame: 0, focusId: 'inspector-card', scale: 1.04 }, { startFrame: 2, focusId: 'inspector-card', scale: 1.15, offsetY: 12 }]} surfaces={[...]} /> with the EXACT same 3 surfaces and world coordinates (export-card at cx:60, cy:160, width:660; inspector-card at cx:852, cy:160, width:720; iphone-card at cx:456, cy:810, width:440). In Surface 2 (<CodeSqlInspector windowTitle=\"crop_inspector\" queryLine=\"TikTok · Shorts\" footerPills={[]} styleId=\"tech\" />), pass rows: [{ key: 'PASS_01', value: 'Re-encode 9:16', pill: 'RE-ENCODED', highlightAtFrame: 0 }, { key: 'PASS_02', value: '420px HUD Crop', pill: 'QUEUED', highlightAtFrame: 999 }, { key: 'TARGET', value: 'Captions Cut', pill: 'QUEUED', highlightAtFrame: 999 }] so Row 1 glows crisp #BEF264 neon lime (28px bold mono -> 32px zoomed) as the camera smoothly pushes in from 1.04 -> 1.15. Overlay <CurvedVectorCursor fromX={760} fromY={760} toX={620} toY={615} moveStartFrame={6} moveDurationFrames={18} clickFrame={25} accentColor=\"#BEF264\" hideAfterFrame={58} /> inside the root stage container arcing smoothly onto Row 1 to keep tactile foreground motion alive through 'vertical upload,'. Keep stage words <= 7, zero 12px boilerplate."
+    },
+    {
+      "sceneId": "Scene06",
+      "startFrame": 322,
+      "durationInFrames": 90,
+      "enterTransition": "none",
+      "exitTransition": "none",
+      "visualBaton": "Holds continuous camera lock on Surface 2 (CodeSqlInspector at scale 1.15) and racks slightly downward as Row 2 ('420px HUD Crop') and Row 3 ('Captions Cut') illuminate sequentially in #BEF264 neon lime.",
+      "components": [
+        "SpatialWorldCamera",
+        "CrispBrowserCard",
+        "CodeSqlInspector",
+        "IphonePreviewFrame",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Pinned style 'tech' (1:1 parity with RF-Library-passwords-tech #03 macro parameter illumination). Scene-local frames 0..89 (VO: 'then clamp a four twenty pixel HUD crop over captions.'; local triggers: 'clamp' = 8..10, 'four twenty pixel' = 17..38, 'HUD' = 38..47, 'crop' = 47..53, 'captions.' = 80..90). Do NOT wrap in <SceneFrame>; render inside <div style={{ position: 'absolute', inset: 0, clipPath: 'inset(504px 0px 384px 0px)' }}>. Mount <SpatialWorldCamera styleId=\"tech\" wires={[{ fromX: 390, fromY: 160, toX: 492, toY: 160 }, { fromX: 620, fromY: 390, toX: 522, toY: 470 }, { fromX: 290, fromY: 390, toX: 390, toY: 470, dashed: true }]} shots={[{ startFrame: 0, focusId: 'inspector-card', scale: 1.15, offsetY: 12 }, { startFrame: 15, focusId: 'inspector-card', scale: 1.2, offsetY: -14 }, { startFrame: 52, focusId: 'inspector-card', scale: 1.24, offsetY: -24 }]} surfaces={[...]} /> using the EXACT same 3 surfaces & coordinates. In Surface 2 (<CodeSqlInspector windowTitle=\"crop_inspector\" queryLine=\"TikTok · Shorts\" footerPills={[]} styleId=\"tech\" />), pass rows illuminating row-by-row in #BEF264 lime: Row 1 { key: 'PASS_01', value: 'Re-encode 9:16', pill: 'ACTIVE', highlightAtFrame: 0 }, Row 2 { key: 'PASS_02', value: '420px HUD Crop', pill: 'CLAMPED', highlightAtFrame: 15 } (fires 2f before 'four twenty pixel' at 17!), Row 3 { key: 'TARGET', value: 'Captions Cut', pill: 'BLOCKED', highlightAtFrame: 47 } (fires exact frame of 'crop' at 47!). Mount <CurvedVectorCursor fromX={620} fromY={615} toX={610} toY={735} moveStartFrame={24} moveDurationFrames={20} clickFrame={47} accentColor=\"#BEF264\" hideAfterFrame={84} /> clicking Row 3 on 'crop', while the gentle second camera push at localFrame 52 (1.20 -> 1.24) guarantees smooth alive motion across the entire 90-frame beat with zero 0.5s dead spots."
+    },
+    {
+      "sceneId": "Scene07",
+      "startFrame": 412,
+      "durationInFrames": 76,
+      "enterTransition": "none",
+      "exitTransition": "none",
+      "visualBaton": "Pans diagonally down the #BEF264 Bezier wire from Surface 2 (CodeSqlInspector, blurring into Z-depth above) onto Surface 3 (IphonePreviewFrame), locking a crisp #BEF264 '720px SAFE' boundary inside the device screen.",
+      "components": [
+        "SpatialWorldCamera",
+        "CrispBrowserCard",
+        "CodeSqlInspector",
+        "IphonePreviewFrame",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'tech' (1:1 parity with RF-Library-passwords-tech #06/#07 iPhone focus pull). Scene-local frames 0..75 (VO: 'Lock your layout inside seven twenty pixel bounds,'; local triggers: 'Lock' = 0..2, 'layout' = 13..26, 'seven twenty pixel' = 36..64, 'bounds,' = 72..76). Do NOT wrap in <SceneFrame>; render inside <div style={{ position: 'absolute', inset: 0, clipPath: 'inset(504px 0px 384px 0px)' }}>. Mount <SpatialWorldCamera styleId=\"tech\" wires={[{ fromX: 390, fromY: 160, toX: 492, toY: 160 }, { fromX: 620, fromY: 390, toX: 522, toY: 470 }, { fromX: 290, fromY: 390, toX: 390, toY: 470, dashed: true }]} shots={[{ startFrame: 0, focusId: 'inspector-card', scale: 1.24, offsetY: -24 }, { startFrame: 1, focusId: 'iphone-card', scale: 1.05 }, { startFrame: 34, focusId: 'iphone-card', scale: 1.15 }]} surfaces={[...]} /> using the EXACT same 3 surfaces & coordinates (keeping all 3 rows in Surface 2 highlighted with highlightAtFrame: 0 so its blurred ghost above glows faintly lime). Inside Surface 3 (<IphonePreviewFrame width={440} height={680} imageSrc=\"captures/safezonecrop-rf/atelier-carafe-35mm.jpg\" badgeLeftText=\"720PX BOUNDS\" badgeRightText={localFrame >= 34 ? 'LOCKED' : 'ALIGNING'} styleId=\"tech\">), render a custom safe-zone overlay child inside the iPhone screen: an inset safe boundary box (position: 'absolute', top: 68, left: 24, right: 48, bottom: 132, borderRadius: 20) that smoothly springs from dashed white into a solid '3.5px solid #BEF264' neon-lime safe frame (backgroundColor: 'rgba(190, 242, 100, 0.14)') at localFrame 34 ('seven twenty pixel'), centered with a crisp #090A0E badge (padding: '12px 18px', borderRadius: 14, border: '2px solid #BEF264', display: 'flex', alignItems: 'center', gap: 10) containing <ReelVectorIcon kind=\"lock\" size={26} color=\"#BEF264\" /> and '720px SAFE' (28px Geist Mono weight 900 #BEF264). Only 4 big stage words, razor-sharp under 1.15x focus."
+    },
+    {
+      "sceneId": "Scene08",
+      "startFrame": 488,
+      "durationInFrames": 66,
+      "enterTransition": "none",
+      "exitTransition": "whip-up",
+      "visualBaton": "Pulls SpatialWorldCamera back from Surface 3 (scale 1.15) to 'all' (scale 0.56), unblurring all 3 wired spatial surfaces simultaneously as TikTok, Reels, and Shorts lock green '3 / 3 CLEAR' before whipping up into the URL end-card.",
+      "components": [
+        "SpatialWorldCamera",
+        "CrispBrowserCard",
+        "CodeSqlInspector",
+        "IphonePreviewFrame",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'tech' (1:1 parity with RF-Library-passwords-tech #08 3-surface spatial pull-out). Scene-local frames 0..65 (+6f Assembler overlap -> 72f; VO: 'and you'll see all 3 views clear.'; local triggers: 'see' = 12..19, 'all' = 19..27, '3' = 27..35, 'views' = 35..46, 'clear.' = 56..66). Do NOT wrap in <SceneFrame>; render inside a root <div style={{ position: 'absolute', inset: 0, clipPath: 'inset(504px 0px 384px 0px)', opacity: 1 - exitP, transform: `translateY(${(-exitP * 520).toFixed(1)}px)`, filter: exitP > 0.04 ? `blur(${(exitP * 7.5).toFixed(1)}px)` : 'none' }}> where exitP = interpolate(frame, [65, 72], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) performs the seamless 'whip-up' exit during the 6-frame overlap into Scene09! Mount <SpatialWorldCamera styleId=\"tech\" wires={[{ fromX: 390, fromY: 160, toX: 492, toY: 160 }, { fromX: 620, fromY: 390, toX: 522, toY: 470 }, { fromX: 290, fromY: 390, toX: 390, toY: 470, dashed: true }]} shots={[{ startFrame: 0, focusId: 'iphone-card', scale: 1.15 }, { startFrame: 14, focusId: 'all', scale: 0.56, offsetY: -28 }]} surfaces={[...]} /> with the EXACT same 3 surfaces & coordinates (all 3 rows in Surface 2 lit in #BEF264 lime; Surface 3 iPhone displaying the locked #BEF264 720px safe frame with badgeLeftText='720PX SAFE', badgeRightText='3 / 3 CLEAR'). Below the pulled-back 3-surface spatial triangle (inside the root wrapper at position: 'absolute', left: 120, right: 120, top: 1385, display: 'flex', justifyContent: 'center', gap: 16, opacity: pillReveal where pillReveal = spring({ frame: Math.max(0, frame - 22), fps, config: { damping: 18, stiffness: 220 } })), render 3 crisp architectural verification pills ('TikTok', 'Reels', 'Shorts') at 28px Geist weight 800 #F8FAFC with #22C55E emerald <ReelVectorIcon kind=\"check\" size={24} color=\"#22C55E\" /> borders lighting #BEF264 sequentially at localFrame 22, 27, and 33 ('all 3 views'). Zero overlap, zero right-rail incursion, zero emojis."
+    },
+    {
+      "sceneId": "Scene09",
+      "startFrame": 554,
+      "durationInFrames": 117,
+      "enterTransition": "whip-up",
+      "exitTransition": "none",
+      "visualBaton": "Whips upward from the verified 3-surface architecture onto CleanPromptEndCard typing 'safezonecrop.com' with all 3 platform views cycling verified green through a 42-frame settled hold.",
+      "components": [
+        "SceneFrame",
+        "CleanPromptEndCard",
+        "SegmentedPlatformPills",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Pinned style 'tech'. Scene-local frames 0..116 (VO: 'Open safe zone crop dot com. Fix your Reels.' from localFrame 0..75, followed by 42 settled outro hold frames 75..116 >= 30f D9 gate; local triggers: 'Open' = 0..8, 'safezonecrop.com' = 8..51, 'Fix' = 51..55, 'Reels.' = 70..75). Wrap inside <SceneFrame enterTransition=\"whip-up\" exitTransition=\"none\" align=\"stretch\" paddingRight={16}> with a centered vertical flex column (gap: 24, maxHeight: 740px). 1) Hero End-Card: <CleanPromptEndCard domain=\"safezonecrop.com\" tagline=\"720px safe bounds across all 3 views\" chips={[{ icon: 'tiktok', label: 'TikTok' }, { icon: 'reels', label: 'Reels' }, { icon: 'shorts', label: 'Shorts' }]} styleId=\"tech\" enterFrame={0} /> — enters cleanly on localFrame 0 and types 'safezonecrop.com' in 52px bold #F8FAFC Geist inside the 3px #BEF264 neon-lime command card with blinking caret. 2) Live 3-View Verification Strip (guarantees purposeful >=2.5% pixel motion across every 0.5s audit-reel.mjs interval during the 42-frame settled outro hold while safezonecrop.com stays 100% rock-steady above): <SegmentedPlatformPills styleId=\"tech\" activeIndex={Math.floor(localFrame / 12) % 3} items={[{ label: 'TikTok 9:16', status: '720PX CLEAR', isHealthy: true }, { label: 'IG Reels', status: '720PX CLEAR', isHealthy: true }, { label: 'YT Shorts', status: '720PX CLEAR', isHealthy: true }]} />. 3) <CurvedVectorCursor fromX={740} fromY={650} toX={510} toY={240} moveStartFrame={30} moveDurationFrames={20} clickFrame={51} accentColor=\"#BEF264\" hideAfterFrame={104} /> arcs smoothly onto the safezonecrop.com prompt bar and clicks at localFrame 51 ('Fix', global 605). For <RFV304TechCover>, render <GridCoverFrame kicker=\"9:16 RE-ENCODE & HUD CROP\" headline=\"Why 4K Reels Still Get Cut\" accentWord=\"4K\" styleId=\"tech\" visualNode={...} /> using a compact 2-row CodeSqlInspector ('Re-encode 9:16' & '420px HUD Crop -> 720px Safe', height <= 460px) strictly centered inside 3:4 (y=240..1680) and 1:1 (y=420..1500). Zero banned monetization claims anywhere."
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "compId": "RFV301Minimalistic",
+  "styleId": "minimalistic",
+  "totalFrames": 759,
+  "serifWords": [
+    "quietly",
+    "headlines",
+    "swallow",
+    "fix",
+    "blocked",
+    "safezonecrop.com"
+  ],
+  "chapters": [
+    {
+      "num": "01",
+      "label": "40% CUT"
+    },
+    {
+      "num": "02",
+      "label": "3 MASKS"
+    },
+    {
+      "num": "03",
+      "label": "720PX SAFE"
+    },
+    {
+      "num": "04",
+      "label": "CHECK"
+    }
+  ],
+  "sfxEvents": [
+    {
+      "frame": 4,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 54,
+      "sfx": "shutter",
+      "volume": 0.22
+    },
+    {
+      "frame": 63,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 121,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 139,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 157,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 168,
+      "sfx": "click",
+      "volume": 0.24
+    },
+    {
+      "frame": 183,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 220,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 234,
+      "sfx": "shutter",
+      "volume": 0.2
+    },
+    {
+      "frame": 257,
+      "sfx": "shutter",
+      "volume": 0.2
+    },
+    {
+      "frame": 274,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 343,
+      "sfx": "shutter",
+      "volume": 0.24
+    },
+    {
+      "frame": 368,
+      "sfx": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "frame": 398,
+      "sfx": "shutter",
+      "volume": 0.24
+    },
+    {
+      "frame": 408,
+      "sfx": "pop",
+      "volume": 0.22
+    },
+    {
+      "frame": 440,
+      "sfx": "whoosh",
+      "volume": 0.23
+    },
+    {
+      "frame": 497,
+      "sfx": "click",
+      "volume": 0.24
+    },
+    {
+      "frame": 551,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 573,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 599,
+      "sfx": "ding",
+      "volume": 0.2
+    },
+    {
+      "frame": 653,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 696,
+      "sfx": "click",
+      "volume": 0.23
+    }
+  ],
+  "coverSpec": {
+    "kicker": "TIKTOK · SHORTS · 3:4 MASKS",
+    "headline": "Buttons Cut 40% Off Your Reels",
+    "accentWord": "40%"
+  },
+  "scenes": [
+    {
+      "sceneId": "Scene01",
+      "startFrame": 0,
+      "durationInFrames": 63,
+      "chapterIndex": 0,
+      "enterTransition": "soft-rise",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Opens at Frame 0 on a crisp grid-native 9:16 mini-phone Reel card where shaded royal-blue platform button HUD masks creep inward and clamp down on 'cut', zooming directly into the monumental 40% loss verdict in Scene02.",
+      "components": [
+        "SceneFrame",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic' (#FFFFFF pure white sheet + 56px hairline grid + #2563EB royal blue, 1:1 parity with DhSXCN0uq96 & RF-Library-motion-graphics). Scene-local frames 0..62 (VO: 'Platform buttons quietly cut'; local triggers: 'Platform' = 4..20, 'buttons' = 20..33, 'quietly' = 37..56, 'cut' = 56..63). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"soft-rise\" exitTransition=\"zoom-in\" sceneDurationInFrames={69}> (63 + 6f overlap) with a centered vertical flex column (gap: 24, width: 852, keeping all elements well left of x=955px). 1) Top Grid-Native Pill (active from localFrame 0): rounded #FFFFFF pill (height: 74, padding: '0 30px', borderRadius: 999, border: localFrame >= 54 ? '3px solid #DC2626' : '2.5px solid #2563EB', boxShadow: '0 10px 28px rgba(15,23,42,0.06)', display: 'inline-flex', alignItems: 'center', gap: 14) containing <ReelVectorIcon kind={localFrame >= 54 ? 'crop' : 'reels'} size={30} color={localFrame >= 54 ? '#DC2626' : '#2563EB'} /> and 34px weight 820 Geist '#0F172A' text (localFrame >= 54 ? 'HUD Cut' : 'Your Reel'). 2) Hero Stage Visual — Tall 9:16 Mini-Phone Shaded HUD Mask Card (width: 392, height: 660, borderRadius: 38, backgroundColor: '#FFFFFF', border: '3px solid #0F172A', boxShadow: '0 14px 34px rgba(15,23,42,0.08)', position: 'relative', overflow: 'hidden'): inside an #EFF6FF soft inner frame render a bold 34px weight 850 '#0F172A' top bar 'HEADLINE' (top: 52px), a centered 96px #DBEAFE play disc (border: '2.5px solid #2563EB') with <ReelVectorIcon kind=\"reels\" size={44} color=\"#2563EB\" />, and a bold bottom #2563EB pill 'CTA' (32px weight 850 '#FFFFFF', bottom: 52px). Across localFrame 16..50 ('buttons quietly'), shaded royal-blue HUD obstruction masks smoothly creep inward from the top (0 -> 64px), right 3-disc button rail (translateX 88px -> 0px, width: 86px, displaying 3 geometric 40px shaded circles with zero tiny labels), and bottom drawer (0 -> 96px); then at localFrame 54 (2f before 'cut' at 56), clamp all three shaded HUD masks hard via spring (top -> 108px, bottom -> 168px, shifting to rgba(220,38,38,0.18) fill + '3.5px solid #DC2626' cut lines) visibly shading over 'HEADLINE' and 'CTA' while popping a 32px weight 900 Geist Mono '#DC2626' tag '-40%'. 3) <CurvedVectorCursor fromX={720} fromY={620} toX={545} toY={535} moveStartFrame={18} moveDurationFrames={28} clickFrame={54} accentColor=\"#2563EB\" hideAfterFrame={64} /> arcs onto the right button mask and clicks at localFrame 54. Total stage text: 5 big tokens (32px-34px), zero 12px chrome, zero upward sparklines."
+    },
+    {
+      "sceneId": "Scene02",
+      "startFrame": 63,
+      "durationInFrames": 94,
+      "chapterIndex": 0,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-left",
+      "visualBaton": "Zooms into Scene01's '-40%' shaded HUD cut to anchor a monumental borderless 360px royal-blue '40%' on the studio grid, spawning 'Paid' and 'Organic' mini-phone shaded HUD mask cards below before whipping left to the 3-mask toggle.",
+      "components": [
+        "SceneFrame",
+        "MonumentalNumberStage",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic' (1:1 parity with DhSXCN0uq96 #09/#11 monumental borderless grid typography). Scene-local frames 0..93 (VO: 'forty percent off your Reels. Paid or organic.'; local triggers: 'forty percent' = 0..25, 'Reels.' = 33..49, 'Paid' = 60..69, 'organic.' = 78..93). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"zoom-in\" exitTransition=\"whip-left\" sceneDurationInFrames={100}> (94 + 6f overlap) with a centered vertical flex column (gap: 22, width: 856). 1) Hero Top Numeral: <MonumentalNumberStage numeral=\"40%\" caption=\"Covered by Buttons\" useAccentNumeral={true} enterFrame={0} badges={[]} styleId=\"minimalistic\" /> — mounts immediately at localFrame 0 in monumental 360px #2563EB royal-blue typography directly on the #FFFFFF studio grid with 38px bold '#0F172A' caption (zero dashboard box around the numeral!). 2) Bottom 2-Card Mini-Phone Shaded HUD Mask Row (display: 'flex', justifyContent: 'center', gap: 26, width: 820): two crisp horizontal cards ('Paid' on left, 'Organic' on right; each width: 392, height: 184, borderRadius: 26, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 20, boxShadow: '0 10px 28px rgba(15,23,42,0.06)'). Inside each card on the left render a sharp 74x132px 9:16 mini-phone vector glyph (borderRadius: 14, border: '2.5px solid #0F172A', backgroundColor: '#FFFFFF', position: 'relative', overflow: 'hidden') containing shaded royal-blue top (26px), right-rail (18px), and bottom (38px) HUD mask blocks (rgba(37,99,235,0.26) fill + '2px solid #2563EB' borders) plus a smooth vertical #2563EB scanline drifting via (localFrame * 3.5) % 126 so localFrame 25..58 stays visually alive. Left card ('Paid', 36px weight 850 '#0F172A' + <ReelVectorIcon kind=\"bolt\" size={30} color=\"#2563EB\" />) springs from muted preview (opacity: 0.48, scale: 0.94, '#FFFFFF' bg) into active #EFF6FF fill + '3px solid #2563EB' border at localFrame 58 (2f before 'Paid' at 60); Right card ('Organic', 36px weight 850 '#0F172A' + <ReelVectorIcon kind=\"reels\" size={30} color=\"#2563EB\" />) springs into active #EFF6FF fill + '3px solid #2563EB' border at localFrame 76 (2f before 'organic.' at 78) and holds crisp through localFrame 93. Total stage text: 6 big words (36px-360px), zero upward sparklines, zero 12px chrome."
+    },
+    {
+      "sceneId": "Scene03",
+      "startFrame": 157,
+      "durationInFrames": 63,
+      "chapterIndex": 1,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-left",
+      "visualBaton": "Whips left from the Paid & Organic mini-phone cards onto a wide TactileTogglePill ('3 App Masks') above 3 side-by-side mini-phone shaded HUD mask cards (TikTok, Shorts, 3:4 Grid) that snap ON sequentially, handing TikTok and Shorts directly into Scene04.",
+      "components": [
+        "SceneFrame",
+        "TactileTogglePill",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic' (DhSXCN0uq96 #01->#02 master toggle choreography using semantically accurate mini-phone shaded HUD mask cards instead of upward sparklines). Scene-local frames 0..62 (VO: 'Flip on all 3 app masks,'; local triggers: 'Flip' = 11..15, 'all 3' = 19..36, 'app masks,' = 36..60). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-left\" exitTransition=\"whip-left\" sceneDurationInFrames={69}> (63 + 6f overlap) with a centered vertical flex column (gap: 28, width: 860, keeping right edge at x<=944px well clear of IG's x=955px rail). 1) Top Master Toggle (omit subBadge so zero 15px text renders!): <TactileTogglePill label=\"3 App Masks\" flipFrame={11} styleId=\"minimalistic\" leadingIcon=\"layers\" width={720} /> flipping OFF -> ON right at localFrame 11 ('Flip', global 168). 2) Hero Stage Trio — 3 Side-by-Side Mini-Phone Shaded HUD Mask Cards (display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22, width: 860): three 9:16 vector mini-phone cards (height: 492, borderRadius: 30, backgroundColor: '#FFFFFF', boxShadow: '0 10px 28px rgba(15,23,42,0.06)', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14) for Card 0 ('TikTok', icon 'tiktok', mask activates at localFrame 24), Card 1 ('Shorts', icon 'shorts', mask activates at localFrame 31), and Card 2 ('3:4 Grid', icon 'crop', mask activates at localFrame 38). As each card's spring fires, its border shifts from '2.5px solid #CBD5E1' to '3px solid #2563EB' and shaded royal-blue HUD obstruction zones (rgba(37,99,235,0.22) fill + '2.5px solid #2563EB' inner cut lines) slide inward across top (82px), right button rail (52px on TikTok & Shorts), and bottom (126px on TikTok & Shorts; top & bottom 88px crop bands on 3:4 Grid), framing the bold 32px weight 850 Geist '#0F172A' platform title ('TikTok', 'Shorts', '3:4 Grid') in the center. 3) <CurvedVectorCursor fromX={560} fromY={470} toX={635} toY={195} moveStartFrame={0} moveDurationFrames={11} clickFrame={11} accentColor=\"#2563EB\" hideAfterFrame={57} /> arcs up and clicks the TactileTogglePill at localFrame 11. Total stage text: 6 big tokens (32px-34px)."
+    },
+    {
+      "sceneId": "Scene04",
+      "startFrame": 220,
+      "durationInFrames": 54,
+      "chapterIndex": 1,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-left",
+      "visualBaton": "Pushes into the first two mini-phone shaded HUD mask cards from Scene03 ('TikTok' and 'Shorts') inside SplitCompareStage as their top HUD shutters clamp over 'TOP TEXT', then whips left onto the third culprit ('3:4 Grid') in Scene05.",
+      "components": [
+        "SceneFrame",
+        "SplitCompareStage",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic'. Scene-local frames 0..53 (VO: 'and you'll see TikTok, Shorts,'; local triggers: 'see' = 8..14, 'TikTok,' = 14..32, 'Shorts,' = 37..53). Wrap in <SceneFrame align=\"center\" paddingRight={28} enterTransition=\"whip-left\" exitTransition=\"whip-left\" sceneDurationInFrames={60}> (54 + 6f overlap) with width 856 (right edge <= 940px < 955px). Mount <SplitCompareStage initialFocus=\"left\" switchFocusFrame={34} gap={26} /> smoothly shifting optical scale focus from Left ('TikTok') to Right ('Shorts') at localFrame 34: 1) Left Card — TikTok Shaded HUD Phone (height: 648, borderRadius: 36, backgroundColor: '#FFFFFF', border: '3px solid #2563EB', boxShadow: '0 14px 32px rgba(15,23,42,0.08)', position: 'relative', overflow: 'hidden'): near the top edge (top: 48px) render a bold 32px weight 850 Geist '#0F172A' headline bar 'TOP TEXT'; at localFrame 12 (2f before 'TikTok,' at 14), spring down a shaded royal-blue top Search/LIVE HUD shutter (height: 118px, backgroundColor: 'rgba(37,99,235,0.24)', borderBottom: '3.5px solid #2563EB') + right 3-circle icon rail (width: 70px) shading directly across 'TOP TEXT', while the center displays <ReelVectorIcon kind=\"tiktok\" size={44} color=\"#2563EB\" /> and 40px weight 900 '#0F172A' 'TikTok'. 2) Right Card — Shorts Shaded HUD Phone (height: 648, borderRadius: 36, backgroundColor: '#FFFFFF', border: '3px solid #2563EB', boxShadow: '0 14px 32px rgba(15,23,42,0.08)', position: 'relative', overflow: 'hidden'): near the top edge (top: 48px) render 32px weight 850 'TOP TEXT'; at localFrame 35 (2f before 'Shorts,' at 37), spring down a shaded terracotta-accented top HUD shutter (height: 120px, backgroundColor: 'rgba(217,119,87,0.24)', borderBottom: '3.5px solid #D97757') + right icon rail (width: 70px) shading directly across 'TOP TEXT', while the center displays <ReelVectorIcon kind=\"shorts\" size={44} color=\"#D97757\" /> and 40px weight 900 '#0F172A' 'Shorts'. Total stage text: 4 distinct big tokens (32px-40px), zero 12px chrome."
+    },
+    {
+      "sceneId": "Scene05",
+      "startFrame": 274,
+      "durationInFrames": 94,
+      "chapterIndex": 1,
+      "enterTransition": "whip-left",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Whips left onto Scene03's third mini-phone card ('3:4 Grid') where -240px top and bottom profile-grid shutters physically chop through 'HEADLINE' on 'chop headlines', then zooms into the bottom dock for Scene06's dark-spotlight CTA collision.",
+      "components": [
+        "SceneFrame",
+        "BigStatCounter",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic'. Scene-local frames 0..93 (VO: 'and three-by-four grids chop headlines.'; local triggers: 'three-by-four' = 3..41, 'grids' = 41..59, 'chop' = 71..77, 'headlines.' = 77..89). Wrap in <SceneFrame align=\"center\" paddingRight={32} enterTransition=\"whip-left\" exitTransition=\"zoom-in\" sceneDurationInFrames={100}> (94 + 6f overlap) with a 2-column horizontal grid (display: 'grid', gridTemplateColumns: '416px 400px', gap: 32, alignItems: 'center', width: 848, keeping all right-card numbers strictly left of x=955px). 1) Left Column — 9:16 to 3:4 Grid Shaded Mask Phone (width: 416, height: 684, borderRadius: 36, backgroundColor: '#FFFFFF', border: '3px solid #0F172A', position: 'relative', overflow: 'hidden', boxShadow: '0 14px 34px rgba(15,23,42,0.08)'): place a bold 38px weight 900 Geist '#0F172A' headline 'HEADLINE' at top: 42px (inside the top 240px crop band). Across localFrame 3..44 ('three-by-four grids'), draw a 3px dashed #2563EB 3:4 center marquee with four solid 12x12px #2563EB corner handles framing 58px weight 900 '#2563EB' '3:4' + a vertical #2563EB scanline sweeping smoothly across the width. At localFrame 69 (2f before 'chop' at 71, global 343), spring top and bottom crimson-shaded guillotine shutters from 14px to 86px deep each (backgroundColor: 'rgba(220,38,38,0.22)', borderBottom/Top: '4px solid #DC2626'), slicing directly through 'HEADLINE' and holding crisp through localFrame 93! 2) Right Column — Clean Ice-Blue Metric Card (borderRadius: 28, backgroundColor: '#EFF6FF', border: '2.5px solid #BFDBFE', padding: '32px 28px', display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'flex-start'): top row with <ReelVectorIcon kind=\"crop\" size={34} color=\"#2563EB\" /> + 34px weight 850 '#0F172A' '3:4 Grid'; middle <BigStatCounter label=\"GRID CROP\" fromValue={0} toValue={240} prefix=\"-\" suffix=\"px\" countStartFrame={10} countDurationFrames={34} useAccent={true} styleId=\"minimalistic\" /> counting smoothly to '-240px'; bottom solid pill (borderRadius: 999, padding: '10px 24px', backgroundColor: localFrame >= 69 ? '#DC2626' : '#2563EB', 28px weight 850 Geist '#FFFFFF') flipping from 'TOP + BOT' to 'CHOPPED' at localFrame 69 (plain pill — do NOT use TactileStampBadge here!). Total stage text: 6 big tokens (>=28px)."
+    },
+    {
+      "sceneId": "Scene06",
+      "startFrame": 368,
+      "durationInFrames": 72,
+      "styleOverride": "minimalistic-dark-spotlight",
+      "chapterIndex": 1,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-up",
+      "visualBaton": "Zooms down into the bottom 420px dock of Scene05's phone on a dramatic #0B0D13 'minimalistic-dark-spotlight' canvas as an opaque rising platform-button HUD drawer swallows 'Shop Now · CTA' and slams the Reel's single TactileStampBadge ('SWALLOWED').",
+      "components": [
+        "SceneFrame",
+        "SpotlightOverlay",
+        "TactileStampBadge",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "SINGLE DRAMATIC MID-REEL DARK-SPOTLIGHT COLLISION BEAT (styleId=\"minimalistic-dark-spotlight\" on #0B0D13 dark grid, 1:1 parity with DhSXCN0uq96 #12 spotlight pivot). Scene-local frames 0..71 (VO: 'Down below, buttons swallow your call to action.'; local triggers: 'Down below,' = 3..27, 'buttons' = 27..30, 'swallow' = 30..37, 'call' = 40..53, 'to action.' = 65..72). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"zoom-in\" exitTransition=\"whip-up\" sceneDurationInFrames={78}> (72 + 6f overlap) and <SpotlightOverlay accentColor=\"rgba(59, 130, 246, 0.24)\" diameter={820}>. Inside the spotlight render a bold macro bottom-of-phone collision card (width: 820, height: 540, borderRadius: '30px 30px 48px 48px', backgroundColor: '#131722', border: '3px solid #2D3648', boxShadow: '0 28px 64px rgba(0,0,0,0.65)', position: 'relative', overflow: 'hidden', padding: '36px 40px', boxSizing: 'border-box'): 1) Top header row: <ReelVectorIcon kind=\"alert\" size={34} color=\"#F87171\" /> + 34px weight 820 Geist '#F8FAFC' 'Bottom 420px'. 2) Target CTA Button (mounted in lower dock at position: 'absolute', left: 150, right: 150, bottom: 74, height: 108, borderRadius: 24, backgroundColor: '#FFFFFF', border: '3.5px solid #3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16): <ReelVectorIcon kind=\"arrow-right\" size={36} color=\"#2563EB\" /> + 42px weight 900 Geist '#0F172A' 'Shop Now · CTA'. 3) Opaque Rising Platform Button HUD Mask (springs upward from translateY(210px) -> translateY(0px) at localFrame 26 via damping: 16, stiffness: 220 so it clamps completely over 'Shop Now · CTA' on 'swallow' at localFrame 30 with 100% opaque '#1C1217' fill + '4px solid #EF4444' top border and ZERO glyph bleed!): inside the opaque drawer render 3 bold crimson-outlined geometric platform button discs (68px diameter, <ReelVectorIcon kind=\"users\" />, <ReelVectorIcon kind=\"mute\" />, <ReelVectorIcon kind=\"layers\" /> in '#EF4444') + an alive pulsing crimson collision ring. 4) THE REEL'S ONLY STAMP: at localFrame 40 ('call', global 408), slam <TactileStampBadge text=\"SWALLOWED\" angleDeg={-5} variant=\"danger\" slamFrame={40} styleId=\"minimalistic-dark-spotlight\" /> centered above the swallowed dock, holding settled for 31 frames through localFrame 71. Total stage text: 6 big words (26px-42px)."
+    },
+    {
+      "sceneId": "Scene07",
+      "startFrame": 440,
+      "durationInFrames": 111,
+      "chapterIndex": 2,
+      "enterTransition": "whip-up",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Whips upward out of the #0B0D13 dark spotlight back onto the crisp #FFFFFF studio sheet, fanning out the 3 mini-phone shaded HUD masks (TikTok, Shorts, 3:4) and magnetically stacking and snapping them into one unified composite frame before zooming into its safe center.",
+      "components": [
+        "SceneFrame",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Return to bright #FFFFFF 'minimalistic' studio grid. Scene-local frames 0..110 (VO: 'Here's the fix. Stack and snap those 3 masks,'; local triggers: 'Here's the fix.' = 0..38, 'Stack' = 38..49, 'snap' = 57..66, 'those 3 masks,' = 66..110). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-up\" exitTransition=\"zoom-in\" sceneDurationInFrames={117}> (111 + 6f overlap) with a centered vertical flex column (gap: 26, width: 860). 1) Top State Pill (height: 76, borderRadius: 999, padding: '0 32px', backgroundColor: localFrame >= 57 ? '#2563EB' : '#FFFFFF', border: '2.5px solid #2563EB', boxShadow: '0 10px 28px rgba(15,23,42,0.06)', display: 'inline-flex', alignItems: 'center', gap: 14): <ReelVectorIcon kind={localFrame >= 57 ? 'lock' : 'layers'} size={30} color={localFrame >= 57 ? '#FFFFFF' : '#2563EB'} /> + 34px weight 850 Geist (color: localFrame >= 57 ? '#FFFFFF' : '#0F172A') reading localFrame < 38 ? 'The Fix' : localFrame < 57 ? 'Stack Masks' : '3 Masks Snapped'. 2) Hero 2-Phase Physical Stack & Magnetic Snap Stage (width: 840, height: 610, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'): render 3 translucent 9:16 mini-phone shaded HUD mask sheets (width: 320, height: 544, borderRadius: 34) for 'TikTok' (royal-blue #2563EB shaded top/right/bottom HUD), 'Shorts' (terracotta #D97757 shaded top/right/bottom HUD), and '3:4' (slate/blue shaded top/bottom 240px bands). Phase A (localFrame 0..37, 'Here's the fix.'): sheets sit fanned horizontally at offsetX = -236px, 0px, +236px with ±6deg tilt and gentle deterministic float (Math.sin((localFrame + idx * 9) * 0.14) * 5px). Phase B (localFrame 38..56, 'Stack'): stackSpring = spring({ frame: Math.max(0, localFrame - 38), fps, config: { damping: 17, stiffness: 195 } }) glides all 3 sheets inward to ±14px Z-layered registration (0deg tilt). Phase C (localFrame 57..110, 'snap'): snapSpring = spring({ frame: Math.max(0, localFrame - 57), fps, config: { damping: 14, stiffness: 260 } }) snaps all 3 sheets to exact 0px alignment with an expanding #2563EB snap pulse ring + four solid 14x14px #2563EB corner lock squares framing the surviving bright #FFFFFF center window, while three 28px weight 820 bottom pills ('TikTok', 'Shorts', '3:4') pulse royal blue sequentially at localFrame 90, 94, and 98 ('3 masks,'). 3) <CurvedVectorCursor fromX={720} fromY={560} toX={456} toY={430} moveStartFrame={36} moveDurationFrames={19} clickFrame={57} accentColor=\"#2563EB\" hideAfterFrame={103} /> arcs into the stacked phone and clicks on 'snap' (localFrame 57). Total stage text: <=6 big tokens (28px-34px)."
+    },
+    {
+      "sceneId": "Scene08",
+      "startFrame": 551,
+      "durationInFrames": 102,
+      "chapterIndex": 2,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-up",
+      "visualBaton": "Zooms directly into the center clear zone of Scene07's snapped 3-mask phone, proving '0 Blocked' on 'HEADLINE' and 'CTA' and locking the 720px emerald-and-royal-blue Safe Box before whipping upward into safezonecrop.com.",
+      "components": [
+        "SceneFrame",
+        "MacroZoomCamera",
+        "BigStatCounter",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic'. Scene-local frames 0..101 (VO: 'so nothing's blocked inside your seven-twenty pixel safe box.'; local triggers: 'nothing's blocked' = 11..26, 'inside your' = 26..48, 'seven-twenty' = 48..69, 'pixel safe box.' = 81..102). Wrap in <SceneFrame align=\"center\" paddingRight={30} enterTransition=\"zoom-in\" exitTransition=\"whip-up\" sceneDurationInFrames={108}> (102 + 6f overlap) and <MacroZoomCamera zoomStartFrame={46} targetScale={1.06} panY={-8}> (delivering a crisp mid-scene focal push right on 'seven-twenty' at localFrame 48!). Render a 2-column horizontal grid (display: 'grid', gridTemplateColumns: '420px 396px', gap: 32, alignItems: 'center', width: 848, keeping all right-card digits strictly left of x=955px): 1) Left Column — Snapped 3-Mask Phone with 720px Safe Box (width: 420, height: 684, borderRadius: 36, backgroundColor: '#FFFFFF', border: '3px solid #0F172A', position: 'relative', overflow: 'hidden', boxShadow: '0 14px 34px rgba(15,23,42,0.08)'): outer perimeter shows muted #EFF6FF shaded composite HUD masks (top: 96px, right: 62px, bottom: 154px, border: '1.5px dashed #93C5FD'); inside sits the unobstructed Safe Box (position: 'absolute', top: 108, left: 26, right: 74, bottom: 166, borderRadius: 22) containing bold 32px weight 900 '#0F172A' 'HEADLINE' at top and 30px weight 850 '#FFFFFF' on '#2563EB' pill 'CTA' at bottom, both receiving spring-popped #16A34A <ReelVectorIcon kind=\"check\" size={28} color=\"#16A34A\" /> badges at localFrame 22 ('nothing's blocked'). At localFrame 48 ('seven-twenty', global 599), snap the Safe Box border to '3.5px solid #16A34A' (backgroundColor: 'rgba(22,163,74,0.08)') with four solid 14x14px #16A34A corner caliper handles and a centered 38px weight 900 Geist Mono '#0F172A' caliper readout '720px' + alive sweeping laser caliper bar. 2) Right Column — Clean White Verdict Card (borderRadius: 28, backgroundColor: '#FFFFFF', border: '2.5px solid #2563EB', boxShadow: '0 10px 28px rgba(15,23,42,0.06)', padding: '32px 28px', display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start'): top emerald pill (#DCFCE7 bg, '2px solid #16A34A', padding: '10px 22px', borderRadius: 999) with <ReelVectorIcon kind=\"shield\" size={30} color=\"#16A34A\" /> + 32px weight 850 '#15803D' '0 Blocked' popping at localFrame 22; middle <BigStatCounter label=\"SAFE BOX\" fromValue={480} toValue={720} suffix=\"px\" countStartFrame={48} countDurationFrames={22} useAccent={true} styleId=\"minimalistic\" /> counting cleanly to '720px'; bottom row springing in at localFrame 85 ('safe box.') with <ReelVectorIcon kind=\"check\" size={28} color=\"#16A34A\" /> + 32px weight 820 '#0F172A' 'All 3 Clear'. Zero stamps, <=7 big tokens (>=30px)."
+    },
+    {
+      "sceneId": "Scene09",
+      "startFrame": 653,
+      "durationInFrames": 106,
+      "chapterIndex": 3,
+      "enterTransition": "whip-up",
+      "exitTransition": "none",
+      "visualBaton": "Whips upward from Scene08's locked 720px Safe Box onto CleanPromptEndCard typing 'safezonecrop.com' aligned to 'Open safe zone crop dot com', paired with 3 live cycling mini-phone mask verification cards through a 33-frame settled hold.",
+      "components": [
+        "SceneFrame",
+        "CleanPromptEndCard",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'minimalistic' (1:1 parity with DhSXCN0uq96 #15 clean prompt payoff). Scene-local frames 0..105 (VO: 'Open safe zone crop dot com and check your Reels.' across localFrame 0..73, followed by 33 frames of settled readable hold localFrame 73..105 >= 30f D9 gate; local triggers: 'Open' = 0..9, 'safe zone crop dot com' = 9..45, 'check' = 58..63, 'Reels.' = 68..73). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-up\" exitTransition=\"none\" sceneDurationInFrames={106}> with a centered vertical flex column (width: 856, gap: 28, keeping all elements strictly left of x=955px). 1) Hero End-Card (pass chips={[]} so every stage token stays >=30px!): <CleanPromptEndCard domain=\"safezonecrop.com\" tagline=\"720px Safe Box · 3 App Masks\" leadingIcon=\"crop\" chips={[]} styleId=\"minimalistic\" enterFrame={0} /> — enters on localFrame 0 ('Open'), types 'safezonecrop.com' in 52px weight 850 '#0F172A' Geist inside the '3px solid #2563EB' royal-blue command bar across localFrame 2..20 ('Open safe zone') with blinking #2563EB caret, and holds rock-steady through localFrame 105. 2) Bottom Live 3-Mask Mini-Phone Verification Row (guarantees >2% purposeful pixel delta across every 15-frame 0.5s audit-reel.mjs interval during the 33-frame hold 726..759 while safezonecrop.com stays 100% still!): 3-column grid (display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, width: 856) cycling activeIdx = Math.floor(localFrame / 12) % 3 (12f period coprime with 15f sampling!) across ['TikTok', 'Shorts', '3:4 Grid']; each card (height: 146, borderRadius: 24, backgroundColor: idx === activeIdx ? '#EFF6FF' : '#FFFFFF', border: idx === activeIdx ? '3px solid #2563EB' : '2px solid #CBD5E1', transform: `scale(${idx === activeIdx ? 1.04 : 1})`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, boxShadow: '0 10px 24px rgba(15,23,42,0.05)') renders a sharp 34x58px 9:16 mini-phone glyph (shaded blue outer HUD + emerald #16A34A center safe box), 30px weight 850 Geist '#0F172A' label, and <ReelVectorIcon kind=\"check\" size={26} color=\"#16A34A\" />. 3) <CurvedVectorCursor fromX={730} fromY={680} toX={520} toY={340} moveStartFrame={24} moveDurationFrames={18} clickFrame={43} accentColor=\"#2563EB\" hideAfterFrame={98} /> arcs smoothly onto the safezonecrop.com prompt bar and clicks right on 'com' (localFrame 43, global 696). For <RFV301MinimalisticCover />, render <GridCoverFrame kicker=\"TIKTOK · SHORTS · 3:4 MASKS\" headline=\"Buttons Cut 40% Off Your Reels\" accentWord=\"40%\" styleId=\"minimalistic\" visualNode={...} /> using a compact <=450px-tall 3-mini-phone shaded HUD mask card trio ('TikTok', 'Shorts', '3:4' -> '720px SAFE') strictly centered inside 3:4 (y=240..1680) and 1:1 (y=420..1500) profile crops. Zero banned monetization claims anywhere."
+    }
+  ]
+}

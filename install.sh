@@ -34,8 +34,12 @@ npm install
 node scripts/generate-sfx.mjs
 npx tsc --noEmit
 
-echo "==> [4/4] Making portable bin/ffmpeg & bin/ffprobe executable ..."
+echo "==> [4/4] Making portable bin/ffmpeg, bin/ffprobe & zero-quota Neural TTS fallback ready ..."
 chmod +x "${REPO_ROOT}/bin/ffmpeg" "${REPO_ROOT}/bin/ffprobe"
+if command -v python3 >/dev/null 2>&1; then
+  python3 -m venv "${REPO_ROOT}/.venv"
+  "${REPO_ROOT}/.venv/bin/pip" install -q edge-tts
+fi
 
 echo ""
 echo "Done! All 4 skills + the 43-component ReelFactory v2.1 engine are ready on this machine."

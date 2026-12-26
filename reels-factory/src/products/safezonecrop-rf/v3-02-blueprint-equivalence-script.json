@@ -1,0 +1,67 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "blueprint",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 34,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "paid",
+    "twice",
+    "exact",
+    "uncropped",
+    "pixel",
+    "buried",
+    "button",
+    "thousand",
+    "locked",
+    "blocked",
+    "clicks",
+    "doubled"
+  ],
+  "clips": [
+    {
+      "id": "v302-c1",
+      "text": "We actually ran our paid Reel ad twice.",
+      "highlightWords": ["actually", "paid", "twice"]
+    },
+    {
+      "id": "v302-c2",
+      "text": "Exact same cut. Ad A ran uncropped,",
+      "highlightWords": ["Exact", "Ad", "uncropped"]
+    },
+    {
+      "id": "v302-c3",
+      "text": "so Instagram's four twenty pixel bar buried our button,",
+      "highlightWords": ["420px", "buried", "button"]
+    },
+    {
+      "id": "v302-c4",
+      "text": "and you couldn't tap, wasting two thousand dollars.",
+      "highlightWords": ["couldn't", "2,000", "wasting"]
+    },
+    {
+      "id": "v302-c5",
+      "text": "Watch Ad B. It's locked in our seven twenty pixel spec,",
+      "highlightWords": ["Ad", "locked", "720px", "spec"]
+    },
+    {
+      "id": "v302-c6",
+      "text": "so nothing's blocked and Reels clicks doubled.",
+      "highlightWords": ["blocked", "clicks", "doubled"]
+    },
+    {
+      "id": "v302-c7",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": ["safezonecrop", "Open"]
+    }
+  ]
+}

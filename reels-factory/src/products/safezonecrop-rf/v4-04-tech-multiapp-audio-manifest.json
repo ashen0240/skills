@@ -1,0 +1,387 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "tech",
+  "modelId": "eleven_v3",
+  "voice": "charlie",
+  "voiceId": "IKne3meq5aSn9XLyUdCD",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 595,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v4-04-tech-multiapp-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v404-c1",
+      "text": "Three apps still cut three different spots off your video.",
+      "highlightWords": [
+        "cut",
+        "spots",
+        "video"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-04-tech-multiapp-full-vo.mp3",
+      "rawDurationSec": 3.167,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 95,
+      "words": [
+        {
+          "word": "Three",
+          "startFrame": 4,
+          "endFrame": 15
+        },
+        {
+          "word": "apps",
+          "startFrame": 15,
+          "endFrame": 22
+        },
+        {
+          "word": "still",
+          "startFrame": 22,
+          "endFrame": 31
+        },
+        {
+          "word": "cut",
+          "startFrame": 31,
+          "endFrame": 38
+        },
+        {
+          "word": "three",
+          "startFrame": 38,
+          "endFrame": 47
+        },
+        {
+          "word": "different",
+          "startFrame": 47,
+          "endFrame": 55
+        },
+        {
+          "word": "spots",
+          "startFrame": 55,
+          "endFrame": 66
+        },
+        {
+          "word": "off",
+          "startFrame": 66,
+          "endFrame": 71
+        },
+        {
+          "word": "your",
+          "startFrame": 71,
+          "endFrame": 73
+        },
+        {
+          "word": "video.",
+          "startFrame": 73,
+          "endFrame": 88
+        }
+      ]
+    },
+    {
+      "id": "v404-c2",
+      "text": "TikTok's side icons cover your text, Instagram Reels buries your button under the caption bar,",
+      "highlightWords": [
+        "TikTok's",
+        "icons",
+        "text",
+        "Reels",
+        "buries",
+        "button",
+        "caption"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-04-tech-multiapp-full-vo.mp3",
+      "rawDurationSec": 4.933,
+      "playbackRate": 1,
+      "startFrame": 97,
+      "durationInFrames": 148,
+      "words": [
+        {
+          "word": "TikTok's",
+          "startFrame": 97,
+          "endFrame": 110
+        },
+        {
+          "word": "side",
+          "startFrame": 110,
+          "endFrame": 117
+        },
+        {
+          "word": "icons",
+          "startFrame": 117,
+          "endFrame": 129
+        },
+        {
+          "word": "cover",
+          "startFrame": 129,
+          "endFrame": 135
+        },
+        {
+          "word": "your",
+          "startFrame": 135,
+          "endFrame": 139
+        },
+        {
+          "word": "text,",
+          "startFrame": 139,
+          "endFrame": 154
+        },
+        {
+          "word": "Instagram",
+          "startFrame": 160,
+          "endFrame": 175
+        },
+        {
+          "word": "Reels",
+          "startFrame": 175,
+          "endFrame": 186
+        },
+        {
+          "word": "buries",
+          "startFrame": 186,
+          "endFrame": 197
+        },
+        {
+          "word": "your",
+          "startFrame": 197,
+          "endFrame": 199
+        },
+        {
+          "word": "button",
+          "startFrame": 199,
+          "endFrame": 212
+        },
+        {
+          "word": "under",
+          "startFrame": 212,
+          "endFrame": 216
+        },
+        {
+          "word": "the",
+          "startFrame": 216,
+          "endFrame": 219
+        },
+        {
+          "word": "caption",
+          "startFrame": 219,
+          "endFrame": 229
+        },
+        {
+          "word": "bar,",
+          "startFrame": 229,
+          "endFrame": 237
+        }
+      ]
+    },
+    {
+      "id": "v404-c3",
+      "text": "and YouTube Shorts drops its subscribe bar over your subtitle.",
+      "highlightWords": [
+        "Shorts",
+        "subscribe",
+        "subtitle"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-04-tech-multiapp-full-vo.mp3",
+      "rawDurationSec": 3.4,
+      "playbackRate": 1,
+      "startFrame": 245,
+      "durationInFrames": 102,
+      "words": [
+        {
+          "word": "and",
+          "startFrame": 245,
+          "endFrame": 250
+        },
+        {
+          "word": "YouTube",
+          "startFrame": 250,
+          "endFrame": 262
+        },
+        {
+          "word": "Shorts",
+          "startFrame": 262,
+          "endFrame": 274
+        },
+        {
+          "word": "drops",
+          "startFrame": 274,
+          "endFrame": 282
+        },
+        {
+          "word": "its",
+          "startFrame": 282,
+          "endFrame": 285
+        },
+        {
+          "word": "subscribe",
+          "startFrame": 285,
+          "endFrame": 300
+        },
+        {
+          "word": "bar",
+          "startFrame": 300,
+          "endFrame": 308
+        },
+        {
+          "word": "over",
+          "startFrame": 308,
+          "endFrame": 314
+        },
+        {
+          "word": "your",
+          "startFrame": 314,
+          "endFrame": 318
+        },
+        {
+          "word": "subtitle.",
+          "startFrame": 318,
+          "endFrame": 337
+        }
+      ]
+    },
+    {
+      "id": "v404-c4",
+      "text": "Lock one shared guide over all three phones, and your text slides into the clear center.",
+      "highlightWords": [
+        "guide",
+        "phones",
+        "slides",
+        "center"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-04-tech-multiapp-full-vo.mp3",
+      "rawDurationSec": 4.833,
+      "playbackRate": 1,
+      "startFrame": 347,
+      "durationInFrames": 145,
+      "words": [
+        {
+          "word": "Lock",
+          "startFrame": 347,
+          "endFrame": 357
+        },
+        {
+          "word": "one",
+          "startFrame": 357,
+          "endFrame": 364
+        },
+        {
+          "word": "shared",
+          "startFrame": 364,
+          "endFrame": 372
+        },
+        {
+          "word": "guide",
+          "startFrame": 372,
+          "endFrame": 383
+        },
+        {
+          "word": "over",
+          "startFrame": 383,
+          "endFrame": 390
+        },
+        {
+          "word": "all",
+          "startFrame": 390,
+          "endFrame": 397
+        },
+        {
+          "word": "three",
+          "startFrame": 397,
+          "endFrame": 403
+        },
+        {
+          "word": "phones,",
+          "startFrame": 403,
+          "endFrame": 419
+        },
+        {
+          "word": "and",
+          "startFrame": 427,
+          "endFrame": 430
+        },
+        {
+          "word": "your",
+          "startFrame": 430,
+          "endFrame": 433
+        },
+        {
+          "word": "text",
+          "startFrame": 433,
+          "endFrame": 443
+        },
+        {
+          "word": "slides",
+          "startFrame": 443,
+          "endFrame": 455
+        },
+        {
+          "word": "into",
+          "startFrame": 455,
+          "endFrame": 461
+        },
+        {
+          "word": "the",
+          "startFrame": 461,
+          "endFrame": 463
+        },
+        {
+          "word": "clear",
+          "startFrame": 463,
+          "endFrame": 469
+        },
+        {
+          "word": "center.",
+          "startFrame": 469,
+          "endFrame": 483
+        }
+      ]
+    },
+    {
+      "id": "v404-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-04-tech-multiapp-full-vo.mp3",
+      "rawDurationSec": 2.167,
+      "playbackRate": 1,
+      "startFrame": 492,
+      "durationInFrames": 65,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 492,
+          "endFrame": 503
+        },
+        {
+          "word": "safe",
+          "startFrame": 503,
+          "endFrame": 512
+        },
+        {
+          "word": "zone",
+          "startFrame": 512,
+          "endFrame": 521
+        },
+        {
+          "word": "crop",
+          "startFrame": 521,
+          "endFrame": 529
+        },
+        {
+          "word": "dot",
+          "startFrame": 529,
+          "endFrame": 535
+        },
+        {
+          "word": "com.",
+          "startFrame": 535,
+          "endFrame": 547
+        }
+      ]
+    }
+  ]
+}

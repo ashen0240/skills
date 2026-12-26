@@ -1,0 +1,82 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "blueprint",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "paid",
+    "reels",
+    "twice",
+    "doubled",
+    "clicks",
+    "caption",
+    "button",
+    "glide",
+    "center"
+  ],
+  "clips": [
+    {
+      "id": "v402-c1",
+      "text": "We actually ran our paid Reels ad twice, and one change doubled clicks.",
+      "highlightWords": [
+        "actually",
+        "twice",
+        "doubled",
+        "clicks"
+      ]
+    },
+    {
+      "id": "v402-c2",
+      "text": "On Ad A, the bottom caption bar plus like and share icons cover Shop Now.",
+      "highlightWords": [
+        "A",
+        "caption",
+        "bar",
+        "like",
+        "share",
+        "cover",
+        "Shop",
+        "Now"
+      ]
+    },
+    {
+      "id": "v402-c3",
+      "text": "So viewers can't even tap that button.",
+      "highlightWords": [
+        "can't",
+        "tap",
+        "button"
+      ]
+    },
+    {
+      "id": "v402-c4",
+      "text": "On Ad B, our button and headline glide above that bar into the clear center.",
+      "highlightWords": [
+        "B",
+        "button",
+        "headline",
+        "glide",
+        "above",
+        "clear",
+        "center"
+      ]
+    },
+    {
+      "id": "v402-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ]
+    }
+  ]
+}

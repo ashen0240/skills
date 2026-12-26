@@ -57,5 +57,9 @@ export interface ReelAudioManifest {
   gapFrames: number;
   outroTailFrames: number;
   totalFrames: number;
+  fullVoAudioFile?: string;
+  fullVoStartFrame?: number;
+  asrTranscript?: string;
+  asrVerified?: boolean;
   clips: ClipManifestEntry[];
 }

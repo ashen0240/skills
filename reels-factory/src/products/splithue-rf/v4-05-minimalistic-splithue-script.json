@@ -1,0 +1,66 @@
+{
+  "product": "splithue-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "split",
+    "hue",
+    "delete",
+    "save",
+    "red",
+    "green",
+    "olive",
+    "guessing",
+    "crimson",
+    "blue"
+  ],
+  "clips": [
+    {
+      "id": "v405-c1",
+      "text": "Don't put your red Delete button beside green Save.",
+      "highlightWords": [
+        "Delete",
+        "green",
+        "Save"
+      ]
+    },
+    {
+      "id": "v405-c2",
+      "text": "1 in 12 men sees red and green as almost the exact same muddy olive brown, turning everyday buttons into a guessing game.",
+      "highlightWords": [
+        "12",
+        "red",
+        "green",
+        "olive",
+        "guessing"
+      ]
+    },
+    {
+      "id": "v405-c3",
+      "text": "Preview that clash first, and you'll shift your buttons into a crisp crimson outline and solid royal blue.",
+      "highlightWords": [
+        "Preview",
+        "clash",
+        "shift",
+        "crimson",
+        "royal",
+        "blue"
+      ]
+    },
+    {
+      "id": "v405-c4",
+      "text": "Open split hue dot com.",
+      "highlightWords": [
+        "splithue.com"
+      ]
+    }
+  ]
+}

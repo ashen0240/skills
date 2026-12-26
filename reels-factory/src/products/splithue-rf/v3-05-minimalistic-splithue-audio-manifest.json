@@ -1,0 +1,441 @@
+{
+  "product": "splithue-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "totalFrames": 714,
+  "fullVoAudioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v305-c1",
+      "text": "Eight percent of men can't tell your danger red from green.",
+      "highlightWords": [
+        "8%",
+        "danger",
+        "green"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 3.22,
+      "playbackRate": 1.05,
+      "startFrame": 2,
+      "durationInFrames": 92,
+      "words": [
+        {
+          "word": "Eight",
+          "startFrame": 4,
+          "endFrame": 9
+        },
+        {
+          "word": "percent",
+          "startFrame": 10,
+          "endFrame": 20
+        },
+        {
+          "word": "of",
+          "startFrame": 20,
+          "endFrame": 23
+        },
+        {
+          "word": "men",
+          "startFrame": 23,
+          "endFrame": 34
+        },
+        {
+          "word": "can't",
+          "startFrame": 34,
+          "endFrame": 42
+        },
+        {
+          "word": "tell",
+          "startFrame": 42,
+          "endFrame": 48
+        },
+        {
+          "word": "your",
+          "startFrame": 48,
+          "endFrame": 50
+        },
+        {
+          "word": "danger",
+          "startFrame": 50,
+          "endFrame": 60
+        },
+        {
+          "word": "red",
+          "startFrame": 60,
+          "endFrame": 65
+        },
+        {
+          "word": "from",
+          "startFrame": 65,
+          "endFrame": 70
+        },
+        {
+          "word": "green.",
+          "startFrame": 70,
+          "endFrame": 83
+        }
+      ]
+    },
+    {
+      "id": "v305-c2",
+      "text": "That's 1 in 12. Put red danger beside green pay,",
+      "highlightWords": [
+        "12",
+        "danger",
+        "pay"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 3.64,
+      "playbackRate": 1.05,
+      "startFrame": 94,
+      "durationInFrames": 104,
+      "words": [
+        {
+          "word": "That's",
+          "startFrame": 94,
+          "endFrame": 102
+        },
+        {
+          "word": "1",
+          "startFrame": 102,
+          "endFrame": 107
+        },
+        {
+          "word": "in",
+          "startFrame": 107,
+          "endFrame": 109
+        },
+        {
+          "word": "12.",
+          "startFrame": 110,
+          "endFrame": 124
+        },
+        {
+          "word": "Put",
+          "startFrame": 135,
+          "endFrame": 140
+        },
+        {
+          "word": "red",
+          "startFrame": 141,
+          "endFrame": 147
+        },
+        {
+          "word": "danger",
+          "startFrame": 147,
+          "endFrame": 157
+        },
+        {
+          "word": "beside",
+          "startFrame": 157,
+          "endFrame": 168
+        },
+        {
+          "word": "green",
+          "startFrame": 168,
+          "endFrame": 176
+        },
+        {
+          "word": "pay,",
+          "startFrame": 177,
+          "endFrame": 187
+        }
+      ]
+    },
+    {
+      "id": "v305-c3",
+      "text": "and both collapse into muddy olive.",
+      "highlightWords": [
+        "collapse",
+        "muddy",
+        "olive"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.45,
+      "playbackRate": 1.05,
+      "startFrame": 198,
+      "durationInFrames": 70,
+      "words": [
+        {
+          "word": "and",
+          "startFrame": 198,
+          "endFrame": 204
+        },
+        {
+          "word": "both",
+          "startFrame": 207,
+          "endFrame": 216
+        },
+        {
+          "word": "collapse",
+          "startFrame": 216,
+          "endFrame": 231
+        },
+        {
+          "word": "into",
+          "startFrame": 231,
+          "endFrame": 237
+        },
+        {
+          "word": "muddy",
+          "startFrame": 237,
+          "endFrame": 245
+        },
+        {
+          "word": "olive.",
+          "startFrame": 245,
+          "endFrame": 259
+        }
+      ]
+    },
+    {
+      "id": "v305-c4",
+      "text": "Watch what happens. You meant Save. You clicked Delete.",
+      "highlightWords": [
+        "happens",
+        "Save",
+        "Delete"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 4.235,
+      "playbackRate": 1.05,
+      "startFrame": 268,
+      "durationInFrames": 121,
+      "words": [
+        {
+          "word": "Watch",
+          "startFrame": 268,
+          "endFrame": 277
+        },
+        {
+          "word": "what",
+          "startFrame": 278,
+          "endFrame": 281
+        },
+        {
+          "word": "happens.",
+          "startFrame": 281,
+          "endFrame": 300
+        },
+        {
+          "word": "You",
+          "startFrame": 311,
+          "endFrame": 314
+        },
+        {
+          "word": "meant",
+          "startFrame": 315,
+          "endFrame": 320
+        },
+        {
+          "word": "Save.",
+          "startFrame": 321,
+          "endFrame": 336
+        },
+        {
+          "word": "You",
+          "startFrame": 346,
+          "endFrame": 351
+        },
+        {
+          "word": "clicked",
+          "startFrame": 351,
+          "endFrame": 363
+        },
+        {
+          "word": "Delete.",
+          "startFrame": 363,
+          "endFrame": 376
+        }
+      ]
+    },
+    {
+      "id": "v305-c5",
+      "text": "Here's the fix. Swap one palette token,",
+      "highlightWords": [
+        "fix",
+        "Swap",
+        "token"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.87,
+      "playbackRate": 1.05,
+      "startFrame": 389,
+      "durationInFrames": 82,
+      "words": [
+        {
+          "word": "Here's",
+          "startFrame": 389,
+          "endFrame": 395
+        },
+        {
+          "word": "the",
+          "startFrame": 395,
+          "endFrame": 397
+        },
+        {
+          "word": "fix.",
+          "startFrame": 398,
+          "endFrame": 412
+        },
+        {
+          "word": "Swap",
+          "startFrame": 423,
+          "endFrame": 436
+        },
+        {
+          "word": "one",
+          "startFrame": 436,
+          "endFrame": 444
+        },
+        {
+          "word": "palette",
+          "startFrame": 444,
+          "endFrame": 453
+        },
+        {
+          "word": "token,",
+          "startFrame": 453,
+          "endFrame": 465
+        }
+      ]
+    },
+    {
+      "id": "v305-c6",
+      "text": "and you'll hit 7.4 to 1 contrast, triple A.",
+      "highlightWords": [
+        "7.4",
+        "contrast",
+        "triple"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 3.675,
+      "playbackRate": 1.05,
+      "startFrame": 471,
+      "durationInFrames": 105,
+      "words": [
+        {
+          "word": "and",
+          "startFrame": 471,
+          "endFrame": 474
+        },
+        {
+          "word": "you'll",
+          "startFrame": 474,
+          "endFrame": 478
+        },
+        {
+          "word": "hit",
+          "startFrame": 478,
+          "endFrame": 484
+        },
+        {
+          "word": "7.4",
+          "startFrame": 484,
+          "endFrame": 509
+        },
+        {
+          "word": "to",
+          "startFrame": 510,
+          "endFrame": 513
+        },
+        {
+          "word": "1",
+          "startFrame": 513,
+          "endFrame": 520
+        },
+        {
+          "word": "contrast,",
+          "startFrame": 520,
+          "endFrame": 539
+        },
+        {
+          "word": "triple",
+          "startFrame": 545,
+          "endFrame": 555
+        },
+        {
+          "word": "A.",
+          "startFrame": 555,
+          "endFrame": 559
+        }
+      ]
+    },
+    {
+      "id": "v305-c7",
+      "text": "Open split hue dot com and test red and green.",
+      "highlightWords": [
+        "splithue.com",
+        "Open",
+        "test"
+      ],
+      "audioFile": "audio/splithue-rf/v3-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 3.57,
+      "playbackRate": 1.05,
+      "startFrame": 576,
+      "durationInFrames": 102,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 576,
+          "endFrame": 584
+        },
+        {
+          "word": "split",
+          "startFrame": 584,
+          "endFrame": 593
+        },
+        {
+          "word": "hue",
+          "startFrame": 593,
+          "endFrame": 601
+        },
+        {
+          "word": "dot",
+          "startFrame": 601,
+          "endFrame": 607
+        },
+        {
+          "word": "com",
+          "startFrame": 607,
+          "endFrame": 618
+        },
+        {
+          "word": "and",
+          "startFrame": 628,
+          "endFrame": 631
+        },
+        {
+          "word": "test",
+          "startFrame": 631,
+          "endFrame": 641
+        },
+        {
+          "word": "red",
+          "startFrame": 641,
+          "endFrame": 650
+        },
+        {
+          "word": "and",
+          "startFrame": 651,
+          "endFrame": 654
+        },
+        {
+          "word": "green.",
+          "startFrame": 655,
+          "endFrame": 668
+        }
+      ]
+    }
+  ]
+}

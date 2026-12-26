@@ -1,0 +1,391 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "voiceId": "iP95p4xoKVk53GoZ742B",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 683,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v4-01-minimalistic-safezone-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v401-c1",
+      "text": "Don't let TikTok and Reels leave half your post hidden.",
+      "highlightWords": [
+        "TikTok",
+        "Reels",
+        "half",
+        "hidden"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 3.467,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 104,
+      "words": [
+        {
+          "word": "Don't",
+          "startFrame": 5,
+          "endFrame": 9
+        },
+        {
+          "word": "let",
+          "startFrame": 9,
+          "endFrame": 13
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 13,
+          "endFrame": 30
+        },
+        {
+          "word": "and",
+          "startFrame": 38,
+          "endFrame": 42
+        },
+        {
+          "word": "Reels",
+          "startFrame": 42,
+          "endFrame": 55
+        },
+        {
+          "word": "leave",
+          "startFrame": 58,
+          "endFrame": 66
+        },
+        {
+          "word": "half",
+          "startFrame": 67,
+          "endFrame": 77
+        },
+        {
+          "word": "your",
+          "startFrame": 77,
+          "endFrame": 79
+        },
+        {
+          "word": "post",
+          "startFrame": 79,
+          "endFrame": 88
+        },
+        {
+          "word": "hidden.",
+          "startFrame": 88,
+          "endFrame": 95
+        }
+      ]
+    },
+    {
+      "id": "v401-c2",
+      "text": "Like and share buttons plus the bottom caption bar cover your headline and shop button.",
+      "highlightWords": [
+        "buttons",
+        "caption",
+        "cover",
+        "headline",
+        "shop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 5.033,
+      "playbackRate": 1,
+      "startFrame": 106,
+      "durationInFrames": 151,
+      "words": [
+        {
+          "word": "Like",
+          "startFrame": 106,
+          "endFrame": 115
+        },
+        {
+          "word": "and",
+          "startFrame": 119,
+          "endFrame": 121
+        },
+        {
+          "word": "share",
+          "startFrame": 121,
+          "endFrame": 131
+        },
+        {
+          "word": "buttons",
+          "startFrame": 131,
+          "endFrame": 140
+        },
+        {
+          "word": "plus",
+          "startFrame": 140,
+          "endFrame": 150
+        },
+        {
+          "word": "the",
+          "startFrame": 150,
+          "endFrame": 153
+        },
+        {
+          "word": "bottom",
+          "startFrame": 153,
+          "endFrame": 164
+        },
+        {
+          "word": "caption",
+          "startFrame": 164,
+          "endFrame": 176
+        },
+        {
+          "word": "bar",
+          "startFrame": 176,
+          "endFrame": 186
+        },
+        {
+          "word": "cover",
+          "startFrame": 192,
+          "endFrame": 200
+        },
+        {
+          "word": "your",
+          "startFrame": 200,
+          "endFrame": 203
+        },
+        {
+          "word": "headline",
+          "startFrame": 204,
+          "endFrame": 220
+        },
+        {
+          "word": "and",
+          "startFrame": 225,
+          "endFrame": 227
+        },
+        {
+          "word": "shop",
+          "startFrame": 227,
+          "endFrame": 238
+        },
+        {
+          "word": "button.",
+          "startFrame": 238,
+          "endFrame": 246
+        }
+      ]
+    },
+    {
+      "id": "v401-c3",
+      "text": "And Instagram's profile grid slices your titles top and bottom,",
+      "highlightWords": [
+        "Instagram's",
+        "grid",
+        "slices",
+        "titles",
+        "bottom"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 4,
+      "playbackRate": 1,
+      "startFrame": 257,
+      "durationInFrames": 120,
+      "words": [
+        {
+          "word": "And",
+          "startFrame": 257,
+          "endFrame": 260
+        },
+        {
+          "word": "Instagram's",
+          "startFrame": 260,
+          "endFrame": 275
+        },
+        {
+          "word": "profile",
+          "startFrame": 275,
+          "endFrame": 294
+        },
+        {
+          "word": "grid",
+          "startFrame": 294,
+          "endFrame": 304
+        },
+        {
+          "word": "slices",
+          "startFrame": 304,
+          "endFrame": 318
+        },
+        {
+          "word": "your",
+          "startFrame": 318,
+          "endFrame": 321
+        },
+        {
+          "word": "titles",
+          "startFrame": 322,
+          "endFrame": 335
+        },
+        {
+          "word": "top",
+          "startFrame": 335,
+          "endFrame": 345
+        },
+        {
+          "word": "and",
+          "startFrame": 348,
+          "endFrame": 350
+        },
+        {
+          "word": "bottom,",
+          "startFrame": 351,
+          "endFrame": 363
+        }
+      ]
+    },
+    {
+      "id": "v401-c4",
+      "text": "until you glide everything into the clear center so nothing's blocked across TikTok, Reels, and Shorts.",
+      "highlightWords": [
+        "glide",
+        "clear",
+        "center",
+        "blocked",
+        "TikTok",
+        "Reels",
+        "Shorts"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 6.933,
+      "playbackRate": 1,
+      "startFrame": 377,
+      "durationInFrames": 208,
+      "words": [
+        {
+          "word": "until",
+          "startFrame": 377,
+          "endFrame": 382
+        },
+        {
+          "word": "you",
+          "startFrame": 382,
+          "endFrame": 385
+        },
+        {
+          "word": "glide",
+          "startFrame": 385,
+          "endFrame": 396
+        },
+        {
+          "word": "everything",
+          "startFrame": 401,
+          "endFrame": 418
+        },
+        {
+          "word": "into",
+          "startFrame": 419,
+          "endFrame": 422
+        },
+        {
+          "word": "the",
+          "startFrame": 422,
+          "endFrame": 425
+        },
+        {
+          "word": "clear",
+          "startFrame": 425,
+          "endFrame": 434
+        },
+        {
+          "word": "center",
+          "startFrame": 435,
+          "endFrame": 446
+        },
+        {
+          "word": "so",
+          "startFrame": 454,
+          "endFrame": 461
+        },
+        {
+          "word": "nothing's",
+          "startFrame": 462,
+          "endFrame": 477
+        },
+        {
+          "word": "blocked",
+          "startFrame": 477,
+          "endFrame": 488
+        },
+        {
+          "word": "across",
+          "startFrame": 488,
+          "endFrame": 498
+        },
+        {
+          "word": "TikTok,",
+          "startFrame": 498,
+          "endFrame": 514
+        },
+        {
+          "word": "Reels,",
+          "startFrame": 527,
+          "endFrame": 545
+        },
+        {
+          "word": "and",
+          "startFrame": 552,
+          "endFrame": 555
+        },
+        {
+          "word": "Shorts.",
+          "startFrame": 556,
+          "endFrame": 574
+        }
+      ]
+    },
+    {
+      "id": "v401-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 2,
+      "playbackRate": 1,
+      "startFrame": 585,
+      "durationInFrames": 60,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 585,
+          "endFrame": 591
+        },
+        {
+          "word": "safe",
+          "startFrame": 591,
+          "endFrame": 600
+        },
+        {
+          "word": "zone",
+          "startFrame": 600,
+          "endFrame": 610
+        },
+        {
+          "word": "crop",
+          "startFrame": 610,
+          "endFrame": 619
+        },
+        {
+          "word": "dot",
+          "startFrame": 619,
+          "endFrame": 625
+        },
+        {
+          "word": "com.",
+          "startFrame": 625,
+          "endFrame": 635
+        }
+      ]
+    }
+  ]
+}

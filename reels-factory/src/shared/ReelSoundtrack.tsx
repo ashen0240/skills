@@ -25,21 +25,25 @@ export interface ReelSfxEvent {
 
 export interface ReelSoundtrackProps {
   clips: ClipManifestEntry[];
+  /** Continuous single-take VO audio path relative to public/ (eliminates clip-boundary pitch resets) */
+  fullVoAudioFile?: string;
+  fullVoStartFrame?: number;
+  fullVoPlaybackRate?: number;
   musicBed?: ReelMusicBedName;
   bedVolume?: number;
   sfxEvents?: ReelSfxEvent[];
 }
 
 const DEFAULT_SFX_VOL: Record<ReelSfxName, number> = {
-  click: 0.34,
-  pop: 0.30,
-  whoosh: 0.24,
-  tick: 0.22,
-  shutter: 0.34,
-  ding: 0.26,
-  riser: 0.22,
-  notification: 0.26,
-  buzzer: 0.24,
+  click: 0.14,
+  pop: 0.13,
+  whoosh: 0.13,
+  tick: 0.11,
+  shutter: 0.14,
+  ding: 0.14,
+  riser: 0.12,
+  notification: 0.14,
+  buzzer: 0.12,
 };
 
 /**
@@ -48,11 +52,15 @@ const DEFAULT_SFX_VOL: Record<ReelSfxName, number> = {
  */
 export const ReelSoundtrack: React.FC<ReelSoundtrackProps> = ({
   clips,
-  musicBed = 'lofi-groove-bed',
-  bedVolume = 0.11,
+  fullVoAudioFile,
+  fullVoStartFrame = 2,
+  fullVoPlaybackRate,
+  musicBed = 'none',
+  bedVolume = 0.08,
   sfxEvents = [],
 }) => {
   const { durationInFrames } = useVideoConfig();
+  const effectiveVoRate = fullVoPlaybackRate ?? clips[0]?.playbackRate ?? 1.0;
 
   return (
     <>
@@ -79,16 +87,22 @@ export const ReelSoundtrack: React.FC<ReelSoundtrackProps> = ({
         />
       )}
 
-      {clips.map((clip) => (
-        <Sequence
-          key={clip.id}
-          from={clip.startFrame}
-          durationInFrames={clip.durationInFrames + 12}
-          name={`VO-${clip.id}`}
-        >
-          <Audio src={staticFile(clip.audioFile)} playbackRate={clip.playbackRate} volume={1.0} />
+      {fullVoAudioFile ? (
+        <Sequence from={fullVoStartFrame} durationInFrames={Math.max(1, durationInFrames - fullVoStartFrame)} name="VO-SingleTake">
+          <Audio src={staticFile(fullVoAudioFile)} playbackRate={effectiveVoRate} volume={1.0} />
         </Sequence>
-      ))}
+      ) : (
+        clips.map((clip) => (
+          <Sequence
+            key={clip.id}
+            from={clip.startFrame}
+            durationInFrames={clip.durationInFrames + 12}
+            name={`VO-${clip.id}`}
+          >
+            <Audio src={staticFile(clip.audioFile)} playbackRate={clip.playbackRate} volume={1.0} />
+          </Sequence>
+        ))
+      )}
 
       {sfxEvents.map((ev, idx) => {
         const compensatedFrom = Math.max(0, Math.round(ev.frame - 2));
@@ -102,7 +116,7 @@ export const ReelSoundtrack: React.FC<ReelSoundtrackProps> = ({
           >
             <Audio
               src={staticFile(`audio/sfx/${ev.sfx}.wav`)}
-              volume={ev.volume ?? DEFAULT_SFX_VOL[ev.sfx] ?? 0.28}
+              volume={Math.min(0.16, ev.volume ?? DEFAULT_SFX_VOL[ev.sfx] ?? 0.13)}
             />
           </Sequence>
         );

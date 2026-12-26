@@ -49,6 +49,7 @@ sys.path.insert(0, str(HERE))
 import hookscore  # noqa: E402
 import beats      # noqa: E402
 import swipe      # noqa: E402
+import analyze_accounts  # noqa: E402
 
 
 def load_env_keys():
@@ -509,9 +510,9 @@ def cmd_scout(args):
         )
 
     all_ranked.sort(key=lambda r: (-r["outlier_multiple"], -r["views"]))
-    min_views = cfg["outlierThresholds"]["minColdAudienceViews"]
+    min_views = cfg["outlierThresholds"].get("minColdAudienceViews", 5000)
     min_mult = cfg["outlierThresholds"]["minOutlierMultiple"]
-    min_acct_median = cfg["outlierThresholds"].get("minAccountMedianViews", 5000)
+    min_acct_median = cfg["outlierThresholds"].get("minAccountMedianViews", 2000)
 
     qualified = [
         r for r in all_ranked
@@ -545,6 +546,18 @@ def cmd_scout(args):
         analyzed = analyze_single_video(r, mp4_dest, out_dir, prefix, formulas, ffmpeg_bin, run_env, env)
         if SPONSORED_PROMO_RE.search(analyzed["transcript"].get("text", "")):
             print(f"     [skip] paid sponsor ad detected in transcript for {r['url']}")
+            mp4_dest.unlink(missing_ok=True)
+            Path(analyzed["contact_sheet_png"]).unlink(missing_ok=True)
+            continue
+
+        theme_gate = analyze_accounts.prefilter_candidate_theme(
+            analyzed["transcript"].get("text", ""),
+            info["duration_sec"],
+            str(mp4_dest),
+        )
+        analyzed["theme_prefilter"] = theme_gate
+        if not theme_gate["eligibleForMultimodalRubric"]:
+            print(f"     [skip-off-theme] {'; '.join(theme_gate['rejectReasons'])}")
             mp4_dest.unlink(missing_ok=True)
             Path(analyzed["contact_sheet_png"]).unlink(missing_ok=True)
             continue

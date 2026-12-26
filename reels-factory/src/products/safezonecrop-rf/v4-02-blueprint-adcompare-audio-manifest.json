@@ -1,0 +1,387 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "blueprint",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 700,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v4-02-blueprint-adcompare-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v402-c1",
+      "text": "We actually ran our paid Reels ad twice, and one change doubled clicks.",
+      "highlightWords": [
+        "actually",
+        "twice",
+        "doubled",
+        "clicks"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 5.3,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 159,
+      "words": [
+        {
+          "word": "We",
+          "startFrame": 5,
+          "endFrame": 11
+        },
+        {
+          "word": "actually",
+          "startFrame": 12,
+          "endFrame": 24
+        },
+        {
+          "word": "ran",
+          "startFrame": 24,
+          "endFrame": 31
+        },
+        {
+          "word": "our",
+          "startFrame": 32,
+          "endFrame": 35
+        },
+        {
+          "word": "paid",
+          "startFrame": 35,
+          "endFrame": 44
+        },
+        {
+          "word": "Reels",
+          "startFrame": 44,
+          "endFrame": 57
+        },
+        {
+          "word": "ad",
+          "startFrame": 57,
+          "endFrame": 64
+        },
+        {
+          "word": "twice,",
+          "startFrame": 64,
+          "endFrame": 77
+        },
+        {
+          "word": "and",
+          "startFrame": 84,
+          "endFrame": 90
+        },
+        {
+          "word": "one",
+          "startFrame": 90,
+          "endFrame": 98
+        },
+        {
+          "word": "change",
+          "startFrame": 99,
+          "endFrame": 110
+        },
+        {
+          "word": "doubled",
+          "startFrame": 111,
+          "endFrame": 120
+        },
+        {
+          "word": "clicks.",
+          "startFrame": 121,
+          "endFrame": 136
+        }
+      ]
+    },
+    {
+      "id": "v402-c2",
+      "text": "On Ad A, the bottom caption bar plus like and share icons cover Shop Now.",
+      "highlightWords": [
+        "A",
+        "caption",
+        "bar",
+        "like",
+        "share",
+        "cover",
+        "Shop",
+        "Now"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 5.6,
+      "playbackRate": 1,
+      "startFrame": 161,
+      "durationInFrames": 168,
+      "words": [
+        {
+          "word": "On",
+          "startFrame": 161,
+          "endFrame": 168
+        },
+        {
+          "word": "Ad",
+          "startFrame": 168,
+          "endFrame": 176
+        },
+        {
+          "word": "A,",
+          "startFrame": 177,
+          "endFrame": 185
+        },
+        {
+          "word": "the",
+          "startFrame": 192,
+          "endFrame": 195
+        },
+        {
+          "word": "bottom",
+          "startFrame": 195,
+          "endFrame": 205
+        },
+        {
+          "word": "caption",
+          "startFrame": 205,
+          "endFrame": 219
+        },
+        {
+          "word": "bar",
+          "startFrame": 219,
+          "endFrame": 227
+        },
+        {
+          "word": "plus",
+          "startFrame": 228,
+          "endFrame": 237
+        },
+        {
+          "word": "like",
+          "startFrame": 237,
+          "endFrame": 246
+        },
+        {
+          "word": "and",
+          "startFrame": 246,
+          "endFrame": 249
+        },
+        {
+          "word": "share",
+          "startFrame": 250,
+          "endFrame": 261
+        },
+        {
+          "word": "icons",
+          "startFrame": 261,
+          "endFrame": 275
+        },
+        {
+          "word": "cover",
+          "startFrame": 276,
+          "endFrame": 284
+        },
+        {
+          "word": "Shop",
+          "startFrame": 285,
+          "endFrame": 293
+        },
+        {
+          "word": "Now.",
+          "startFrame": 293,
+          "endFrame": 304
+        }
+      ]
+    },
+    {
+      "id": "v402-c3",
+      "text": "So viewers can't even tap that button.",
+      "highlightWords": [
+        "can't",
+        "tap",
+        "button"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 2.933,
+      "playbackRate": 1,
+      "startFrame": 329,
+      "durationInFrames": 88,
+      "words": [
+        {
+          "word": "So",
+          "startFrame": 329,
+          "endFrame": 338
+        },
+        {
+          "word": "viewers",
+          "startFrame": 338,
+          "endFrame": 350
+        },
+        {
+          "word": "can't",
+          "startFrame": 351,
+          "endFrame": 359
+        },
+        {
+          "word": "even",
+          "startFrame": 359,
+          "endFrame": 366
+        },
+        {
+          "word": "tap",
+          "startFrame": 366,
+          "endFrame": 375
+        },
+        {
+          "word": "that",
+          "startFrame": 375,
+          "endFrame": 380
+        },
+        {
+          "word": "button.",
+          "startFrame": 381,
+          "endFrame": 392
+        }
+      ]
+    },
+    {
+      "id": "v402-c4",
+      "text": "On Ad B, our button and headline glide above that bar into the clear center.",
+      "highlightWords": [
+        "B",
+        "button",
+        "headline",
+        "glide",
+        "above",
+        "clear",
+        "center"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 5.3,
+      "playbackRate": 1,
+      "startFrame": 417,
+      "durationInFrames": 159,
+      "words": [
+        {
+          "word": "On",
+          "startFrame": 417,
+          "endFrame": 424
+        },
+        {
+          "word": "Ad",
+          "startFrame": 424,
+          "endFrame": 431
+        },
+        {
+          "word": "B,",
+          "startFrame": 432,
+          "endFrame": 441
+        },
+        {
+          "word": "our",
+          "startFrame": 448,
+          "endFrame": 453
+        },
+        {
+          "word": "button",
+          "startFrame": 453,
+          "endFrame": 464
+        },
+        {
+          "word": "and",
+          "startFrame": 467,
+          "endFrame": 470
+        },
+        {
+          "word": "headline",
+          "startFrame": 470,
+          "endFrame": 485
+        },
+        {
+          "word": "glide",
+          "startFrame": 485,
+          "endFrame": 494
+        },
+        {
+          "word": "above",
+          "startFrame": 495,
+          "endFrame": 505
+        },
+        {
+          "word": "that",
+          "startFrame": 505,
+          "endFrame": 511
+        },
+        {
+          "word": "bar",
+          "startFrame": 511,
+          "endFrame": 519
+        },
+        {
+          "word": "into",
+          "startFrame": 519,
+          "endFrame": 525
+        },
+        {
+          "word": "the",
+          "startFrame": 525,
+          "endFrame": 528
+        },
+        {
+          "word": "clear",
+          "startFrame": 528,
+          "endFrame": 537
+        },
+        {
+          "word": "center.",
+          "startFrame": 537,
+          "endFrame": 551
+        }
+      ]
+    },
+    {
+      "id": "v402-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 2.867,
+      "playbackRate": 1,
+      "startFrame": 576,
+      "durationInFrames": 86,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 576,
+          "endFrame": 587
+        },
+        {
+          "word": "safe",
+          "startFrame": 587,
+          "endFrame": 595
+        },
+        {
+          "word": "zone",
+          "startFrame": 596,
+          "endFrame": 606
+        },
+        {
+          "word": "crop",
+          "startFrame": 606,
+          "endFrame": 616
+        },
+        {
+          "word": "dot",
+          "startFrame": 617,
+          "endFrame": 623
+        },
+        {
+          "word": "com.",
+          "startFrame": 623,
+          "endFrame": 636
+        }
+      ]
+    }
+  ]
+}

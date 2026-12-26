@@ -198,16 +198,18 @@ def check_frontload(text):
 
 
 def check_address(text):
-    """Aimed at one viewer, or floating in the air."""
+    """Aimed at one viewer, or social-proof FOMO ('Everyone is...', 'Most people...', 'Nobody...')."""
     low = text.lower()
     w = [x.lower().strip("'’") for x in words(text)]
     if re.search(r"\b(you|your|you're|youre|yourself)\b", low):
         return 100.0, "speaks to the viewer"
+    if re.search(r"\b(everyone|nobody|no one|most people|almost everyone)\b", low):
+        return 88.0, "crowd/FOMO social-proof hook"
     if w and w[0] in IMPERATIVES:
         return 90.0, f"imperative opener (\"{w[0]}\")"
     if re.search(r"\b(i|my|me|we|our)\b", low):
-        return 70.0, "first person, no viewer named"
-    return 35.0, "third person, nobody in the room"
+        return 75.0, "first-person builder/experiment hook"
+    return 45.0, "third person, nobody in the room"
 
 
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]

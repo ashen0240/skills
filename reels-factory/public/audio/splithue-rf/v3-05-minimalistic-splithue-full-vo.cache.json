@@ -1,0 +1,323 @@
+{
+  "hash": "848c1ac219045211bfe3a51cad00b742574dd90745d8ed0464abf9b77f9ab727",
+  "provider": "neural-studio",
+  "fullText": "Eight percent of men can't tell your danger red from green. That's 1 in 12. Put red danger beside green pay, and both collapse into muddy olive. Watch what happens. You meant Save. You clicked Delete. Here's the fix. Swap one palette token, and you'll hit 7.4 to 1 contrast, triple A. Open split hue dot com and test red and green.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Eight",
+      "startSec": 0.0721,
+      "endSec": 0.2524
+    },
+    {
+      "text": "percent",
+      "startSec": 0.2644,
+      "endSec": 0.637
+    },
+    {
+      "text": "of",
+      "startSec": 0.637,
+      "endSec": 0.7211
+    },
+    {
+      "text": "men",
+      "startSec": 0.7212,
+      "endSec": 1.1178
+    },
+    {
+      "text": "can't",
+      "startSec": 1.1298,
+      "endSec": 1.3942
+    },
+    {
+      "text": "tell",
+      "startSec": 1.4062,
+      "endSec": 1.5985
+    },
+    {
+      "text": "your",
+      "startSec": 1.5985,
+      "endSec": 1.6947
+    },
+    {
+      "text": "danger",
+      "startSec": 1.6947,
+      "endSec": 2.0432
+    },
+    {
+      "text": "red",
+      "startSec": 2.0433,
+      "endSec": 2.2115
+    },
+    {
+      "text": "from",
+      "startSec": 2.2115,
+      "endSec": 2.3918
+    },
+    {
+      "text": "green",
+      "startSec": 2.3918,
+      "endSec": 2.8365
+    },
+    {
+      "text": "That's",
+      "startSec": 3.2091,
+      "endSec": 3.4856
+    },
+    {
+      "text": "1",
+      "startSec": 3.4976,
+      "endSec": 3.6658
+    },
+    {
+      "text": "in",
+      "startSec": 3.6779,
+      "endSec": 3.762
+    },
+    {
+      "text": "12",
+      "startSec": 3.774,
+      "endSec": 4.2788
+    },
+    {
+      "text": "Put",
+      "startSec": 4.6635,
+      "endSec": 4.8437
+    },
+    {
+      "text": "red",
+      "startSec": 4.8557,
+      "endSec": 5.0601
+    },
+    {
+      "text": "danger",
+      "startSec": 5.0601,
+      "endSec": 5.4086
+    },
+    {
+      "text": "beside",
+      "startSec": 5.4207,
+      "endSec": 5.7932
+    },
+    {
+      "text": "green",
+      "startSec": 5.8053,
+      "endSec": 6.1058
+    },
+    {
+      "text": "pay",
+      "startSec": 6.1178,
+      "endSec": 6.4904
+    },
+    {
+      "text": "and",
+      "startSec": 6.875,
+      "endSec": 7.0793
+    },
+    {
+      "text": "both",
+      "startSec": 7.1635,
+      "endSec": 7.488
+    },
+    {
+      "text": "collapse",
+      "startSec": 7.5,
+      "endSec": 8.0168
+    },
+    {
+      "text": "into",
+      "startSec": 8.0288,
+      "endSec": 8.2091
+    },
+    {
+      "text": "muddy",
+      "startSec": 8.2212,
+      "endSec": 8.5096
+    },
+    {
+      "text": "olive",
+      "startSec": 8.5216,
+      "endSec": 8.9904
+    },
+    {
+      "text": "Watch",
+      "startSec": 9.3269,
+      "endSec": 9.6394
+    },
+    {
+      "text": "what",
+      "startSec": 9.6515,
+      "endSec": 9.7596
+    },
+    {
+      "text": "happens",
+      "startSec": 9.7716,
+      "endSec": 10.4327
+    },
+    {
+      "text": "You",
+      "startSec": 10.8173,
+      "endSec": 10.9255
+    },
+    {
+      "text": "meant",
+      "startSec": 10.9375,
+      "endSec": 11.1418
+    },
+    {
+      "text": "Save",
+      "startSec": 11.1538,
+      "endSec": 11.6827
+    },
+    {
+      "text": "You",
+      "startSec": 12.0553,
+      "endSec": 12.2115
+    },
+    {
+      "text": "clicked",
+      "startSec": 12.2235,
+      "endSec": 12.6202
+    },
+    {
+      "text": "Delete",
+      "startSec": 12.6322,
+      "endSec": 13.101
+    },
+    {
+      "text": "Here's",
+      "startSec": 13.5337,
+      "endSec": 13.738
+    },
+    {
+      "text": "the",
+      "startSec": 13.75,
+      "endSec": 13.8341
+    },
+    {
+      "text": "fix",
+      "startSec": 13.8462,
+      "endSec": 14.351
+    },
+    {
+      "text": "Swap",
+      "startSec": 14.7476,
+      "endSec": 15.1803
+    },
+    {
+      "text": "one",
+      "startSec": 15.1923,
+      "endSec": 15.4567
+    },
+    {
+      "text": "palette",
+      "startSec": 15.4688,
+      "endSec": 15.7812
+    },
+    {
+      "text": "token",
+      "startSec": 15.7933,
+      "endSec": 16.2139
+    },
+    {
+      "text": "and",
+      "startSec": 16.4062,
+      "endSec": 16.5144
+    },
+    {
+      "text": "you'll",
+      "startSec": 16.5265,
+      "endSec": 16.6587
+    },
+    {
+      "text": "hit",
+      "startSec": 16.6707,
+      "endSec": 16.875
+    },
+    {
+      "text": "7.4",
+      "startSec": 16.887,
+      "endSec": 17.7524
+    },
+    {
+      "text": "to",
+      "startSec": 17.7644,
+      "endSec": 17.8726
+    },
+    {
+      "text": "1",
+      "startSec": 17.8726,
+      "endSec": 18.125
+    },
+    {
+      "text": "contrast",
+      "startSec": 18.137,
+      "endSec": 18.798
+    },
+    {
+      "text": "triple",
+      "startSec": 19.0024,
+      "endSec": 19.351
+    },
+    {
+      "text": "A",
+      "startSec": 19.351,
+      "endSec": 19.5072
+    },
+    {
+      "text": "Open",
+      "startSec": 20.0841,
+      "endSec": 20.3726
+    },
+    {
+      "text": "split",
+      "startSec": 20.3846,
+      "endSec": 20.6731
+    },
+    {
+      "text": "hue",
+      "startSec": 20.6731,
+      "endSec": 20.9615
+    },
+    {
+      "text": "dot",
+      "startSec": 20.9735,
+      "endSec": 21.1658
+    },
+    {
+      "text": "com",
+      "startSec": 21.1779,
+      "endSec": 21.5745
+    },
+    {
+      "text": "and",
+      "startSec": 21.911,
+      "endSec": 22.0192
+    },
+    {
+      "text": "test",
+      "startSec": 22.0312,
+      "endSec": 22.3678
+    },
+    {
+      "text": "red",
+      "startSec": 22.3798,
+      "endSec": 22.6923
+    },
+    {
+      "text": "and",
+      "startSec": 22.7043,
+      "endSec": 22.8365
+    },
+    {
+      "text": "green",
+      "startSec": 22.8485,
+      "endSec": 23.3173
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

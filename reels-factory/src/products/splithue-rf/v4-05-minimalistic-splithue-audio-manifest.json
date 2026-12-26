@@ -1,0 +1,361 @@
+{
+  "product": "splithue-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "voiceId": "FGY2WhTYpPnrIDTdsKH5",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 584,
+  "fullVoAudioFile": "audio/splithue-rf/v4-05-minimalistic-splithue-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v405-c1",
+      "text": "Don't put your red Delete button beside green Save.",
+      "highlightWords": [
+        "Delete",
+        "green",
+        "Save"
+      ],
+      "audioFile": "audio/splithue-rf/v4-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.933,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 88,
+      "words": [
+        {
+          "word": "Don't",
+          "startFrame": 5,
+          "endFrame": 10
+        },
+        {
+          "word": "put",
+          "startFrame": 10,
+          "endFrame": 14
+        },
+        {
+          "word": "your",
+          "startFrame": 14,
+          "endFrame": 18
+        },
+        {
+          "word": "red",
+          "startFrame": 19,
+          "endFrame": 25
+        },
+        {
+          "word": "Delete",
+          "startFrame": 25,
+          "endFrame": 35
+        },
+        {
+          "word": "button",
+          "startFrame": 35,
+          "endFrame": 44
+        },
+        {
+          "word": "beside",
+          "startFrame": 44,
+          "endFrame": 56
+        },
+        {
+          "word": "green",
+          "startFrame": 57,
+          "endFrame": 65
+        },
+        {
+          "word": "Save.",
+          "startFrame": 66,
+          "endFrame": 79
+        }
+      ]
+    },
+    {
+      "id": "v405-c2",
+      "text": "1 in 12 men sees red and green as almost the exact same muddy olive brown, turning everyday buttons into a guessing game.",
+      "highlightWords": [
+        "12",
+        "red",
+        "green",
+        "olive",
+        "guessing"
+      ],
+      "audioFile": "audio/splithue-rf/v4-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 7.5,
+      "playbackRate": 1,
+      "startFrame": 90,
+      "durationInFrames": 225,
+      "words": [
+        {
+          "word": "1",
+          "startFrame": 90,
+          "endFrame": 97
+        },
+        {
+          "word": "in",
+          "startFrame": 98,
+          "endFrame": 101
+        },
+        {
+          "word": "12",
+          "startFrame": 102,
+          "endFrame": 112
+        },
+        {
+          "word": "men",
+          "startFrame": 112,
+          "endFrame": 120
+        },
+        {
+          "word": "sees",
+          "startFrame": 121,
+          "endFrame": 130
+        },
+        {
+          "word": "red",
+          "startFrame": 130,
+          "endFrame": 139
+        },
+        {
+          "word": "and",
+          "startFrame": 139,
+          "endFrame": 142
+        },
+        {
+          "word": "green",
+          "startFrame": 142,
+          "endFrame": 154
+        },
+        {
+          "word": "as",
+          "startFrame": 154,
+          "endFrame": 159
+        },
+        {
+          "word": "almost",
+          "startFrame": 160,
+          "endFrame": 170
+        },
+        {
+          "word": "the",
+          "startFrame": 170,
+          "endFrame": 172
+        },
+        {
+          "word": "exact",
+          "startFrame": 171,
+          "endFrame": 184
+        },
+        {
+          "word": "same",
+          "startFrame": 185,
+          "endFrame": 196
+        },
+        {
+          "word": "muddy",
+          "startFrame": 196,
+          "endFrame": 204
+        },
+        {
+          "word": "olive",
+          "startFrame": 204,
+          "endFrame": 211
+        },
+        {
+          "word": "brown,",
+          "startFrame": 212,
+          "endFrame": 223
+        },
+        {
+          "word": "turning",
+          "startFrame": 236,
+          "endFrame": 247
+        },
+        {
+          "word": "everyday",
+          "startFrame": 247,
+          "endFrame": 258
+        },
+        {
+          "word": "buttons",
+          "startFrame": 259,
+          "endFrame": 272
+        },
+        {
+          "word": "into",
+          "startFrame": 272,
+          "endFrame": 280
+        },
+        {
+          "word": "a",
+          "startFrame": 280,
+          "endFrame": 282
+        },
+        {
+          "word": "guessing",
+          "startFrame": 283,
+          "endFrame": 292
+        },
+        {
+          "word": "game.",
+          "startFrame": 292,
+          "endFrame": 304
+        }
+      ]
+    },
+    {
+      "id": "v405-c3",
+      "text": "Preview that clash first, and you'll shift your buttons into a crisp crimson outline and solid royal blue.",
+      "highlightWords": [
+        "Preview",
+        "clash",
+        "shift",
+        "crimson",
+        "royal",
+        "blue"
+      ],
+      "audioFile": "audio/splithue-rf/v4-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 5.833,
+      "playbackRate": 1,
+      "startFrame": 315,
+      "durationInFrames": 175,
+      "words": [
+        {
+          "word": "Preview",
+          "startFrame": 315,
+          "endFrame": 326
+        },
+        {
+          "word": "that",
+          "startFrame": 326,
+          "endFrame": 331
+        },
+        {
+          "word": "clash",
+          "startFrame": 331,
+          "endFrame": 342
+        },
+        {
+          "word": "first,",
+          "startFrame": 342,
+          "endFrame": 354
+        },
+        {
+          "word": "and",
+          "startFrame": 360,
+          "endFrame": 364
+        },
+        {
+          "word": "you'll",
+          "startFrame": 365,
+          "endFrame": 368
+        },
+        {
+          "word": "shift",
+          "startFrame": 369,
+          "endFrame": 377
+        },
+        {
+          "word": "your",
+          "startFrame": 378,
+          "endFrame": 381
+        },
+        {
+          "word": "buttons",
+          "startFrame": 381,
+          "endFrame": 393
+        },
+        {
+          "word": "into",
+          "startFrame": 393,
+          "endFrame": 401
+        },
+        {
+          "word": "a",
+          "startFrame": 402,
+          "endFrame": 404
+        },
+        {
+          "word": "crisp",
+          "startFrame": 404,
+          "endFrame": 414
+        },
+        {
+          "word": "crimson",
+          "startFrame": 414,
+          "endFrame": 424
+        },
+        {
+          "word": "outline",
+          "startFrame": 425,
+          "endFrame": 439
+        },
+        {
+          "word": "and",
+          "startFrame": 442,
+          "endFrame": 446
+        },
+        {
+          "word": "solid",
+          "startFrame": 446,
+          "endFrame": 459
+        },
+        {
+          "word": "royal",
+          "startFrame": 460,
+          "endFrame": 468
+        },
+        {
+          "word": "blue.",
+          "startFrame": 468,
+          "endFrame": 479
+        }
+      ]
+    },
+    {
+      "id": "v405-c4",
+      "text": "Open split hue dot com.",
+      "highlightWords": [
+        "splithue.com"
+      ],
+      "audioFile": "audio/splithue-rf/v4-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 1.867,
+      "playbackRate": 1,
+      "startFrame": 490,
+      "durationInFrames": 56,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 490,
+          "endFrame": 499
+        },
+        {
+          "word": "split",
+          "startFrame": 499,
+          "endFrame": 509
+        },
+        {
+          "word": "hue",
+          "startFrame": 509,
+          "endFrame": 516
+        },
+        {
+          "word": "dot",
+          "startFrame": 516,
+          "endFrame": 522
+        },
+        {
+          "word": "com.",
+          "startFrame": 522,
+          "endFrame": 535
+        }
+      ]
+    }
+  ]
+}

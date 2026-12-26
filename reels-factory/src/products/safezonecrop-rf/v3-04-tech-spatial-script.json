@@ -1,0 +1,65 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "tech",
+  "modelId": "eleven_v3",
+  "voice": "charlie",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "reels",
+    "export",
+    "ruined",
+    "bitrate",
+    "tiktok",
+    "shorts",
+    "hud",
+    "captions",
+    "bounds",
+    "views"
+  ],
+  "clips": [
+    {
+      "id": "v304-c1",
+      "text": "Why your four K Reels still get cut.",
+      "highlightWords": ["4K", "cut", "Reels"]
+    },
+    {
+      "id": "v304-c2",
+      "text": "Sharp export, ruined frame. Bitrate isn't the problem.",
+      "highlightWords": ["Sharp", "ruined", "Bitrate", "problem"]
+    },
+    {
+      "id": "v304-c3",
+      "text": "Here's why. TikTok and Shorts re-encode every vertical upload,",
+      "highlightWords": ["why", "re-encode", "vertical"]
+    },
+    {
+      "id": "v304-c4",
+      "text": "then clamp a four twenty pixel HUD crop over captions.",
+      "highlightWords": ["420px", "crop", "captions"]
+    },
+    {
+      "id": "v304-c5",
+      "text": "Lock your layout inside seven twenty pixel bounds,",
+      "highlightWords": ["Lock", "720px", "bounds"]
+    },
+    {
+      "id": "v304-c6",
+      "text": "and you'll see all 3 views clear.",
+      "highlightWords": ["see", "3", "clear"]
+    },
+    {
+      "id": "v304-c7",
+      "text": "Open safe zone crop dot com. Fix your Reels.",
+      "highlightWords": ["safezonecrop", "Fix", "Reels"]
+    }
+  ]
+}

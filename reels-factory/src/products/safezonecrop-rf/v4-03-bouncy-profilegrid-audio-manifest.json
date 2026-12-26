@@ -1,0 +1,382 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "bouncy",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "voiceId": "bIHbv24MWmeRgasZH58o",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 606,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v4-03-bouncy-profilegrid-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v403-c1",
+      "text": "Your Reel still looks great in feeds, until someone taps your Instagram profile.",
+      "highlightWords": [
+        "Reel",
+        "feeds",
+        "taps",
+        "profile"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 5.067,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 152,
+      "words": [
+        {
+          "word": "Your",
+          "startFrame": 4,
+          "endFrame": 10
+        },
+        {
+          "word": "Reel",
+          "startFrame": 10,
+          "endFrame": 18
+        },
+        {
+          "word": "still",
+          "startFrame": 18,
+          "endFrame": 27
+        },
+        {
+          "word": "looks",
+          "startFrame": 27,
+          "endFrame": 34
+        },
+        {
+          "word": "great",
+          "startFrame": 34,
+          "endFrame": 43
+        },
+        {
+          "word": "in",
+          "startFrame": 43,
+          "endFrame": 47
+        },
+        {
+          "word": "feeds,",
+          "startFrame": 47,
+          "endFrame": 62
+        },
+        {
+          "word": "until",
+          "startFrame": 78,
+          "endFrame": 85
+        },
+        {
+          "word": "someone",
+          "startFrame": 86,
+          "endFrame": 96
+        },
+        {
+          "word": "taps",
+          "startFrame": 96,
+          "endFrame": 107
+        },
+        {
+          "word": "your",
+          "startFrame": 107,
+          "endFrame": 110
+        },
+        {
+          "word": "Instagram",
+          "startFrame": 111,
+          "endFrame": 125
+        },
+        {
+          "word": "profile.",
+          "startFrame": 126,
+          "endFrame": 143
+        }
+      ]
+    },
+    {
+      "id": "v403-c2",
+      "text": "On your profile grid, square borders slice the top and bottom words of every cover title in half,",
+      "highlightWords": [
+        "grid",
+        "slice",
+        "top",
+        "bottom",
+        "title",
+        "half"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 5.933,
+      "playbackRate": 1,
+      "startFrame": 154,
+      "durationInFrames": 178,
+      "words": [
+        {
+          "word": "On",
+          "startFrame": 154,
+          "endFrame": 158
+        },
+        {
+          "word": "your",
+          "startFrame": 158,
+          "endFrame": 161
+        },
+        {
+          "word": "profile",
+          "startFrame": 162,
+          "endFrame": 176
+        },
+        {
+          "word": "grid,",
+          "startFrame": 176,
+          "endFrame": 185
+        },
+        {
+          "word": "square",
+          "startFrame": 201,
+          "endFrame": 211
+        },
+        {
+          "word": "borders",
+          "startFrame": 211,
+          "endFrame": 222
+        },
+        {
+          "word": "slice",
+          "startFrame": 223,
+          "endFrame": 232
+        },
+        {
+          "word": "the",
+          "startFrame": 233,
+          "endFrame": 235
+        },
+        {
+          "word": "top",
+          "startFrame": 235,
+          "endFrame": 246
+        },
+        {
+          "word": "and",
+          "startFrame": 246,
+          "endFrame": 250
+        },
+        {
+          "word": "bottom",
+          "startFrame": 250,
+          "endFrame": 259
+        },
+        {
+          "word": "words",
+          "startFrame": 260,
+          "endFrame": 269
+        },
+        {
+          "word": "of",
+          "startFrame": 269,
+          "endFrame": 273
+        },
+        {
+          "word": "every",
+          "startFrame": 276,
+          "endFrame": 283
+        },
+        {
+          "word": "cover",
+          "startFrame": 283,
+          "endFrame": 291
+        },
+        {
+          "word": "title",
+          "startFrame": 291,
+          "endFrame": 301
+        },
+        {
+          "word": "in",
+          "startFrame": 301,
+          "endFrame": 303
+        },
+        {
+          "word": "half,",
+          "startFrame": 304,
+          "endFrame": 314
+        }
+      ]
+    },
+    {
+      "id": "v403-c3",
+      "text": "so snap on the crop guide and center every square.",
+      "highlightWords": [
+        "snap",
+        "guide",
+        "center",
+        "square"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.867,
+      "playbackRate": 1,
+      "startFrame": 332,
+      "durationInFrames": 86,
+      "words": [
+        {
+          "word": "so",
+          "startFrame": 332,
+          "endFrame": 336
+        },
+        {
+          "word": "snap",
+          "startFrame": 336,
+          "endFrame": 348
+        },
+        {
+          "word": "on",
+          "startFrame": 348,
+          "endFrame": 351
+        },
+        {
+          "word": "the",
+          "startFrame": 351,
+          "endFrame": 353
+        },
+        {
+          "word": "crop",
+          "startFrame": 354,
+          "endFrame": 362
+        },
+        {
+          "word": "guide",
+          "startFrame": 362,
+          "endFrame": 371
+        },
+        {
+          "word": "and",
+          "startFrame": 372,
+          "endFrame": 374
+        },
+        {
+          "word": "center",
+          "startFrame": 375,
+          "endFrame": 387
+        },
+        {
+          "word": "every",
+          "startFrame": 388,
+          "endFrame": 394
+        },
+        {
+          "word": "square.",
+          "startFrame": 394,
+          "endFrame": 407
+        }
+      ]
+    },
+    {
+      "id": "v403-c4",
+      "text": "That way you'll keep all your Reels titles saved.",
+      "highlightWords": [
+        "keep",
+        "titles",
+        "saved"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.733,
+      "playbackRate": 1,
+      "startFrame": 418,
+      "durationInFrames": 82,
+      "words": [
+        {
+          "word": "That",
+          "startFrame": 418,
+          "endFrame": 423
+        },
+        {
+          "word": "way",
+          "startFrame": 423,
+          "endFrame": 428
+        },
+        {
+          "word": "you'll",
+          "startFrame": 429,
+          "endFrame": 433
+        },
+        {
+          "word": "keep",
+          "startFrame": 433,
+          "endFrame": 441
+        },
+        {
+          "word": "all",
+          "startFrame": 441,
+          "endFrame": 448
+        },
+        {
+          "word": "your",
+          "startFrame": 448,
+          "endFrame": 453
+        },
+        {
+          "word": "Reels",
+          "startFrame": 454,
+          "endFrame": 463
+        },
+        {
+          "word": "titles",
+          "startFrame": 464,
+          "endFrame": 475
+        },
+        {
+          "word": "saved.",
+          "startFrame": 475,
+          "endFrame": 489
+        }
+      ]
+    },
+    {
+      "id": "v403-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v4-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.267,
+      "playbackRate": 1,
+      "startFrame": 500,
+      "durationInFrames": 68,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 500,
+          "endFrame": 508
+        },
+        {
+          "word": "safe",
+          "startFrame": 508,
+          "endFrame": 517
+        },
+        {
+          "word": "zone",
+          "startFrame": 518,
+          "endFrame": 528
+        },
+        {
+          "word": "crop",
+          "startFrame": 528,
+          "endFrame": 539
+        },
+        {
+          "word": "dot",
+          "startFrame": 539,
+          "endFrame": 545
+        },
+        {
+          "word": "com.",
+          "startFrame": 546,
+          "endFrame": 557
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "hash": "4b5f3dfcfc46f836f4168f634ac0814540a75d25dd7be7dae5f2eca3ec6e9b89",
+  "provider": "neural-studio",
+  "fullText": "Platform buttons quietly cut forty percent off your Reels. Paid or organic. Flip on all 3 app masks, and you'll see TikTok, Shorts, and three-by-four grids chop headlines. Down below, buttons swallow your call to action. Here's the fix. Stack and snap those 3 masks, so nothing's blocked inside your seven-twenty pixel safe box. Open safe zone crop dot com and check your Reels.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Platform",
+      "startSec": 0.0841,
+      "endSec": 0.613
+    },
+    {
+      "text": "buttons",
+      "startSec": 0.613,
+      "endSec": 1.0817
+    },
+    {
+      "text": "quietly",
+      "startSec": 1.214,
+      "endSec": 1.875
+    },
+    {
+      "text": "cut",
+      "startSec": 1.887,
+      "endSec": 2.1274
+    },
+    {
+      "text": "forty",
+      "startSec": 2.1394,
+      "endSec": 2.5841
+    },
+    {
+      "text": "percent",
+      "startSec": 2.5962,
+      "endSec": 3.0168
+    },
+    {
+      "text": "off",
+      "startSec": 3.0168,
+      "endSec": 3.1731
+    },
+    {
+      "text": "your",
+      "startSec": 3.1731,
+      "endSec": 3.2812
+    },
+    {
+      "text": "Reels",
+      "startSec": 3.2812,
+      "endSec": 3.8341
+    },
+    {
+      "text": "Paid",
+      "startSec": 4.2188,
+      "endSec": 4.5673
+    },
+    {
+      "text": "or",
+      "startSec": 4.7716,
+      "endSec": 4.8558
+    },
+    {
+      "text": "organic",
+      "startSec": 4.8557,
+      "endSec": 5.3846
+    },
+    {
+      "text": "Flip",
+      "startSec": 5.8053,
+      "endSec": 5.9615
+    },
+    {
+      "text": "on",
+      "startSec": 5.9615,
+      "endSec": 6.0697
+    },
+    {
+      "text": "all",
+      "startSec": 6.0818,
+      "endSec": 6.3342
+    },
+    {
+      "text": "3",
+      "startSec": 6.3462,
+      "endSec": 6.6827
+    },
+    {
+      "text": "app",
+      "startSec": 6.6947,
+      "endSec": 6.863
+    },
+    {
+      "text": "masks",
+      "startSec": 6.863,
+      "endSec": 7.524
+    },
+    {
+      "text": "and",
+      "startSec": 7.7043,
+      "endSec": 7.7765
+    },
+    {
+      "text": "you'll",
+      "startSec": 7.7765,
+      "endSec": 7.8846
+    },
+    {
+      "text": "see",
+      "startSec": 7.8966,
+      "endSec": 8.113
+    },
+    {
+      "text": "TikTok",
+      "startSec": 8.113,
+      "endSec": 8.762
+    },
+    {
+      "text": "Shorts",
+      "startSec": 8.9423,
+      "endSec": 9.4832
+    },
+    {
+      "text": "and",
+      "startSec": 9.4952,
+      "endSec": 9.6274
+    },
+    {
+      "text": "three-by-four",
+      "startSec": 9.6394,
+      "endSec": 10.4327
+    },
+    {
+      "text": "grids",
+      "startSec": 10.4327,
+      "endSec": 10.6731
+    },
+    {
+      "text": "chop",
+      "startSec": 10.6851,
+      "endSec": 10.9495
+    },
+    {
+      "text": "headlines",
+      "startSec": 10.9495,
+      "endSec": 11.5985
+    },
+    {
+      "text": "Down",
+      "startSec": 11.9952,
+      "endSec": 12.1995
+    },
+    {
+      "text": "below",
+      "startSec": 12.1995,
+      "endSec": 12.6442
+    },
+    {
+      "text": "buttons",
+      "startSec": 12.9207,
+      "endSec": 13.3053
+    },
+    {
+      "text": "swallow",
+      "startSec": 13.3053,
+      "endSec": 13.75
+    },
+    {
+      "text": "your",
+      "startSec": 13.75,
+      "endSec": 13.8702
+    },
+    {
+      "text": "call",
+      "startSec": 13.8702,
+      "endSec": 14.1106
+    },
+    {
+      "text": "to",
+      "startSec": 14.1106,
+      "endSec": 14.2067
+    },
+    {
+      "text": "action",
+      "startSec": 14.2188,
+      "endSec": 14.6755
+    },
+    {
+      "text": "Here's",
+      "startSec": 15.0841,
+      "endSec": 15.2404
+    },
+    {
+      "text": "the",
+      "startSec": 15.2524,
+      "endSec": 15.3365
+    },
+    {
+      "text": "fix",
+      "startSec": 15.3365,
+      "endSec": 15.8654
+    },
+    {
+      "text": "Stack",
+      "startSec": 16.238,
+      "endSec": 16.5745
+    },
+    {
+      "text": "and",
+      "startSec": 16.5865,
+      "endSec": 16.6587
+    },
+    {
+      "text": "snap",
+      "startSec": 16.6587,
+      "endSec": 17.0432
+    },
+    {
+      "text": "those",
+      "startSec": 17.0433,
+      "endSec": 17.2957
+    },
+    {
+      "text": "3",
+      "startSec": 17.3077,
+      "endSec": 17.6322
+    },
+    {
+      "text": "masks",
+      "startSec": 17.6322,
+      "endSec": 18.3654
+    },
+    {
+      "text": "so",
+      "startSec": 18.6418,
+      "endSec": 18.762
+    },
+    {
+      "text": "nothing's",
+      "startSec": 18.774,
+      "endSec": 19.1947
+    },
+    {
+      "text": "blocked",
+      "startSec": 19.2067,
+      "endSec": 19.5914
+    },
+    {
+      "text": "inside",
+      "startSec": 19.6034,
+      "endSec": 20.0481
+    },
+    {
+      "text": "your",
+      "startSec": 20.0481,
+      "endSec": 20.1202
+    },
+    {
+      "text": "seven-twenty",
+      "startSec": 20.1202,
+      "endSec": 20.601
+    },
+    {
+      "text": "pixel",
+      "startSec": 20.601,
+      "endSec": 20.8894
+    },
+    {
+      "text": "safe",
+      "startSec": 20.8894,
+      "endSec": 21.1538
+    },
+    {
+      "text": "box",
+      "startSec": 21.1659,
+      "endSec": 21.6466
+    },
+    {
+      "text": "Open",
+      "startSec": 22.0433,
+      "endSec": 22.2476
+    },
+    {
+      "text": "safe",
+      "startSec": 22.2476,
+      "endSec": 22.5
+    },
+    {
+      "text": "zone",
+      "startSec": 22.512,
+      "endSec": 22.7885
+    },
+    {
+      "text": "crop",
+      "startSec": 22.7885,
+      "endSec": 23.089
+    },
+    {
+      "text": "dot",
+      "startSec": 23.089,
+      "endSec": 23.2932
+    },
+    {
+      "text": "com",
+      "startSec": 23.2933,
+      "endSec": 23.6298
+    },
+    {
+      "text": "and",
+      "startSec": 23.9543,
+      "endSec": 24.0385
+    },
+    {
+      "text": "check",
+      "startSec": 24.0385,
+      "endSec": 24.2548
+    },
+    {
+      "text": "your",
+      "startSec": 24.2548,
+      "endSec": 24.351
+    },
+    {
+      "text": "Reels",
+      "startSec": 24.351,
+      "endSec": 24.8197
+    }
+  ],
+  "asrResult": {
+    "transcript": "Platform buttons quietly cut 40% off your reels, paid or organic. Flip on all three app masks, and you'll see TikTok, Shorts, and three-by-four grids chop headlines. Down below, buttons swallow your call to action. Here's the fix. Stack and snap those three masks so nothing's blocked inside your 720-pixel safe box. Open safezonecrop.com and check your reels.",
+    "verified": true,
+    "missingTokens": []
+  }
+}

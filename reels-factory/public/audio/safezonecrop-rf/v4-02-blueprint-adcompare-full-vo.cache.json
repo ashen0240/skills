@@ -1,0 +1,293 @@
+{
+  "hash": "76484912d87dc47511d5db1362be7926769fe8bd0477da42d20d734928f36baa",
+  "provider": "neural-studio",
+  "fullText": "We actually ran our paid Reels ad twice, and one change doubled clicks. On Ad A, the bottom caption bar plus like and share icons cover Shop Now. So viewers can't even tap that button. On Ad B, our button and headline glide above that bar into the clear center. Open safe zone crop dot com.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "We",
+      "startSec": 0.0972,
+      "endSec": 0.3094
+    },
+    {
+      "text": "actually",
+      "startSec": 0.3212,
+      "endSec": 0.734
+    },
+    {
+      "text": "ran",
+      "startSec": 0.7458,
+      "endSec": 0.9816
+    },
+    {
+      "text": "our",
+      "startSec": 0.9934,
+      "endSec": 1.0995
+    },
+    {
+      "text": "paid",
+      "startSec": 1.1113,
+      "endSec": 1.3943
+    },
+    {
+      "text": "Reels",
+      "startSec": 1.4061,
+      "endSec": 1.8189
+    },
+    {
+      "text": "ad",
+      "startSec": 1.8307,
+      "endSec": 2.0547
+    },
+    {
+      "text": "twice",
+      "startSec": 2.0665,
+      "endSec": 2.5028
+    },
+    {
+      "text": "and",
+      "startSec": 2.7387,
+      "endSec": 2.9273
+    },
+    {
+      "text": "one",
+      "startSec": 2.9392,
+      "endSec": 3.2104
+    },
+    {
+      "text": "change",
+      "startSec": 3.2222,
+      "endSec": 3.6113
+    },
+    {
+      "text": "doubled",
+      "startSec": 3.6231,
+      "endSec": 3.9415
+    },
+    {
+      "text": "clicks",
+      "startSec": 3.9533,
+      "endSec": 4.4722
+    },
+    {
+      "text": "On",
+      "startSec": 5.2948,
+      "endSec": 5.5306
+    },
+    {
+      "text": "Ad",
+      "startSec": 5.5425,
+      "endSec": 5.8137
+    },
+    {
+      "text": "A",
+      "startSec": 5.8255,
+      "endSec": 6.1085
+    },
+    {
+      "text": "the",
+      "startSec": 6.3208,
+      "endSec": 6.4269
+    },
+    {
+      "text": "bottom",
+      "startSec": 6.4387,
+      "endSec": 6.7689
+    },
+    {
+      "text": "caption",
+      "startSec": 6.7807,
+      "endSec": 7.2288
+    },
+    {
+      "text": "bar",
+      "startSec": 7.2406,
+      "endSec": 7.5118
+    },
+    {
+      "text": "plus",
+      "startSec": 7.5236,
+      "endSec": 7.8302
+    },
+    {
+      "text": "like",
+      "startSec": 7.842,
+      "endSec": 8.125
+    },
+    {
+      "text": "and",
+      "startSec": 8.1368,
+      "endSec": 8.2429
+    },
+    {
+      "text": "share",
+      "startSec": 8.2547,
+      "endSec": 8.6321
+    },
+    {
+      "text": "icons",
+      "startSec": 8.6439,
+      "endSec": 9.1156
+    },
+    {
+      "text": "cover",
+      "startSec": 9.1274,
+      "endSec": 9.4104
+    },
+    {
+      "text": "Shop",
+      "startSec": 9.4222,
+      "endSec": 9.6934
+    },
+    {
+      "text": "Now",
+      "startSec": 9.7052,
+      "endSec": 10.059
+    },
+    {
+      "text": "So",
+      "startSec": 10.8844,
+      "endSec": 11.191
+    },
+    {
+      "text": "viewers",
+      "startSec": 11.2028,
+      "endSec": 11.6156
+    },
+    {
+      "text": "can't",
+      "startSec": 11.6274,
+      "endSec": 11.8868
+    },
+    {
+      "text": "even",
+      "startSec": 11.8986,
+      "endSec": 12.1226
+    },
+    {
+      "text": "tap",
+      "startSec": 12.1344,
+      "endSec": 12.4174
+    },
+    {
+      "text": "that",
+      "startSec": 12.4292,
+      "endSec": 12.6061
+    },
+    {
+      "text": "button",
+      "startSec": 12.6179,
+      "endSec": 13.0071
+    },
+    {
+      "text": "On",
+      "startSec": 13.8325,
+      "endSec": 14.0684
+    },
+    {
+      "text": "Ad",
+      "startSec": 14.0802,
+      "endSec": 14.316
+    },
+    {
+      "text": "B",
+      "startSec": 14.3278,
+      "endSec": 14.6226
+    },
+    {
+      "text": "our",
+      "startSec": 14.8585,
+      "endSec": 15.0236
+    },
+    {
+      "text": "button",
+      "startSec": 15.0354,
+      "endSec": 15.3892
+    },
+    {
+      "text": "and",
+      "startSec": 15.4953,
+      "endSec": 15.6014
+    },
+    {
+      "text": "headline",
+      "startSec": 15.6132,
+      "endSec": 16.0849
+    },
+    {
+      "text": "glide",
+      "startSec": 16.0967,
+      "endSec": 16.4151
+    },
+    {
+      "text": "above",
+      "startSec": 16.4269,
+      "endSec": 16.7571
+    },
+    {
+      "text": "that",
+      "startSec": 16.7689,
+      "endSec": 16.9575
+    },
+    {
+      "text": "bar",
+      "startSec": 16.9693,
+      "endSec": 17.217
+    },
+    {
+      "text": "into",
+      "startSec": 17.2288,
+      "endSec": 17.4292
+    },
+    {
+      "text": "the",
+      "startSec": 17.441,
+      "endSec": 17.5354
+    },
+    {
+      "text": "clear",
+      "startSec": 17.5472,
+      "endSec": 17.8302
+    },
+    {
+      "text": "center",
+      "startSec": 17.842,
+      "endSec": 18.3137
+    },
+    {
+      "text": "Open",
+      "startSec": 19.1392,
+      "endSec": 19.493
+    },
+    {
+      "text": "safe",
+      "startSec": 19.5047,
+      "endSec": 19.7759
+    },
+    {
+      "text": "zone",
+      "startSec": 19.7877,
+      "endSec": 20.118
+    },
+    {
+      "text": "crop",
+      "startSec": 20.1297,
+      "endSec": 20.4717
+    },
+    {
+      "text": "dot",
+      "startSec": 20.4835,
+      "endSec": 20.6958
+    },
+    {
+      "text": "com",
+      "startSec": 20.7075,
+      "endSec": 21.1439
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

@@ -1,39 +1,51 @@
-# Stage 4 Agents: Dual Blind Pairwise Visual Reviewers (`scene-reviewer.md`)
+# Stage 5 Agents: Dual Multimodal Blind Rubric Critics (`scene-reviewer.md` v4.0)
 
-Two independent read-only visual critics (`Critic A` and `Critic B`) who **never wrote the scene code** inspect the rendered contact sheet, `3:4` cover PNG, and full-resolution `1080×1920` stills (`out/<product>/frames/<CompId>/frame-*.png`) **side-by-side** against `@reelfactory.dev`'s ground-truth benchmarks:
-- Flagship Anchor: `~/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png`
-- Pinned Style Sheet:
-  - `minimalistic` -> `RF-Library-motion-graphics-Contact-Sheet.png`
-  - `blueprint` -> `RF-Library-made-twice-navy-Contact-Sheet.png`
-  - `bouncy` -> `RF-Library-overbooking-bouncy-Contact-Sheet.png`
-  - `tech` -> `RF-Library-passwords-tech-Contact-Sheet.png`
+Two independent read-only critics (`Critic A` and `Critic B`) who **never wrote the script or JSX** grade the rendered Reel against **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`100` points across `10` dimensions, `0–10` each).
 
-## Critic A — 6-Pillar Motion-UI Rubric & Full-Res Still Inspector
-Audits at least 6 full-resolution `1080×1920` stills across the timeline for:
-1. **IG Safe Zones:** Top `245px` & bottom `390px` pure grid; critical right-side numbers left of `x = 955px`; `cover.png` centered inside `3:4` (`y = 240..1680`) and `1:1` (`y = 420..1500`).
-2. **Editorial Caption Craft:** Borderless upper-third `Geist` / `Instrument Serif`, clean numeral/URL formatting (`$2,000`, `40%`, `<domain>.com`), single primary box/underline per phrase, 5-frame Gaussian focus-snap.
-3. **60/30/10 Color & Non-Slop Restraint:** Zero dark caption pills, zero yellow stickers, zero neon glow blobs, zero gradient text, zero raw emojis.
-4. **1080×1920 Sharpness & Zero Clipping:** Zero overflowing labels, zero crushed vertical text, zero muddy glyph-on-glyph semi-transparent overlap.
-5. **Monotonic Visual Progression:** Counters never jump backward; multi-scene variety; connected diagram wires; recognizable Z-depth blurred windows.
-6. **Monetization Optionality:** Zero `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, or `"0 bytes uploaded"` strings.
+## Mandatory 3-Turn Multimodal Inspection (`read_file` ONLY — NEVER `run_command` or `.tsx`!)
+1. Call `read_file` on `RUBRIC.md`, the rendered **`.mp4` video+audio** (`out/<product>/<slug>.mp4`), and the paired `@reelfactory.dev` benchmark `.mp4`/PNG.
+2. Call `read_file` on `*-Contact-Sheet.png`, `*-Cover.png`, and `3` full-res `1080×1920` stills (`out/<product>/frames/<CompId>/frame-*.png`).
+3. Call `finish` immediately on Turn 3!
 
-## Critic B — Blind Pairwise `@reelfactory.dev` Showcase Judge
-Judges whether the Reel could sit directly inside `@reelfactory.dev`'s Instagram showcase grid beside `DhSXCN0uq96` and its paired style reference without betraying generic AI-video slop (`obviouslyAiSlop: false`) or compositional stiffness.
+## Two Adversarial Critic Angles
+- **`Critic A` — First-Time Viewer Comprehension, Script Clarity & Voice Flow Judge:**
+  1. **Sound-Off Mute Test (`D3_visualComprehension`):** Ignoring captions & audio, can a casual Instagram user immediately SEE what real-world object/screen is breaking and how it gets fixed? Penalize (`<=6/10`) any abstract jargon boxes (`"420px HUD"`, `"Paid -40%"`) that don't show the literal recognizable screen/UI!
+  2. **Plain-English Script Conciseness (`D2_scriptClarity`):** Penalize (`<=6/10`) any cryptic pixel/spec jargon spoken out loud or choppy 2-word fragment writing.
+  3. **Voice Smoothness (`D1_voiceFlow`):** Listen for silky `1.0x` natural prosody flowing smoothly across scene transitions with zero splices, zero warble, zero spoken `"dash"`, and zero loud SFX interrupting words.
+- **`Critic B` — Blind Pairwise `@reelfactory.dev` Creative Director & Continuity Judge:**
+  1. **3-Act Persistent Visual Continuity (`D5_connectedness`):** Penalize (`<=6/10`) widget whiplash (cutting across 7–9 unrelated UI boxes!). Reward persistent evolving visual worlds (like `overbooking-bouncy`'s airplane or `passwords-tech`'s spatial canvas) where the viewer's eyes stay anchored as the same recognizable object evolves from broken -> fixed!
+  2. Audits `D4_glanceability`, `D6_pacing`, `D7_stimulation`, `D8_sync`, `D9_styleCraft`, and `D10_benchmarkParity`.
 
 ## Required Return Schema (Both Critics)
 ```json
 {
-  "score": 94,
+  "dimensions": {
+    "D1_voiceFlow": 9,
+    "D2_scriptClarity": 9,
+    "D3_visualComprehension": 9,
+    "D4_glanceability": 9,
+    "D5_connectedness": 9,
+    "D6_pacing": 9,
+    "D7_stimulation": 9,
+    "D8_sync": 9,
+    "D9_styleCraft": 10,
+    "D10_benchmarkParity": 9
+  },
+  "totalScore": 91,
+  "minDimensionScore": 9,
+  "pronunciationClean": true,
   "obviouslyAiSlop": false,
   "matchesBenchmarkQuality": true,
+  "summary": "2-sentence blunt verdict citing exact timestamps/frames.",
   "fixes": [
     {
-      "sceneId": "Scene02",
-      "frame": 261,
-      "issue": "Exact visible defect in rendered PNG",
-      "fix": "Concrete prop/layout change in Scene02.tsx"
+      "target": "voice | world",
+      "dimension": "D3_visualComprehension",
+      "frame": 180,
+      "issue": "Exact comprehension, continuity, or voice flow issue",
+      "fix": "Concrete visual or script change"
     }
   ]
 }
 ```
-Both critics MUST return `score >= 85`, `obviouslyAiSlop: false`, and `matchesBenchmarkQuality: true` (`<=3` automated fix-and-rerender rounds).
+*(VETO LAW: If ANY dimension `< 8`, or `totalScore < 90`, or `pronunciationClean` is `false`, you MUST set `matchesBenchmarkQuality: false`!)*

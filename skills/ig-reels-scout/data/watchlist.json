@@ -1,7 +1,8 @@
 {
-  "version": "2.0",
+  "version": "3.0",
+  "targetTheme": "DESIGNED_MOTION_UI_EDITORIAL",
   "aiCodeNativeOnly": true,
-  "policy": "100% AI-generated / code-rendered faceless motion-UI & animated diagram accounts ONLY. Human talking-head creators are excluded from visual benchmarking.",
+  "policy": "STRICT THEME MATCH ONLY: Voiced, code-rendered / programmatic motion-UI & architectural editorial infographic Reels (structured grid canvas, kinetic editorial typography, vector UI cards/charts/diagrams, smooth virtual camera). Rejects human talking heads, meme/B-roll collages (e.g. Fireship), silent website slideshows, 3D cartoons, and raw unstyled desktop screencasts. Every accepted reference MUST score >= 85/100 on skills/viral-remotion-reels/RUBRIC.md.",
   "driveHub": {
     "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
     "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
@@ -11,78 +12,70 @@
     "minAccountMedianViews": 2000,
     "minOutlierMultiple": 2.0,
     "preferredOutlierMultiple": 3.5,
-    "minColdAudienceViews": 25000,
-    "maxDurationSeconds": 68
+    "minSpokenWords": 35,
+    "minWpm": 115,
+    "maxWpm": 215,
+    "minDurationSeconds": 14,
+    "maxDurationSeconds": 68,
+    "minRubricScore": 85
   },
+  "bannedThemes": [
+    "TALKING_HEAD",
+    "MEME_BROLL_COLLAGE",
+    "SILENT_PORTFOLIO_MONTAGE",
+    "RAW_DESKTOP_SCREENCAST",
+    "3D_CHARACTER_CARTOON",
+    "AI_DIFFUSION_SLIDESHOW"
+  ],
   "accounts": [
     {
-      "bucket": "ai_native_flagship",
-      "label": "ReelFactory (Code-Rendered Motion-UI Reels)",
+      "bucket": "motion_ui_flagship",
+      "label": "ReelFactory (Flagship Code-Rendered Motion-UI Reels)",
       "instagram": "reelfactory.dev",
-      "aiCodeNative": true,
-      "notes": "100% Remotion/Claude pure-AI motion graphics, upper-third editorial captions, 4 pinned style systems"
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
+      "notes": "100% Remotion/Claude programmatic motion graphics, upper-third focus-pull captions, 4 pinned style systems"
     },
     {
-      "bucket": "ai_native_flagship",
-      "label": "Radarius AI (ReelFactory AI Reels)",
+      "bucket": "motion_ui_flagship",
+      "label": "Radarius AI (Code-Rendered Workflow & Diagram Reels)",
       "instagram": "radarius_ai",
-      "aiCodeNative": true,
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
       "notes": "100% pure-AI code-rendered explainers and workflow diagrams"
     },
     {
-      "bucket": "ai_native_flagship",
-      "label": "Infusion Lab (ReelFactory AI Reels)",
+      "bucket": "motion_ui_flagship",
+      "label": "Infusion Lab (Code-Rendered Service & Metric Reels)",
       "instagram": "infusionlab.sd",
-      "aiCodeNative": true,
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
       "notes": "100% pure-AI motion-UI client & service explainers"
     },
     {
-      "bucket": "faceless_product_motion",
-      "label": "Figma",
+      "bucket": "motion_ui_flagship",
+      "label": "MrTradesFX (Code-Rendered Chart & Blueprint Reels)",
+      "instagram": "mrtradesfx",
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
+      "notes": "100% pure-AI technical blueprint & chart motion explainers"
+    },
+    {
+      "bucket": "product_design_motion",
+      "label": "Figma (Filter strictly to voiced UI-canvas motion explainers)",
       "instagram": "figma",
-      "youtubeShorts": "Figma",
-      "aiCodeNative": true,
-      "notes": "Pure UI canvas motion, selection handles, crisp vector animations (filter to 100% UI-only posts)"
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
+      "notes": "Accept ONLY voiced UI canvas / vector selection-handle motion explainers; reject human interviews & silent montages"
     },
     {
-      "bucket": "faceless_product_motion",
-      "label": "Framer",
-      "instagram": "framer",
-      "youtubeShorts": "Framer",
-      "aiCodeNative": true,
-      "notes": "100% UI motion & browser state transitions (filter to 100% UI-only posts)"
-    },
-    {
-      "bucket": "faceless_product_motion",
-      "label": "Raycast",
+      "bucket": "product_design_motion",
+      "label": "Raycast (Filter strictly to voiced dark-canvas UI motion Reels)",
       "instagram": "raycastapp",
-      "youtubeShorts": "Raycast",
-      "aiCodeNative": true,
-      "notes": "Crisp dark-mode command-bar & tactile UI motion reels"
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
+      "notes": "Accept ONLY voiced dark-grid command-bar & multi-window UI motion explainers"
     },
     {
-      "bucket": "faceless_explainer_motion",
-      "label": "Hyperplexed",
-      "instagram": "hyperplexed",
-      "youtubeShorts": "Hyperplexed",
-      "aiCodeNative": true,
-      "notes": "100% faceless live-browser UI motion teardowns & optical zoom breakdowns"
-    },
-    {
-      "bucket": "faceless_explainer_motion",
-      "label": "Fireship",
-      "instagram": "fireship_dev",
-      "youtubeShorts": "Fireship",
-      "aiCodeNative": true,
-      "notes": "100% faceless fast-cut code, diagram & browser visual storytelling"
-    },
-    {
-      "bucket": "faceless_explainer_motion",
-      "label": "Vox",
+      "bucket": "editorial_diagram_motion",
+      "label": "Vox (Filter strictly to voiced paper-grid animated chart Reels)",
       "instagram": "voxdotcom",
-      "youtubeShorts": "Vox",
-      "aiCodeNative": true,
-      "notes": "Editorial paper-grid motion graphics & data diagrams (filter to 100% animated chart posts)"
+      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
+      "notes": "Accept ONLY 100% paper-grid animated chart/diagram explainers; reject any clip containing human camera footage or B-roll"
     }
   ]
 }

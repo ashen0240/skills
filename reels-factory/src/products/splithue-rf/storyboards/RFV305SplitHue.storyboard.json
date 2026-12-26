@@ -1,0 +1,279 @@
+{
+  "compId": "RFV305SplitHue",
+  "styleId": "minimalistic",
+  "totalFrames": 714,
+  "serifWords": [
+    "danger",
+    "olive",
+    "Save",
+    "Delete",
+    "fix",
+    "contrast",
+    "splithue.com"
+  ],
+  "chapters": [
+    {
+      "num": "01",
+      "label": "BLIND SPOT"
+    },
+    {
+      "num": "02",
+      "label": "OLIVE CLASH"
+    },
+    {
+      "num": "03",
+      "label": "TOKEN FIX"
+    },
+    {
+      "num": "04",
+      "label": "SPLITHUE"
+    }
+  ],
+  "sfxEvents": [
+    {
+      "frame": 4,
+      "sfx": "pop",
+      "volume": 0.22
+    },
+    {
+      "frame": 50,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 70,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 94,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 135,
+      "sfx": "tick",
+      "volume": 0.2
+    },
+    {
+      "frame": 188,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 216,
+      "sfx": "shutter",
+      "volume": 0.22
+    },
+    {
+      "frame": 268,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 321,
+      "sfx": "pop",
+      "volume": 0.19
+    },
+    {
+      "frame": 336,
+      "sfx": "whoosh",
+      "volume": 0.23
+    },
+    {
+      "frame": 351,
+      "sfx": "click",
+      "volume": 0.28
+    },
+    {
+      "frame": 363,
+      "sfx": "buzzer",
+      "volume": 0.22
+    },
+    {
+      "frame": 389,
+      "sfx": "whoosh",
+      "volume": 0.23
+    },
+    {
+      "frame": 423,
+      "sfx": "click",
+      "volume": 0.26
+    },
+    {
+      "frame": 471,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 545,
+      "sfx": "ding",
+      "volume": 0.22
+    },
+    {
+      "frame": 565,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 624,
+      "sfx": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "frame": 641,
+      "sfx": "tick",
+      "volume": 0.18
+    }
+  ],
+  "coverSpec": {
+    "kicker": "8% UX BLIND SPOT",
+    "headline": "Red & Green Look Identical",
+    "accentWord": "Identical"
+  },
+  "scenes": [
+    {
+      "sceneId": "Scene01",
+      "startFrame": 0,
+      "durationInFrames": 94,
+      "chapterIndex": 0,
+      "enterTransition": "soft-rise",
+      "exitTransition": "whip-left",
+      "visualBaton": "Opens directly at Frame 0 with monumental '8%' royal-blue typography on the crisp #FFFFFF studio grid, spawning the #EF4444 Danger and #22C55E Green pills that carry directly into Scene02.",
+      "components": [
+        "SceneFrame",
+        "MonumentalNumberStage",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"soft-rise\" exitTransition=\"whip-left\" sceneDurationInFrames={94} paddingRight={42}>. Mount <MonumentalNumberStage numeral=\"8%\" caption=\"Men Blur Red & Green\" useAccentNumeral={true} enterFrame={0} styleId=\"minimalistic\" /> so Frame 0 already has strong #2563EB royal-blue ink contrast. Below it, render two large grid-native pill swatches (height 76px, fontSize 32px, zero 12px chrome): left pill '#EF4444 Danger' (with ReelVectorIcon kind=\"alert\") springs in at localFrame 48 (spoken 'danger red' at global 50..65 -> local 50..65), and right pill '#22C55E Green' (with ReelVectorIcon kind=\"check\") springs in at localFrame 68 (spoken 'green.' at global 70..83 -> local 70..83), connected by a dashed '≈' optical ambiguity bridge with gentle deterministic breathing float (Math.sin(frame * 0.14) * 5px) through localFrame 94. Total stage text: '8%', 'Men Blur Red & Green', 'Danger', 'Green' (6 big words >=32px)."
+    },
+    {
+      "sceneId": "Scene02",
+      "startFrame": 94,
+      "durationInFrames": 94,
+      "chapterIndex": 0,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-left",
+      "visualBaton": "Translates Scene01's '8%' figure into a tangible '1 in 12 Men' ratio card at top, then shifts camera focus down at localFrame 41 onto the side-by-side '#EF4444 Danger' and '#22C55E Pay' UI buttons.",
+      "components": [
+        "SceneFrame",
+        "MacroZoomCamera",
+        "WiredNodeDiagram",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"whip-left\" exitTransition=\"whip-left\" sceneDurationInFrames={94} paddingRight={42}> and <MacroZoomCamera zoomStartFrame={41} targetScale={1.06} panY={-36}>. Build a 2-surface connected vertical stage linked by <WiredNodeDiagram wires={[{ fromX: 435, fromY: 320, toX: 435, toY: 430 }]} styleId=\"minimalistic\" drawStartFrame={36} />: (1) Top Surface (active localFrame 0..41 during 'That's 1 in 12.' global 94..124 -> local 0..30; dims to opacity 0.42 and blur(3.5px) after localFrame 41): bold architectural header '1 in 12 Men' (fontSize 64px, '1' in #2563EB) above a crisp 12-person vector silhouette row (ReelVectorIcon kind=\"users\") where icon #1 pulses in #2563EB royal blue and icons #2..12 sit in #CBD5E1 slate. (2) Bottom Surface (springs into sharp focus at localFrame 41 when 'Put' fires at global 135): clean white button-pair bar placing vivid '#EF4444 Danger' (springs at localFrame 47 on 'red danger') directly beside vivid '#22C55E Pay' (springs at localFrame 74 on 'green pay' global 168..187), with a live scanning reticle drifting smoothly across both buttons. Stage words: '1 in 12 Men', 'Danger', 'Pay' (6 big words >=34px, zero 12px boilerplate)."
+    },
+    {
+      "sceneId": "Scene03",
+      "startFrame": 188,
+      "durationInFrames": 80,
+      "chapterIndex": 1,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-up",
+      "visualBaton": "Takes the exact '#EF4444 Danger' and '#22C55E Pay' button pair from Scene02 into SplitCompareStage and collapses both buttons on the right into indistinguishable '#8A7B2E' muddy olive.",
+      "components": [
+        "SceneFrame",
+        "SplitCompareStage",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"whip-left\" exitTransition=\"whip-up\" sceneDurationInFrames={80} paddingRight={44}>. Mount <SplitCompareStage initialFocus=\"left\" switchFocusFrame={26} gap={22} />: Left card ('Standard', 32px header) displays stacked large pill buttons '#EF4444' ('Danger', 36px bold white text) and '#22C55E' ('Pay', 36px bold white text). Right card ('8% View', 32px header in #2563EB) starts with those same two hues at localFrame 0..18, then on 'collapse' (global 216 -> localFrame 28) smoothly interpolates BOTH button fills via interpolateColors over 16 frames (localFrame 26..42) into identical '#8A7B2E' muddy olive! At localFrame 49..57 (spoken 'muddy olive.' global 237..259), a bold '#8A7B2E Olive' swatch pill locks beneath the right card while an optical scan bar glides vertically across the twin olive buttons through localFrame 80. Stage words: 'Standard', '8% View', 'Danger', 'Pay', '#8A7B2E Olive' (6 big words >=30px, all critical labels left of x=955px)."
+    },
+    {
+      "sceneId": "Scene04",
+      "startFrame": 268,
+      "durationInFrames": 68,
+      "chapterIndex": 1,
+      "enterTransition": "whip-up",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Pulls Scene03's collapsed '#8A7B2E' muddy-olive button pair into a full-width BeforeAfterSlider wipe while locking the user's intended target ('Goal: Save') right before the dark-spotlight misclick.",
+      "components": [
+        "SceneFrame",
+        "BeforeAfterSlider",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"whip-up\" exitTransition=\"zoom-in\" sceneDurationInFrames={68} paddingRight={42}>. Render <BeforeAfterSlider beforeLabel=\"STANDARD\" afterLabel=\"8% OLIVE\" wipeStartFrame={4} wipeDurationFrames={26} height={580} styleId=\"minimalistic\" /> comparing a clean 2-button action row: beforeNode shows distinct red '#EF4444 Delete' (left) and green '#22C55E Save' (right, 38px bold labels); afterNode (sweeping across to 82% width on 'Watch what happens.' localFrame 0..32) shows BOTH buttons collapsed into identical '#8A7B2E' muddy olive with low-contrast muted labels so left and right look virtually indistinguishable. At localFrame 47..53 (spoken 'You meant Save.' global 315..336 -> local 47..68), spring-pop a crisp royal-blue #2563EB pill badge 'Goal: Save' (36px bold, with ReelVectorIcon kind=\"eye\" and a gentle pulsing target ring) centered below the slider. Stage words: 'Goal: Save', 'Delete', 'Save' + slider pills (5 big words >=30px)."
+    },
+    {
+      "sceneId": "Scene05",
+      "startFrame": 336,
+      "durationInFrames": 53,
+      "styleOverride": "minimalistic-dark-spotlight",
+      "chapterIndex": 1,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-up",
+      "visualBaton": "Zooms directly onto Scene04's two identical #8A7B2E muddy-olive buttons inside a #0B0D13 dark spotlight as the cursor arcs in and clicks Delete instead of Save.",
+      "components": [
+        "SceneFrame",
+        "SpotlightOverlay",
+        "CurvedVectorCursor",
+        "TactileStampBadge",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "SINGLE DRAMATIC DARK-SPOTLIGHT BEAT (styleId=\"minimalistic-dark-spotlight\" on #0B0D13 dark grid). Wrap in <SceneFrame enterTransition=\"zoom-in\" exitTransition=\"whip-up\" sceneDurationInFrames={53} paddingRight={42}> and <SpotlightOverlay accentColor=\"rgba(239, 68, 68, 0.24)\" diameter={800}>. Inside a relative 840x520 dark spotlight stage card (#131722 surface, 2.5px #2D3648 border), display the two side-by-side buttons initially BOTH filled in identical '#8A7B2E' muddy olive (360x132px each, radius 24px). Mount <CurvedVectorCursor fromX={640} fromY={410} toX={235} toY={250} moveStartFrame={1} moveDurationFrames={14} clickFrame={15} accentColor=\"#EF4444\" /> so the pointer arcs smoothly to the LEFT olive button and clicks at exact localFrame 15 (spoken 'clicked' at global 351 -> local 15). On click (localFrame 15..24), unmask true hues: the clicked left button flashes vivid '#EF4444' revealing bold 42px 'Delete' (with expanding red click shockwave ring), while the unclicked right button reveals dimmed '#22C55E' 'Save'. At localFrame 27 (spoken 'Delete.' at global 363 -> local 27), slam the Reel's ONLY <TactileStampBadge text=\"WRONG CLICK\" variant=\"danger\" angleDeg={-5} slamFrame={27} styleId=\"minimalistic-dark-spotlight\" /> and hold cleanly through localFrame 53 with an alive pulsing danger ring. Stage words: 'Delete', 'Save', 'WRONG CLICK' (4 words >=28-42px)."
+    },
+    {
+      "sceneId": "Scene06",
+      "startFrame": 389,
+      "durationInFrames": 82,
+      "chapterIndex": 2,
+      "enterTransition": "whip-up",
+      "exitTransition": "whip-left",
+      "visualBaton": "Whips up out of the dark spotlight back onto the bright #FFFFFF studio grid, swapping the clashing #22C55E green button token to royal blue #2563EB so Save and Delete never collide.",
+      "components": [
+        "SceneFrame",
+        "TactileTogglePill",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Return to crisp #FFFFFF 'minimalistic' style. Wrap in <SceneFrame enterTransition=\"whip-up\" exitTransition=\"whip-left\" sceneDurationInFrames={82} paddingRight={42}>. At top of stage, mount <TactileTogglePill label=\"Swap Token\" subBadge=\"SAFE PALETTE\" flipFrame={34} leadingIcon=\"sliders\" width={660} styleId=\"minimalistic\" /> with <CurvedVectorCursor fromX={660} fromY={360} toX={560} toY={195} moveStartFrame={18} moveDurationFrames={15} clickFrame={34} accentColor=\"#2563EB\" /> clicking at exact localFrame 34 (spoken 'Swap' at global 423 -> local 34). Directly below, render one bold clean palette-swap stage card (zero 12px admin chrome): before localFrame 34 it shows the clashing pair '#EF4444 Delete' + '#22C55E Save'; at localFrame 34..50 (spoken 'one palette token,' global 436..465 -> local 47..76), the right swatch physically flips with a spring scale bounce from '#22C55E' into royal blue '#2563EB Save' (with ReelVectorIcon kind=\"check\") while an alive 8%-simulation mini-preview strip underneath proves both buttons stay unmistakably distinct (#8A7B2E vs vivid #2563EB blue). Stage words: 'Swap Token', 'Delete', '#2563EB Save' (5 big words >=32px)."
+    },
+    {
+      "sceneId": "Scene07",
+      "startFrame": 471,
+      "durationInFrames": 94,
+      "chapterIndex": 2,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-up",
+      "visualBaton": "Measures the exact contrast gain from Scene06's #2563EB token swap, racing from 1.0:1 muddy olive past 4.5:1 AA up to a monumental 7.4:1 AAA verdict.",
+      "components": [
+        "SceneFrame",
+        "BigStatCounter",
+        "HorizontalBarRace",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"whip-left\" exitTransition=\"whip-up\" sceneDurationInFrames={94} paddingRight={48}> (keeping all right-edge numbers strictly left of x=955px). Above the chart, mount <BigStatCounter label=\"CONTRAST RATIO\" toValue={7} useAccent={true} styleId=\"minimalistic\" staticDisplayOverride={...} /> driven by a smooth clamped interpolate over localFrame 13..38 (spoken '7.4 to 1' at global 484..520 -> local 13..49) counting '1.0:1' -> '7.4:1', then appending ' · AAA' with a crisp spring badge pop at localFrame 74 (spoken 'triple A.' at global 545..559 -> local 74..88). Directly below, mount <HorizontalBarRace title=\"DEUTERANOPIA SEPARATION\" enterFrame={10} styleId=\"minimalistic\" items={[{ label: 'Olive Clash', value: 1, maxValue: 8, suffix: '.0:1' }, { label: 'AA Floor', value: 4, maxValue: 8, suffix: '.5:1' }, { label: 'Token Swap', value: 7, maxValue: 8, suffix: '.4:1 AAA', isWinner: true }]} /> (using integer value 7 + suffix '.4:1 AAA' so HorizontalBarRace's integer counter settles cleanly on '7.4:1 AAA'!). Keep a subtle alive shimmer progress sweep across the winning #2563EB bar through localFrame 94. Stage words: '7.4:1 AAA', 'Olive Clash', 'AA Floor', 'Token Swap' (7 big words >=28-78px)."
+    },
+    {
+      "sceneId": "Scene08",
+      "startFrame": 565,
+      "durationInFrames": 59,
+      "chapterIndex": 3,
+      "enterTransition": "whip-up",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Carries the winning 7.4:1 AAA #2563EB palette directly into the live splithue.com browser workspace as the URL locks into focus.",
+      "components": [
+        "SceneFrame",
+        "MacroZoomCamera",
+        "CrispBrowserCard",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"whip-up\" exitTransition=\"zoom-in\" sceneDurationInFrames={59} paddingRight={42}> and <MacroZoomCamera zoomStartFrame={11} targetScale={1.07}>. Render <CrispBrowserCard url=\"splithue.com\" styleId=\"minimalistic\" width={856}> (zero tiny 12px sidebar clutter!). Inside the clean browser canvas, show a bold oversized SplitHue split-lens preview bar: a central #2563EB royal-blue vertical optical lens divider smoothly glides left-to-right across two large 44px pills ('#EF4444 Red' & '#2563EB Safe · 7.4:1') synced to spoken 'Open split hue dot com' (global 576..618 -> localFrame 11..53), with a bold 40px 'splithue.com' pill header highlighting in #DBEAFE / #2563EB on 'com' (localFrame 42). Stage words: 'splithue.com', 'Red', 'Safe 7.4:1' (4 big words >=34px)."
+    },
+    {
+      "sceneId": "Scene09",
+      "startFrame": 624,
+      "durationInFrames": 90,
+      "chapterIndex": 3,
+      "enterTransition": "zoom-in",
+      "exitTransition": "none",
+      "visualBaton": "Zooms cleanly from Scene08's browser preview into the crisp CleanPromptEndCard typing 'splithue.com' while a live cursor tests the Red and Green swatches through a 46-frame settled hold.",
+      "components": [
+        "SceneFrame",
+        "CleanPromptEndCard",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Wrap in <SceneFrame enterTransition=\"zoom-in\" exitTransition=\"none\" sceneDurationInFrames={90} paddingRight={36}>. Mount <CleanPromptEndCard domain=\"splithue.com\" tagline=\"Test Red & Green Contrast\" leadingIcon=\"eye\" chips={[{ icon: 'eye', label: '8% Simulation' }, { icon: 'check', label: '7.4:1 AAA' }]} styleId=\"minimalistic\" enterFrame={0} /> so 'splithue.com' finishes typing by localFrame 20 (global 644) and holds rock-steady for 46 frames after the final spoken word 'green.' ends at global 668 (localFrame 44..90, exceeding the >=30f D9 hold rule). Below CleanPromptEndCard inside a relative 820x120 interactive swatch strip, display two bold 32px test pills ('#EF4444 Red' on left, '#22C55E -> #2563EB Safe' on right, morphing smoothly on 'green.' at localFrame 31) with <CurvedVectorCursor fromX={210} fromY={72} toX={610} toY={64} moveStartFrame={17} moveDurationFrames={26} clickFrame={33} accentColor=\"#2563EB\" /> plus a continuous smooth optical lens highlight bar (140px wide, translateX driven by Math.sin(frame * 0.12) * 220px across localFrame 0..90) so every 0.5s audit interval in frames 666..704 maintains alive ~2% gentle pixel motion with zero freeze and zero thrash. Zero banned claims. Stage words: 'splithue.com', 'Test Red & Green Contrast', '8% Simulation', '7.4:1 AAA' (8 big words >=23-52px)."
+    }
+  ]
+}

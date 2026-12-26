@@ -1,0 +1,80 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "tiktok",
+    "reels",
+    "shorts",
+    "instagram",
+    "profile",
+    "headline",
+    "center",
+    "blocked"
+  ],
+  "clips": [
+    {
+      "id": "v401-c1",
+      "text": "Don't let TikTok and Reels leave half your post hidden.",
+      "highlightWords": [
+        "TikTok",
+        "Reels",
+        "half",
+        "hidden"
+      ]
+    },
+    {
+      "id": "v401-c2",
+      "text": "Like and share buttons plus the bottom caption bar cover your headline and shop button.",
+      "highlightWords": [
+        "buttons",
+        "caption",
+        "cover",
+        "headline",
+        "shop"
+      ]
+    },
+    {
+      "id": "v401-c3",
+      "text": "And Instagram's profile grid slices your titles top and bottom,",
+      "highlightWords": [
+        "Instagram's",
+        "grid",
+        "slices",
+        "titles",
+        "bottom"
+      ]
+    },
+    {
+      "id": "v401-c4",
+      "text": "until you glide everything into the clear center so nothing's blocked across TikTok, Reels, and Shorts.",
+      "highlightWords": [
+        "glide",
+        "clear",
+        "center",
+        "blocked",
+        "TikTok",
+        "Reels",
+        "Shorts"
+      ]
+    },
+    {
+      "id": "v401-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ]
+    }
+  ]
+}

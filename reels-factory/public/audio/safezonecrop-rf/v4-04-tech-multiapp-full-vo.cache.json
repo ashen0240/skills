@@ -1,0 +1,298 @@
+{
+  "hash": "20f6644a5e25aa5e38333a740f192bab663e1758ecb97b7bc87286f115936d64",
+  "provider": "neural-studio",
+  "fullText": "Three apps still cut three different spots off your video. TikTok's side icons cover your text, Instagram Reels buries your button under the caption bar, and YouTube Shorts drops its subscribe bar over your subtitle. Lock one shared guide over all three phones, and your text slides into the clear center. Open safe zone crop dot com.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Three",
+      "startSec": 0.05,
+      "endSec": 0.4392
+    },
+    {
+      "text": "apps",
+      "startSec": 0.4392,
+      "endSec": 0.6632
+    },
+    {
+      "text": "still",
+      "startSec": 0.6632,
+      "endSec": 0.958
+    },
+    {
+      "text": "cut",
+      "startSec": 0.958,
+      "endSec": 1.2056
+    },
+    {
+      "text": "three",
+      "startSec": 1.2057,
+      "endSec": 1.5122
+    },
+    {
+      "text": "different",
+      "startSec": 1.5123,
+      "endSec": 1.7717
+    },
+    {
+      "text": "spots",
+      "startSec": 1.7717,
+      "endSec": 2.1372
+    },
+    {
+      "text": "off",
+      "startSec": 2.1372,
+      "endSec": 2.2905
+    },
+    {
+      "text": "your",
+      "startSec": 2.2906,
+      "endSec": 2.3613
+    },
+    {
+      "text": "video",
+      "startSec": 2.3613,
+      "endSec": 2.8566
+    },
+    {
+      "text": "TikTok's",
+      "startSec": 3.175,
+      "endSec": 3.5995
+    },
+    {
+      "text": "side",
+      "startSec": 3.5995,
+      "endSec": 3.8472
+    },
+    {
+      "text": "icons",
+      "startSec": 3.8472,
+      "endSec": 4.2481
+    },
+    {
+      "text": "cover",
+      "startSec": 4.2481,
+      "endSec": 4.4368
+    },
+    {
+      "text": "your",
+      "startSec": 4.4368,
+      "endSec": 4.5547
+    },
+    {
+      "text": "text",
+      "startSec": 4.5547,
+      "endSec": 5.05
+    },
+    {
+      "text": "Instagram",
+      "startSec": 5.274,
+      "endSec": 5.7811
+    },
+    {
+      "text": "Reels",
+      "startSec": 5.7811,
+      "endSec": 6.1349
+    },
+    {
+      "text": "buries",
+      "startSec": 6.1349,
+      "endSec": 6.4887
+    },
+    {
+      "text": "your",
+      "startSec": 6.4887,
+      "endSec": 6.583
+    },
+    {
+      "text": "button",
+      "startSec": 6.583,
+      "endSec": 6.984
+    },
+    {
+      "text": "under",
+      "startSec": 6.984,
+      "endSec": 7.149
+    },
+    {
+      "text": "the",
+      "startSec": 7.149,
+      "endSec": 7.2198
+    },
+    {
+      "text": "caption",
+      "startSec": 7.2198,
+      "endSec": 7.5618
+    },
+    {
+      "text": "bar",
+      "startSec": 7.5618,
+      "endSec": 7.8448
+    },
+    {
+      "text": "and",
+      "startSec": 8.116,
+      "endSec": 8.2811
+    },
+    {
+      "text": "YouTube",
+      "startSec": 8.2811,
+      "endSec": 8.6821
+    },
+    {
+      "text": "Shorts",
+      "startSec": 8.6821,
+      "endSec": 9.0712
+    },
+    {
+      "text": "drops",
+      "startSec": 9.0712,
+      "endSec": 9.3424
+    },
+    {
+      "text": "its",
+      "startSec": 9.3425,
+      "endSec": 9.4486
+    },
+    {
+      "text": "subscribe",
+      "startSec": 9.4486,
+      "endSec": 9.9203
+    },
+    {
+      "text": "bar",
+      "startSec": 9.9203,
+      "endSec": 10.2033
+    },
+    {
+      "text": "over",
+      "startSec": 10.2033,
+      "endSec": 10.4155
+    },
+    {
+      "text": "your",
+      "startSec": 10.4156,
+      "endSec": 10.5335
+    },
+    {
+      "text": "subtitle",
+      "startSec": 10.5335,
+      "endSec": 11.1703
+    },
+    {
+      "text": "Lock",
+      "startSec": 11.4887,
+      "endSec": 11.8189
+    },
+    {
+      "text": "one",
+      "startSec": 11.8189,
+      "endSec": 12.0547
+    },
+    {
+      "text": "shared",
+      "startSec": 12.0547,
+      "endSec": 12.3377
+    },
+    {
+      "text": "guide",
+      "startSec": 12.3377,
+      "endSec": 12.6915
+    },
+    {
+      "text": "over",
+      "startSec": 12.6915,
+      "endSec": 12.9391
+    },
+    {
+      "text": "all",
+      "startSec": 12.9392,
+      "endSec": 13.1632
+    },
+    {
+      "text": "three",
+      "startSec": 13.1632,
+      "endSec": 13.3755
+    },
+    {
+      "text": "phones",
+      "startSec": 13.3755,
+      "endSec": 13.8943
+    },
+    {
+      "text": "and",
+      "startSec": 14.1538,
+      "endSec": 14.2717
+    },
+    {
+      "text": "your",
+      "startSec": 14.2717,
+      "endSec": 14.3778
+    },
+    {
+      "text": "text",
+      "startSec": 14.3778,
+      "endSec": 14.6844
+    },
+    {
+      "text": "slides",
+      "startSec": 14.6844,
+      "endSec": 15.0854
+    },
+    {
+      "text": "into",
+      "startSec": 15.0854,
+      "endSec": 15.2858
+    },
+    {
+      "text": "the",
+      "startSec": 15.2858,
+      "endSec": 15.3684
+    },
+    {
+      "text": "clear",
+      "startSec": 15.3684,
+      "endSec": 15.5807
+    },
+    {
+      "text": "center",
+      "startSec": 15.5807,
+      "endSec": 16.0288
+    },
+    {
+      "text": "Open",
+      "startSec": 16.3472,
+      "endSec": 16.7127
+    },
+    {
+      "text": "safe",
+      "startSec": 16.7127,
+      "endSec": 16.9958
+    },
+    {
+      "text": "zone",
+      "startSec": 16.9958,
+      "endSec": 17.3023
+    },
+    {
+      "text": "crop",
+      "startSec": 17.3024,
+      "endSec": 17.5618
+    },
+    {
+      "text": "dot",
+      "startSec": 17.5618,
+      "endSec": 17.7505
+    },
+    {
+      "text": "com",
+      "startSec": 17.7505,
+      "endSec": 18.1514
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

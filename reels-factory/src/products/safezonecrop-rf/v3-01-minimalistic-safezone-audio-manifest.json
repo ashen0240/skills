@@ -1,0 +1,453 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "voiceId": "iP95p4xoKVk53GoZ742B",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 759,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "Platform buttons quietly cut 40% off your reels, paid or organic. Flip on all three app masks, and you'll see TikTok, Shorts, and three-by-four grids chop headlines. Down below, buttons swallow your call to action. Here's the fix. Stack and snap those three masks so nothing's blocked inside your 720-pixel safe box. Open safezonecrop.com and check your reels.",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v301-c1",
+      "text": "Platform buttons quietly cut forty percent off your Reels.",
+      "highlightWords": [
+        "forty",
+        "cut",
+        "Reels"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 4.235,
+      "playbackRate": 1.05,
+      "startFrame": 2,
+      "durationInFrames": 121,
+      "words": [
+        {
+          "word": "Platform",
+          "startFrame": 4,
+          "endFrame": 20
+        },
+        {
+          "word": "buttons",
+          "startFrame": 20,
+          "endFrame": 33
+        },
+        {
+          "word": "quietly",
+          "startFrame": 37,
+          "endFrame": 56
+        },
+        {
+          "word": "cut",
+          "startFrame": 56,
+          "endFrame": 63
+        },
+        {
+          "word": "forty",
+          "startFrame": 63,
+          "endFrame": 76
+        },
+        {
+          "word": "percent",
+          "startFrame": 76,
+          "endFrame": 88
+        },
+        {
+          "word": "off",
+          "startFrame": 88,
+          "endFrame": 93
+        },
+        {
+          "word": "your",
+          "startFrame": 93,
+          "endFrame": 96
+        },
+        {
+          "word": "Reels.",
+          "startFrame": 96,
+          "endFrame": 112
+        }
+      ]
+    },
+    {
+      "id": "v301-c2",
+      "text": "Paid or organic. Flip on all 3 app masks,",
+      "highlightWords": [
+        "Paid",
+        "organic",
+        "3",
+        "masks"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 3.465,
+      "playbackRate": 1.05,
+      "startFrame": 123,
+      "durationInFrames": 99,
+      "words": [
+        {
+          "word": "Paid",
+          "startFrame": 123,
+          "endFrame": 132
+        },
+        {
+          "word": "or",
+          "startFrame": 138,
+          "endFrame": 141
+        },
+        {
+          "word": "organic.",
+          "startFrame": 141,
+          "endFrame": 156
+        },
+        {
+          "word": "Flip",
+          "startFrame": 168,
+          "endFrame": 172
+        },
+        {
+          "word": "on",
+          "startFrame": 172,
+          "endFrame": 175
+        },
+        {
+          "word": "all",
+          "startFrame": 176,
+          "endFrame": 183
+        },
+        {
+          "word": "3",
+          "startFrame": 183,
+          "endFrame": 193
+        },
+        {
+          "word": "app",
+          "startFrame": 193,
+          "endFrame": 198
+        },
+        {
+          "word": "masks,",
+          "startFrame": 198,
+          "endFrame": 217
+        }
+      ]
+    },
+    {
+      "id": "v301-c3",
+      "text": "and you'll see TikTok, Shorts, and three-by-four grids chop headlines.",
+      "highlightWords": [
+        "TikTok",
+        "three-by-four",
+        "chop",
+        "headlines"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 5.215,
+      "playbackRate": 1.05,
+      "startFrame": 222,
+      "durationInFrames": 149,
+      "words": [
+        {
+          "word": "and",
+          "startFrame": 222,
+          "endFrame": 224
+        },
+        {
+          "word": "you'll",
+          "startFrame": 224,
+          "endFrame": 227
+        },
+        {
+          "word": "see",
+          "startFrame": 228,
+          "endFrame": 234
+        },
+        {
+          "word": "TikTok,",
+          "startFrame": 234,
+          "endFrame": 252
+        },
+        {
+          "word": "Shorts,",
+          "startFrame": 257,
+          "endFrame": 273
+        },
+        {
+          "word": "and",
+          "startFrame": 273,
+          "endFrame": 277
+        },
+        {
+          "word": "three-by-four",
+          "startFrame": 277,
+          "endFrame": 315
+        },
+        {
+          "word": "grids",
+          "startFrame": 315,
+          "endFrame": 333
+        },
+        {
+          "word": "chop",
+          "startFrame": 345,
+          "endFrame": 351
+        },
+        {
+          "word": "headlines.",
+          "startFrame": 351,
+          "endFrame": 363
+        }
+      ]
+    },
+    {
+      "id": "v301-c4",
+      "text": "Down below, buttons swallow your call to action.",
+      "highlightWords": [
+        "below",
+        "swallow",
+        "action"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 2.415,
+      "playbackRate": 1.05,
+      "startFrame": 371,
+      "durationInFrames": 69,
+      "words": [
+        {
+          "word": "Down",
+          "startFrame": 371,
+          "endFrame": 382
+        },
+        {
+          "word": "below,",
+          "startFrame": 382,
+          "endFrame": 395
+        },
+        {
+          "word": "buttons",
+          "startFrame": 395,
+          "endFrame": 398
+        },
+        {
+          "word": "swallow",
+          "startFrame": 398,
+          "endFrame": 405
+        },
+        {
+          "word": "your",
+          "startFrame": 405,
+          "endFrame": 408
+        },
+        {
+          "word": "call",
+          "startFrame": 408,
+          "endFrame": 421
+        },
+        {
+          "word": "to",
+          "startFrame": 433,
+          "endFrame": 437
+        },
+        {
+          "word": "action.",
+          "startFrame": 438,
+          "endFrame": 440
+        }
+      ]
+    },
+    {
+      "id": "v301-c5",
+      "text": "Here's the fix. Stack and snap those 3 masks,",
+      "highlightWords": [
+        "fix",
+        "snap",
+        "3"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 3.885,
+      "playbackRate": 1.05,
+      "startFrame": 440,
+      "durationInFrames": 111,
+      "words": [
+        {
+          "word": "Here's",
+          "startFrame": 440,
+          "endFrame": 455
+        },
+        {
+          "word": "the",
+          "startFrame": 466,
+          "endFrame": 476
+        },
+        {
+          "word": "fix.",
+          "startFrame": 476,
+          "endFrame": 478
+        },
+        {
+          "word": "Stack",
+          "startFrame": 478,
+          "endFrame": 489
+        },
+        {
+          "word": "and",
+          "startFrame": 489,
+          "endFrame": 496
+        },
+        {
+          "word": "snap",
+          "startFrame": 497,
+          "endFrame": 506
+        },
+        {
+          "word": "those",
+          "startFrame": 506,
+          "endFrame": 527
+        },
+        {
+          "word": "3",
+          "startFrame": 535,
+          "endFrame": 538
+        },
+        {
+          "word": "masks,",
+          "startFrame": 538,
+          "endFrame": 550
+        }
+      ]
+    },
+    {
+      "id": "v301-c6",
+      "text": "so nothing's blocked inside your seven-twenty pixel safe box.",
+      "highlightWords": [
+        "blocked",
+        "seven-twenty",
+        "safe"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 3.57,
+      "playbackRate": 1.05,
+      "startFrame": 551,
+      "durationInFrames": 102,
+      "words": [
+        {
+          "word": "so",
+          "startFrame": 551,
+          "endFrame": 562
+        },
+        {
+          "word": "nothing's",
+          "startFrame": 562,
+          "endFrame": 575
+        },
+        {
+          "word": "blocked",
+          "startFrame": 575,
+          "endFrame": 577
+        },
+        {
+          "word": "inside",
+          "startFrame": 577,
+          "endFrame": 591
+        },
+        {
+          "word": "your",
+          "startFrame": 591,
+          "endFrame": 599
+        },
+        {
+          "word": "seven-twenty",
+          "startFrame": 599,
+          "endFrame": 620
+        },
+        {
+          "word": "pixel",
+          "startFrame": 632,
+          "endFrame": 638
+        },
+        {
+          "word": "safe",
+          "startFrame": 638,
+          "endFrame": 645
+        },
+        {
+          "word": "box.",
+          "startFrame": 645,
+          "endFrame": 653
+        }
+      ]
+    },
+    {
+      "id": "v301-c7",
+      "text": "Open safe zone crop dot com and check your Reels.",
+      "highlightWords": [
+        "safezonecrop",
+        "Open",
+        "Reels"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-01-minimalistic-safezone-full-vo.mp3",
+      "rawDurationSec": 2.38,
+      "playbackRate": 1.05,
+      "startFrame": 653,
+      "durationInFrames": 68,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 653,
+          "endFrame": 662
+        },
+        {
+          "word": "safe",
+          "startFrame": 662,
+          "endFrame": 668
+        },
+        {
+          "word": "zone",
+          "startFrame": 668,
+          "endFrame": 677
+        },
+        {
+          "word": "crop",
+          "startFrame": 686,
+          "endFrame": 689
+        },
+        {
+          "word": "dot",
+          "startFrame": 689,
+          "endFrame": 695
+        },
+        {
+          "word": "com",
+          "startFrame": 695,
+          "endFrame": 698
+        },
+        {
+          "word": "and",
+          "startFrame": 698,
+          "endFrame": 711
+        },
+        {
+          "word": "check",
+          "startFrame": 711,
+          "endFrame": 716
+        },
+        {
+          "word": "your",
+          "startFrame": 716,
+          "endFrame": 721
+        },
+        {
+          "word": "Reels.",
+          "startFrame": 721,
+          "endFrame": 726
+        }
+      ]
+    }
+  ]
+}

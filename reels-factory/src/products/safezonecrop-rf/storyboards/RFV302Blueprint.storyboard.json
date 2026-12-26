@@ -1,0 +1,290 @@
+{
+  "compId": "RFV302Blueprint",
+  "styleId": "blueprint",
+  "totalFrames": 771,
+  "serifWords": [
+    "twice",
+    "uncropped",
+    "buried",
+    "wasting",
+    "locked",
+    "doubled",
+    "safezonecrop.com"
+  ],
+  "chapters": [
+    {
+      "num": "01",
+      "label": "2X TEST"
+    },
+    {
+      "num": "02",
+      "label": "AD A CUT"
+    },
+    {
+      "num": "03",
+      "label": "720PX SPEC"
+    },
+    {
+      "num": "04",
+      "label": "2X CLICKS"
+    }
+  ],
+  "sfxEvents": [
+    {
+      "frame": 5,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 34,
+      "sfx": "click",
+      "volume": 0.2
+    },
+    {
+      "frame": 59,
+      "sfx": "pop",
+      "volume": 0.22
+    },
+    {
+      "frame": 98,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 124,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 159,
+      "sfx": "click",
+      "volume": 0.22
+    },
+    {
+      "frame": 178,
+      "sfx": "shutter",
+      "volume": 0.22
+    },
+    {
+      "frame": 199,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 225,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 271,
+      "sfx": "shutter",
+      "volume": 0.25
+    },
+    {
+      "frame": 299,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 326,
+      "sfx": "click",
+      "volume": 0.22
+    },
+    {
+      "frame": 357,
+      "sfx": "shutter",
+      "volume": 0.25
+    },
+    {
+      "frame": 395,
+      "sfx": "whoosh",
+      "volume": 0.23
+    },
+    {
+      "frame": 429,
+      "sfx": "click",
+      "volume": 0.24
+    },
+    {
+      "frame": 462,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 470,
+      "sfx": "shutter",
+      "volume": 0.22
+    },
+    {
+      "frame": 515,
+      "sfx": "ding",
+      "volume": 0.2
+    },
+    {
+      "frame": 533,
+      "sfx": "whoosh",
+      "volume": 0.24
+    },
+    {
+      "frame": 552,
+      "sfx": "pop",
+      "volume": 0.19
+    },
+    {
+      "frame": 588,
+      "sfx": "ding",
+      "volume": 0.24
+    },
+    {
+      "frame": 626,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 670,
+      "sfx": "click",
+      "volume": 0.24
+    },
+    {
+      "frame": 702,
+      "sfx": "tick",
+      "volume": 0.18
+    }
+  ],
+  "coverSpec": {
+    "kicker": "AD A VS AD B · 720PX SPEC",
+    "headline": "We Ran Our Paid Reel Ad Twice",
+    "accentWord": "Twice"
+  },
+  "scenes": [
+    {
+      "sceneId": "Scene01",
+      "startFrame": 0,
+      "durationInFrames": 98,
+      "chapterIndex": 0,
+      "enterTransition": "soft-rise",
+      "exitTransition": "whip-left",
+      "visualBaton": "Opens at Frame 0 with a monumental 360px sky-cyan '2×' A/B test numeral and spawns 'AD A' and 'AD B' CAD badges on 'twice', whipping left into their twin 9:16 wireframes in Scene02.",
+      "components": [
+        "SceneFrame",
+        "MonumentalNumberStage",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Style 'blueprint' (#081E3F grid). Local 0..97 ('paid'=34, 'Reel'=43, 'twice'=59). <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"soft-rise\" exitTransition=\"whip-left\" sceneDurationInFrames={104}>. Mount <MonumentalNumberStage numeral=\"2×\" caption=\"Paid Reel Ad\" useAccentNumeral badges={[]} enterFrame={0} styleId=\"blueprint\" />. Below, 2 bold 34px Geist Mono CAD pills ('AD A' springs at local 32, 'AD B' at local 57 with <ReelVectorIcon kind=\"reels\" size={28} color=\"#38BDF8\" />) + alive #38BDF8 caliper pulse. 6 stage words."
+    },
+    {
+      "sceneId": "Scene02",
+      "startFrame": 98,
+      "durationInFrames": 101,
+      "chapterIndex": 0,
+      "enterTransition": "whip-left",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Whips left from Scene01's 'AD A' and 'AD B' badges into twin identical 9:16 CAD frames ('SAME CUT'), then shifts focus to 'AD A' as it flips to rose-flagged 'UNCROPPED' and zooms into AD A's bottom HUD.",
+      "components": [
+        "SceneFrame",
+        "SplitCompareStage",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Style 'blueprint'. Local 0..100 ('Exact'=1, 'cut'=26, 'Ad A'=61, 'uncropped'=80). <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-left\" exitTransition=\"zoom-in\" sceneDurationInFrames={107}>. Mount <SplitCompareStage initialFocus=\"both\" switchFocusFrame={59} gap={26} /> with twin 9:16 #0C2852 CAD cards ('AD A' & 'AD B', 36px, sweeping #38BDF8 scanline) reading 30px 'SAME CUT'. At local 59 focus shifts left; <CurvedVectorCursor> clicks AD A at local 78, flipping its border & 30px pill to #FB7185 'UNCROPPED'."
+    },
+    {
+      "sceneId": "Scene03",
+      "startFrame": 199,
+      "durationInFrames": 100,
+      "chapterIndex": 1,
+      "enterTransition": "zoom-in",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Zooms directly into Scene02's uncropped 'AD A' phone schematic as Instagram's -420px bottom HUD shutter clamps upward over the 'CTA' button, zooming further into the buried dock for Scene04.",
+      "components": [
+        "SceneFrame",
+        "BlueprintPhoneFrame",
+        "BigStatCounter",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Style 'blueprint'. Local 0..99 ('420px'=26..54, 'buried'=72). <SceneFrame paddingRight={28} enterTransition=\"zoom-in\" exitTransition=\"zoom-in\" sceneDurationInFrames={106}> (2-col, 852px). Left: <BlueprintPhoneFrame topObstructionLabel=\"AD A\" bottomObstructionLabel=\"420PX BAR\" centerLabel=\"CTA\" bottomShutterFrame={54} showExteriorDimensions={false} width={400} height={640} styleId=\"blueprint\" /> burying 32px 'CTA' at 70. Right: <BigStatCounter label=\"BOTTOM BAR\" toValue={420} prefix=\"-\" suffix=\"px\" countStartFrame={26} useAccent styleId=\"blueprint\" /> + 32px #FB7185 'BURIED'."
+    },
+    {
+      "sceneId": "Scene04",
+      "startFrame": 299,
+      "durationInFrames": 96,
+      "chapterIndex": 1,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-left",
+      "visualBaton": "Zooms into Scene03's buried 420px bottom dock where a cursor fails to tap ('0 TAPS'), counting -$2,000 lost spend and slamming the Reel's single 'WASTED' stamp before whipping left to Ad B.",
+      "components": [
+        "SceneFrame",
+        "BigStatCounter",
+        "TactileStampBadge",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Style 'blueprint'. Local 0..95 ('tap'=27, 'wasting'=45, '$2K'=58..89). <SceneFrame paddingRight={28} enterTransition=\"zoom-in\" exitTransition=\"whip-left\" sceneDurationInFrames={102}>. #0C2852 blocked dock (840px, 2.5px #FB7185): <CurvedVectorCursor> clicks 'CTA' at 25, popping <ReelVectorIcon kind=\"alert\" size={34} color=\"#FB7185\" /> + 34px '0 TAPS'. <BigStatCounter label=\"SPEND LOST\" toValue={2000} prefix=\"-$\" countStartFrame={45} countDurationFrames={28} styleId=\"blueprint\" /> + ONLY stamp <TactileStampBadge text=\"WASTED\" variant=\"danger\" slamFrame={58} styleId=\"blueprint\" />."
+    },
+    {
+      "sceneId": "Scene05",
+      "startFrame": 395,
+      "durationInFrames": 67,
+      "chapterIndex": 2,
+      "enterTransition": "whip-left",
+      "exitTransition": "zoom-in",
+      "visualBaton": "Whips left from Scene04's '-$2,000' AD A failure into the iconic twin-frame BlueprintEquivalence ('AD A ≈ AD B'), pushing focus onto 'AD B · 720 PX' before zooming inside Ad B's safe CAD frame.",
+      "components": [
+        "SceneFrame",
+        "MacroZoomCamera",
+        "BlueprintEquivalence",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Style 'blueprint'. Local 0..66 ('Watch'=17, 'Ad'=27, 'B.'=34). <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-left\" exitTransition=\"zoom-in\" sceneDurationInFrames={73}> wrapping <MacroZoomCamera zoomStartFrame={25} targetScale={1.06} panX={-20}>. Mount <BlueprintEquivalence leftCaption=\"AD A\" leftMetric=\"-$2,000\" leftSub=\"BURIED\" rightCaption=\"AD B\" rightMetric=\"720 PX\" rightBadge=\"SAFE\" styleId=\"blueprint\" />. <CurvedVectorCursor> arcs left-to-right and clicks AD B at local 32, pulsing a #38BDF8 CAD lock ring through 66."
+    },
+    {
+      "sceneId": "Scene06",
+      "startFrame": 462,
+      "durationInFrames": 71,
+      "chapterIndex": 2,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-up",
+      "visualBaton": "Zooms directly into Scene05's 'AD B · 720 PX' wireframe, clamping all HUD margins outside the 720px safe window as BigStatCounter tightens 1080px to 720px, then whips up to the REV B light spec sheet.",
+      "components": [
+        "SceneFrame",
+        "BlueprintPhoneFrame",
+        "BigStatCounter",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Style 'blueprint'. Local 0..70 ('locked'=8, '720px'=24..52). <SceneFrame paddingRight={28} enterTransition=\"zoom-in\" exitTransition=\"whip-up\" sceneDurationInFrames={77}> (2-col, 852px). Left: <BlueprintPhoneFrame topObstructionLabel=\"250PX\" bottomObstructionLabel=\"420PX\" rightRailLabel=\"140PX\" centerLabel=\"720PX SAFE\" topShutterFrame={6} bottomShutterFrame={6} rightRailFrame={8} showExteriorDimensions={false} styleId=\"blueprint\" />. Right: <BigStatCounter label=\"SAFE SPEC\" fromValue={1080} toValue={720} suffix=\"px\" countStartFrame={22} useAccent styleId=\"blueprint\" /> + 32px 'LOCKED'."
+    },
+    {
+      "sceneId": "Scene07",
+      "startFrame": 533,
+      "durationInFrames": 93,
+      "styleOverride": "blueprint-light-sheet",
+      "chapterIndex": 3,
+      "enterTransition": "whip-up",
+      "exitTransition": "whip-up",
+      "visualBaton": "Flips from dark navy onto the crisp #EDF4FC 'blueprint-light-sheet' REV B architectural spec sheet (1:1 made-twice-navy parity), framing '0 PX BLOCKED' and '720 PX' before lighting '2.0× CLICKS' on 'doubled'.",
+      "components": [
+        "SceneFrame",
+        "SpecSheetMarquee",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Style 'blueprint-light-sheet' (#EDF4FC). Local 0..92 ('blocked'=19, 'doubled'=55). <SceneFrame align=\"stretch\" paddingRight={24} enterTransition=\"whip-up\" exitTransition=\"whip-up\" sceneDurationInFrames={99}>. <SpecSheetMarquee marqueeStartFrame={17} styleId=\"blueprint-light-sheet\" specs={[{key:'BLOCKED',value:'0 PX',note:'Clear'},{key:'SPEC',value:'720 PX',note:'Ad B'},{key:'AD A',value:'1.0×',note:'Cut'},{key:'AD B',value:'2.0×',note:'Clicks',highlight:localFrame>=53}]} footerOverline=\"REV B\" footerTitle={localFrame>=53?'2× CLICKS':'0 BLOCKED'} />. <CurvedVectorCursor> clicks '2.0×' at 53."
+    },
+    {
+      "sceneId": "Scene08",
+      "startFrame": 626,
+      "durationInFrames": 145,
+      "styleOverride": "blueprint-light-sheet",
+      "chapterIndex": 3,
+      "enterTransition": "whip-up",
+      "exitTransition": "none",
+      "visualBaton": "Whips upward on the #EDF4FC light architectural sheet from Scene07's '2× CLICKS' spec marquee onto CleanPromptEndCard typing 'safezonecrop.com' with cycling CAD check pills across a 59-frame settled hold.",
+      "components": [
+        "SceneFrame",
+        "CleanPromptEndCard",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Style 'blueprint-light-sheet' (#EDF4FC). Local 0..144 ('Open'=0, 'com'=44, 59f hold 86..144). <SceneFrame paddingRight={24} enterTransition=\"whip-up\" exitTransition=\"none\" sceneDurationInFrames={145}>. <CleanPromptEndCard domain=\"safezonecrop.com\" tagline=\"720px Safe Spec · 2× Ad Clicks\" chips={[]} styleId=\"blueprint-light-sheet\" enterFrame={0} />. Below, 3 #FFFFFF 30px pills ('720PX','0 CUT','2× CTR' + #059669 <ReelVectorIcon kind=\"check\" />) cycle #2563EB border via Math.floor(localFrame/12)%3. <CurvedVectorCursor> clicks URL at 44. Cover: GridCoverFrame + BlueprintEquivalence."
+    }
+  ]
+}

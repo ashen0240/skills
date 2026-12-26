@@ -1,0 +1,298 @@
+{
+  "hash": "54f31d24b5afa490f561f8fe8784e5493ffa49fdda26518ca961acf3ac7ccda6",
+  "provider": "neural-studio",
+  "fullText": "Don't let TikTok and Reels leave half your post hidden. Like and share buttons plus the bottom caption bar cover your headline and shop button. And Instagram's profile grid slices your titles top and bottom, until you glide everything into the clear center so nothing's blocked across TikTok, Reels, and Shorts. Open safe zone crop dot com.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Don't",
+      "startSec": 0.0943,
+      "endSec": 0.224
+    },
+    {
+      "text": "let",
+      "startSec": 0.224,
+      "endSec": 0.3655
+    },
+    {
+      "text": "TikTok",
+      "startSec": 0.3656,
+      "endSec": 0.9434
+    },
+    {
+      "text": "and",
+      "startSec": 1.2028,
+      "endSec": 1.3443
+    },
+    {
+      "text": "Reels",
+      "startSec": 1.3443,
+      "endSec": 1.7571
+    },
+    {
+      "text": "leave",
+      "startSec": 1.8632,
+      "endSec": 2.1462
+    },
+    {
+      "text": "half",
+      "startSec": 2.158,
+      "endSec": 2.5
+    },
+    {
+      "text": "your",
+      "startSec": 2.5,
+      "endSec": 2.5825
+    },
+    {
+      "text": "post",
+      "startSec": 2.5825,
+      "endSec": 2.8655
+    },
+    {
+      "text": "hidden",
+      "startSec": 2.8656,
+      "endSec": 3.0896
+    },
+    {
+      "text": "Like",
+      "startSec": 3.4788,
+      "endSec": 3.7736
+    },
+    {
+      "text": "and",
+      "startSec": 3.8915,
+      "endSec": 3.9623
+    },
+    {
+      "text": "share",
+      "startSec": 3.974,
+      "endSec": 4.316
+    },
+    {
+      "text": "buttons",
+      "startSec": 4.316,
+      "endSec": 4.6108
+    },
+    {
+      "text": "plus",
+      "startSec": 4.6108,
+      "endSec": 4.9174
+    },
+    {
+      "text": "the",
+      "startSec": 4.9175,
+      "endSec": 5.0236
+    },
+    {
+      "text": "bottom",
+      "startSec": 5.0354,
+      "endSec": 5.4127
+    },
+    {
+      "text": "caption",
+      "startSec": 5.4127,
+      "endSec": 5.8019
+    },
+    {
+      "text": "bar",
+      "startSec": 5.8019,
+      "endSec": 6.1321
+    },
+    {
+      "text": "cover",
+      "startSec": 6.3443,
+      "endSec": 6.6037
+    },
+    {
+      "text": "your",
+      "startSec": 6.6038,
+      "endSec": 6.7099
+    },
+    {
+      "text": "headline",
+      "startSec": 6.7217,
+      "endSec": 7.2642
+    },
+    {
+      "text": "and",
+      "startSec": 7.4292,
+      "endSec": 7.5
+    },
+    {
+      "text": "shop",
+      "startSec": 7.5118,
+      "endSec": 7.8538
+    },
+    {
+      "text": "button",
+      "startSec": 7.8656,
+      "endSec": 8.125
+    },
+    {
+      "text": "And",
+      "startSec": 8.5024,
+      "endSec": 8.5849
+    },
+    {
+      "text": "Instagram's",
+      "startSec": 8.5849,
+      "endSec": 9.1038
+    },
+    {
+      "text": "profile",
+      "startSec": 9.1038,
+      "endSec": 9.717
+    },
+    {
+      "text": "grid",
+      "startSec": 9.7288,
+      "endSec": 10.0707
+    },
+    {
+      "text": "slices",
+      "startSec": 10.0708,
+      "endSec": 10.5425
+    },
+    {
+      "text": "your",
+      "startSec": 10.5425,
+      "endSec": 10.6486
+    },
+    {
+      "text": "titles",
+      "startSec": 10.6604,
+      "endSec": 11.0849
+    },
+    {
+      "text": "top",
+      "startSec": 11.0967,
+      "endSec": 11.4269
+    },
+    {
+      "text": "and",
+      "startSec": 11.533,
+      "endSec": 11.6155
+    },
+    {
+      "text": "bottom",
+      "startSec": 11.6274,
+      "endSec": 12.0401
+    },
+    {
+      "text": "until",
+      "startSec": 12.4882,
+      "endSec": 12.6769
+    },
+    {
+      "text": "you",
+      "startSec": 12.6769,
+      "endSec": 12.7712
+    },
+    {
+      "text": "glide",
+      "startSec": 12.7712,
+      "endSec": 13.1486
+    },
+    {
+      "text": "everything",
+      "startSec": 13.2901,
+      "endSec": 13.8797
+    },
+    {
+      "text": "into",
+      "startSec": 13.8915,
+      "endSec": 14.0094
+    },
+    {
+      "text": "the",
+      "startSec": 14.0094,
+      "endSec": 14.092
+    },
+    {
+      "text": "clear",
+      "startSec": 14.1038,
+      "endSec": 14.4104
+    },
+    {
+      "text": "center",
+      "startSec": 14.4222,
+      "endSec": 14.7877
+    },
+    {
+      "text": "so",
+      "startSec": 15.0708,
+      "endSec": 15.3066
+    },
+    {
+      "text": "nothing's",
+      "startSec": 15.3184,
+      "endSec": 15.8255
+    },
+    {
+      "text": "blocked",
+      "startSec": 15.8372,
+      "endSec": 16.191
+    },
+    {
+      "text": "across",
+      "startSec": 16.191,
+      "endSec": 16.533
+    },
+    {
+      "text": "TikTok",
+      "startSec": 16.533,
+      "endSec": 17.0637
+    },
+    {
+      "text": "Reels",
+      "startSec": 17.4882,
+      "endSec": 18.0896
+    },
+    {
+      "text": "and",
+      "startSec": 18.3255,
+      "endSec": 18.4434
+    },
+    {
+      "text": "Shorts",
+      "startSec": 18.4552,
+      "endSec": 19.0566
+    },
+    {
+      "text": "Open",
+      "startSec": 19.434,
+      "endSec": 19.6226
+    },
+    {
+      "text": "safe",
+      "startSec": 19.6226,
+      "endSec": 19.9292
+    },
+    {
+      "text": "zone",
+      "startSec": 19.941,
+      "endSec": 20.2712
+    },
+    {
+      "text": "crop",
+      "startSec": 20.2712,
+      "endSec": 20.5778
+    },
+    {
+      "text": "dot",
+      "startSec": 20.5778,
+      "endSec": 20.7665
+    },
+    {
+      "text": "com",
+      "startSec": 20.7783,
+      "endSec": 21.1085
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

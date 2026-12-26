@@ -1,0 +1,260 @@
+{
+  "compId": "RFV303Bouncy",
+  "styleId": "bouncy",
+  "totalFrames": 700,
+  "serifWords": [],
+  "sfxEvents": [
+    {
+      "frame": 4,
+      "sfx": "pop",
+      "volume": 0.16
+    },
+    {
+      "frame": 27,
+      "sfx": "shutter",
+      "volume": 0.18
+    },
+    {
+      "frame": 54,
+      "sfx": "click",
+      "volume": 0.2
+    },
+    {
+      "frame": 94,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 133,
+      "sfx": "click",
+      "volume": 0.22
+    },
+    {
+      "frame": 171,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 205,
+      "sfx": "shutter",
+      "volume": 0.2
+    },
+    {
+      "frame": 221,
+      "sfx": "tick",
+      "volume": 0.16
+    },
+    {
+      "frame": 256,
+      "sfx": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "frame": 305,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 312,
+      "sfx": "click",
+      "volume": 0.2
+    },
+    {
+      "frame": 343,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 365,
+      "sfx": "shutter",
+      "volume": 0.22
+    },
+    {
+      "frame": 408,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 436,
+      "sfx": "click",
+      "volume": 0.22
+    },
+    {
+      "frame": 466,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 484,
+      "sfx": "pop",
+      "volume": 0.18
+    },
+    {
+      "frame": 495,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 521,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 547,
+      "sfx": "tick",
+      "volume": 0.18
+    },
+    {
+      "frame": 563,
+      "sfx": "ding",
+      "volume": 0.18
+    },
+    {
+      "frame": 596,
+      "sfx": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "frame": 636,
+      "sfx": "click",
+      "volume": 0.22
+    }
+  ],
+  "coverSpec": {
+    "kicker": "9:16 · 3:4 · 1:1 CROP CHECK",
+    "headline": "Save Your Reel Titles From the Grid",
+    "accentWord": "Titles"
+  },
+  "scenes": [
+    {
+      "sceneId": "Scene01",
+      "startFrame": 0,
+      "durationInFrames": 94,
+      "enterTransition": "soft-rise",
+      "exitTransition": "whip-left",
+      "visualBaton": "Establishes the three descending vertical Instagram aspect frames (9:16 -> 3:4 -> 1:1) on warm drafting paper and hands the tall 9:16 Feed frame directly into Scene02.",
+      "components": [
+        "SceneFrame",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy' (#F5F4F0 warm drafting paper + #EA580C burnt orange, 1:1 parity with RF-Library-overbooking-bouncy). Scene-local frames 0..93 (VO: 'Instagram still crops your Reel three hidden ways.'). Wrap in <SceneFrame align=\"center\" paddingRight={20} enterTransition=\"soft-rise\" exitTransition=\"whip-left\" sceneDurationInFrames={100}> (94 + 6f whip overlap) with a centered vertical flex stack (gap: 24, width: 868, keeping all right-side labels left of x=955px). 1) Top Ratio Pill (active from localFrame 0, snapping to #EA580C active border at localFrame 52 on 'three', global 54): rounded #FFFFFF pill (padding: '12px 28px', borderRadius: 999, border: localFrame >= 52 ? '2.5px solid #EA580C' : '2px solid #DCD9D0', boxShadow: '0 10px 24px rgba(24,24,27,0.06)', display: 'inline-flex', alignItems: 'center', gap: 12) containing <ReelVectorIcon kind=\"crop\" size={28} color=\"#EA580C\" /> and 32px weight 850 Geist '#18181B' text (localFrame < 52 ? 'Reel Crops' : '3 Hidden Crops'). 2) Hero Stage Visual — Descending 3-Column Aspect Frame Trio (semantically accurate shrinking heights 620px -> 465px -> 310px aligned along their vertical center so top/bottom sliced regions are immediately obvious — zero small 'STEP 01' boilerplate!): three 268px-wide cards in a horizontal flex row (gap: 24, height: 640, alignItems: 'center', justifyContent: 'center'): Column A ('9:16', height: 620, full tall #FFFFFF card, border: '3px solid #18181B', borderRadius: 28, active from localFrame 0); Column B ('3:4', total ghost outline 620px with top & bottom 77px dashed #EA580C sliced zones + center #FFFFFF card springing to height 465px at localFrame 25 on 'crops', global 27); Column C ('1:1', total ghost outline 620px with top & bottom 155px dashed #EA580C sliced zones + center #FFFFFF card springing to height 310px at localFrame 29). Inside each surviving #FFFFFF card render ONLY a crisp <ReelVectorIcon kind={idx === 0 ? 'reels' : idx === 1 ? 'crop' : 'layers'} size={36} color=\"#EA580C\" /> and a huge 56px weight 900 Geist '#18181B' ratio numeral ('9:16', '3:4', '1:1'). From localFrame 52 ('three', global 54) onward, snap a 3px solid #EA580C 4-handle Figma vector selection box (four 14x14px solid #EA580C corner squares + rgba(234,88,12,0.09) tint) across activeCol = Math.floor((localFrame - 52) / 12) % 3 so zero 0.5s window sits static. 3) <CurvedVectorCursor fromX={180} fromY={360} toX={450} toY={430} moveStartFrame={24} moveDurationFrames={26} clickFrame={52} accentColor=\"#EA580C\" hideAfterFrame={86} /> arcs across the trio and clicks the center '3:4' card at localFrame 52. Total stage text: 6 big tokens (32px-56px), zero emojis."
+    },
+    {
+      "sceneId": "Scene02",
+      "startFrame": 94,
+      "durationInFrames": 77,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-left",
+      "visualBaton": "The tall 9:16 Feed frame from Scene01 whips center-stage as a Dynamic Island 9:16 Reel preview where the top title looks safe in Feed until flipping to 3:4 Profile.",
+      "components": [
+        "SceneFrame",
+        "TactileTogglePill",
+        "IphonePreviewFrame",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy'. Scene-local frames 0..76 (VO: 'Feed looks fine. Check your profile.'). Wrap in <SceneFrame align=\"center\" paddingRight={20} enterTransition=\"whip-left\" exitTransition=\"whip-left\" sceneDurationInFrames={83}> (77 + 6f overlap) with a centered vertical flex column (gap: 22, total height ~752px inside 984px safe stage). 1) Top Mode Switch (omit subBadge so zero 15px text renders!): <TactileTogglePill label={localFrame >= 39 ? '3:4 Profile' : '9:16 Feed'} flipFrame={39} styleId=\"bouncy\" leadingIcon={localFrame >= 39 ? 'crop' : 'reels'} width={680} /> flipping OFF -> ON at localFrame 39 ('Check your profile.', global 133). 2) Hero Stage Component (omit badgeLeftText and captionHandleText so zero small chrome renders): <IphonePreviewFrame width={384} height={646} styleId=\"bouncy\"> containing a poster-clean vector Reel canvas (#FFF7ED warm cream fill): near the top edge (top: 52px, inside the top 240px profile-crop danger band) render a bold 36px weight 900 Geist '#18181B' headline 'TOP TITLE'; in the center render a 94px rounded #FFFFFF icon disc (border: localFrame >= 39 ? '3px solid #EA580C' : '3px solid #16A34A') with <ReelVectorIcon kind={localFrame >= 39 ? 'crop' : 'check'} size={46} color={localFrame >= 39 ? '#EA580C' : '#16A34A'} /> + a live burnt-orange scrub playhead bar (width interpolating 16% -> 92% across localFrame 0..76 so 'Feed looks fine.' stays visually alive); near the bottom edge (bottom: 48px) render a 30px weight 850 rounded pill (localFrame >= 39 ? 'AT RISK' : 'FINE'). At localFrame 39, spring in top and bottom 82px translucent burnt-orange danger bands (rgba(234,88,12,0.16)) with 3.5px dashed #EA580C 3:4 crop lines and 4 solid 12x12px #EA580C Figma corner handles, cutting directly across 'TOP TITLE' and 'AT RISK' for a crisp 37-frame readable hold! 3) <CurvedVectorCursor fromX={560} fromY={520} toX={620} toY={155} moveStartFrame={18} moveDurationFrames={19} clickFrame={39} accentColor=\"#EA580C\" hideAfterFrame={70} /> arcs up and clicks the TactileTogglePill at localFrame 39. Total stage text: <=6 big words (30px-36px)."
+    },
+    {
+      "sceneId": "Scene03",
+      "startFrame": 171,
+      "durationInFrames": 85,
+      "enterTransition": "whip-left",
+      "exitTransition": "zoom-in",
+      "visualBaton": "The 9:16 Reel with its 3:4 danger lines from Scene02 whips left into an overbooking-bouncy 2-column drafting stage where burnt-orange shutters physically slice 240px off.",
+      "components": [
+        "SceneFrame",
+        "BigStatCounter",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy' (exact RF-Library-overbooking-bouncy 2-column silhouette + right floating white stat card layout). Scene-local frames 0..84 (VO: 'Your three by four grid slices 240 pixels'). Wrap in <SceneFrame align=\"center\" paddingRight={28} enterTransition=\"whip-left\" exitTransition=\"zoom-in\" sceneDurationInFrames={91}> (85 + 6f overlap) with a 2-column horizontal grid (display: 'grid', gridTemplateColumns: '416px 404px', gap: 32, alignItems: 'center', width: 852, keeping all right-card numbers strictly left of x=955px). 1) Left Column — Tall 9:16 Reel Drafting Card (width: 416, height: 688, borderRadius: 34, backgroundColor: '#FFFFFF', border: '3px solid #18181B', position: 'relative', overflow: 'hidden', boxShadow: '0 14px 32px rgba(24,24,27,0.08)'): at localFrame 34 ('slices', global 205), spring top and bottom #EA580C burnt-orange diagonal-hatch shutters from 16px to 86px deep each (exact 240/1920 = 12.5% of 688px!) with 3.5px solid #EA580C inner guillotine borders, visibly masking the top 'TOP TITLE' strip while framing the surviving middle 3:4 window (displaying a centered 58px weight 900 '#18181B' '3:4' inside a 4-handle #EA580C Figma selection box + a subtle vertical #EA580C laser scanline sweeping across localFrame 0..84). 2) Right Column — Elevated #FFFFFF Stat Card (borderRadius: 28, border: '2.5px solid #DCD9D0', padding: '32px 28px', boxShadow: '0 14px 32px rgba(24,24,27,0.08)', display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'flex-start'): top row with <ReelVectorIcon kind=\"crop\" size={34} color=\"#EA580C\" /> + 34px weight 850 Geist '#18181B' '3:4 Grid'; middle <BigStatCounter label=\"SLICED\" fromValue={0} toValue={240} prefix=\"-\" suffix=\"px\" countStartFrame={48} countDurationFrames={16} useAccent={true} styleId=\"bouncy\" /> counting cleanly to '-240px' right on '240 pixels' (localFrame 48..64, global 219..235) and holding rock-steady from localFrame 64..84; bottom solid #EA580C pill (borderRadius: 999, padding: '10px 22px', 28px weight 850 Geist '#FFFFFF') reading 'TOP + BOT'. Sparse <=7 big tokens, zero overlap."
+    },
+    {
+      "sceneId": "Scene04",
+      "startFrame": 256,
+      "durationInFrames": 87,
+      "enterTransition": "zoom-in",
+      "exitTransition": "whip-up",
+      "visualBaton": "Zooms into the -240px top and bottom sliced shutters from Scene03 as both end-caps physically detach outward, then cinches the center frame into a 4-handle 1:1 Search Square.",
+      "components": [
+        "SceneFrame",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy'. Scene-local frames 0..86 (VO: 'off both ends, and the one by one search square'). Wrap in <SceneFrame align=\"center\" paddingRight={20} enterTransition=\"zoom-in\" exitTransition=\"whip-up\" sceneDurationInFrames={93}> (87 + 6f overlap) with a centered 2-phase physical separation-and-morph diagram (width: 500, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18). 1) Phase A — Both-Ends Physical Detachment (localFrame 0..47, 'off both ends,' global 256..283): top detached end-cap bar (width: 440, height: 78, borderRadius: '26px 26px 12px 12px', backgroundColor: 'rgba(234, 88, 12, 0.14)', border: '2.5px dashed #EA580C', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `translateY(${-22 * detachSpring}px)`) displaying 30px weight 850 Geist Mono '#EA580C' '-240px TOP', mirrored below by an identical bottom detached end-cap bar (`translateY(${22 * detachSpring}px)`) displaying '-240px BOT', where detachSpring springs 0 -> 1 over localFrame 0..16. 2) Phase B — Center Morph to 4-Handle 1:1 Figma Square (localFrame 48..86, 'and the 1:1 search square' global 304..342): center #FFFFFF card (width: 440, height springing at localFrame 48 from 516px down to 440px exact 1:1 square, border: localFrame >= 48 ? '3.5px solid #EA580C' : '2.5px solid #18181B', borderRadius: localFrame >= 48 ? 10 : 24, boxShadow: '0 14px 32px rgba(24,24,27,0.08)', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14). At localFrame 48 ('one by one', global 304), snap in four solid 16x16px #EA580C Figma vertex handles at all 4 corners ({top:-8,left:-8}, etc.), dim the detached top/bottom bars to opacity 0.34, flip the center 68px weight 900 numeral from '3:4' to '1:1', and render a crisp 32px weight 820 Geist '#18181B' row with <ReelVectorIcon kind=\"layers\" size={32} color=\"#EA580C\" /> + 'Search Square' (plus a smooth animated horizontal caliper line pulsing across the 440px width during localFrame 20..86 so zero 0.5s interval sits static). 3) <CurvedVectorCursor fromX={720} fromY={640} toX={460} toY={480} moveStartFrame={36} moveDurationFrames={18} clickFrame={56} accentColor=\"#EA580C\" hideAfterFrame={82} /> clicks the 1:1 square at localFrame 56 (global 312). <=6 active stage words >=30px."
+    },
+    {
+      "sceneId": "Scene05",
+      "startFrame": 343,
+      "durationInFrames": 65,
+      "enterTransition": "whip-up",
+      "exitTransition": "whip-left",
+      "visualBaton": "The 1:1 Figma-handle square from Scene04 whips upward back into the 2-column overbooking-bouncy stage as crimson shutters slice 420px off and slam the Reel's single CROPPED stamp.",
+      "components": [
+        "SceneFrame",
+        "BigStatCounter",
+        "TactileStampBadge",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy' (1:1 parity with RF-Library-overbooking-bouncy Frame #6 2-column crisis state). Scene-local frames 0..64 (VO: 'slices 420 pixels.'). Wrap in <SceneFrame align=\"center\" paddingRight={28} enterTransition=\"whip-up\" exitTransition=\"whip-left\" sceneDurationInFrames={71}> (65 + 6f overlap) returning to the exact 2-column layout from Scene03 (display: 'grid', gridTemplateColumns: '416px 404px', gap: 32, alignItems: 'center', width: 852, keeping all right-card digits strictly left of x=955px). 1) Left Column — 9:16 Reel Clamped to 1:1 (width: 416, height: 688, borderRadius: 34, backgroundColor: '#FFFFFF', border: '3px solid #18181B', position: 'relative', overflow: 'hidden', boxShadow: '0 14px 32px rgba(24,24,27,0.08)'): across localFrame 0..14 ('slices'), top and bottom crimson-red diagonal-hatch shutters (backgroundColor: 'rgba(220, 38, 38, 0.16)', borderBottom/Top: '3.5px solid #DC2626') clamp deeper from 86px to 150px each (exact 420/1920 = 21.9% of 688px!), slicing directly through a 34px weight 900 '#18181B' headline 'TOP TITLE' placed at top: 126px, while the surviving 388px center square displays 58px weight 900 '1:1' + a smoothly pulsing crimson cut-line gauge across localFrame 15..64. 2) Right Column — Elevated #FFFFFF Verdict Card (borderRadius: 28, border: '2.5px solid #DC2626', padding: '32px 28px', boxShadow: '0 14px 32px rgba(24,24,27,0.08)', display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'flex-start'): top row with <ReelVectorIcon kind=\"alert\" size={34} color=\"#DC2626\" /> + 34px weight 850 '1:1 Square'; middle <BigStatCounter label=\"SLICED\" fromValue={240} toValue={420} prefix=\"-\" suffix=\"px\" countStartFrame={13} countDurationFrames={15} useAccent={true} styleId=\"bouncy\" /> counting from '-240px' to '-420px' right on '420' (localFrame 13..28, global 356..371) and holding settled through localFrame 64; bottom: THE REEL'S ONLY STAMP (<TactileStampBadge text=\"CROPPED\" angleDeg={-4} variant=\"danger\" slamFrame={22} styleId=\"bouncy\" />) slamming at localFrame 22 (global 365) for a 42-frame readable hold. <=8 short tokens, zero glyph bleed."
+    },
+    {
+      "sceneId": "Scene06",
+      "startFrame": 408,
+      "durationInFrames": 58,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-left",
+      "visualBaton": "Whips left from the single cropped Reel onto clean drafting paper where a monumental 360px burnt-orange '9' lands inside a 4-handle Figma batch drop zone.",
+      "components": [
+        "SceneFrame",
+        "MonumentalNumberStage",
+        "CurvedVectorCursor"
+      ],
+      "visualPlan": "Pinned style 'bouncy'. Scene-local frames 0..57 (VO: 'Drop 9 posts in. You'll see'). Wrap in <SceneFrame align=\"center\" paddingRight={20} enterTransition=\"whip-left\" exitTransition=\"whip-left\" sceneDurationInFrames={64}> (58 + 6f overlap) with pure borderless grid-native breathing room. 1) Behind the numeral, render a crisp 4-handle Figma batch drop-zone frame (width: 410, height: 410, borderRadius: 24, border: '2.5px dashed #EA580C', backgroundColor: 'rgba(234, 88, 12, 0.06)', position: 'absolute', top: '50%', left: '50%', transform: `translate(-50%, -62%) scale(${0.92 + 0.08 * dropPulse})`) with four solid 14x14px #EA580C corner vertex squares that pulse cleanly when the cursor clicks at localFrame 28 ('in.', global 436). 2) Hero Stage Component: <MonumentalNumberStage numeral=\"9\" caption=\"Posts Dropped In\" useAccentNumeral={true} enterFrame={0} badges={[{ icon: 'reels', label: '9:16' }, { icon: 'crop', label: '3:4' }, { icon: 'layers', label: '1:1' }]} styleId=\"bouncy\" /> — mounts the monumental 360px #EA580C '9' immediately on 'Drop 9' and springs in the 3 compact ratio badges sequentially. 3) <CurvedVectorCursor fromX={740} fromY={690} toX={470} toY={420} moveStartFrame={8} moveDurationFrames={18} clickFrame={28} accentColor=\"#EA580C\" hideAfterFrame={54} /> arcs into the 4-handle drop zone and clicks right on 'in.' (localFrame 28), holding settled and bold through localFrame 57. <=7 big tokens on stage, instant 0.2s squint clarity."
+    },
+    {
+      "sceneId": "Scene07",
+      "startFrame": 466,
+      "durationInFrames": 55,
+      "enterTransition": "whip-left",
+      "exitTransition": "whip-up",
+      "visualBaton": "The monumental '9' batch from Scene06 bursts physically across the grid as 9 scattered post cards (TicketCascadePile) that snap into a 3x3 profile grid separating 6 safe titles from 3 red-flagged cropped titles.",
+      "components": [
+        "SceneFrame",
+        "TicketCascadePile",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy' (1:1 parity with RF-Library-overbooking-bouncy TicketCascadePile physical card burst & sort). Scene-local frames 0..54 (VO: 'what's safe, and what's cropped.'). Wrap in <SceneFrame align=\"center\" paddingRight={20} enterTransition=\"whip-left\" exitTransition=\"whip-up\" sceneDurationInFrames={61}> (55 + 6f overlap) with a centered vertical flex column (gap: 24, width: 840, keeping right edge at x<=946px well clear of IG's x=955px rail). 1) Top 2-Pill Summary Strip (display: 'flex', justifyContent: 'center', gap: 20): Left pill (#FFFFFF bg, 2.5px solid #EA580C, borderRadius: 999, padding: '12px 28px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${0.88 + 0.12 * safePop})`) with <ReelVectorIcon kind=\"check\" size={28} color=\"#EA580C\" /> + 32px weight 850 Geist '#18181B' '6 SAFE' (popping at localFrame 5 on 'safe,', global 471); Right pill (backgroundColor: localFrame >= 26 ? 'rgba(220,38,38,0.13)' : '#FFFFFF', border: localFrame >= 26 ? '2.5px solid #DC2626' : '2px solid #DCD9D0', borderRadius: 999, padding: '12px 28px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${localFrame >= 26 ? 0.88 + 0.12 * cropPop : 0.94})`) with <ReelVectorIcon kind=\"alert\" size={28} color=\"#DC2626\" /> + 32px weight 850 '#DC2626' '3 CROPPED' (popping at localFrame 26, 3 frames before 'cropped.' at global 495). 2) Hero Stage Component (use 1-word card labels 'SAFE' vs 'CUT' so all 9 cards read instantaneously as an iconic 6-orange vs 3-red visual pattern with zero text clutter!): <TicketCascadePile sortFrame={18} styleId=\"bouncy\" tickets={[{ code: '01', label: 'SAFE', isFlagged: false }, { code: '02', label: 'SAFE', isFlagged: false }, { code: '03', label: 'CUT', isFlagged: true }, { code: '04', label: 'SAFE', isFlagged: false }, { code: '05', label: 'CUT', isFlagged: true }, { code: '06', label: 'SAFE', isFlagged: false }, { code: '07', label: 'SAFE', isFlagged: false }, { code: '08', label: 'SAFE', isFlagged: false }, { code: '09', label: 'CUT', isFlagged: true }]} /> — bursts 9 scattered cards onto the paper during 'what's safe,' (localFrame 0..17), snaps into a razor-aligned 3x3 grid at sortFrame={18}, and illuminates the 3 crimson-flagged cards ('03', '05', '09') right on 'cropped.' (localFrame 24..29, holding settled through localFrame 54 with a subtle animated #EA580C scan bar below the top pills across localFrame 26..54)."
+    },
+    {
+      "sceneId": "Scene08",
+      "startFrame": 521,
+      "durationInFrames": 75,
+      "enterTransition": "whip-up",
+      "exitTransition": "whip-up",
+      "visualBaton": "Whips upward from the 3x3 audited post grid into the mechanical SplitFlapBoard departure verdict sign as all 9 posts clear and 'TITLES / SAVED' locks in character by character.",
+      "components": [
+        "SceneFrame",
+        "SplitFlapBoard",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy' (exact RF-Library-overbooking-bouncy 00:16 SplitFlapBoard mechanical payoff). Scene-local frames 0..74 (VO: 'You don't guess. Titles stay saved.'). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-up\" exitTransition=\"whip-up\" sceneDurationInFrames={81}> (75 + 6f overlap) with a centered vertical flex column (width: 848, gap: 26). 1) Hero Stage Component: <SplitFlapBoard kickerLeft=\"9 / 9 POSTS\" kickerRight=\"ALL CLEAR\" line1=\"TITLES\" line2=\"SAVED\" lockStartFrame={26} styleId=\"bouncy\" /> — across localFrame 0..25 ('You don't guess.' global 521..542), all 11 mechanical split-flap tiles rapidly cycle deterministic alphanumeric letters; across localFrame 26..36 (global 547..557, landing squarely on 'Titles' global 552..563) Row 1 locks left-to-right onto burnt-orange 'TITLES'; across localFrame 34..42 (global 555..563, landing squarely into 'stay saved.' global 563..585) Row 2 locks left-to-right onto 'SAVED', holding crisp and locked for 32 frames through localFrame 74! 2) Bottom 3-Ratio Verified Pill Row (display: 'flex', justifyContent: 'center', gap: 18): three bold #FFFFFF rounded pills ('9:16', '3:4', '1:1' in 30px weight 850 Geist Mono '#18181B', border: '2.5px solid #EA580C', padding: '12px 26px', borderRadius: 999) each paired with <ReelVectorIcon kind=\"check\" size={26} color=\"#16A34A\" />, springing in sequentially at localFrame 42, 49, and 56 (keeping localFrame 42..74 alive for 0.5s QA while 'TITLES / SAVED' holds rock-steady above). Zero stamps."
+    },
+    {
+      "sceneId": "Scene09",
+      "startFrame": 596,
+      "durationInFrames": 104,
+      "enterTransition": "whip-up",
+      "exitTransition": "none",
+      "visualBaton": "The locked 'TITLES / SAVED' split-flap board whips upward to reveal the clean safezonecrop.com prompt bar paired with a live morphing 4-handle Figma crop preview.",
+      "components": [
+        "SceneFrame",
+        "CleanPromptEndCard",
+        "CurvedVectorCursor",
+        "ReelVectorIcon"
+      ],
+      "visualPlan": "Pinned style 'bouncy'. Scene-local frames 0..103 (VO: 'Open safe zone crop dot com.' spoken across localFrame 0..55, followed by 49 frames of settled readable hold localFrame 55..103). Wrap in <SceneFrame align=\"center\" paddingRight={24} enterTransition=\"whip-up\" exitTransition=\"none\" sceneDurationInFrames={104}> with a centered vertical flex column (width: 848, gap: 28, keeping all elements strictly left of x=955px). 1) Top Live Morphing Figma Aspect Preview (zero extra word clutter + guarantees >2% purposeful pixel delta across every 15-frame 0.5s QA interval during the 49-frame hold 651..700 without moving the URL card!): inside a fixed-height 260px centered container, render a crisp #FFFFFF preview card (width: 260, height springing smoothly between 250px for '9:16', 200px for '3:4', and 156px for '1:1' as activeIdx = Math.floor(localFrame / 12) % 3 cycles every 12 frames — coprime with 15f sampling!) framed by a 3px solid #EA580C 4-handle Figma vector selection box (four 14x14px solid #EA580C corner squares + rgba(234,88,12,0.08) fill), displaying <ReelVectorIcon kind=\"check\" size={32} color=\"#16A34A\" /> and ONE 44px weight 900 Geist '#18181B' ratio token (['9:16', '3:4', '1:1'][activeIdx]). 2) Hero End-Card Component (pass chips={[]} so zero <28px chips duplicate the ratio labels!): <CleanPromptEndCard domain=\"safezonecrop.com\" tagline=\"Preview 9:16 · 3:4 · 1:1\" chips={[]} styleId=\"bouncy\" enterFrame={0} /> — springs in on localFrame 0, types 'safezonecrop.com' in 52px weight 850 Geist across localFrame 2..20 ('Open safe zone') with blinking #EA580C caret, and holds rock-steady through localFrame 103. 3) <CurvedVectorCursor fromX={730} fromY={740} toX={510} toY={530} moveStartFrame={18} moveDurationFrames={20} clickFrame={40} accentColor=\"#EA580C\" hideAfterFrame={96} /> arcs smoothly onto the safezonecrop.com prompt bar and clicks at localFrame 40 ('dot com.', global 636). For <RFV303BouncyCover />, render <GridCoverFrame kicker=\"9:16 · 3:4 · 1:1 CROP CHECK\" headline=\"Save Your Reel Titles From the Grid\" accentWord=\"Titles\" styleId=\"bouncy\" visualNode={<SplitFlapBoard kickerLeft=\"SAFEZONECROP.COM\" kickerRight=\"9 / 9 SAFE\" line1=\"TITLES\" line2=\"SAVED\" lockStartFrame={0} styleId=\"bouncy\" />} /> centered strictly inside 3:4 (y=240..1680) and 1:1 (y=420..1500) profile crops. Total stage text: 6 big tokens (>=30px)."
+    }
+  ]
+}

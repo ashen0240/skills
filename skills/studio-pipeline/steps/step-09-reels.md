@@ -1,7 +1,7 @@
-# Step 09: Create & Render Benchmark-Matched Pure-AI Reels (`ReelFactory v2.1 Parallel Scene-Crew` · 43-Component Catalog)
+# Step 09: Create & Render Benchmark-Matched Pure-AI Reels (`ReelFactory v4.0` · 3-Act Persistent Worlds · 49-Component Catalog · 10-Dimension Mute-Test Rubric)
 
 ## Context to Load
-- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v2.1`), **`~/repos/reels-factory/COMPONENT_CATALOG.md`** (43 theme-aware motion primitives), and **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`** (100% AI-generated motion-UI benchmarks maintained in `My Drive > work > Reels` `1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH`).
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v4.0`), **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`100`-pt 10-dimension rubric), **`~/repos/reels-factory/COMPONENT_CATALOG.md`** (49 theme-aware motion & literal real-world stage primitives), and **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`**.
 - ONLY `.studio/drive-manifest.json` + Step 01's pre-cleared `<winning-name>.com` + live `https://<project-name>.pages.dev` URL + centralized factory `~/repos/reels-factory` (`src/shared/` & `scripts/`).
 - **HARD RULES:**
   1. Writing a text plan alone **FAILS Step 09**.
@@ -26,13 +26,12 @@ Build **4 to 5 distinct Reels** spanning the pinned styles and Hard / Medium / S
    - Run `beats.py` and `detect.py` (`PASS`), enforce **1 sentence = 1 visual state mutation**, keep product reveal `<=15%` natural payoff, and verify `0` Monetization Optionality violations.
 2. **Gate 3 — Expressive `eleven_v3` Word-Aligned VO:**
    - Generate via `node scripts/generate-vo.mjs` (`chris`, `will`, `laura`, `charlie`, `roger`), stripping `[sighs]`/`[deadpan]` cues from visible words.
-3. **Gates 4–8 — Automated Multi-Agent Parallel Scene-Crew (`workflows/build_reel.py` via `run_workflow`):**
-   - First capture sharp `2x` real product states (`node scripts/capture-app-states.mjs`) where live web app screens appear.
-   - For each Reel, invoke **`run_workflow`** on `~/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py` (`Cwd="~/repos/reels-factory"`), which automatically orchestrates:
-     - **Phase 1 (`agents/producer.md`):** Plans `storyboards/<CompId>.storyboard.json` using the **43-component catalog** (`COMPONENT_CATALOG.md`) with scene-local `0`-based frame triggers and `coverSpec`.
-     - **Phase 2 (`agents/scene-builder.md` in `parallel()`):** Builds isolated `scenes/<CompId>/Scene01..Scene0N.tsx` concurrently with zero merge conflicts.
-     - **Phase 3 (`agents/assembler.md`):** Stitches `<CompId>.tsx` + `<CompId>Cover` (`3:4` & `1:1` profile-grid safe `<GridCoverFrame />`), verifies `npx tsc --noEmit`, renders `.mp4` + `-Cover.png`, masters audio to **`-14.0 LUFS`** (`node scripts/master-audio.mjs`), and passes deterministic **`0.5s` Machine QA** (`node scripts/audit-reel.mjs`).
-     - **Phases 4 & 5 (`agents/scene-reviewer.md` in `parallel()`):** Spawns **2 fresh blind read-only critics** (`Critic A` Rubric & Full-Res Still Inspector + `Critic B` Pairwise `@reelfactory.dev` Showcase Judge) side-by-side against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png` and the paired style reference, looping targeted parallel scene fixers (`<=3` rounds) until **BOTH** score **`>=85%`** (`matchesBenchmarkQuality: true`, `obviouslyAiSlop: false`). Save verbatim `Turn-<N>-Critic-*.pdf` reports to `QA/Step-09-Reels/`.
+3. **Gates 4–8 — Automated Multi-Reel Parallel Batch (`workflows/build_batch.py` or `workflows/build_reel.py` via `run_workflow`):**
+   - Invoke **`run_workflow`** on `~/repos/skills/skills/viral-remotion-reels/workflows/build_batch.py` (`Cwd="~/repos/reels-factory"`), which orchestrates all 5 product Reels in parallel across:
+     - **Phase 0 (`agents/scripter.md`):** Writes `4–5` flowing plain-English sentences (zero choppy 2-word fragments, zero cryptic pixel jargon), synthesizes native **`1.0x` continuous single-take studio VO**, and verifies pronunciation via `scribe_v1` ASR.
+     - **Phase 1 (`agents/world-director.md` in `parallel()`):** Builds unified **3-Act Persistent Visual Story Worlds** (`LiteralSocialPhoneStage`, `LiteralProfileGridStage`, `LiteralColorblindStage`, `SpatialWorldCamera`) that pass the **Sound-Off Mute Test** without 9-widget whiplash.
+     - **Phase 2:** Registers in `src/Root.tsx`, renders `.mp4` + `3:4` `-Cover.png`, masters audio to **`-14.0 LUFS`**, and passes **`0.5s` Machine QA** (`scripts/audit-reel.mjs`).
+     - **Phases 3 & 4 (`agents/scene-reviewer.md` + `RUBRIC.md` in `parallel()`):** Spawns **2 blind multimodal `.mp4` critics per Reel** (`Critic A` Comprehension & Voice Flow + `Critic B` 3-Act Continuity & `@reelfactory.dev` Parity), looping targeted repairs (`<=4` rounds) until **BOTH** score **`totalScore >= 90/100`** and **`minDimensionScore >= 8/10`** across all 10 dimensions.
 
 ## 3. Deliverables
 Upload Landscape `09-Reels-Plan.pdf` (`--landscape`, embedding all rendered 8-frame contact sheets and `3:4` cover PNGs) to `<productFolderId>`, upload all mastered `.mp4`s and `-Cover.png`s to `<reelsReviewFolderId>` (`Products/<ProductName>/Reels/`), and refresh `00-Executive-Summary.pdf`.

@@ -1,0 +1,61 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "reels",
+    "tiktok",
+    "shorts",
+    "masks",
+    "headlines",
+    "blocked"
+  ],
+  "clips": [
+    {
+      "id": "v301-c1",
+      "text": "Platform buttons quietly cut forty percent off your Reels.",
+      "highlightWords": ["forty", "cut", "Reels"]
+    },
+    {
+      "id": "v301-c2",
+      "text": "Paid or organic. Flip on all 3 app masks,",
+      "highlightWords": ["Paid", "organic", "3", "masks"]
+    },
+    {
+      "id": "v301-c3",
+      "text": "and you'll see TikTok, Shorts, and three-by-four grids chop headlines.",
+      "highlightWords": ["TikTok", "three-by-four", "chop", "headlines"]
+    },
+    {
+      "id": "v301-c4",
+      "text": "Down below, buttons swallow your call to action.",
+      "highlightWords": ["below", "swallow", "action"]
+    },
+    {
+      "id": "v301-c5",
+      "text": "Here's the fix. Stack and snap those 3 masks,",
+      "highlightWords": ["fix", "snap", "3"]
+    },
+    {
+      "id": "v301-c6",
+      "text": "so nothing's blocked inside your seven-twenty pixel safe box.",
+      "highlightWords": ["blocked", "seven-twenty", "safe"]
+    },
+    {
+      "id": "v301-c7",
+      "text": "Open safe zone crop dot com and check your Reels.",
+      "highlightWords": ["safezonecrop", "Open", "Reels"]
+    }
+  ]
+}

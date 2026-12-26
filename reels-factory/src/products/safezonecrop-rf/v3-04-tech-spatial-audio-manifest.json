@@ -1,0 +1,427 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "tech",
+  "modelId": "eleven_v3",
+  "voice": "charlie",
+  "voiceId": "IKne3meq5aSn9XLyUdCD",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "outroTailFrames": 38,
+  "totalFrames": 671,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v304-c1",
+      "text": "Why your four K Reels still get cut.",
+      "highlightWords": [
+        "4K",
+        "cut",
+        "Reels"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 2.625,
+      "playbackRate": 1.05,
+      "startFrame": 2,
+      "durationInFrames": 75,
+      "words": [
+        {
+          "word": "Why",
+          "startFrame": 3,
+          "endFrame": 12
+        },
+        {
+          "word": "your",
+          "startFrame": 12,
+          "endFrame": 19
+        },
+        {
+          "word": "four",
+          "startFrame": 19,
+          "endFrame": 26
+        },
+        {
+          "word": "K",
+          "startFrame": 26,
+          "endFrame": 32
+        },
+        {
+          "word": "Reels",
+          "startFrame": 32,
+          "endFrame": 43
+        },
+        {
+          "word": "still",
+          "startFrame": 43,
+          "endFrame": 52
+        },
+        {
+          "word": "get",
+          "startFrame": 52,
+          "endFrame": 56
+        },
+        {
+          "word": "cut.",
+          "startFrame": 56,
+          "endFrame": 67
+        }
+      ]
+    },
+    {
+      "id": "v304-c2",
+      "text": "Sharp export, ruined frame. Bitrate isn't the problem.",
+      "highlightWords": [
+        "Sharp",
+        "ruined",
+        "Bitrate",
+        "problem"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 4.165,
+      "playbackRate": 1.05,
+      "startFrame": 77,
+      "durationInFrames": 119,
+      "words": [
+        {
+          "word": "Sharp",
+          "startFrame": 77,
+          "endFrame": 88
+        },
+        {
+          "word": "export,",
+          "startFrame": 88,
+          "endFrame": 103
+        },
+        {
+          "word": "ruined",
+          "startFrame": 109,
+          "endFrame": 120
+        },
+        {
+          "word": "frame.",
+          "startFrame": 120,
+          "endFrame": 134
+        },
+        {
+          "word": "Bitrate",
+          "startFrame": 144,
+          "endFrame": 159
+        },
+        {
+          "word": "isn't",
+          "startFrame": 159,
+          "endFrame": 169
+        },
+        {
+          "word": "the",
+          "startFrame": 169,
+          "endFrame": 171
+        },
+        {
+          "word": "problem.",
+          "startFrame": 171,
+          "endFrame": 186
+        }
+      ]
+    },
+    {
+      "id": "v304-c3",
+      "text": "Here's why. TikTok and Shorts re-encode every vertical upload,",
+      "highlightWords": [
+        "why",
+        "re-encode",
+        "vertical"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 4.41,
+      "playbackRate": 1.05,
+      "startFrame": 196,
+      "durationInFrames": 126,
+      "words": [
+        {
+          "word": "Here's",
+          "startFrame": 196,
+          "endFrame": 206
+        },
+        {
+          "word": "why.",
+          "startFrame": 206,
+          "endFrame": 218
+        },
+        {
+          "word": "TikTok",
+          "startFrame": 228,
+          "endFrame": 240
+        },
+        {
+          "word": "and",
+          "startFrame": 240,
+          "endFrame": 245
+        },
+        {
+          "word": "Shorts",
+          "startFrame": 245,
+          "endFrame": 258
+        },
+        {
+          "word": "re-encode",
+          "startFrame": 258,
+          "endFrame": 283
+        },
+        {
+          "word": "every",
+          "startFrame": 283,
+          "endFrame": 294
+        },
+        {
+          "word": "vertical",
+          "startFrame": 294,
+          "endFrame": 308
+        },
+        {
+          "word": "upload,",
+          "startFrame": 316,
+          "endFrame": 322
+        }
+      ]
+    },
+    {
+      "id": "v304-c4",
+      "text": "then clamp a four twenty pixel HUD crop over captions.",
+      "highlightWords": [
+        "420px",
+        "crop",
+        "captions"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 3.15,
+      "playbackRate": 1.05,
+      "startFrame": 322,
+      "durationInFrames": 90,
+      "words": [
+        {
+          "word": "then",
+          "startFrame": 322,
+          "endFrame": 330
+        },
+        {
+          "word": "clamp",
+          "startFrame": 330,
+          "endFrame": 332
+        },
+        {
+          "word": "a",
+          "startFrame": 332,
+          "endFrame": 339
+        },
+        {
+          "word": "four",
+          "startFrame": 339,
+          "endFrame": 346
+        },
+        {
+          "word": "twenty",
+          "startFrame": 346,
+          "endFrame": 355
+        },
+        {
+          "word": "pixel",
+          "startFrame": 355,
+          "endFrame": 360
+        },
+        {
+          "word": "HUD",
+          "startFrame": 360,
+          "endFrame": 369
+        },
+        {
+          "word": "crop",
+          "startFrame": 369,
+          "endFrame": 375
+        },
+        {
+          "word": "over",
+          "startFrame": 375,
+          "endFrame": 393
+        },
+        {
+          "word": "captions.",
+          "startFrame": 402,
+          "endFrame": 412
+        }
+      ]
+    },
+    {
+      "id": "v304-c5",
+      "text": "Lock your layout inside seven twenty pixel bounds,",
+      "highlightWords": [
+        "Lock",
+        "720px",
+        "bounds"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 2.66,
+      "playbackRate": 1.05,
+      "startFrame": 412,
+      "durationInFrames": 76,
+      "words": [
+        {
+          "word": "Lock",
+          "startFrame": 412,
+          "endFrame": 414
+        },
+        {
+          "word": "your",
+          "startFrame": 414,
+          "endFrame": 425
+        },
+        {
+          "word": "layout",
+          "startFrame": 425,
+          "endFrame": 438
+        },
+        {
+          "word": "inside",
+          "startFrame": 438,
+          "endFrame": 448
+        },
+        {
+          "word": "seven",
+          "startFrame": 448,
+          "endFrame": 453
+        },
+        {
+          "word": "twenty",
+          "startFrame": 453,
+          "endFrame": 462
+        },
+        {
+          "word": "pixel",
+          "startFrame": 462,
+          "endFrame": 476
+        },
+        {
+          "word": "bounds,",
+          "startFrame": 484,
+          "endFrame": 488
+        }
+      ]
+    },
+    {
+      "id": "v304-c6",
+      "text": "and you'll see all 3 views clear.",
+      "highlightWords": [
+        "see",
+        "3",
+        "clear"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 2.31,
+      "playbackRate": 1.05,
+      "startFrame": 488,
+      "durationInFrames": 66,
+      "words": [
+        {
+          "word": "and",
+          "startFrame": 488,
+          "endFrame": 491
+        },
+        {
+          "word": "you'll",
+          "startFrame": 491,
+          "endFrame": 500
+        },
+        {
+          "word": "see",
+          "startFrame": 500,
+          "endFrame": 507
+        },
+        {
+          "word": "all",
+          "startFrame": 507,
+          "endFrame": 515
+        },
+        {
+          "word": "3",
+          "startFrame": 515,
+          "endFrame": 523
+        },
+        {
+          "word": "views",
+          "startFrame": 523,
+          "endFrame": 534
+        },
+        {
+          "word": "clear.",
+          "startFrame": 544,
+          "endFrame": 554
+        }
+      ]
+    },
+    {
+      "id": "v304-c7",
+      "text": "Open safe zone crop dot com. Fix your Reels.",
+      "highlightWords": [
+        "safezonecrop",
+        "Fix",
+        "Reels"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-04-tech-spatial-full-vo.mp3",
+      "rawDurationSec": 2.765,
+      "playbackRate": 1.05,
+      "startFrame": 554,
+      "durationInFrames": 79,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 554,
+          "endFrame": 562
+        },
+        {
+          "word": "safe",
+          "startFrame": 562,
+          "endFrame": 570
+        },
+        {
+          "word": "zone",
+          "startFrame": 570,
+          "endFrame": 578
+        },
+        {
+          "word": "crop",
+          "startFrame": 578,
+          "endFrame": 583
+        },
+        {
+          "word": "dot",
+          "startFrame": 583,
+          "endFrame": 595
+        },
+        {
+          "word": "com.",
+          "startFrame": 596,
+          "endFrame": 605
+        },
+        {
+          "word": "Fix",
+          "startFrame": 605,
+          "endFrame": 609
+        },
+        {
+          "word": "your",
+          "startFrame": 609,
+          "endFrame": 624
+        },
+        {
+          "word": "Reels.",
+          "startFrame": 624,
+          "endFrame": 629
+        }
+      ]
+    }
+  ]
+}

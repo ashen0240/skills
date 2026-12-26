@@ -1,0 +1,437 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "blueprint",
+  "modelId": "eleven_v3",
+  "voice": "roger",
+  "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "outroTailFrames": 34,
+  "totalFrames": 771,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v302-c1",
+      "text": "We actually ran our paid Reel ad twice.",
+      "highlightWords": [
+        "actually",
+        "paid",
+        "twice"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 3.395,
+      "playbackRate": 1.05,
+      "startFrame": 2,
+      "durationInFrames": 97,
+      "words": [
+        {
+          "word": "We",
+          "startFrame": 5,
+          "endFrame": 11
+        },
+        {
+          "word": "actually",
+          "startFrame": 11,
+          "endFrame": 23
+        },
+        {
+          "word": "ran",
+          "startFrame": 24,
+          "endFrame": 31
+        },
+        {
+          "word": "our",
+          "startFrame": 31,
+          "endFrame": 34
+        },
+        {
+          "word": "paid",
+          "startFrame": 34,
+          "endFrame": 43
+        },
+        {
+          "word": "Reel",
+          "startFrame": 43,
+          "endFrame": 52
+        },
+        {
+          "word": "ad",
+          "startFrame": 53,
+          "endFrame": 58
+        },
+        {
+          "word": "twice.",
+          "startFrame": 59,
+          "endFrame": 75
+        }
+      ]
+    },
+    {
+      "id": "v302-c2",
+      "text": "Exact same cut. Ad A ran uncropped,",
+      "highlightWords": [
+        "Exact",
+        "Ad",
+        "uncropped"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 3.57,
+      "playbackRate": 1.05,
+      "startFrame": 99,
+      "durationInFrames": 102,
+      "words": [
+        {
+          "word": "Exact",
+          "startFrame": 99,
+          "endFrame": 114
+        },
+        {
+          "word": "same",
+          "startFrame": 115,
+          "endFrame": 123
+        },
+        {
+          "word": "cut.",
+          "startFrame": 124,
+          "endFrame": 135
+        },
+        {
+          "word": "Ad",
+          "startFrame": 159,
+          "endFrame": 167
+        },
+        {
+          "word": "A",
+          "startFrame": 167,
+          "endFrame": 169
+        },
+        {
+          "word": "ran",
+          "startFrame": 169,
+          "endFrame": 177
+        },
+        {
+          "word": "uncropped,",
+          "startFrame": 178,
+          "endFrame": 195
+        }
+      ]
+    },
+    {
+      "id": "v302-c3",
+      "text": "so Instagram's four twenty pixel bottom bar buried our button,",
+      "highlightWords": [
+        "420px",
+        "buried",
+        "button"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 3.5,
+      "playbackRate": 1.05,
+      "startFrame": 201,
+      "durationInFrames": 100,
+      "words": [
+        {
+          "word": "so",
+          "startFrame": 201,
+          "endFrame": 206
+        },
+        {
+          "word": "Instagram's",
+          "startFrame": 206,
+          "endFrame": 225
+        },
+        {
+          "word": "four",
+          "startFrame": 225,
+          "endFrame": 232
+        },
+        {
+          "word": "twenty",
+          "startFrame": 233,
+          "endFrame": 241
+        },
+        {
+          "word": "pixel",
+          "startFrame": 241,
+          "endFrame": 253
+        },
+        {
+          "word": "bottom",
+          "startFrame": 253,
+          "endFrame": 262
+        },
+        {
+          "word": "bar",
+          "startFrame": 263,
+          "endFrame": 271
+        },
+        {
+          "word": "buried",
+          "startFrame": 271,
+          "endFrame": 279
+        },
+        {
+          "word": "our",
+          "startFrame": 280,
+          "endFrame": 283
+        },
+        {
+          "word": "button,",
+          "startFrame": 283,
+          "endFrame": 293
+        }
+      ]
+    },
+    {
+      "id": "v302-c4",
+      "text": "and viewers couldn't tap, wasting two thousand dollars.",
+      "highlightWords": [
+        "couldn't",
+        "2,000",
+        "wasting"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 3.885,
+      "playbackRate": 1.05,
+      "startFrame": 301,
+      "durationInFrames": 111,
+      "words": [
+        {
+          "word": "and",
+          "startFrame": 301,
+          "endFrame": 305
+        },
+        {
+          "word": "viewers",
+          "startFrame": 305,
+          "endFrame": 317
+        },
+        {
+          "word": "couldn't",
+          "startFrame": 318,
+          "endFrame": 326
+        },
+        {
+          "word": "tap,",
+          "startFrame": 326,
+          "endFrame": 336
+        },
+        {
+          "word": "wasting",
+          "startFrame": 344,
+          "endFrame": 357
+        },
+        {
+          "word": "two",
+          "startFrame": 357,
+          "endFrame": 362
+        },
+        {
+          "word": "thousand",
+          "startFrame": 362,
+          "endFrame": 373
+        },
+        {
+          "word": "dollars.",
+          "startFrame": 373,
+          "endFrame": 388
+        }
+      ]
+    },
+    {
+      "id": "v302-c5",
+      "text": "Watch Ad B. It's locked in our seven twenty pixel spec,",
+      "highlightWords": [
+        "Ad",
+        "locked",
+        "720px",
+        "spec"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 4.235,
+      "playbackRate": 1.05,
+      "startFrame": 412,
+      "durationInFrames": 121,
+      "words": [
+        {
+          "word": "Watch",
+          "startFrame": 412,
+          "endFrame": 421
+        },
+        {
+          "word": "Ad",
+          "startFrame": 422,
+          "endFrame": 429
+        },
+        {
+          "word": "B.",
+          "startFrame": 429,
+          "endFrame": 439
+        },
+        {
+          "word": "It's",
+          "startFrame": 464,
+          "endFrame": 469
+        },
+        {
+          "word": "locked",
+          "startFrame": 470,
+          "endFrame": 479
+        },
+        {
+          "word": "in",
+          "startFrame": 479,
+          "endFrame": 481
+        },
+        {
+          "word": "our",
+          "startFrame": 481,
+          "endFrame": 485
+        },
+        {
+          "word": "seven",
+          "startFrame": 486,
+          "endFrame": 495
+        },
+        {
+          "word": "twenty",
+          "startFrame": 495,
+          "endFrame": 504
+        },
+        {
+          "word": "pixel",
+          "startFrame": 504,
+          "endFrame": 514
+        },
+        {
+          "word": "spec,",
+          "startFrame": 515,
+          "endFrame": 526
+        }
+      ]
+    },
+    {
+      "id": "v302-c6",
+      "text": "so nothing's blocked and Reels clicks doubled.",
+      "highlightWords": [
+        "blocked",
+        "clicks",
+        "doubled"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 3.255,
+      "playbackRate": 1.05,
+      "startFrame": 533,
+      "durationInFrames": 93,
+      "words": [
+        {
+          "word": "so",
+          "startFrame": 533,
+          "endFrame": 538
+        },
+        {
+          "word": "nothing's",
+          "startFrame": 538,
+          "endFrame": 552
+        },
+        {
+          "word": "blocked",
+          "startFrame": 552,
+          "endFrame": 564
+        },
+        {
+          "word": "and",
+          "startFrame": 564,
+          "endFrame": 568
+        },
+        {
+          "word": "Reels",
+          "startFrame": 568,
+          "endFrame": 578
+        },
+        {
+          "word": "clicks",
+          "startFrame": 578,
+          "endFrame": 588
+        },
+        {
+          "word": "doubled.",
+          "startFrame": 588,
+          "endFrame": 602
+        }
+      ]
+    },
+    {
+      "id": "v302-c7",
+      "text": "Open safe zone crop dot com before your next ad.",
+      "highlightWords": [
+        "safezonecrop",
+        "Open",
+        "ad"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v3-02-blueprint-equivalence-full-vo.mp3",
+      "rawDurationSec": 3.885,
+      "playbackRate": 1.05,
+      "startFrame": 626,
+      "durationInFrames": 111,
+      "words": [
+        {
+          "word": "Open",
+          "startFrame": 626,
+          "endFrame": 636
+        },
+        {
+          "word": "safe",
+          "startFrame": 636,
+          "endFrame": 644
+        },
+        {
+          "word": "zone",
+          "startFrame": 644,
+          "endFrame": 653
+        },
+        {
+          "word": "crop",
+          "startFrame": 654,
+          "endFrame": 663
+        },
+        {
+          "word": "dot",
+          "startFrame": 664,
+          "endFrame": 670
+        },
+        {
+          "word": "com",
+          "startFrame": 670,
+          "endFrame": 680
+        },
+        {
+          "word": "before",
+          "startFrame": 680,
+          "endFrame": 689
+        },
+        {
+          "word": "your",
+          "startFrame": 689,
+          "endFrame": 692
+        },
+        {
+          "word": "next",
+          "startFrame": 693,
+          "endFrame": 702
+        },
+        {
+          "word": "ad.",
+          "startFrame": 702,
+          "endFrame": 712
+        }
+      ]
+    }
+  ]
+}

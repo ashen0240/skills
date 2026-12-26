@@ -1,0 +1,303 @@
+{
+  "hash": "26eb12da9c46cf114e02266598f8b62556b8e88f267557a5f36fc37cc9d2c297",
+  "provider": "neural-studio",
+  "fullText": "Instagram still crops your Reel three hidden ways. Feed looks fine. Check your profile. Your three by four grid slices 240 pixels off both ends, and the one by one search square slices 420 pixels. Drop 9 posts in. You'll see what's safe, and what's cropped. You don't guess. Titles stay saved. Open safe zone crop dot com.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Instagram",
+      "startSec": 0.0841,
+      "endSec": 0.5769
+    },
+    {
+      "text": "still",
+      "startSec": 0.589,
+      "endSec": 0.8774
+    },
+    {
+      "text": "crops",
+      "startSec": 0.8894,
+      "endSec": 1.3101
+    },
+    {
+      "text": "your",
+      "startSec": 1.3221,
+      "endSec": 1.5265
+    },
+    {
+      "text": "Reel",
+      "startSec": 1.5385,
+      "endSec": 1.7909
+    },
+    {
+      "text": "three",
+      "startSec": 1.8029,
+      "endSec": 2.1154
+    },
+    {
+      "text": "hidden",
+      "startSec": 2.1274,
+      "endSec": 2.3918
+    },
+    {
+      "text": "ways",
+      "startSec": 2.4038,
+      "endSec": 2.8485
+    },
+    {
+      "text": "Feed",
+      "startSec": 3.2332,
+      "endSec": 3.4615
+    },
+    {
+      "text": "looks",
+      "startSec": 3.4735,
+      "endSec": 3.726
+    },
+    {
+      "text": "fine",
+      "startSec": 3.738,
+      "endSec": 4.1587
+    },
+    {
+      "text": "Check",
+      "startSec": 4.5077,
+      "endSec": 4.7361
+    },
+    {
+      "text": "your",
+      "startSec": 4.7481,
+      "endSec": 4.8923
+    },
+    {
+      "text": "profile",
+      "startSec": 4.9043,
+      "endSec": 5.5413
+    },
+    {
+      "text": "Your",
+      "startSec": 5.9255,
+      "endSec": 6.0217
+    },
+    {
+      "text": "three",
+      "startSec": 6.0337,
+      "endSec": 6.3942
+    },
+    {
+      "text": "by",
+      "startSec": 6.4062,
+      "endSec": 6.5625
+    },
+    {
+      "text": "four",
+      "startSec": 6.5745,
+      "endSec": 6.875
+    },
+    {
+      "text": "grid",
+      "startSec": 6.887,
+      "endSec": 7.0913
+    },
+    {
+      "text": "slices",
+      "startSec": 7.1034,
+      "endSec": 7.6562
+    },
+    {
+      "text": "240",
+      "startSec": 7.6682,
+      "endSec": 8.4255
+    },
+    {
+      "text": "pixels",
+      "startSec": 8.4375,
+      "endSec": 8.8942
+    },
+    {
+      "text": "off",
+      "startSec": 8.9062,
+      "endSec": 9.1466
+    },
+    {
+      "text": "both",
+      "startSec": 9.1587,
+      "endSec": 9.4111
+    },
+    {
+      "text": "ends",
+      "startSec": 9.4231,
+      "endSec": 9.8317
+    },
+    {
+      "text": "and",
+      "startSec": 10.3606,
+      "endSec": 10.4808
+    },
+    {
+      "text": "the",
+      "startSec": 10.4928,
+      "endSec": 10.5769
+    },
+    {
+      "text": "one",
+      "startSec": 10.589,
+      "endSec": 10.8414
+    },
+    {
+      "text": "by",
+      "startSec": 10.8534,
+      "endSec": 11.0337
+    },
+    {
+      "text": "one",
+      "startSec": 11.0457,
+      "endSec": 11.3221
+    },
+    {
+      "text": "search",
+      "startSec": 11.3341,
+      "endSec": 11.6346
+    },
+    {
+      "text": "square",
+      "startSec": 11.6466,
+      "endSec": 11.911
+    },
+    {
+      "text": "slices",
+      "startSec": 11.9231,
+      "endSec": 12.4519
+    },
+    {
+      "text": "420",
+      "startSec": 12.464,
+      "endSec": 13.2572
+    },
+    {
+      "text": "pixels",
+      "startSec": 13.2692,
+      "endSec": 13.8221
+    },
+    {
+      "text": "Drop",
+      "startSec": 14.2067,
+      "endSec": 14.4832
+    },
+    {
+      "text": "9",
+      "startSec": 14.4952,
+      "endSec": 14.7717
+    },
+    {
+      "text": "posts",
+      "startSec": 14.7837,
+      "endSec": 15.1803
+    },
+    {
+      "text": "in",
+      "startSec": 15.1923,
+      "endSec": 15.4928
+    },
+    {
+      "text": "You'll",
+      "startSec": 15.8534,
+      "endSec": 15.9736
+    },
+    {
+      "text": "see",
+      "startSec": 15.9856,
+      "endSec": 16.238
+    },
+    {
+      "text": "what's",
+      "startSec": 16.25,
+      "endSec": 16.4543
+    },
+    {
+      "text": "safe",
+      "startSec": 16.4663,
+      "endSec": 16.875
+    },
+    {
+      "text": "and",
+      "startSec": 16.899,
+      "endSec": 17.0312
+    },
+    {
+      "text": "what's",
+      "startSec": 17.0433,
+      "endSec": 17.2355
+    },
+    {
+      "text": "cropped",
+      "startSec": 17.2476,
+      "endSec": 17.7764
+    },
+    {
+      "text": "You",
+      "startSec": 18.149,
+      "endSec": 18.2212
+    },
+    {
+      "text": "don't",
+      "startSec": 18.2332,
+      "endSec": 18.4735
+    },
+    {
+      "text": "guess",
+      "startSec": 18.4856,
+      "endSec": 18.9062
+    },
+    {
+      "text": "Titles",
+      "startSec": 19.2668,
+      "endSec": 19.6274
+    },
+    {
+      "text": "stay",
+      "startSec": 19.6394,
+      "endSec": 19.8798
+    },
+    {
+      "text": "saved",
+      "startSec": 19.8918,
+      "endSec": 20.4087
+    },
+    {
+      "text": "Open",
+      "startSec": 20.7933,
+      "endSec": 21.0577
+    },
+    {
+      "text": "safe",
+      "startSec": 21.0697,
+      "endSec": 21.3822
+    },
+    {
+      "text": "zone",
+      "startSec": 21.3942,
+      "endSec": 21.7428
+    },
+    {
+      "text": "crop",
+      "startSec": 21.7548,
+      "endSec": 22.1033
+    },
+    {
+      "text": "dot",
+      "startSec": 22.1154,
+      "endSec": 22.3317
+    },
+    {
+      "text": "com",
+      "startSec": 22.3438,
+      "endSec": 22.7284
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

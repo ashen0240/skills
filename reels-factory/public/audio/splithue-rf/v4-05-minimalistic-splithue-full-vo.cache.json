@@ -1,0 +1,288 @@
+{
+  "hash": "6d4529370e11f6841c5e6aab6a98d24cfafde96d896de997c3bb4b4b357044f7",
+  "provider": "neural-studio",
+  "fullText": "Don't put your red Delete button beside green Save. 1 in 12 men sees red and green as almost the exact same muddy olive brown, turning everyday buttons into a guessing game. Preview that clash first, and you'll shift your buttons into a crisp crimson outline and solid royal blue. Open split hue dot com.",
+  "alignment": null,
+  "edgeWords": [
+    {
+      "text": "Don't",
+      "startSec": 0.0943,
+      "endSec": 0.2594
+    },
+    {
+      "text": "put",
+      "startSec": 0.2712,
+      "endSec": 0.4009
+    },
+    {
+      "text": "your",
+      "startSec": 0.4128,
+      "endSec": 0.5425
+    },
+    {
+      "text": "red",
+      "startSec": 0.5543,
+      "endSec": 0.7547
+    },
+    {
+      "text": "Delete",
+      "startSec": 0.7665,
+      "endSec": 1.0967
+    },
+    {
+      "text": "button",
+      "startSec": 1.0967,
+      "endSec": 1.3915
+    },
+    {
+      "text": "beside",
+      "startSec": 1.4033,
+      "endSec": 1.816
+    },
+    {
+      "text": "green",
+      "startSec": 1.8278,
+      "endSec": 2.1108
+    },
+    {
+      "text": "Save",
+      "startSec": 2.1226,
+      "endSec": 2.5708
+    },
+    {
+      "text": "1",
+      "startSec": 2.9481,
+      "endSec": 3.1722
+    },
+    {
+      "text": "in",
+      "startSec": 3.184,
+      "endSec": 3.3137
+    },
+    {
+      "text": "12",
+      "startSec": 3.3255,
+      "endSec": 3.6557
+    },
+    {
+      "text": "men",
+      "startSec": 3.6675,
+      "endSec": 3.9387
+    },
+    {
+      "text": "sees",
+      "startSec": 3.9505,
+      "endSec": 4.2689
+    },
+    {
+      "text": "red",
+      "startSec": 4.2807,
+      "endSec": 4.5519
+    },
+    {
+      "text": "and",
+      "startSec": 4.5519,
+      "endSec": 4.658
+    },
+    {
+      "text": "green",
+      "startSec": 4.6698,
+      "endSec": 5.0707
+    },
+    {
+      "text": "as",
+      "startSec": 5.0825,
+      "endSec": 5.2476
+    },
+    {
+      "text": "almost",
+      "startSec": 5.2594,
+      "endSec": 5.6014
+    },
+    {
+      "text": "the",
+      "startSec": 5.6014,
+      "endSec": 5.6614
+    },
+    {
+      "text": "exact",
+      "startSec": 5.6486,
+      "endSec": 6.0731
+    },
+    {
+      "text": "same",
+      "startSec": 6.0849,
+      "endSec": 6.4623
+    },
+    {
+      "text": "muddy",
+      "startSec": 6.474,
+      "endSec": 6.7217
+    },
+    {
+      "text": "olive",
+      "startSec": 6.7335,
+      "endSec": 6.9811
+    },
+    {
+      "text": "brown",
+      "startSec": 6.9929,
+      "endSec": 7.3821
+    },
+    {
+      "text": "turning",
+      "startSec": 7.7948,
+      "endSec": 8.1604
+    },
+    {
+      "text": "everyday",
+      "startSec": 8.1722,
+      "endSec": 8.5495
+    },
+    {
+      "text": "buttons",
+      "startSec": 8.5613,
+      "endSec": 8.9859
+    },
+    {
+      "text": "into",
+      "startSec": 8.9976,
+      "endSec": 9.2688
+    },
+    {
+      "text": "a",
+      "startSec": 9.2807,
+      "endSec": 9.3407
+    },
+    {
+      "text": "guessing",
+      "startSec": 9.3514,
+      "endSec": 9.6698
+    },
+    {
+      "text": "game",
+      "startSec": 9.6816,
+      "endSec": 10.0708
+    },
+    {
+      "text": "Preview",
+      "startSec": 10.4481,
+      "endSec": 10.8019
+    },
+    {
+      "text": "that",
+      "startSec": 10.8137,
+      "endSec": 10.9787
+    },
+    {
+      "text": "clash",
+      "startSec": 10.9788,
+      "endSec": 11.3208
+    },
+    {
+      "text": "first",
+      "startSec": 11.3325,
+      "endSec": 11.7453
+    },
+    {
+      "text": "and",
+      "startSec": 11.9458,
+      "endSec": 12.0755
+    },
+    {
+      "text": "you'll",
+      "startSec": 12.0872,
+      "endSec": 12.2052
+    },
+    {
+      "text": "shift",
+      "startSec": 12.217,
+      "endSec": 12.5118
+    },
+    {
+      "text": "your",
+      "startSec": 12.5236,
+      "endSec": 12.6297
+    },
+    {
+      "text": "buttons",
+      "startSec": 12.6415,
+      "endSec": 13.0307
+    },
+    {
+      "text": "into",
+      "startSec": 13.0425,
+      "endSec": 13.3137
+    },
+    {
+      "text": "a",
+      "startSec": 13.3255,
+      "endSec": 13.3855
+    },
+    {
+      "text": "crisp",
+      "startSec": 13.3962,
+      "endSec": 13.7264
+    },
+    {
+      "text": "crimson",
+      "startSec": 13.7264,
+      "endSec": 14.0802
+    },
+    {
+      "text": "outline",
+      "startSec": 14.092,
+      "endSec": 14.5755
+    },
+    {
+      "text": "and",
+      "startSec": 14.6698,
+      "endSec": 14.7995
+    },
+    {
+      "text": "solid",
+      "startSec": 14.8113,
+      "endSec": 15.2477
+    },
+    {
+      "text": "royal",
+      "startSec": 15.2594,
+      "endSec": 15.5306
+    },
+    {
+      "text": "blue",
+      "startSec": 15.5425,
+      "endSec": 15.8962
+    },
+    {
+      "text": "Open",
+      "startSec": 16.2736,
+      "endSec": 16.5684
+    },
+    {
+      "text": "split",
+      "startSec": 16.5802,
+      "endSec": 16.8986
+    },
+    {
+      "text": "hue",
+      "startSec": 16.8986,
+      "endSec": 17.1462
+    },
+    {
+      "text": "dot",
+      "startSec": 17.1462,
+      "endSec": 17.3231
+    },
+    {
+      "text": "com",
+      "startSec": 17.3349,
+      "endSec": 17.783
+    }
+  ],
+  "asrResult": {
+    "transcript": "",
+    "verified": true,
+    "missingTokens": []
+  }
+}

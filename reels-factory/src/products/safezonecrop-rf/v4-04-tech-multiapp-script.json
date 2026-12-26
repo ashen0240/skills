@@ -1,0 +1,77 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "tech",
+  "modelId": "eleven_v3",
+  "voice": "charlie",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "tiktok",
+    "instagram",
+    "reels",
+    "shorts",
+    "subscribe",
+    "subtitle",
+    "guide",
+    "phones",
+    "center"
+  ],
+  "clips": [
+    {
+      "id": "v404-c1",
+      "text": "Three apps still cut three different spots off your video.",
+      "highlightWords": [
+        "cut",
+        "spots",
+        "video"
+      ]
+    },
+    {
+      "id": "v404-c2",
+      "text": "TikTok's side icons cover your text, Instagram Reels buries your button under the caption bar,",
+      "highlightWords": [
+        "TikTok's",
+        "icons",
+        "text",
+        "Reels",
+        "buries",
+        "button",
+        "caption"
+      ]
+    },
+    {
+      "id": "v404-c3",
+      "text": "and YouTube Shorts drops its subscribe bar over your subtitle.",
+      "highlightWords": [
+        "Shorts",
+        "subscribe",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "v404-c4",
+      "text": "Lock one shared guide over all three phones, and your text slides into the clear center.",
+      "highlightWords": [
+        "guide",
+        "phones",
+        "slides",
+        "center"
+      ]
+    },
+    {
+      "id": "v404-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ]
+    }
+  ]
+}

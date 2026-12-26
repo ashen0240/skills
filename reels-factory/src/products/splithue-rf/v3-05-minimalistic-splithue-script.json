@@ -1,0 +1,61 @@
+{
+  "product": "splithue-rf",
+  "styleId": "minimalistic",
+  "modelId": "eleven_v3",
+  "voice": "laura",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "none",
+  "mustHearWords": [
+    "split",
+    "hue",
+    "danger",
+    "green",
+    "olive",
+    "save",
+    "delete",
+    "contrast",
+    "token"
+  ],
+  "clips": [
+    {
+      "id": "v305-c1",
+      "text": "Eight percent of men can't tell your danger red from green.",
+      "highlightWords": ["8%", "danger", "green"]
+    },
+    {
+      "id": "v305-c2",
+      "text": "That's 1 in 12. Put red danger beside green pay,",
+      "highlightWords": ["12", "danger", "pay"]
+    },
+    {
+      "id": "v305-c3",
+      "text": "and both collapse into muddy olive.",
+      "highlightWords": ["collapse", "muddy", "olive"]
+    },
+    {
+      "id": "v305-c4",
+      "text": "Watch what happens. You meant Save. You clicked Delete.",
+      "highlightWords": ["happens", "Save", "Delete"]
+    },
+    {
+      "id": "v305-c5",
+      "text": "Here's the fix. Swap one palette token,",
+      "highlightWords": ["fix", "Swap", "token"]
+    },
+    {
+      "id": "v305-c6",
+      "text": "and you'll hit 7.4 to 1 contrast, triple A.",
+      "highlightWords": ["7.4", "contrast", "triple"]
+    },
+    {
+      "id": "v305-c7",
+      "text": "Open split hue dot com and test red and green.",
+      "highlightWords": ["splithue.com", "Open", "test"]
+    }
+  ]
+}

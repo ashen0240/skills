@@ -729,9 +729,10 @@ export const CleanPromptEndCard: React.FC<{
   domain: string;
   tagline: string;
   chips: Array<{ icon: VectorIconKind; label: string }>;
+  leadingIcon?: VectorIconKind;
   styleId: ReelStyleId;
   enterFrame?: number;
-}> = ({ domain, tagline, chips, styleId, enterFrame = 0 }) => {
+}> = ({ domain, tagline, chips, leadingIcon = 'globe', styleId, enterFrame = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const tokens = REEL_STYLES[styleId];
@@ -761,74 +762,40 @@ export const CleanPromptEndCard: React.FC<{
         transform: `translateY(${(1 - enter) * 18}px) scale(${0.96 + 0.04 * enter})`,
       }}
     >
-      {/* Hero URL / Command Box */}
+      {/* Hero URL / Command Box — Pure Poster Hierarchy (zero tiny 12px boilerplate chrome) */}
       <div
         style={{
           width: '100%',
-          borderRadius: 28,
+          borderRadius: 30,
           backgroundColor: tokens.surfaceBg,
           border: `3px solid ${tokens.accent}`,
           boxShadow: tokens.cardShadow,
-          padding: '32px 34px',
+          padding: '36px 36px',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
-          gap: 18,
+          gap: 20,
         }}
       >
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <span
-            style={{
-              fontFamily: REEL_FONTS.mono,
-              fontSize: 16,
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: tokens.mutedInk,
-            }}
-          >
-            OPEN IN BROWSER
-          </span>
-          <span
-            style={{
-              padding: '5px 14px',
-              borderRadius: 999,
-              backgroundColor: tokens.accentSoft,
-              color: tokens.isDark && styleId === 'tech' ? tokens.accent : tokens.accent,
-              fontFamily: REEL_FONTS.mono,
-              fontSize: 15,
-              fontWeight: 700,
-            }}
-          >
-            9:16 + 16:9 READY
-          </span>
-        </div>
-
-        <div
-          style={{
-            height: 92,
-            borderRadius: 20,
+            height: 100,
+            borderRadius: 22,
             backgroundColor: tokens.isDark ? 'rgba(255,255,255,0.05)' : tokens.surfaceAltBg,
-            border: `2px solid ${tokens.surfaceBorder}`,
+            border: `2.5px solid ${tokens.surfaceBorder}`,
             display: 'flex',
             alignItems: 'center',
-            padding: '0 26px',
-            gap: 16,
+            padding: '0 28px',
+            gap: 18,
           }}
         >
-          <ReelVectorIcon kind="crop" size={34} color={tokens.accent} strokeWidth={2.5} />
+          <ReelVectorIcon kind={leadingIcon} size={38} color={tokens.accent} strokeWidth={2.5} />
           <span
             style={{
               fontFamily: REEL_FONTS.sans,
-              fontSize: 46,
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
+              fontSize: 52,
+              fontWeight: 850,
+              letterSpacing: '-0.032em',
               color: tokens.ink,
             }}
           >
@@ -836,8 +803,8 @@ export const CleanPromptEndCard: React.FC<{
           </span>
           <span
             style={{
-              width: 4,
-              height: 48,
+              width: 4.5,
+              height: 52,
               backgroundColor: tokens.accent,
               opacity: caretOn ? 1 : 0.15,
             }}
@@ -847,10 +814,11 @@ export const CleanPromptEndCard: React.FC<{
         <div
           style={{
             fontFamily: REEL_FONTS.sans,
-            fontSize: 27,
-            fontWeight: 550,
+            fontSize: 30,
+            fontWeight: 620,
             color: tokens.mutedInk,
-            letterSpacing: '-0.015em',
+            letterSpacing: '-0.018em',
+            textAlign: 'center',
           }}
         >
           {tagline}

@@ -1,0 +1,65 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "bouncy",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.05,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "instagram",
+    "reel",
+    "profile",
+    "grid",
+    "pixels",
+    "square",
+    "posts",
+    "safe",
+    "cropped",
+    "titles",
+    "saved",
+    "zone",
+    "crop"
+  ],
+  "clips": [
+    {
+      "id": "v303-c1",
+      "text": "Instagram still crops your Reel three hidden ways.",
+      "highlightWords": ["crops", "three"]
+    },
+    {
+      "id": "v303-c2",
+      "text": "Feed looks fine. Check your profile.",
+      "highlightWords": ["Feed", "profile"]
+    },
+    {
+      "id": "v303-c3",
+      "text": "Your three by four grid slices 240 pixels off both ends,",
+      "highlightWords": ["3:4", "240", "slices"]
+    },
+    {
+      "id": "v303-c4",
+      "text": "and the one by one search square slices 420 pixels.",
+      "highlightWords": ["1:1", "420"]
+    },
+    {
+      "id": "v303-c5",
+      "text": "Drop 9 posts in. You'll see what's safe, and what's cropped.",
+      "highlightWords": ["9", "safe", "cropped"]
+    },
+    {
+      "id": "v303-c6",
+      "text": "You don't guess. Titles stay saved.",
+      "highlightWords": ["don't", "Titles", "saved"]
+    },
+    {
+      "id": "v303-c7",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": ["safezonecrop"]
+    }
+  ]
+}

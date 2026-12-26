@@ -1,0 +1,80 @@
+{
+  "product": "safezonecrop-rf",
+  "styleId": "bouncy",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "stability": 0.5,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 38,
+  "musicBed": "none",
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "reel",
+    "instagram",
+    "profile",
+    "grid",
+    "borders",
+    "slice",
+    "title",
+    "guide",
+    "center",
+    "square",
+    "titles",
+    "saved"
+  ],
+  "clips": [
+    {
+      "id": "v403-c1",
+      "text": "Your Reel still looks great in feeds, until someone taps your Instagram profile.",
+      "highlightWords": [
+        "Reel",
+        "feeds",
+        "taps",
+        "profile"
+      ]
+    },
+    {
+      "id": "v403-c2",
+      "text": "On your profile grid, square borders slice the top and bottom words of every cover title in half,",
+      "highlightWords": [
+        "grid",
+        "slice",
+        "top",
+        "bottom",
+        "title",
+        "half"
+      ]
+    },
+    {
+      "id": "v403-c3",
+      "text": "so snap on the crop guide and center every square.",
+      "highlightWords": [
+        "snap",
+        "guide",
+        "center",
+        "square"
+      ]
+    },
+    {
+      "id": "v403-c4",
+      "text": "That way you'll keep all your Reels titles saved.",
+      "highlightWords": [
+        "keep",
+        "titles",
+        "saved"
+      ]
+    },
+    {
+      "id": "v403-c5",
+      "text": "Open safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop"
+      ]
+    }
+  ]
+}
