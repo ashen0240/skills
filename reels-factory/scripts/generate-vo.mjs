@@ -61,9 +61,27 @@ function loadEnv() {
   }
 }
 
-function loadProductRegistry(productKey) {
-  if (!existsSync(registryPath)) return null;
-  const reg = JSON.parse(readFileSync(registryPath, 'utf8'));
+function loadOrUpsertProductRegistry(productKey, spec) {
+  const reg = existsSync(registryPath) ? JSON.parse(readFileSync(registryPath, 'utf8')) : {};
+  if (!reg[productKey] && spec.canonicalDomain) {
+    const dom = String(spec.canonicalDomain).trim().toLowerCase();
+    const tld = dom.split('.').pop() || 'com';
+    const spoken = String(
+      spec.spokenDomainPhrase || dom.replace(/\.([a-z]+)$/i, ' dot $1').replace(/[-_]+/g, ' '),
+    )
+      .trim()
+      .toLowerCase();
+    const seq = spoken.split(/\s+/).filter(Boolean);
+    reg[productKey] = {
+      canonicalBrand: spec.canonicalBrand || productKey,
+      canonicalDomain: dom,
+      spokenDomainPhrase: spoken,
+      spokenWordSequence: seq.includes('dot') ? seq : [...seq, 'dot', tld],
+      compactDomainToken: dom,
+      forbiddenTokens: [],
+    };
+    writeFileSync(registryPath, JSON.stringify(reg, null, 2) + '\n');
+  }
   return reg[productKey] ?? null;
 }
 
@@ -389,7 +407,7 @@ async function main() {
 
   const scriptPath = resolve(rootDir, scriptRelPath);
   const spec = JSON.parse(readFileSync(scriptPath, 'utf8'));
-  const productSpec = loadProductRegistry(spec.product);
+  const productSpec = loadOrUpsertProductRegistry(spec.product, spec);
   const voiceKey = (spec.voice || 'chris').toLowerCase();
   const voiceId = VOICE_PRESETS[voiceKey] || spec.voiceId || VOICE_PRESETS.chris;
   const modelId = spec.modelId || 'eleven_v3';
