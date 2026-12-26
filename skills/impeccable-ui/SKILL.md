@@ -3,12 +3,12 @@ name: impeccable-ui
 description: >-
   Out-of-distribution professional UI/UX design, anti-AI-font discipline, Blind
   Non-AI Turing Veto Gate, and Agent-Ready (WebMCP + semantic DOM) craft floor for
-  web utilities and product interfaces (v7.3). Synthesizes Paul Bakaus's Impeccable
+  web utilities and product interfaces (v7.5). Synthesizes Paul Bakaus's Impeccable
   (Operate mode, typeset.md, Cowan's <=4 working-memory rule, craft-floor bans),
   Anthropic's frontend-design, Subframe design/motion guidance, and Mobbin taste rules.
 ---
 
-# Impeccable UI, Non-AI Typography & Agent-Ready Craft Floor (v7.3)
+# Impeccable UI, Non-AI Typography & Agent-Ready Craft Floor (v7.5)
 
 Work as the design director of a flagship product studio (Linear, Figma, Vercel, Söhne/Swiss editorial tools, CleanShot X). Your job is to ship interfaces that **pass a blind senior designer's "Did an AI build this?" inspection (`OBVIOUSLY_AI_UI: NO`)** AND are effortless for **both human users and autonomous AI browser agents** to operate.
 

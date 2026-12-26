@@ -5,18 +5,19 @@ description: >-
   (with Blind OBVIOUSLY_AI_UI: NO Turing Veto Gate & non-AI Swiss typography),
   Agent-First Web (WebMCP + /llms.txt + /.well-known/agent.json), Lauren Tan
   ESLint/verifier gates, 2-agent browser/post-deploy QA, Viral Remotion +
-  ElevenLabs v3 Reels factory, GA4 telemetry, SEO & monetization pipeline (v7.3).
+  ElevenLabs v5.0 Reels factory, GA4 telemetry, SEO & monetization pipeline (v7.5).
 ---
 
-# Studio Automated Pipeline v7.3 (Unified Lazy Router)
+# Studio Automated Pipeline v7.5 (Unified Lazy Router)
 
 **Context Budget Rule (MANDATORY):** NEVER load the full `Processes` Google Doc or all step files at once. Read **ONLY** the single `steps/step-*.md` file for the active step (plus **`impeccable-ui/SKILL.md`** on UI steps `03B`/`06`/`08`, **`references/two-agent-browser-qa.md`** on QA steps `06`/`08`/`11`/`15`, and **`viral-remotion-reels/SKILL.md`** on `Step 09`), `.studio/drive-manifest.json`, and the immediately required prior step artifact.
 
-**4 Non-Negotiable Studio Laws (`v7.4`):**
+**5 Non-Negotiable Studio Laws (`v7.5`):**
 1. **Lauren Tan (Grok Build) Trust-Pyramid Mandate:** Copy `~/repos/skills/templates/eslint.config.js` (zero raw `useEffect` in `src/components/**` & `src/App.tsx`, zero DOM in `src/core/**`) AND pass **`node ~/repos/skills/scripts/verify-repo-gates.mjs <repoDir>`** (`<1s` mechanical, non-AI-font, anti-slop, monetization-optionality & agent-readiness check) **BEFORE** spawning any Critic subagents.
 2. **Hard Blind "Not Obviously AI UI" + Benchmark Gate (`OBVIOUSLY_AI_UI: NO`):** On every UI/QA step (`03B`, `06`, `08`, `11`, `15`), Critic B acts as a blind senior design director comparing against **Figma & Notion in-app workspace craft** and MUST output `OBVIOUSLY_AI_UI: NO` (banning overused AI fonts `Plus Jakarta Sans`/`Space Grotesk`/bare `Inter` and `JetBrains Mono` button costumes in favor of crisp Swiss/human-studio sans like `Geist`/`Switzer`/`Satoshi`/`Manrope` with native `tabular-nums`). **Any `OBVIOUSLY_AI_UI: YES` automatically vetoes step progression (`<=65%`).**
 3. **Agent-First Websites (`AEO` + `/llms.txt` + `/.well-known/agent.json` + `WebMCP`):** Every website must be effortless for AI agents to **find** (`/llms.txt`, `/.well-known/agent.json`, AI-welcoming `robots.txt` emitted automatically by `prerender-routes.mjs`) AND **operate** (`document.modelContext`/`navigator.modelContext` WebMCP tools + `window.__AGENT_TOOLS__` + `#agent-file-input` + `#agent-live-status` semantic state mirror + stateless URL deep-links, live-tested by Browser QA Agent A with `AGENT_USABILITY_PASS: YES`).
 4. **Monetization Optionality Law (NEVER Advertise `"100% Free"`, `"Unlimited"`, or `"100% Local"`):** Keep the `$0` client-side Free vs. unbypassable server-side Pro architectural split at launch, **but NEVER promise or advertise** `"100% free"`, `"free forever"`, `"always free"`, `"unlimited usage/exports"`, `"100% local"`, `"0 bytes uploaded"`, `"never leaves your browser/device"`, or `"anti-paywall"` anywhere in UI copy, SEO metadata, `/llms.txt`, `/privacy/`, or Reels (enforced mechanically by `verify-repo-gates.mjs`). Lead with **speed, precision, and no-signup-to-start** so adding usage caps, cloud processing, or paid tiers later never triggers backlash or FTC/privacy contradictions.
+5. **Canonical Brand & 100% ElevenLabs Reels Parity Law (`ReelFactory v5.0`):** Register every product's exact `canonicalBrand`, `.com` domain, and ordered `spokenWordSequence` in `~/repos/reels-factory/src/products/product-registry.json` at Step 01/09. Every Reel must use **100% real ElevenLabs** single-take VO (`ttsProvider === "elevenlabs"`, zero synthetic fallbacks), verify ordered verbal syllables via `scribe_v1` ASR, pass blind side-by-side `Video X vs. Video Y` `.mp4` grading against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`, and keep **only final `.mp4`s** at the top level of `Reels/` (with Contact Sheets/Covers/Reports inside `Reels/Storyboards/`).
 
 ---
 
@@ -56,7 +57,7 @@ Every step (except deterministic CI scaffold `Step 04`) spawns **two fresh, isol
 | **15** | Scale | **Human Gate (Monetize)** | `steps/step-15-monetize.md` | `15-Monetization-Scale.pdf` (`--landscape`, Ads+CMP, Pro, 20 Reels) + `QA/Step-15-Monetization-Scale/` |
 
 ## Shared Studio Constants
-- **Local Repos Root (iCloud-Safe):** `~/repos/<project-name>` (aliased via `~/Desktop/repos/<project-name>`).
+- **Local Repos Root (iCloud-Safe):** `~/repos/<project-name>`.
 - **Turnkey Scripts & Templates:**
   - `~/repos/skills/templates/eslint.config.js` (Lauren Tan ESLint boundary rules)
   - `node ~/repos/skills/scripts/verify-repo-gates.mjs <repoDir> [--stage=core|ui|prod]` (`<1s` mechanical, non-AI-font, anti-slop & `/llms.txt`/WebMCP verifier)

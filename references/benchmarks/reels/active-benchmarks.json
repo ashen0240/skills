@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "5.0",
   "updatedAt": "2026-12-24T21:00:00Z",
   "activeWeek": "2026-W52",
   "benchmarkPolicy": "100% AI_CODE_NATIVE ONLY — Zero human talking heads, webcam overlays, or physical camera recordings allowed in Golden or Weekly Rotating visual benchmarks.",
@@ -39,10 +39,10 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Minimalistic Studio Grid + Bento Sparklines & Chapter Pills (DhSXCN0uq96)",
-      "contactSheet16Png": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-Contact-Sheet.png",
-      "styleLoopContactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-motion-graphics-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4"
+      "contactSheet16Png": "references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png",
+      "contactSheetPng": "references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-Contact-Sheet.png",
+      "styleLoopContactSheetPng": "references/benchmarks/reels/golden/RF-Library-motion-graphics-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4"
     },
     {
       "slot": "Golden-Style-02",
@@ -51,9 +51,9 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Blueprint Technical Navy Schematic + Wireframe Comparison & Spec-Sheet Flip",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-made-twice-navy-Contact-Sheet.png",
-      "secondaryContactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-five-agents-blueprint-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-made-twice-navy.mp4"
+      "contactSheetPng": "references/benchmarks/reels/golden/RF-Library-made-twice-navy-Contact-Sheet.png",
+      "secondaryContactSheetPng": "references/benchmarks/reels/golden/RF-Library-five-agents-blueprint-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/RF-Library-made-twice-navy.mp4"
     },
     {
       "slot": "Golden-Style-03",
@@ -62,9 +62,9 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Bouncy Warm Paper + 4-Handle Figma Selection Captions & Tactile UI Cards",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-overbooking-bouncy-Contact-Sheet.png",
-      "secondaryContactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-05-RF-Opus56-Showcase-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-overbooking-bouncy.mp4"
+      "contactSheetPng": "references/benchmarks/reels/golden/RF-Library-overbooking-bouncy-Contact-Sheet.png",
+      "secondaryContactSheetPng": "references/benchmarks/reels/golden/Golden-05-RF-Opus56-Showcase-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/RF-Library-overbooking-bouncy.mp4"
     },
     {
       "slot": "Golden-Style-04",
@@ -73,8 +73,8 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Tech Carbon Grid + Lime Underline Captions & Multi-Window Depth-Blur Camera",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-passwords-tech-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-passwords-tech.mp4"
+      "contactSheetPng": "references/benchmarks/reels/golden/RF-Library-passwords-tech-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/RF-Library-passwords-tech.mp4"
     }
   ],
   "weeklyRotatingFormats": [
@@ -85,8 +85,8 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Voiced Explainer — Single Problem -> Visual Machine Breakdown",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory.mp4"
+      "contactSheetPng": "references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory.mp4"
     },
     {
       "slot": "Rotating-02",
@@ -95,8 +95,8 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Voiced Hook-Stack Breakdown — Step Pill Progression + Annotated Cards",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts.mp4"
+      "contactSheetPng": "references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts.mp4"
     },
     {
       "slot": "Rotating-03",
@@ -105,8 +105,8 @@
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Fast-Cut Workflow Transformation (1.73s/cut State Mutations)",
-      "contactSheetPng": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-solved-workflow-Contact-Sheet.png",
-      "referenceMp4": "/Users/andy/repos/skills/references/benchmarks/reels/golden/RF-Library-solved-workflow.mp4"
+      "contactSheetPng": "references/benchmarks/reels/golden/RF-Library-solved-workflow-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/golden/RF-Library-solved-workflow.mp4"
     }
   ]
 }

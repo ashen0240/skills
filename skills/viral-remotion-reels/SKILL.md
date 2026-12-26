@@ -44,7 +44,7 @@ Never invent ad-hoc palettes. Pin every Reel to one of the **4 canonical ReelFac
 1. **`minimalistic` (Flagship `DhSXCN0uq96` Studio Sheet):**
    - **Canvas:** `#FFFFFF` pure white + `56px` hairline `#EEF2F6` square grid (`1.5px`).
    - **Palette:** `#0F172A` deep slate ink · `#7C8698` muted caption context · `#2563EB` royal blue hero accent · `#DBEAFE` / `#EFF6FF` ice-blue card fill · `#D97757` terracotta micro-accent (`<=5%` area).
-   - **Caption Treatment:** Soft `#7C8698` context words + bold `#2563EB` or `#0F172A` semantic focus word (or blue italic `Instrument Serif` on key emotional/outcome nouns), arriving with a 5-frame `blur(6px) -> 0px` focus snap.
+    - **Caption Treatment:** Soft `#64748B` context words + bold `#0F172A` ink + max `1` `#2563EB` royal-blue accent word in **100% pure geometric `Geist` sans** (`1–4` words per single-line beat), arriving progressively word-by-word via a `5`-frame `blur(9.5px) -> 0px` Gaussian entrance right as spoken (zero pre-parked blurry ghost blocks, zero italic serif mixing).
    - **Optional Contrast Beat:** May flip **one** dramatic mid-video pivot beat ("But here's the craziest part...") to a `#0B0D13` dark spotlight grid before returning to crisp `#FFFFFF`.
 
 2. **`blueprint` (`made-twice-navy` / `five-agents` Engineering Spec):**
@@ -101,69 +101,47 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
 - **Monetization Optionality Hard Ban (`v7.4+`):** **NEVER** say or display `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, `"0 bytes uploaded"`, or `"never leaves your browser"`.
 - **Gate 2:** Run `beats.py` (`hook <= 3.0s`, zero static beats `>4.0s`), `detect.py` (`PASS`), and regex-verify zero Monetization Optionality violations.
 
-### Step 3 — Expressive `eleven_v3` Voice & Frame-Exact Word Alignment
-- Run `node scripts/generate-vo.mjs <script.json>` using `eleven_v3` (`/with-timestamps`, SHA-256 cached).
-- Rotate authentic conversational voices (`chris`, `will`, `laura`, `charlie`, `roger` — **never** `Adam` or `Brian`).
-- Subtle `[sighs]`, `[deadpan]`, `[curious]` tags are stripped automatically from `words[]` so they never render in `<EditorialCaptions />`.
-- **Gate 3:** Audio manifest generated with non-empty frame-accurate `words[]` covering 100% of spoken tokens and zero `[tag]` leaks.
+### Step 3 — 100% Real ElevenLabs Single-Take Voice & Ordered Brand `scribe_v1` ASR Gate
+- Run `node scripts/generate-vo.mjs <script.json> --force` (strictly ElevenLabs-only — non-ElevenLabs fallbacks are disabled; auto-negotiates `mp3_44100_192` on Creator+ or `mp3_44100_128` on Starter).
+- Rotate expressive creator voices (`liam`, `chris`, `will`, `jessica`, `charlie`, `laura`, `roger` — **never** `Adam` or `Brian`), keep every clause `<= 18` words so the narrator breathes naturally, and end with the exact plain space-separated `spokenDomainPhrase` from `src/products/product-registry.json`.
+- **Gate 3:** Manifest stamped `ttsProvider: "elevenlabs"` and `asrVerified: true` (`scribe_v1` confirms exact ordered product/domain syllables and zero spoken `"dash"`).
 
-### Step 4 — Multi-Agent Parallel Scene-Crew Orchestration (`workflows/build_reel.py`)
-Once `<slug>-audio-manifest.json` passes Gate 3, launch the **automated Parallel Scene-Crew** via `run_workflow` (or run its 4 agent stages sequentially if debugging a single scene):
+### Step 4 — Automated End-to-End Orchestration (`workflows/build_reel.py` & `workflows/build_batch.py`)
+Invoke `run_workflow` on `workflows/build_reel.py` (single Reel) or `workflows/build_batch.py` (parallel 4–5 Reel product batch):
 
 ```python
 run_workflow(
     ScriptPath="~/repos/skills/skills/viral-remotion-reels/workflows/build_reel.py",
     Cwd="~/repos/reels-factory",
-    Description="Build, master, and blind-critique a ReelFactory v2 Reel in parallel",
+    Description="Build, master, and blind-pairwise critique a ReelFactory v5.0 Reel against DhSXCN0uq96.mp4",
     Args={
         "product": "<product-slug>",
         "compId": "<CompId>",
         "slug": "<reel-slug>",
         "styleId": "<minimalistic|blueprint|bouncy|tech>",
-        "manifestPath": "~/repos/reels-factory/src/products/<product-slug>/<reel-slug>-audio-manifest.json",
-        "brief": "<angle, real 2x capture paths, and key product payoff>"
+        "voice": "liam",
+        "brief": "<story hook, zero-micro-chrome visual stage arc, and canonical domain payoff>"
     }
 )
 ```
 
-Under the hood, `workflows/build_reel.py` coordinates 4 specialized agent roles using the **43-component catalog** (`~/repos/reels-factory/COMPONENT_CATALOG.md`):
-- **Phase 1 — Producer (`agents/producer.md`):**
-  Reads `COMPONENT_CATALOG.md` + `<slug>-audio-manifest.json` and writes `storyboards/<CompId>.storyboard.json`. Maps every sentence clip to an isolated `<Scene0N />` covering `[0 .. totalFrames)` with **zero gaps**, converts word triggers to **scene-local `0`-based frames** (`localFrame = globalWordFrame - scene.startFrame`), selects varied catalog primitives across consecutive beats, and defines `coverSpec` (`3:4` & `1:1` safe).
-  - **Gate 4:** `100%` timeline coverage, varied visual geometry across consecutive beats, Frame `0` already active.
+Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles using the **49-component catalog** (`~/repos/reels-factory/COMPONENT_CATALOG.md`):
+- **Phase 0 — Conversational Scripter & ElevenLabs Director (`agents/scripter.md`):** Writes `5–6` crisp `<= 16`-word plain-English beats, synthesizes 100% real ElevenLabs `1.0x` single-take VO, and passes the ordered `product-registry.json` `scribe_v1` ASR gate.
+- **Phase 1 — Fluid Kinetic Story-World Director (`agents/world-director.md`):** Builds `<CompId>.tsx` + `<CompId>Cover` in one unified brain — bold chunky vector silhouettes (`0–4` stage words `>= 26–48px`, zero `< 22px` phone micro-chrome), `1.5s–2.4s` camera scale/morph cadence (zero `> 2.5s` static outer holds), live on-camera healing with staggered follow-through physics, and progressive word-by-word `<EditorialCaptions />`.
+- **Phase 2 — H.264 Render, `3:4` Grid Cover, `-14.0 LUFS` Master & v5.0 Machine QA (`scripts/master-audio.mjs` + `scripts/audit-reel.mjs`):**
+  1. **ElevenLabs-Only & Canonical Brand Gate:** Hard-fails if `ttsProvider !== "elevenlabs"`, if `<CompId>.tsx` omits `canonicalDomain` or contains any forbidden/transposed brand, or if `asrTranscript` fails ordered domain syllables.
+  2. **0.5s Motion, Contrast & IG Safe-Zone Gates:** Extracts `0.5s` (`15`-frame) stills + `*-Contact-Sheet.png`, rejecting `> 1.0s` frozen spots, full-frame thrash, blank frames, top/bottom IG HUD collisions, loudness drift outside `-14.0 LUFS`, and any `"100% free / unlimited / 100% local / 0 bytes uploaded"` claim.
+- **Phases 3 & 4 — True Blind `Video X vs. Video Y` `.mp4` Pairwise Double-Critic Loop (`agents/scene-reviewer.md` + `RUBRIC.md` v5.0):**
+  - `Critic A` and `Critic B` watch & listen to **BOTH `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` AND the candidate `.mp4`** shuffled anonymously as `Video X` and `Video Y` (with pass cutoffs hidden).
+  - Python unblinds the scores, enforces hard `<= 7.0` caps on any dimension with a logged `"major"` defect, requires `0/10` veto on any visual/verbal brand mismatch, and loops targeted voice/world fixes (`<= 4` rounds) until **BOTH** critics score `>= 90/100`, `minDimension >= 8/10`, and `<= 1.5`-pt max deficit per category vs `DhSXCN0uq96`.
 
-### Step 5 — Parallel Isolated Scene Builders (`agents/scene-builder.md` + `COMPONENT_CATALOG.md`)
-- `workflows/build_reel.py` fans out `parallel()` across all scenes (`Scene01.tsx .. Scene0N.tsx` inside `src/products/<product>/scenes/<CompId>/`).
-- Each Scene-Builder imports from `'../../../../shared'` (`SceneFrame`, `DepthFocusLayer`, `SplitCompareStage`, `MacroZoomCamera`, `SpotlightOverlay`, `WiredNodeDiagram`, `TactileTogglePill`, `BentoSparklineCard`, `MetricBentoGrid`, `PodiumStepBars`, `BigStatCounter`, `HorizontalBarRace`, `ConversionFunnel`, `ProcessFlowNodes`, `TimelineTrack`, `ChecklistCard`, `ComparisonMatrix`, `AudioWaveformBar`, `BlueprintPhoneFrame`, `BlueprintEquivalence`, `SpecSheetMarquee`, `IphonePreviewFrame`, `CodeSqlInspector`, `BeforeAfterSlider`, `LiveScreenshotZoom`, `InteractiveToggleList`, `CalendarScheduleGrid`, `AudienceCrowdMatrix`, `TactileStampBadge`, `ReceiptSpendCard`, `CollisionCalloutModal`, `FloatingCommentTrigger`, `SegmentedPlatformPills`, `CleanPromptEndCard`, `CurvedVectorCursor`, `ReelVectorIcon`).
-- **Gate 5:** Zero shared-file merge conflicts; `npx tsc --noEmit` passes with `0` errors; `0` CSS transitions, `0` `Math.random()`, `0` raw emojis.
-
-### Step 6 — Assembler, `3:4` Grid Cover PNG & `-14 LUFS` ITU-R BS.1770-4 Audio Mastering (`agents/assembler.md`)
-- `Assembler` stitches `<CompId>.tsx` (`<ReelFontLoader>`, `<StudioGridCanvas>`, `<ReelSoundtrack>`, optional `<ChapterPillBar>`, `<EditorialCaptions>`, and `<Sequence>` wrappers for `Scene01..Scene0N`) plus `<CompId>Cover` (`<GridCoverFrame>` centered strictly inside both `3:4` `y = 240..1680` and `1:1` `y = 420..1500` IG profile grid crops).
-- Triggers non-game tactile foley (`click`, `pop`, `whoosh`, `tick`, `shutter`) **`2` frames before** visual impact (`Shotcraft S5`), keeps `-20dB` rhythmic bed subtle (`volume={0.11}`), renders `out/<product>/<slug>.mp4` + `out/<product>/<slug>-Cover.png`, and runs **`node scripts/master-audio.mjs out/<product>/<slug>.mp4`** (ITU-R BS.1770-4 K-weighted `-14.0 LUFS` master + `-1.05 dBFS` soft-knee peak limiter).
-- **Gate 6:** Mastered `.mp4` measures `-14.0 ± 1.5 LUFS` integrated loudness, peak `<= -1.0 dBFS`, and `-Cover.png` exists.
-
-### Step 7 — Deterministic `0.5s` Machine QA (`scripts/audit-reel.mjs`)
-- Run:
-  ```bash
-  node scripts/audit-reel.mjs <CompId> out/<product>/<slug>.mp4 <totalFrames> --style=<minimalistic|blueprint|bouncy|tech>
-  ```
-- Automatically extracts frames every **`0.5s` (`15` frames)** plus produces an **8-frame `*-Contact-Sheet.png`**, verifying:
-  1. **Dead-Spot Gate:** No stretch `>1.0s` (2 consecutive `0.5s` intervals) sits frozen below motion threshold (`<0.45%` changed pixels).
-  2. **Too-Busy / Thrash Gate:** Flags chaotic full-frame thrash (`>68%` pixels changing across `>=3` consecutive `0.5s` intervals without a scene cut).
-  3. **Broken/Blank Frame Gate:** Works accurately on both **light** (`#FFFFFF` / `#F5F4F0`) and **dark** (`#081E3F` / `#090A0E`) canvases — fails if any body frame lacks foreground UI/ink contrast (`foregroundInkPct < 2.2%`).
-  4. **IG HUD Safe-Zone Gate:** Verifies high-contrast ink does not invade the top `200px` or bottom `340px` IG chrome danger zones.
-  5. **Audio & Monetization Optionality Gate:** Verifies active audio stream covering full runtime, `-14 LUFS` loudness window, and `0` banned `"100% free / unlimited / 100% local / 0 bytes uploaded"` strings.
-- **Gate 7:** `audit-reel.mjs` exits `0`.
-
-### Step 8 — Independent Multimodal `.mp4` Double-Critic `RUBRIC.md` Gate (`agents/scene-reviewer.md`)
-- `workflows/build_reel.py` spawns **2 fresh read-only `research` subagents in parallel** (`Critic A` Audio-Visual Forensic Auditor + `Critic B` Pairwise `@reelfactory.dev` Creative Director) who **watch & listen to the actual `.mp4` video+audio** AND inspect `*-Contact-Sheet.png`, `*-Cover.png`, and `>=6` full-res `1080×1920` stills against [RUBRIC.md](file:///Users/andy/repos/skills/skills/viral-remotion-reels/RUBRIC.md) (`10` orthogonal dimensions, `0–10` each = `100` pts).
-- **Gate 8:** Both critics must return **`totalScore >= 90`**, **`minDimensionScore >= 8`** (hard veto on any dimension `<8`), **`pronunciationClean: true`**, **`obviouslyAiSlop: false`**, and **`matchesBenchmarkQuality: true`**.
-
-### Step 9 — Optional Automated Trial-Reel Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
+### Step 5 — Clean Folder Hygiene, Trial-Reel Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
+- **Clean Folder Rule:** Keep **ONLY final `.mp4` files** at the top level of `out/<product>/` and `Products/<Product>/Reels/`; place all Contact Sheets, Cover PNGs, and Rubric JSON/PDF reports inside `storyboards/` (`Storyboards/` on Drive).
 - **Publish / Schedule (`scripts/publish-ig-reel.mjs`):**
   ```bash
   node ~/repos/skills/skills/viral-remotion-reels/scripts/publish-ig-reel.mjs \
     --mp4 ~/repos/reels-factory/out/<product>/<slug>.mp4 \
-    --cover ~/repos/reels-factory/out/<product>/<slug>-Cover.png \
+    --cover ~/repos/reels-factory/out/<product>/storyboards/<slug>-Cover.png \
     --caption "<hook + value + CTA>" --trial --dry-run
   ```
 - **Own-Account & Theme-Matched Competitor Analysis (`analyze_accounts.py`):**

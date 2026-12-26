@@ -1,15 +1,20 @@
-# Reels Factory (`~/Desktop/repos/reels-factory` — Studio Motion & Conversion Engine)
+# Reels Factory v5.0 (`~/repos/reels-factory`)
 
-Centralized Remotion (`1080×1920` @ `30fps`) + ElevenLabs (`eleven_multilingual_v2` `/with-timestamps`) short-form video factory used by `studio-pipeline` **Step 11** and **Step 14**.
+Pure-AI Remotion (`1080×1920 @ 30fps`) + **100% ElevenLabs** (`eleven_v3` / `eleven_multilingual_v2` single-take `/with-timestamps` + `scribe_v1` ASR) Motion-UI video engine paired with `skills/viral-remotion-reels` (`Step 09` & `Step 15`).
 
-## Shared Studio Motion Kit (`src/shared/`)
-- **`CameraRig`** — Virtual 2D/2.5D focal-point cinema camera (`1.0x -> 2.3x` critically-damped spring zoom/pan + deterministic ambient float + top retention progress bar) built for `2x` Retina real-app screenshots.
-- **`AnimatedCursor`** — Intentional `Teleport + Spring Glide` vector pointer with tactile press depression and expanding radial click-ripples.
-- **`KineticCaptions`** — Submagic/Hormozi word-by-word spring-bouncing captions driven directly by `*-audio-manifest.json` word timestamps inside the `bottom >= 460px` safe zone.
-- **`HookAndCtaOverlays`** — `<BrowserWindowFrame>`, `<NotificationDrop>` (8:58 AM Slack/iMessage hook), `<SplitScannerWipe>` (laser before/after wipe), `<CountdownQuizBar>` (3s quiz hook), `<RedXStamp>` (paywall reject stamp), and `<EndCardCTA>` (giant searchable `.com` address bar + 3 Zero-Friction chips + Save trigger).
+## Core Engine Highlights (`src/shared/`)
+- **4 Pinned Design Systems (`reelStyles.ts`):** `minimalistic` (`DhSXCN0uq96` light studio grid), `blueprint` (technical navy CAD schematic), `bouncy` (warm paper + 4-handle Figma selection box), and `tech` (dark carbon multi-surface depth camera).
+- **Progressive Word-by-Word Blur-In Captions (`EditorialCaptions.tsx`):** Pure geometric `Geist` sans (`1–4` words per single-line beat). Unspoken words remain unmounted (`opacity: 0`) until `5` frames before speech, gliding and snapping from `blur(9.5px) -> 0px` right on the word timestamp.
+- **49 Zero-Micro-Chrome Motion Primitives (`COMPONENT_CATALOG.md` + `src/shared/kit/`):** Chunky vector silhouettes, `SpatialWorldCamera`, directional velocity whip-pans, and staggered wave-cascade stages (`LiteralSocialPhoneStage`, `LiteralProfileGridStage`, `LiteralColorblindStage`).
+- **Canonical Brand & Verbal Registry (`src/products/product-registry.json`):** Single source of truth for visual `.com` spelling and ordered spoken syllable verification.
 
-## Turnkey CLI Scripts (`scripts/`)
-- **`node scripts/generate-sfx.mjs`** — Synthesizes 9 studio WAV micro-SFX in `public/audio/sfx/` (`pop.wav`, `whoosh.wav`, `click.wav`, `ding.wav`, `notification.wav`, `tick.wav`, `buzzer.wav`, `riser.wav`, `shutter.wav`).
-- **`node scripts/capture-app-states.mjs <product> <url> [routes]`** — Captures crisp `2x` Retina Desktop (`2880×1800`) and Mobile (`780×1688`) PNGs of the real live product into `public/captures/<product>/`.
-- **`node scripts/generate-vo.mjs src/products/<product>/<style>-script.json`** — Generates multi-voice (`liam`, `brian`, `will`, `jessica`) ElevenLabs `eleven_multilingual_v2` clips at `speed: 1.0` with `previous_text`/`next_text` continuity and writes frame-exact word-timestamped **`<style>-audio-manifest.json`**.
-- **`node scripts/audit-reel.mjs <CompId> out/<product>/<reel>.mp4 <totalFrames>`** — Extracts a `1.5s` (`45`-frame) PNG keyframe contact strip and fails automatically if any consecutive `1.5s` interval changes by `<2.5%` of pixels.
+## CLI Scripts (`scripts/`)
+- **`node scripts/generate-vo.mjs src/products/<product>/<slug>-script.json --force`** — Synthesizes continuous single-take ElevenLabs VO (`mp3_44100_192` / `mp3_44100_128`, non-ElevenLabs fallbacks disabled), rejects `> 18`-word breathless clauses, verifies exact ordered brand/domain syllables via `scribe_v1` ASR, and writes `<slug>-audio-manifest.json`.
+- **`node scripts/master-audio.mjs out/<product>/<slug>.mp4`** — Masters audio in-place to ITU-R BS.1770-4 **`-14.0 LUFS`** (`<= -1.0 dBFS` true-peak soft limiter).
+- **`node scripts/audit-reel.mjs <CompId> out/<product>/<slug>.mp4 <totalFrames> --style=<styleId>`** — Enforces `ttsProvider === "elevenlabs"`, canonical visual + verbal brand accuracy, Monetization Optionality bans, `0.5s` (`15`-frame) motion/contrast/HUD margin gates, and renders `*-Contact-Sheet.png`.
+- **`node scripts/generate-sfx.mjs`** — Synthesizes subtle deterministic WAV foley in `public/audio/sfx/`.
+- **`node scripts/capture-app-states.mjs <product> <url> [routes]`** — Captures `2x` Retina Desktop & Mobile product screenshots into `public/captures/<product>/`.
+
+## Output Folder Hygiene (`out/<product>/`)
+- Top-level `out/<product>/` holds **ONLY final mastered `.mp4` files**.
+- All Contact Sheets, `3:4` Cover PNGs, extracted frame directories, and blind pairwise rubric reports live inside `out/<product>/storyboards/`.

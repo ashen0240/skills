@@ -24,23 +24,19 @@ else
   echo "    NOTE: ${REPOS_DIR}/reels-factory already exists as a real directory; leaving intact."
 fi
 
-echo "==> [3/4] Installing Remotion & Motion-UI Component dependencies ..."
+echo "==> [3/4] Installing Remotion & 49-Component Motion-UI dependencies ..."
 cd "${REPO_ROOT}/reels-factory"
 if [ ! -f ".env" ] && [ -f ".env.example" ]; then
   cp .env.example .env
-  echo "    Created reels-factory/.env from .env.example (add ELEVENLABS_API_KEY to synthesize new VO)."
+  echo "    Created reels-factory/.env from .env.example (add ELEVENLABS_API_KEY to synthesize VO)."
 fi
 npm install
 node scripts/generate-sfx.mjs
 npx tsc --noEmit
 
-echo "==> [4/4] Making portable bin/ffmpeg, bin/ffprobe & zero-quota Neural TTS fallback ready ..."
+echo "==> [4/4] Making portable bin/ffmpeg & bin/ffprobe wrappers executable ..."
 chmod +x "${REPO_ROOT}/bin/ffmpeg" "${REPO_ROOT}/bin/ffprobe"
-if command -v python3 >/dev/null 2>&1; then
-  python3 -m venv "${REPO_ROOT}/.venv"
-  "${REPO_ROOT}/.venv/bin/pip" install -q edge-tts
-fi
 
 echo ""
-echo "Done! All 4 skills + the 43-component ReelFactory v2.1 engine are ready on this machine."
+echo "Done! All 4 skills + the 49-component ReelFactory v5.0 engine (100% ElevenLabs) are ready."
 echo "Only remaining secret on a brand-new laptop: set ELEVENLABS_API_KEY in ${REPO_ROOT}/reels-factory/.env"

@@ -1,12 +1,12 @@
-# ReelFactory v2 Motion-UI Component Catalog (`~/repos/reels-factory/src/shared`)
+# ReelFactory v5.0 Motion-UI Component Catalog (`~/repos/reels-factory/src/shared`)
 
-All **49** components below are exported from `'../../shared'` (in `src/products/<product>/<CompId>.tsx`) or `'../../../../shared'` (inside `src/products/<product>/scenes/<compId>/Scene0N.tsx`).
+All **49** components below are exported from `'../../shared'` (in `src/products/<product>/<CompId>.tsx`).
 Every visual component accepts **`styleId: ReelStyleId`** (`'minimalistic' | 'minimalistic-dark-spotlight' | 'blueprint' | 'blueprint-light-sheet' | 'bouncy' | 'tech'`) and obeys the `1080×1920` spatial grid (`top 245px` & `bottom 390px` IG HUD margins; center stage `912×984` at `x = 84..996, y = 524..1508`).
 
-> **Hard Rules for Scene Builders:**
+> **Hard Rules for Story-World Builders (`v5.0`):**
 > 1. **Never** invent prop names — use the exact signatures below.
-> 2. **Never** use CSS `transition`, `@keyframes`, `Math.random()`, raw emoji icons, neon glow halos, or dark-pill karaoke caption boxes.
-> 3. Inside an isolated `<Scene0N />` wrapped by `<Sequence from={clip.startFrame}>`, `useCurrentFrame()` starts at **`0` (`localFrame`)**! Pass scene-local trigger frames (`e.g. flipFrame={18}`) relative to `0`, NOT global video frames.
+> 2. **Never** use CSS `transition`, `@keyframes`, `Math.random()`, raw emoji icons, neon glow halos, `< 22px` phone micro-chrome, rainbow wireframe pastel tiles, or dark-pill karaoke caption boxes.
+> 3. Shift camera scale, zoom-through, or primary stage state every `1.5s–2.4s` (zero `> 2.5s` static outer holds!) and animate broken -> fixed healing **live on-camera** with staggered secondary physics.
 
 ---
 
@@ -17,7 +17,7 @@ Every visual component accepts **`styleId: ReelStyleId`** (`'minimalistic' | 'mi
 | 1 | `ReelFontLoader` | Preloads self-hosted `Geist`, `Geist Mono`, `Instrument Serif` before Frame 0 (`delayRender`) | `{ children }` |
 | 2 | `StudioGridCanvas` | Renders pinned architectural grid + Blueprint corner L-crop marks & `FIG. 01` header | `{ styleId, blueprintFigLabel?, blueprintRevLabel?, subtleGridDrift?, children }` |
 | 3 | `ChapterPillBar` | Minimalist `01` `[ 02 · STEP ]` `03` progress strip at `y = 280px` | `{ steps: {num,label}[], activeIndex, styleId, top? }` |
-| 4 | `EditorialCaptions` | Upper-third borderless word-timed captions with 5-frame Gaussian focus-snap & phonetic numeral/URL normalizer | `{ clips, styleId, serifWords?, maxWordsPerPhrase?, hasChapterPill? }` |
+| 4 | `EditorialCaptions` | Upper-third borderless pure-`Geist` progressive word-by-word `5`-frame Gaussian blur-in captions (`1–4` words/beat, zero pre-parked ghost haze) & phonetic numeral/URL normalizer | `{ clips, styleId, maxWordsPerPhrase?, hasChapterPill? }` |
 | 5 | `ReelSoundtrack` | Plays continuous single-take `fullVoAudioFile` (or per-clip fallback), dry studio mix (`musicBed='none'` default), and `-2f` AAC-compensated foley `sfxEvents` | `{ clips, fullVoAudioFile?, fullVoStartFrame?, fullVoPlaybackRate?, musicBed?, bedVolume?, sfxEvents?: {frame, sfx, volume?}[] }` |
 | 6 | `ReelVectorIcon` | `2.2px` crisp architectural inline SVG icon (`25` kinds, zero emojis) | `{ kind: VectorIconKind, size?, color?, strokeWidth? }` (`tiktok, reels, shorts, shield, crop, check, alert, code, sliders, spark, eye, download, layers, mute, calendar, mic, users, magnet, clock, terminal, arrow-right, globe, file, bolt, chart, lock`) |
 

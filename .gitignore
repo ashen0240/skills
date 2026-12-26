@@ -16,12 +16,10 @@ references/benchmarks/reels/**/*.pdf
 references/benchmarks/reels/**/*_frames/
 references/benchmarks/reels/**/Candidate-*.png
 
-# Reels Factory runtime & heavy local caches
+# Reels Factory runtime & rendered output caches
 reels-factory/node_modules/
 reels-factory/out/
 reels-factory/public/stories/
-reels-factory/public/captures/safezonecrop/
 reels-factory/public/audio/beds/
 reels-factory/public/audio/sfx/
-reels-factory/public/audio/safezonecrop/
-reels-factory/public/audio/splithue/
+reels-factory/public/audio/*/*.cache.json
