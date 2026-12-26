@@ -9,7 +9,7 @@ description: >-
   blind pairwise DhSXCN0uq96 benchmark gating.
 ---
 
-# Viral Remotion Reels v3.0 — Complete ReelFactory-Parity 6-Agent System (`Script -> Single-Take Voice -> Parallel Build -> Multimodal Rubric QA -> Post -> Learn`)
+# Viral Remotion Reels v4.0 — Complete ReelFactory-Parity 6-Agent System (`Flowing Plain-English Script -> 1.0x Single-Take Voice -> 3-Act Persistent Story World -> 10-Dimension Mute-Test Rubric -> Post -> Learn`)
 
 You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`) + `3:4` Profile-Grid Cover PNG** at 1:1 quality and feature parity with `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
 
