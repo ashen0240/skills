@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
@@ -6,22 +6,23 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
+const registryPath = resolve(rootDir, 'src', 'products', 'product-registry.json');
 
 const VOICE_PRESETS = {
-  laura: 'FGY2WhTYpPnrIDTdsKH5',   // Expressive, sharp creator
-  chris: 'iP95p4xoKVk53GoZ742B',   // Warm, natural conversational guy-next-door (Flagship)
+  chris: 'iP95p4xoKVk53GoZ742B',   // Warm, natural conversational creator storyteller (Flagship)
+  liam: 'TX3LPaxmHKxFdv7VOQHJ',    // Punchy, expressive social creator (ReelFactory launch vibe)
   will: 'bIHbv24MWmeRgasZH58o',    // Relaxed, dry indie builder
-  charlie: 'IKne3meq5aSn9XLyUdCD', // Brisk, energetic Australian creator
-  roger: 'CwhRBWXzGAHq8TQ4Fs17',   // Calm, authoritative editorial commentator
   jessica: 'cgSgspJ2msm6clMCkdW9', // Warm conversational creator
+  charlie: 'IKne3meq5aSn9XLyUdCD', // Brisk, energetic Australian creator
+  laura: 'FGY2WhTYpPnrIDTdsKH5',   // Expressive, sharp creator
+  roger: 'CwhRBWXzGAHq8TQ4Fs17',   // Calm, authoritative editorial commentator
   river: 'SAz9YHcvj6GT2YYXdXww',   // Clean documentary observer
-  liam: 'TX3LPaxmHKxFdv7VOQHJ',    // Young social creator
   brian: 'iP95p4xoKVk53GoZ742B',   // Legacy alias -> Chris
 };
 
 /**
- * Pure space-separated phonetic compound brand/domain expansion (NEVER hyphens or commas — hyphens make eleven_v3 say "dash"!).
- * `<EditorialCaptions />` merges `["safe", "zone", "crop", "dot", "com"]` right back into `"safezonecrop.com"`.
+ * Space-separated phonetic compound brand/domain expansion (NEVER hyphens — hyphens make TTS say "dash"!).
+ * `<EditorialCaptions />` merges `["safe", "zone", "crop", "dot", "com"]` back into `"safezonecrop.com"`.
  */
 const COMPOUND_PHONETIC_FIXES = [
   [/\bsafe[-,\s]*zone[-,\s]*crop\.com\b/gi, 'safe zone crop dot com'],
@@ -60,6 +61,12 @@ function loadEnv() {
   }
 }
 
+function loadProductRegistry(productKey) {
+  if (!existsSync(registryPath)) return null;
+  const reg = JSON.parse(readFileSync(registryPath, 'utf8'));
+  return reg[productKey] ?? null;
+}
+
 function stripPerformanceTags(text) {
   return text.replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -81,6 +88,42 @@ function probeDurationSec(filePath) {
   const match = out.match(/estimated duration:\s*([0-9.]+)\s*sec/i);
   if (!match) throw new Error(`Could not parse audio duration from afinfo for ${filePath}`);
   return parseFloat(match[1]);
+}
+
+function validateScriptBreathAndBrand(fullText, clips, productSpec) {
+  const lower = fullText.toLowerCase();
+  if (productSpec) {
+    for (const bad of productSpec.forbiddenTokens ?? []) {
+      const badSpaced = bad.replace(/\.com$/i, ' dot com');
+      if (lower.includes(bad.toLowerCase()) || lower.includes(badSpaced.toLowerCase())) {
+        throw new Error(
+          `[Canonical Brand Gate FAIL] Script contains wrong/transposed brand or domain "${bad}"! Expected canonical "${productSpec.canonicalBrand}" ("${productSpec.canonicalDomain}" / "${productSpec.spokenDomainPhrase}").`,
+        );
+      }
+    }
+    const expectedSpoken = productSpec.spokenDomainPhrase.toLowerCase();
+    if (!lower.includes(expectedSpoken)) {
+      throw new Error(
+        `[Canonical Brand Gate FAIL] Script must speak exact canonical domain "${productSpec.spokenDomainPhrase}" (for ${productSpec.canonicalDomain}). Got: "${fullText}"`,
+      );
+    }
+  }
+
+  // Enforce conversational breath rhythm (DhSXCN0uq96 standard: no >18-word breathless run-on clauses!)
+  for (const clip of clips) {
+    const clauses = clip.spokenText
+      .split(/[.?!;—–]+|,\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const cl of clauses) {
+      const wc = cl.split(/\s+/).filter(Boolean).length;
+      if (wc > 18) {
+        throw new Error(
+          `[Breath Rhythm Gate FAIL] Clip "${clip.id}" has a ${wc}-word breathless run-on clause ("${cl}"). Break into crisp 7-15 word conversational beats with natural punctuation pauses!`,
+        );
+      }
+    }
+  }
 }
 
 function extractWordsInRange(alignment, charStart, charEnd, startOffsetFrames, fps, playbackRate) {
@@ -138,121 +181,113 @@ function extractWordsInRange(alignment, charStart, charEnd, startOffsetFrames, f
   return words;
 }
 
-function synthesizeEdgeNeuralFallback(voiceKey, text, outPath) {
-  const venvPy = resolve(rootDir, '..', '.venv', 'bin', 'python3');
-  const pyBin = existsSync(venvPy) ? venvPy : 'python3';
-  const helperPath = resolve(__dirname, 'edge_vo_fallback.py');
-  const proc = spawnSync(
-    pyBin,
-    [helperPath],
-    {
-      input: JSON.stringify({ text, voice: voiceKey, outPath, rate: '+6%' }),
-      encoding: 'utf8',
-      maxBuffer: 16 * 1024 * 1024,
-    },
-  );
-  if (proc.status !== 0) {
-    throw new Error(`edge_vo_fallback.py failed: ${proc.stderr || proc.stdout}`);
-  }
-  return JSON.parse(proc.stdout);
-}
-
-function mapEdgeWordsToClips(normalizedClips, edgeWordEvents, startOffsetFrames, fps, playbackRate) {
-  // Match sequential token stream back onto original punctuation-preserving tokens of each clip!
-  let evCursor = 0;
-  return normalizedClips.map((clip) => {
-    const rawTokens = clip.spokenText.split(/\s+/).filter(Boolean);
-    const words = [];
-    for (const tok of rawTokens) {
-      const cleanTok = tok.replace(/[^a-z0-9]/gi, '').toLowerCase();
-      // Advance cursor slightly if punctuation/number split into sub-events
-      let matchedEv = edgeWordEvents[evCursor];
-      if (!matchedEv) {
-        const lastFrame = words[words.length - 1]?.endFrame ?? startOffsetFrames;
-        words.push({ word: tok, startFrame: lastFrame, endFrame: lastFrame + 5 });
-        continue;
-      }
-      // If a hyphenated token like "three-by-four" or "seven-twenty" emitted 2-3 WordBoundary events, merge their span!
-      const subParts = tok.split(/[-–—]/).filter((p) => p.replace(/[^a-z0-9]/gi, '').length > 0);
-      const startSec = matchedEv.startSec;
-      let endSec = matchedEv.endSec;
-      const consumeCount = Math.max(1, subParts.length);
-      for (let k = 0; k < consumeCount && evCursor < edgeWordEvents.length; k++) {
-        endSec = edgeWordEvents[evCursor].endSec;
-        evCursor++;
-      }
-      void cleanTok;
-      words.push({
-        word: tok,
-        startFrame: startOffsetFrames + Math.round((startSec / playbackRate) * fps),
-        endFrame: startOffsetFrames + Math.max(1, Math.round((endSec / playbackRate) * fps)),
-      });
-    }
-    return words;
-  });
-}
-
-async function synthesizeWithTimestamps(apiKey, modelId, voiceId, voiceKey, stability, text, outPath) {
-  if (apiKey) {
-    const body = {
-      text,
-      model_id: modelId,
-      voice_settings: {
-        stability,
-        similarity_boost: 0.8,
-      },
-    };
-
-    const tsRes = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=mp3_44100_128`,
-      {
-        method: 'POST',
-        headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      },
+/**
+ * STRICT ELEVENLABS-ONLY SYNTHESIS (ZERO edge-tts fallback!).
+ * Automatically negotiates `mp3_44100_192` on Creator+ tiers and `mp3_44100_128` on Starter tiers.
+ * Fails loudly if ELEVENLABS_API_KEY is missing or out of credits so flat synthetic TTS never enters a Reel.
+ */
+async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, text, outPath) {
+  if (!apiKey) {
+    throw new Error(
+      '[ELEVENLABS_REQUIRED] ELEVENLABS_API_KEY is missing in ~/repos/reels-factory/.env! Non-ElevenLabs TTS fallbacks are permanently disabled.',
     );
+  }
 
-    if (tsRes.ok) {
-      const payload = await tsRes.json();
-      writeFileSync(outPath, Buffer.from(payload.audio_base64, 'base64'));
-      return { provider: 'elevenlabs', alignment: payload.alignment ?? null, edgeWords: null };
-    }
-
-    const errTxt = await tsRes.text();
-    if (!/quota_exceeded|401|402/i.test(`${tsRes.status} ${errTxt}`)) {
-      const fallbackBody = {
+  const candidateAttempts = [
+    {
+      model: modelId,
+      format: 'mp3_44100_192',
+      body: {
+        text,
+        model_id: modelId,
+        voice_settings:
+          modelId === 'eleven_v3'
+            ? { stability, similarity_boost: 0.82 }
+            : { stability: 0.36, similarity_boost: 0.82, style: 0.22, use_speaker_boost: true },
+      },
+    },
+    {
+      model: modelId,
+      format: 'mp3_44100_128',
+      body: {
+        text,
+        model_id: modelId,
+        voice_settings:
+          modelId === 'eleven_v3'
+            ? { stability, similarity_boost: 0.82 }
+            : { stability: 0.36, similarity_boost: 0.82, style: 0.22, use_speaker_boost: true },
+      },
+    },
+    {
+      model: 'eleven_multilingual_v2',
+      format: 'mp3_44100_128',
+      body: {
         text: stripPerformanceTags(text),
         model_id: 'eleven_multilingual_v2',
         voice_settings: {
-          stability: 0.35,
-          similarity_boost: 0.8,
-          style: 0.18,
+          stability: 0.36,
+          similarity_boost: 0.82,
+          style: 0.22,
           use_speaker_boost: true,
         },
-      };
-      const res = await fetch(
-        `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=mp3_44100_128`,
-        {
-          method: 'POST',
-          headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify(fallbackBody),
-        },
-      );
-      if (res.ok) {
-        const payload = await res.json();
-        writeFileSync(outPath, Buffer.from(payload.audio_base64, 'base64'));
-        return { provider: 'elevenlabs', alignment: payload.alignment ?? null, edgeWords: null };
+      },
+    },
+  ];
+
+  let lastStatus = 0;
+  let lastErrText = '';
+
+  for (const attempt of candidateAttempts) {
+    const res = await fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=${attempt.format}`,
+      {
+        method: 'POST',
+        headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(attempt.body),
+      },
+    );
+
+    if (res.ok) {
+      const payload = await res.json();
+      if (!payload.alignment || !payload.audio_base64) {
+        throw new Error('[ElevenLabs Error] Response missing audio_base64 or character alignment!');
       }
+      writeFileSync(outPath, Buffer.from(payload.audio_base64, 'base64'));
+      return {
+        provider: 'elevenlabs',
+        resolvedModelId: attempt.model,
+        outputFormat: attempt.format,
+        alignment: payload.alignment,
+      };
     }
-    console.log(`[TTS Failover] ElevenLabs quota exhausted -> switching automatically to Multilingual Studio Neural HD (${voiceKey})...`);
+
+    lastStatus = res.status;
+    lastErrText = await res.text();
+
+    // If 192kbps isn't allowed on Starter tier (403 output_format_not_allowed), immediately try 128kbps on same model
+    if (/output_format_not_allowed/i.test(lastErrText)) {
+      continue;
+    }
+
+    // Hard stop immediately on quota_exceeded / auth / billing — NEVER fall back to non-ElevenLabs!
+    if (/quota_exceeded|insufficient|credit|401|402/i.test(`${lastStatus} ${lastErrText}`)) {
+      throw new Error(
+        `[ELEVENLABS_QUOTA_OR_AUTH_ERROR] HTTP ${lastStatus}: ${lastErrText}\n` +
+          `-> Non-ElevenLabs fallback is disabled by policy. Top up credits or upgrade at https://elevenlabs.io/app/subscription and re-run.`,
+      );
+    }
   }
 
-  const edgeRes = synthesizeEdgeNeuralFallback(voiceKey, text, outPath);
-  console.log(`[Multilingual Studio Neural HD] Synthesized single-take ${edgeRes.voiceName} (${edgeRes.wordEvents.length} WordBoundary events)`);
-  return { provider: 'neural-studio', alignment: null, edgeWords: edgeRes.wordEvents };
+  throw new Error(`[ELEVENLABS_SYNTHESIS_FAILED] HTTP ${lastStatus}: ${lastErrText}`);
 }
 
-async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, mustHearWords = []) {
+/**
+ * Verifies spoken audio via ElevenLabs `scribe_v1` ASR against:
+ * 1. Exact ordered spoken word sequence of the canonical product/domain (e.g. ["safe", "zone", "crop", "dot", "com"] OR "safezonecrop.com")
+ * 2. Zero forbidden/transposed names (e.g. "safecropzone", "safe dash zone")
+ * 3. Zero unwanted spoken "dash" / "hyphen"
+ */
+async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, productSpec, mustHearWords = []) {
   const mp3Bytes = readFileSync(mp3Path);
   const form = new FormData();
   form.append('model_id', 'scribe_v1');
@@ -266,41 +301,74 @@ async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, 
   });
 
   if (!res.ok) {
-    console.warn(`[scribe_v1] Warning: STT endpoint returned ${res.status}; skipping ASR check.`);
-    return { transcript: '', verified: true, missingTokens: [] };
+    const errBody = await res.text();
+    throw new Error(`[scribe_v1 ASR Error] HTTP ${res.status}: ${errBody}`);
   }
+
   const data = await res.json();
   const transcript = (data.text || '').trim();
-  const heardNorm = transcript.toLowerCase().replace(/[^a-z0-9.\s-]/g, ' ');
+  const heardLower = transcript.toLowerCase();
+  const heardNorm = heardLower.replace(/[^a-z0-9.\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const compactHeard = heardNorm.replace(/[\s.-]+/g, '');
 
-  const required = new Set(mustHearWords.map((w) => w.toLowerCase()));
-  const domainMatch = expectedFullText.toLowerCase().match(/([a-z]+(?:\s+[a-z]+){0,2})\s+dot\s+(com|dev|io|ai)/);
-  if (domainMatch) {
-    for (const part of domainMatch[1].split(/\s+/)) {
-      if (part.length >= 3) required.add(part);
+  const issues = [];
+
+  if (!expectedFullText.toLowerCase().includes('dash') && /\bdash\b/i.test(transcript)) {
+    issues.push('UNWANTED_SPOKEN_DASH');
+  }
+  if (!expectedFullText.toLowerCase().includes('hyphen') && /\bhyphen\b/i.test(transcript)) {
+    issues.push('UNWANTED_SPOKEN_HYPHEN');
+  }
+  if (/[a-z]-[a-z]+\.(com|dev|io|ai)/i.test(transcript)) {
+    issues.push('HYPHENATED_DOMAIN_HEARD');
+  }
+
+  if (productSpec) {
+    for (const bad of productSpec.forbiddenTokens ?? []) {
+      const badCompact = bad.toLowerCase().replace(/[\s.-]+/g, '');
+      if (badCompact.length >= 6 && compactHeard.includes(badCompact)) {
+        issues.push(`FORBIDDEN_OR_TRANSPOSED_BRAND_HEARD:${bad}`);
+      }
+    }
+
+    // Strict IN-ORDER syllable sequence verification:
+    // Either scribe_v1 formatted it directly as "safezonecrop.com" OR heard ["safe", "zone", "crop"] followed by ["dot"|".", "com"] in exact order!
+    const seq = (productSpec.spokenWordSequence ?? []).map((s) => s.toLowerCase());
+    const expectedCompact = seq.join(''); // e.g. "safezonecropdotcom"
+    const expectedDotCompact = productSpec.canonicalDomain.toLowerCase().replace(/[\s-]+/g, ''); // "safezonecrop.com"
+    const expectedNoDotCompact = expectedDotCompact.replace(/\./g, ''); // "safezonecropcom"
+
+    const orderedRegex = new RegExp(
+      seq
+        .map((tok) => (tok === 'dot' ? '(?:dot|\\.)' : tok))
+        .join('[\\s.-]*'),
+      'i',
+    );
+
+    const exactOrderHeard =
+      orderedRegex.test(heardNorm) ||
+      compactHeard.includes(expectedCompact) ||
+      heardLower.includes(expectedDotCompact) ||
+      compactHeard.includes(expectedNoDotCompact);
+
+    if (!exactOrderHeard) {
+      issues.push(
+        `CANONICAL_VERBAL_DOMAIN_ORDER_MISMATCH(expected="${productSpec.spokenDomainPhrase}" / "${productSpec.canonicalDomain}", heard="${transcript}")`,
+      );
     }
   }
 
-  const missingTokens = [];
-  // Reject spoken "dash" / "hyphen" inside non-hyphenated domains!
-  if (!expectedFullText.toLowerCase().includes('dash') && /\bdash\b/i.test(transcript)) {
-    missingTokens.push('UNWANTED_SPOKEN_DASH');
-  }
-  if (/\.[a-z]{2,4}/i.test(transcript) && /[a-z]-[a-z]+\.(com|dev|io|ai)/i.test(transcript)) {
-    missingTokens.push('HYPHENATED_DOMAIN_HEARD');
-  }
-
-  const compactHeard = heardNorm.replace(/[\s-]+/g, '');
-  for (const tok of required) {
-    if (!heardNorm.includes(tok) && !compactHeard.includes(tok.replace(/\s+/g, ''))) {
-      missingTokens.push(tok);
+  for (const rawWord of mustHearWords) {
+    const tok = rawWord.toLowerCase().trim();
+    if (tok && !heardNorm.includes(tok) && !compactHeard.includes(tok.replace(/[\s.-]+/g, ''))) {
+      issues.push(`MISSING_TOKEN:${tok}`);
     }
   }
 
   return {
     transcript,
-    verified: missingTokens.length === 0,
-    missingTokens,
+    verified: issues.length === 0,
+    missingTokens: issues,
   };
 }
 
@@ -313,20 +381,24 @@ async function main() {
 
   const scriptRelPath = process.argv[2];
   const forceRegen = process.argv.includes('--force');
-  const strictAsr = process.argv.includes('--strict-asr');
+  const strictAsr = !process.argv.includes('--no-strict-asr'); // STRICT BY DEFAULT in v5.0!
   if (!scriptRelPath) {
-    console.error('Usage: node scripts/generate-vo.mjs <src/products/<product>/<slug>-script.json> [--force] [--strict-asr]');
+    console.error('Usage: node scripts/generate-vo.mjs <src/products/<product>/<slug>-script.json> [--force]');
     process.exit(1);
   }
 
   const scriptPath = resolve(rootDir, scriptRelPath);
   const spec = JSON.parse(readFileSync(scriptPath, 'utf8'));
+  const productSpec = loadProductRegistry(spec.product);
   const voiceKey = (spec.voice || 'chris').toLowerCase();
   const voiceId = VOICE_PRESETS[voiceKey] || spec.voiceId || VOICE_PRESETS.chris;
   const modelId = spec.modelId || 'eleven_v3';
-  const stability = spec.stability ?? 0.5;
+  const stability = spec.stability ?? 0.42;
   const fps = spec.fps || 30;
   const playbackRate = spec.playbackRate ?? 1.0;
+  if (Math.abs(playbackRate - 1.0) > 0.001) {
+    throw new Error(`[PlaybackRate Gate FAIL] playbackRate must be native 1.0 (got ${playbackRate}).`);
+  }
   const startOffsetFrames = spec.startOffsetFrames ?? 2;
   const outroTailFrames = spec.outroTailFrames ?? 38;
   const musicBed = spec.musicBed ?? 'none';
@@ -350,11 +422,13 @@ async function main() {
     clipSpans.push({ charStart, charEnd });
   }
 
+  validateScriptBreathAndBrand(fullText, normalizedClips, productSpec);
+
   const fullMp3Name = `${slugBase}-full-vo.mp3`;
   const fullMp3Path = resolve(outDir, fullMp3Name);
   const fullCachePath = resolve(outDir, `${slugBase}-full-vo.cache.json`);
   const expectedHash = computeHash({
-    v: 'v3.2-pure-singletake',
+    v: 'v5.0-elevenlabs-only',
     modelId,
     voiceId,
     stability,
@@ -362,19 +436,26 @@ async function main() {
   });
 
   let alignment = null;
-  let edgeWords = null;
+  let resolvedModelId = modelId;
+  let outputFormat = 'mp3_44100_128';
   let asrResult = null;
   let cacheHit = false;
 
   if (!forceRegen && existsSync(fullMp3Path) && existsSync(fullCachePath)) {
     try {
       const cached = JSON.parse(readFileSync(fullCachePath, 'utf8'));
-      if (cached.hash === expectedHash && (cached.alignment || cached.edgeWords)) {
-        alignment = cached.alignment ?? null;
-        edgeWords = cached.edgeWords ?? null;
-        asrResult = cached.asrResult ?? null;
+      if (
+        cached.hash === expectedHash &&
+        cached.provider === 'elevenlabs' &&
+        cached.alignment &&
+        cached.asrResult?.verified
+      ) {
+        alignment = cached.alignment;
+        resolvedModelId = cached.resolvedModelId || modelId;
+        outputFormat = cached.outputFormat || 'mp3_44100_128';
+        asrResult = cached.asrResult;
         cacheHit = true;
-        console.log(`[${voiceKey}:${modelId}] [SINGLE-TAKE CACHE HIT — $0] Reusing ${fullMp3Name}`);
+        console.log(`[${voiceKey}:${resolvedModelId}] [ELEVENLABS CACHE HIT — $0] Reusing ${fullMp3Name}`);
       }
     } catch {
       cacheHit = false;
@@ -383,24 +464,41 @@ async function main() {
 
   if (!cacheHit) {
     const apiKey = process.env.ELEVENLABS_API_KEY || '';
-    console.log(`[${voiceKey}:${modelId}] Synthesizing continuous single-take studio VO -> ${fullMp3Name} ...`);
+    console.log(`[${voiceKey}:${modelId}] Synthesizing ElevenLabs single-take studio VO -> ${fullMp3Name} ...`);
     console.log(`  Spoken script: "${fullText}"`);
-    const synth = await synthesizeWithTimestamps(apiKey, modelId, voiceId, voiceKey, stability, fullText, fullMp3Path);
+    const synth = await synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, fullText, fullMp3Path);
     alignment = synth.alignment;
-    edgeWords = synth.edgeWords;
-    asrResult = apiKey
-      ? await verifyPronunciationWithScribe(apiKey, fullMp3Path, fullText, spec.mustHearWords ?? [])
-      : { transcript: fullText, verified: true, missingTokens: [] };
+    resolvedModelId = synth.resolvedModelId;
+    outputFormat = synth.outputFormat;
+    asrResult = await verifyPronunciationWithScribe(
+      apiKey,
+      fullMp3Path,
+      fullText,
+      productSpec,
+      spec.mustHearWords ?? [],
+    );
     writeFileSync(
       fullCachePath,
-      JSON.stringify({ hash: expectedHash, provider: synth.provider, fullText, alignment, edgeWords, asrResult }, null, 2),
+      JSON.stringify(
+        {
+          hash: expectedHash,
+          provider: 'elevenlabs',
+          resolvedModelId,
+          outputFormat,
+          fullText,
+          alignment,
+          asrResult,
+        },
+        null,
+        2,
+      ),
     );
   }
 
   if (asrResult) {
     console.log(`[scribe_v1 ASR Gate] Heard: "${asrResult.transcript}"`);
     if (!asrResult.verified) {
-      const msg = `[scribe_v1 ASR PRONUNCIATION FAIL] Issues: ${asrResult.missingTokens.join(', ')}`;
+      const msg = `[scribe_v1 ASR PRONUNCIATION / BRAND FAIL] Issues: ${asrResult.missingTokens.join(', ')}`;
       if (strictAsr) {
         console.error(msg);
         process.exit(2);
@@ -408,7 +506,7 @@ async function main() {
         console.warn(msg);
       }
     } else {
-      console.log('[scribe_v1 ASR Gate] PASS — 100% of domain & brand tokens articulated cleanly.');
+      console.log('[scribe_v1 ASR Gate] PASS — Exact ElevenLabs brand & domain word order verified.');
     }
   }
 
@@ -417,18 +515,16 @@ async function main() {
   const totalFrames = startOffsetFrames + fullSpeechFrames + outroTailFrames;
   const fullVoRelPath = `audio/${spec.product}/${fullMp3Name}`;
 
-  const rawClipWords = edgeWords
-    ? mapEdgeWordsToClips(normalizedClips, edgeWords, startOffsetFrames, fps, playbackRate)
-    : normalizedClips.map((_, idx) =>
-        extractWordsInRange(
-          alignment,
-          clipSpans[idx].charStart,
-          clipSpans[idx].charEnd,
-          startOffsetFrames,
-          fps,
-          playbackRate,
-        ),
-      );
+  const rawClipWords = normalizedClips.map((_, idx) =>
+    extractWordsInRange(
+      alignment,
+      clipSpans[idx].charStart,
+      clipSpans[idx].charEnd,
+      startOffsetFrames,
+      fps,
+      playbackRate,
+    ),
+  );
 
   const manifestClips = normalizedClips.map((clip, idx) => {
     const words = rawClipWords[idx];
@@ -456,8 +552,12 @@ async function main() {
 
   const manifest = {
     product: spec.product,
+    canonicalBrand: productSpec?.canonicalBrand ?? null,
+    canonicalDomain: productSpec?.canonicalDomain ?? null,
     styleId: spec.styleId || slugBase,
-    modelId,
+    ttsProvider: 'elevenlabs',
+    modelId: resolvedModelId,
+    outputFormat,
     voice: voiceKey,
     voiceId,
     musicBed,
@@ -469,14 +569,14 @@ async function main() {
     fullVoAudioFile: fullVoRelPath,
     fullVoStartFrame: startOffsetFrames,
     asrTranscript: asrResult?.transcript ?? '',
-    asrVerified: asrResult?.verified ?? true,
+    asrVerified: asrResult?.verified ?? false,
     clips: manifestClips,
   };
 
   const manifestPath = scriptPath.replace(/(-script)?\.json$/, '-audio-manifest.json');
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
   console.log(
-    `\nDone! Wrote single-take frame-exact manifest (${manifest.totalFrames} frames @ ${fps}fps, ASR=${manifest.asrVerified}) -> ${manifestPath}`,
+    `\nDone! Wrote ElevenLabs single-take manifest (${manifest.totalFrames} frames @ ${fps}fps, provider=${manifest.ttsProvider}, format=${outputFormat}, ASR=${manifest.asrVerified}) -> ${manifestPath}`,
   );
 }
 

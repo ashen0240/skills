@@ -1,14 +1,14 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { REEL_FONTS, REEL_STYLES, REEL_V2_LAYOUT, ReelStyleId } from './reelStyles';
 import { ClipManifestEntry, WordTimestamp } from './springPresets';
 
 export interface EditorialCaptionsProps {
   clips: ClipManifestEntry[];
   styleId: ReelStyleId;
-  /** Words marked here render in italic Instrument Serif on `minimalistic` style */
+  /** Kept for backwards compatibility; v5.0 enforces pure geometric Geist sans matching DhSXCN0uq96 */
   serifWords?: string[];
-  /** Words per balanced upper-third phrase (4–5 keeps 1–2 crisp editorial lines) */
+  /** Compact words per upper-third beat (default 3, max 4 keeps crisp 1-line DhSXCN0uq96 cadence) */
   maxWordsPerPhrase?: number;
   hasChapterPill?: boolean;
   topOverride?: number;
@@ -47,8 +47,8 @@ const MULTIWORD_DOMAIN_PREFIXES: Array<{ parts: string[]; joined: string }> = [
   { parts: ['zone-scrub'], joined: 'zonescrub' },
   { parts: ['frame', 'cut'], joined: 'framecut' },
   { parts: ['frame-cut'], joined: 'framecut' },
-  { parts: ['reel', 'factory'], joined: 'reelfactory' },
-  { parts: ['reel-factory'], joined: 'reelfactory' },
+  { parts: ['reel', 'factory'], joined: 'ReelFactory' },
+  { parts: ['reel-factory'], joined: 'ReelFactory' },
 ];
 
 const MULTIWORD_NUMBER_MERGES: Array<{ parts: string[]; display: string }> = [
@@ -78,10 +78,8 @@ function stripPunctLower(w: string): string {
 }
 
 /**
- * Normalizes spoken phonetic tokens into crisp editorial display typography without altering ElevenLabs audio:
- * - Merges spaced phonetic domains ("safe zone crop dot com" -> "safezonecrop.com") so TTS pronounces every syllable cleanly!
- * - Merges single-token domains ("<domain> dot com" -> "<domain>.com")
- * - Merges spoken numbers/percentages ("forty percent" -> "40%", "seventy four percent" -> "74%")
+ * Merges spaced phonetic tokens ("safe zone crop dot com" -> "safezonecrop.com")
+ * and spoken percentages/numbers into crisp display tokens.
  */
 function formatDisplayWords(rawWords: WordTimestamp[]): WordTimestamp[] {
   const out: WordTimestamp[] = [];
@@ -89,7 +87,6 @@ function formatDisplayWords(rawWords: WordTimestamp[]): WordTimestamp[] {
   while (i < rawWords.length) {
     const cur = rawWords[i]!;
 
-    // 1. Check multi-word phonetic domain sequences: e.g. ["safe", "zone", "crop", "dot", "com."]
     let matchedMultiDomain = false;
     for (const rule of MULTIWORD_DOMAIN_PREFIXES) {
       const len = rule.parts.length;
@@ -120,7 +117,6 @@ function formatDisplayWords(rawWords: WordTimestamp[]): WordTimestamp[] {
     }
     if (matchedMultiDomain) continue;
 
-    // 2. Check multi-word spoken numbers/percentages
     let matchedMultiNum = false;
     for (const rule of MULTIWORD_NUMBER_MERGES) {
       const len = rule.parts.length;
@@ -146,7 +142,6 @@ function formatDisplayWords(rawWords: WordTimestamp[]): WordTimestamp[] {
     const next1 = rawWords[i + 1];
     const next2 = rawWords[i + 2];
 
-    // 3. Merge single-token "<domain>" + "dot" + "com[,.:]?" -> "<domain>.com[,.:]?"
     if (
       next1 &&
       next2 &&
@@ -181,44 +176,69 @@ function formatDisplayWords(rawWords: WordTimestamp[]): WordTimestamp[] {
   return out;
 }
 
+const SOLO_PIVOT_OPENERS = new Set(['but', 'so', 'wait', 'now']);
+
 /**
- * Splits a sentence's word timestamps into balanced 3–5 word editorial phrases,
- * avoiding 1-word comma orphans (e.g. pulling a trailing "box," into the phrase).
+ * Splits spoken words into crisp DhSXCN0uq96-style 1–4 word single-line beats (<= 23 chars typical).
+ * Gives dramatic pause pivot words ("But,", "So,") or natural pause gaps (>= 7 frames) clean phrase boundaries.
  */
 function buildEditorialPhrases(words: WordTimestamp[], maxWords: number): WordTimestamp[][] {
+  const effectiveMax = Math.min(Math.max(2, maxWords), 4);
   const phrases: WordTimestamp[][] = [];
   let buf: WordTimestamp[] = [];
+  let bufChars = 0;
 
   for (let i = 0; i < words.length; i++) {
     const w = words[i]!;
-    buf.push(w);
+    const next = words[i + 1];
+    const bare = stripPunctLower(w.word);
     const endsClause = /[,.;:?!—–]$/.test(w.word);
-    const nextWordEndsClause = i + 1 < words.length && /[,.;:?!—–]$/.test(words[i + 1]!.word);
+    const pauseBeforeNext = next ? next.startFrame - w.endFrame : 99;
+
+    // If a pivot word ("But,", "So,") starts a new beat and has punctuation or >=6f breath pause, give it a crisp solo beat
+    if (buf.length === 0 && SOLO_PIVOT_OPENERS.has(bare) && (endsClause || pauseBeforeNext >= 6)) {
+      phrases.push([w]);
+      continue;
+    }
+
+    buf.push(w);
+    bufChars += w.word.length + (buf.length > 1 ? 1 : 0);
+
+    const nextLen = next ? next.word.length : 0;
+    const wouldOverflowLine = next ? bufChars + 1 + nextLen > 24 : false;
+    const nextEndsClause = next ? /[,.;:?!—–]$/.test(next.word) : false;
     const remaining = words.length - 1 - i;
 
-    if (endsClause && buf.length >= 2 && remaining >= 2) {
+    if (endsClause || pauseBeforeNext >= 8) {
       phrases.push(buf);
       buf = [];
-    } else if (buf.length >= maxWords && !nextWordEndsClause && remaining >= 2) {
+      bufChars = 0;
+    } else if (
+      (buf.length >= effectiveMax || (buf.length >= 2 && wouldOverflowLine)) &&
+      !(buf.length < 4 && nextEndsClause && nextLen <= 5 && remaining === 1)
+    ) {
       phrases.push(buf);
       buf = [];
+      bufChars = 0;
     }
   }
+
   if (buf.length > 0) {
-    if (buf.length === 1 && phrases.length > 0) {
-      phrases[phrases.length - 1]!.push(buf[0]!);
-    } else {
-      phrases.push(buf);
-    }
+    phrases.push(buf);
   }
   return phrases;
 }
 
+const STOP_CONTEXT_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'so', 'to', 'of', 'in', 'on', 'at', 'for', 'with',
+  'by', 'from', 'as', 'is', 'are', 'was', 'were', 'be', 'it', 'its', "it's", 'that', 'this',
+  'your', 'my', 'our', 'their', 'you', 'we', 'they', 'into', 'across', 'until', 'when', 'while',
+]);
+
 export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
   clips,
   styleId,
-  serifWords = [],
-  maxWordsPerPhrase = 4,
+  maxWordsPerPhrase = 3,
   hasChapterPill = false,
   topOverride,
 }) => {
@@ -241,45 +261,58 @@ export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
   if (rawCleanWords.length === 0) return null;
   const cleanWords = formatDisplayWords(rawCleanWords);
 
-  // Include mapped numeral forms in highlight matching so e.g. "two-thousand-dollar" highlights "$2,000"
   const highlightTokens: string[] = [];
   for (const hw of activeClip.highlightWords ?? []) {
     highlightTokens.push(normalizeToken(hw));
     const mapped = PHONETIC_DISPLAY_MAP[hw.toLowerCase()];
     if (mapped) highlightTokens.push(normalizeToken(mapped));
     if (hw.toLowerCase() === 'safezonecrop') highlightTokens.push(normalizeToken('safezonecrop.com'));
+    if (hw.toLowerCase() === 'splithue') highlightTokens.push(normalizeToken('splithue.com'));
   }
   const highlightSet = new Set(highlightTokens);
-  const serifSet = new Set(serifWords.map(normalizeToken));
 
   const phrases = buildEditorialPhrases(cleanWords, maxWordsPerPhrase);
   let activePhrase = phrases[0]!;
   for (const p of phrases) {
-    if (frame >= p[0]!.startFrame) {
+    if (frame >= p[0]!.startFrame - 3) {
       activePhrase = p;
     }
   }
 
-  let primaryBoxIdx = -1;
+  // Pick at most ONE primary accent word (domain/number/explicit highlight) and keep context words calm slate-gray
+  let primaryAccentIdx = -1;
   for (let i = 0; i < activePhrase.length; i++) {
-    if (highlightSet.has(normalizeToken(activePhrase[i]!.word))) {
-      primaryBoxIdx = i;
+    const norm = normalizeToken(activePhrase[i]!.word);
+    if (/\.(com|dev|io|ai)$/i.test(norm) || /[0-9%$×]/.test(norm) || highlightSet.has(norm)) {
+      primaryAccentIdx = i;
       break;
     }
   }
-  if (primaryBoxIdx === -1) {
+  let boldInkIdx = -1;
+  if (primaryAccentIdx === -1) {
     let bestLen = 0;
     activePhrase.forEach((w, idx) => {
       const norm = normalizeToken(w.word);
-      if (norm.length > bestLen) {
+      if (!STOP_CONTEXT_WORDS.has(norm) && norm.length >= bestLen) {
         bestLen = norm.length;
-        primaryBoxIdx = idx;
+        boldInkIdx = idx;
+      }
+    });
+    if (boldInkIdx === -1) boldInkIdx = activePhrase.length - 1;
+  } else {
+    // Allow one crisp dark-ink noun alongside the blue accent word (just like DhSXCN0uq96 #05 "It [makes:blue] my [reels,:ink]")
+    activePhrase.forEach((w, idx) => {
+      const norm = normalizeToken(w.word);
+      if (idx !== primaryAccentIdx && !STOP_CONTEXT_WORDS.has(norm) && norm.length >= 4) {
+        boldInkIdx = idx;
       }
     });
   }
 
   const top =
     topOverride ?? (hasChapterPill ? REEL_V2_LAYOUT.captionTopWithPill : REEL_V2_LAYOUT.captionTopNoPill);
+
+  const easeOutCubic = Easing.out(Easing.cubic);
 
   return (
     <div
@@ -288,7 +321,7 @@ export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
         top,
         left: REEL_V2_LAYOUT.captionSideMargin,
         right: REEL_V2_LAYOUT.captionSideMargin,
-        minHeight: 136,
+        minHeight: 132,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -303,31 +336,48 @@ export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'baseline',
-          columnGap: 15,
           rowGap: 8,
-          maxWidth: 870,
+          maxWidth: 900,
         }}
       >
         {activePhrase.map((w, idx) => {
-          const norm = normalizeToken(w.word);
-          const isHighlight = highlightSet.has(norm) || idx === primaryBoxIdx;
-          const isPrimaryBox = idx === primaryBoxIdx;
-          const isSerif = serifSet.has(norm) && tokens.captionMode === 'accent-bold-serif';
-
-          // Layout-locked optical focus-pull (DhSXCN0uq96 / RF-Library-motion-graphics exact mechanics):
-          // Every word in activePhrase mounts from frame 0 of the phrase so flex layout NEVER jumps sideways!
-          // Unspoken upcoming words sit softly optical-blurred (blur 6.5px, opacity 0.28) and snap into razor focus on speech.
-          const isOpeningHookWord = activeClipIndex === 0 && activePhrase === phrases[0] && idx <= 1;
-          const effectiveStartFrame = isOpeningHookWord ? Math.min(w.startFrame, 0) : w.startFrame;
+          const isOpeningHookFirstWord = activeClipIndex === 0 && activePhrase === phrases[0] && idx === 0;
+          const effectiveStartFrame = isOpeningHookFirstWord ? Math.min(w.startFrame, 0) : w.startFrame;
           const localFrame = frame - effectiveStartFrame;
 
-          const focusProgress = interpolate(localFrame, [-4, 3], [0, 1], {
+          // Progressive word-by-word arrival (DhSXCN0uq96 exact mechanic):
+          // Unspoken future words stay completely unmounted (ZERO pre-parked blurry ghost haze!).
+          // Right as each word is about to be spoken (localFrame -5 .. +2), it smoothly expands its slot
+          // and snaps from Gaussian blur (9.5px -> 0px) and opacity (0 -> 1) into sharp geometric sans.
+          if (localFrame < -5) {
+            return null;
+          }
+
+          const rawEnter = interpolate(localFrame, [-5, 2], [0, 1], {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
-          const blurPx = interpolate(focusProgress, [0, 1], [6.5, 0]);
-          const opacity = interpolate(focusProgress, [0, 1], [0.28, 1]);
-          const yOffset = interpolate(focusProgress, [0, 1], [2.5, 0]);
+          const enterProgress = easeOutCubic(rawEnter);
+
+          const rawSlot = interpolate(localFrame, [-5, 1], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+          const slotExpand = easeOutCubic(rawSlot);
+
+          const blurPx = interpolate(enterProgress, [0, 1], [9.5, 0]);
+          const opacity = interpolate(enterProgress, [0, 0.35, 1], [0, 0.55, 1]);
+          const yOffset = interpolate(enterProgress, [0, 1], [5, 0]);
+          const wordScale = interpolate(enterProgress, [0, 1], [0.96, 1]);
+
+          // Generous deterministic slot width so already-visible words glide left smoothly over 6 frames (zero 1-frame jump, zero clipping!)
+          const estimatedNaturalPx = Math.max(72, w.word.length * 38 + 44);
+          const animatedMaxWidth = slotExpand >= 0.995 ? 920 : Math.max(2, Math.round(estimatedNaturalPx * slotExpand));
+          const gapLeft = idx === 0 ? 0 : Number((14.5 * slotExpand).toFixed(2));
+
+          const norm = normalizeToken(w.word);
+          const isPrimaryAccent = idx === primaryAccentIdx;
+          const isBoldInk = idx === boldInkIdx || highlightSet.has(norm);
 
           const accentPop =
             localFrame >= 0
@@ -339,98 +389,105 @@ export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
               : 0;
 
           let wordColor = tokens.mutedInk;
-          let fontWeight = 500;
-          if (isSerif) {
-            fontWeight = 400;
-            wordColor = tokens.accent;
-          } else if (isHighlight) {
-            fontWeight = 750;
-            if (tokens.captionMode === 'accent-bold-serif') {
-              wordColor = isPrimaryBox ? tokens.accent : tokens.ink;
-            } else if (tokens.captionMode === 'blueprint-clean') {
-              wordColor = isPrimaryBox ? tokens.accent : tokens.ink;
-            } else if (tokens.captionMode === 'figma-selection-box') {
+          let fontWeight = 560;
+          if (isPrimaryAccent) {
+            fontWeight = 780;
+            if (tokens.captionMode === 'figma-selection-box' || tokens.captionMode === 'lime-underline') {
               wordColor = tokens.ink;
-            } else if (tokens.captionMode === 'lime-underline') {
-              wordColor = tokens.ink;
+            } else {
+              wordColor = tokens.accent;
             }
+          } else if (isBoldInk) {
+            fontWeight = 750;
+            wordColor = tokens.ink;
           }
 
           const showFigmaBox =
-            tokens.captionMode === 'figma-selection-box' && isPrimaryBox && localFrame >= -1;
+            tokens.captionMode === 'figma-selection-box' && isPrimaryAccent && localFrame >= -1;
           const showLimeUnderline =
-            tokens.captionMode === 'lime-underline' && isPrimaryBox && localFrame >= -1;
+            tokens.captionMode === 'lime-underline' && isPrimaryAccent && localFrame >= -1;
 
           return (
             <span
               key={`${w.word}-${w.startFrame}-${idx}`}
               style={{
-                position: 'relative',
-                display: 'inline-block',
-                padding: showFigmaBox ? '2px 13px 4px 13px' : '2px 1px',
-                margin: showFigmaBox ? '0 3px' : '0',
-                fontFamily: isSerif ? REEL_FONTS.serif : REEL_FONTS.sans,
-                fontStyle: isSerif ? 'italic' : 'normal',
-                fontWeight,
-                fontSize: isSerif ? 64 : 54,
-                lineHeight: 1.16,
-                letterSpacing: isSerif ? '-0.01em' : '-0.03em',
-                color: wordColor,
-                opacity,
-                filter: blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none',
-                transform: `translateY(${yOffset.toFixed(2)}px)`,
-                fontVariantNumeric: 'tabular-nums',
+                display: 'inline-flex',
+                alignItems: 'baseline',
+                maxWidth: animatedMaxWidth,
+                marginLeft: gapLeft,
+                overflow: 'visible',
+                whiteSpace: 'nowrap',
               }}
             >
-              {showFigmaBox && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundColor: tokens.accentSoft,
-                    border: `1.8px solid ${tokens.accent}`,
-                    transform: `scale(${0.92 + 0.08 * accentPop})`,
-                    opacity: Math.min(1, accentPop * 1.25),
-                    pointerEvents: 'none',
-                  }}
-                >
-                  {[
-                    { top: -4, left: -4 },
-                    { top: -4, right: -4 },
-                    { bottom: -4, left: -4 },
-                    { bottom: -4, right: -4 },
-                  ].map((pos, hIdx) => (
-                    <span
-                      key={hIdx}
-                      style={{
-                        position: 'absolute',
-                        width: 6.5,
-                        height: 6.5,
-                        backgroundColor: tokens.accent,
-                        ...pos,
-                      }}
-                    />
-                  ))}
-                </span>
-              )}
+              <span
+                style={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  padding: showFigmaBox ? '2px 13px 4px 13px' : '2px 1px',
+                  fontFamily: REEL_FONTS.sans,
+                  fontStyle: 'normal',
+                  fontWeight,
+                  fontSize: 55,
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.034em',
+                  color: wordColor,
+                  opacity,
+                  filter: blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none',
+                  transform: `translateY(${yOffset.toFixed(2)}px) scale(${wordScale.toFixed(3)})`,
+                  transformOrigin: 'center baseline',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {showFigmaBox && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      backgroundColor: tokens.accentSoft,
+                      border: `1.8px solid ${tokens.accent}`,
+                      transform: `scale(${0.92 + 0.08 * accentPop})`,
+                      opacity: Math.min(1, accentPop * 1.25),
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    {[
+                      { top: -4, left: -4 },
+                      { top: -4, right: -4 },
+                      { bottom: -4, left: -4 },
+                      { bottom: -4, right: -4 },
+                    ].map((pos, hIdx) => (
+                      <span
+                        key={hIdx}
+                        style={{
+                          position: 'absolute',
+                          width: 6.5,
+                          height: 6.5,
+                          backgroundColor: tokens.accent,
+                          ...pos,
+                        }}
+                      />
+                    ))}
+                  </span>
+                )}
 
-              <span style={{ position: 'relative', zIndex: 2 }}>{w.word}</span>
+                <span style={{ position: 'relative', zIndex: 2 }}>{w.word}</span>
 
-              {showLimeUnderline && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    right: 0,
-                    bottom: 1,
-                    height: 4,
-                    borderRadius: 2,
-                    backgroundColor: tokens.accent,
-                    transformOrigin: 'left center',
-                    transform: `scaleX(${Math.max(0.08, Math.min(1, accentPop))})`,
-                  }}
-                />
-              )}
+                {showLimeUnderline && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      right: 0,
+                      bottom: 1,
+                      height: 4,
+                      borderRadius: 2,
+                      backgroundColor: tokens.accent,
+                      transformOrigin: 'left center',
+                      transform: `scaleX(${Math.max(0.08, Math.min(1, accentPop))})`,
+                    }}
+                  />
+                )}
+              </span>
             </span>
           );
         })}

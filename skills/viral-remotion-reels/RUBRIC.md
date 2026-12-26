@@ -1,66 +1,78 @@
-# ReelFactory v4.0 Master Grading Rubric (`100-Point` · `10 Orthogonal Dimensions`)
+# ReelFactory v5.0 Calibrated Pairwise Grading Rubric (`100-Point` · `10 Dimensions` + Hard Score Caps)
 
-Every Reel produced by `viral-remotion-reels` — and every external candidate Reel evaluated by `ig-reels-scout` — is graded against this **10-Dimension Audio-Visual, Comprehension & Retention Rubric (`10 × 10 = 100 points`)**.
+Every Reel produced by `viral-remotion-reels` — and every external candidate evaluated by `ig-reels-scout` — is graded **side-by-side in a blind pairwise comparison (`Video X` vs. `Video Y`)** against `@reelfactory.dev`'s flagship Reel **`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`** (`~96/100` anchor).
 
-## Mandatory Multimodal Inspection Protocol (`read_file` on `.mp4` Video+Audio!)
-Both independent blind critics (`Critic A` and `Critic B`) **MUST call `read_file` on**:
-1. **The rendered `.mp4` video+audio** (`out/<product>/<slug>.mp4`) — listening to voice smoothness across sentence/scene transitions and performing the **Sound-Off Mute Comprehension Test** on the visual stage.
-2. **The paired `@reelfactory.dev` benchmark `.mp4` + Contact Sheet** (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` and `RF-Library-motion-graphics`, `RF-Library-made-twice-navy`, `RF-Library-overbooking-bouncy`, or `RF-Library-passwords-tech`).
-3. **`*-Contact-Sheet.png`, `*-Cover.png`, and `3` full-resolution `1080×1920` stills.**
-
-> **SPEED & BLINDNESS RULE:** Critics must **NEVER** call `run_command` and **NEVER** read `.tsx` source code. Batch `read_file` calls into `2–3` turns and call `finish` immediately.
-
-## Pass / Hard-Veto Thresholds
-A Reel **PASSES** only when **BOTH** independent critics return:
-- **`totalScore >= 90` / `100`**
-- **`minDimensionScore >= 8` / `10`** across **ALL 10 dimensions** (a `7/10` on *any* dimension — especially Visual Comprehension, Script Clarity, Voice Smoothness, or Scene Connectedness — is an automatic **VETO / FAIL**!)
-- **`pronunciationClean: true`**, **`obviouslyAiSlop: false`**, **`matchesBenchmarkQuality: true`**
+## Mandatory Blind Pairwise Multimodal `.mp4` Protocol
+1. Both independent read-only critics (`Critic A` and `Critic B`) **MUST call `read_file` on BOTH `.mp4` video+audio files** (`Video X.mp4` and `Video Y.mp4` — listening to the actual voices, breath pacing, and spoken brand pronunciation AND watching the caption arrivals and visual motion choreography in real time), plus the paired style benchmark `.mp4` and Contact Sheet / Cover PNGs.
+2. **NO GRADING IN A VACUUM:** You MUST output full `D1..D10` scores (`0.0–10.0`) for **BOTH `videoX` and `videoY`** side-by-side in the same JSON.
+3. **HARD SCORE CAPS ARE MANDATORY:** Never soften a real flaw into an `8/10`. Whenever any condition listed under **Hard Cap (`<= 6.0` or `0.0`)** occurs in a video, you **MUST** cap that dimension at or below the stated ceiling AND log the defect in `defects`!
 
 ---
 
-## The 10 Orthogonal Grading Dimensions (`0–10` Points Each)
+## The 10 Calibrated Dimensions (`0.0–10.0` Points Each)
 
-### `D1` — Voice Smoothness & Cross-Scene Prosody Flow (`0–10` · Veto `< 8`)
-- **`9–10` (Silky Single-Take Storyteller):** Continuous single-take voice recording played at native **`1.0x` (`playbackRate: 1.0`)** with **zero** phase-vocoder time-stretching warble, **zero** splices, and **zero** cold-start pitch resets. Sentences glide smoothly across scene boundaries via natural human connectors (*"And..."*, *"Because..."*, *"Even worse..."*, *"So..."*) rather than stopping dead on choppy 2-word fragments. `100%` crystal-clear pronunciation of every word and URL (plain space-separated phonetics, zero spoken `"dash"`, zero slurs). Dry studio mix (`-14.0 ± 1.0 LUFS`) with ultra-subtle (`0.11–0.15`) foley that never interrupts speech.
-- **`0–7` (Fail):** Choppy staccato start-stop cadence between scenes; metallic time-stretched audio grain; loud foley stepping on words; any slurred word or spoken `"dash"`.
+### `D1` — Voice Quality, Human Warmth & Breath Rhythm (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Authentic, warm, expressive **ElevenLabs** creator voice at native `1.0x` (`playbackRate: 1.0`) with natural human micro-inflections, conversational chest resonance, crisp **`7–15` word breath beats**, seamless cross-scene sentence flow, `-14 ± 1 LUFS` dry studio mix, and ultra-subtle (`<= 0.14`) foley.
+- **HARD CAP `<= 6.0`:**
+  - Flat, robotic, or broadcast-newscaster synthetic TTS timbre (any non-ElevenLabs or lifeless delivery).
+  - Any breathless run-on sentence/clause **`> 18` words** without a natural punctuation breath pause.
+  - Choppy start-stop audio splices, time-stretch warble, or loud SFX stepping on speech.
 
-### `D2` — Script Clarity, Plain-English Conciseness & Zero Jargon (`0–10` · Veto `< 8`)
-- **`9–10` (Effortless First-Listen Clarity):**
-  - **7th-Grade Instant Comprehension:** A first-time viewer immediately understands the concrete problem, why it hurts, and what the tool does on the **very first listen**.
-  - **Zero Cryptic Insider Jargon:** Never speaks opaque spec jargon like *"420px HUD"*, *"720px safe box"*, *"250px top mask"*, *"3-app safe masks"*, or *"palette token"* without plain everyday words (*"TikTok's like buttons cover the side of your video"*, *"the username bar hides your bottom captions"*, *"Instagram's profile grid chops your title in half"*, *"your red delete button and green save button look like the exact same brown"*).
-  - **Tight & Flowing (`44–60` words across `4–5` complete flowing sentences for an `18–22s` Reel):** Zero 2-word LinkedIn-bro fragments (*"Paid or organic."*, *"Feed looks fine."*), zero AI clichés (*"seamless"*, *"game-changer"*), `>=80%` problem/proof before natural `<=20%` URL payoff, and `0` banned *"100% free / unlimited / 100% local / 0 bytes uploaded"* locks.
-- **`0–7` (Fail):** Cryptic pixel/spec jargon that confuses casual viewers; choppy fragment sentences; bloated or repetitive phrasing.
+### `D2` — Script Clarity, Story Character & Conciseness (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Sounds like a sharp human builder sharing a concrete observation or story in crisp 7–15 word plain-English clauses (*"But nobody's actually showing you how. So I automated mine."*). Instant 7th-grade comprehension on first listen; zero pixel/spec jargon; zero banned `"100% free / unlimited / 100% local / 0 bytes uploaded"` locks.
+- **HARD CAP `<= 6.0`:**
+  - Reads like generic compressed SaaS ad copy ("sell, sell, sell") with zero human voice or curiosity hook.
+  - Any cryptic developer/spec jargon (*"420px HUD"*, *"720px safe box"*, *"palette token"*).
+  - Choppy 2-word LinkedIn-bro fragments (*"Feed looks fine. Here's why."*).
 
-### `D3` — Literal Visual Comprehension (`The Sound-Off Mute Test`) (`0–10` · Veto `< 8`)
-- **`9–10` (100% Self-Explanatory on Mute):** If you **mute the audio and cover the upper-third captions**, a viewer watching ONLY the center stage can tell within **2 seconds** what real-world thing is on screen, what is breaking, and how it gets fixed!
-  - Shows **literal, recognizable real-world objects & UIs** (e.g. an actual iPhone playing a photo/video Reel where recognizable Heart/Comment/Share icons & `@handle` caption visibly cover the video's text — and then watching the text slide cleanly into the clear center zone; an actual `3×3` Instagram Profile Grid visibly slicing cover titles and then centering them; an actual UI modal with Red `[Delete]` vs Green `[Save]` buttons visibly turning identical olive-brown under a sliding `"Colorblind View"` lens).
-- **`0–7` (Fail — Abstract Box Syndrome):** Abstract striped rectangles or generic metric tiles labelled `"PAID -40%"`, `"420PX HUD"`, or upward growth charts where a viewer on mute cannot immediately see the real-world problem happening.
+### `D3` — Literal Visual Comprehension (`Sound-Off Mute Test`) (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Muting audio and covering upper-third captions, a first-time viewer watching ONLY the center stage understands within **2 seconds** what real-world thing is on screen, what is breaking, and physically sees it transform into the fixed state.
+- **HARD CAP `<= 6.0`:**
+  - Small, muddy, or overcrowded device interior where the broken -> fixed change does not pop instantly at a glance on mute.
+  - Abstract boxes/charts (`"PAID -40%"`, `"420PX HUD"`) instead of literal visual metaphors or screens.
 
-### `D4` — Visual Glanceability, Typography Scale & Clean Margins (`0–10` · Veto `< 8`)
-- **`9–10`:** Clean focal hierarchy (`<= 6` readable stage words at a time, primary labels `>= 26–44px`, zero `11–13px` SaaS boilerplate chrome headers/footers, zero text overlap or clipping, razor-sharp vectors / `2x` assets, 100% clean IG HUD safe zones `top 245px`, `bottom 390px`, critical numbers left of `x = 955px`).
-- **`0–7` (Fail):** Busy overlapping labels, tiny unreadable subheaders, or IG HUD margin collisions.
+### `D4` — Chunky Vector Glanceability & Zero Micro-Chrome (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Bold, edge-to-edge chunky vector iconography and skeleton silhouettes with **`0` to `4` stage words** at any moment (`>= 26–48px`), generous margins (`top 245px`, `bottom 390px` clear), zero text collision.
+- **HARD CAP `<= 6.0`:**
+  - **Dense miniature UI chrome inside mockups** (`< 22px` labels like `"Following | For You"`, `"24K"`, `"@yourbrand"`, `"New summer collection..."`, `"Safe Mask"`, `"3-App Combined Mask"`).
+  - Duplicate status pills saying the same thing twice, or any cursor/badge resting on top of readable text.
 
-### `D5` — 3-Act Persistent Visual Continuity (`Scene-to-Scene Connectedness`) (`0–10` · Veto `< 8`)
-- **`9–10` (One Unified Film World — Zero Widget Whiplash):** Like `@reelfactory.dev`'s `overbooking-bouncy` (persistent airplane cabin), `made-twice-navy` (persistent `Video A vs Video B` phones), and `passwords-tech` (persistent multi-window world), the Reel uses **3–4 cohesive acts sharing a persistent evolving visual centerpiece** rather than cutting across 8–9 unrelated UI widgets!
-  - Act 1 introduces the recognizable object & flaw -> Act 2 evolves **that exact same visual object** step-by-step on stage (via camera zoom/pan, sliding comparison lens, or side-by-side split) -> Act 3 glides smoothly (`whip-up` or `zoom-out`) into the resolved state + clean URL bar.
-- **`0–7` (Fail — PowerPoint / Widget Whiplash):** Cutting every 2 seconds to a completely new, unrelated card shape/diagram so the viewer must re-decode a new layout from scratch on every sentence.
+### `D5` — Scene-to-Scene Fluidity, Scale Morphs & Kinetic Choreography (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Continuous cinematic flow across 3–4 connected acts: camera zooms *through* focal cards into the next space, objects physically morph or shatter into the next beat, and directional whip-pans carry real optical motion blur.
+- **HARD CAP `<= 6.0`:**
+  - Stiff **"park-and-pan"** framing (parking one card for 8s, panning flatly sideways to a box grid, panning back to the exact same card, and hard-cutting to an end card).
+  - Disconnected 8–9 widget PowerPoint swaps.
 
-### `D6` — Pacing, Visual Breathing Room & Momentum (`0–10` · Veto `< 8`)
-- **`9–10`:** Smooth, confident rhythm: clear state transformations happen every **`2.2s–3.4s`** *inside* the persistent stage, with **`20–30` frames (`0.7–1.0s`) of calm readable settle** after each transformation so the eye effortlessly comprehends the before-and-after, while subtle micro-motion keeps every `0.5s` alive.
-- **`0–7` (Fail):** Either frantic `<1.5s` layout swaps that don't give the brain time to understand what changed, OR frozen `>1.5s` dead stretches.
+### `D6` — Pacing, Scale Cadence & Zero Static Outer Holds (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Visual composition, camera scale, or primary state shifts every **`1.5s–2.5s`** with crisp spring settle (`0.6–0.9s`) so the eye never gets bored and never feels rushed.
+- **HARD CAP `<= 6.0`:**
+  - Holding the **same outer silhouette/camera framing for `> 2.5s` (`75` frames)** while only a tiny cursor or tint moves inside.
+  - Frantic `< 1.2s` cuts with zero readable settle.
 
-### `D7` — Visual Stimulation & Tactile Physicality (`0–10` · Veto `< 8`)
-- **`9–10`:** Genuinely satisfying tactile mechanics: sliding glass comparison lenses, real photography inside crisp device frames, physical text/cards gliding out from behind button overlays, scattering & sorting post thumbnails, mechanical split-flap boards, curved cursor arcs with click ripples, and optical Z-depth blur (`blur(5px)`). At most `1` rubber stamp in an entire Reel.
-- **`0–7` (Fail):** Flat opacity fades, repetitive stamps on every beat, or static lifeless boxes.
+### `D7` — Playful Secondary Physics & Live On-Camera Healing (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Rich overlapping follow-through physics: staggered wave cascades across grid tiles, live ticking counters, full-canvas color floods on toggle switches, tactile plug-ins, and **watching the broken UI physically glide/heal live on-camera**.
+- **HARD CAP `<= 6.0`:**
+  - **Off-camera "teleported" fixes** (where elements arrive already fixed after a camera pan instead of visibly gliding/healing live on-camera!).
+  - Flat 2D CSS-like translations/opacity fades where elements move in rigid lockstep without staggered secondary motion.
 
-### `D8` — Frame-Exact Audio-Visual Sync & Optical Focus-Pull Captions (`0–10` · Veto `< 8`)
-- **`9–10`:** Stage state transformations fire within **`±2 frames`** of the exact spoken word (*"buried"*, *"chops"*, *"slide"*, *"identical"*). Upper-third `<EditorialCaptions />` mount compact **`2–4` word phrases layout-locked from frame 0 of each phrase** (zero sideways flex jumping!) with upcoming words pre-blurred (`blur(6.5px)`) and snapping into sharp focus (`blur(0px)`) on speech.
-- **`0–7` (Fail):** Off-beat visual triggers (`>8f` drift) or caption words popping in and shifting neighbors sideways.
+### `D8` — Progressive Word-by-Word Blur-In Captions & Frame Sync (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):**
+  - Upper-third captions use **100% pure clean geometric sans (`Geist`)** in compact **`1–4` word single-line beats** (`#64748B` calm gray context words + `#0F172A` bold ink + max `1` `#2563EB` accent word).
+  - **Progressive Word-by-Word Optical Arrival:** Unspoken future words are **completely invisible (`unmounted / opacity 0`)** until **`~5` frames before speech**, materializing word-by-word via a crisp Gaussian blur-to-sharp entrance (`blur(9px -> 0px)` + smooth slot expansion).
+  - Stage visual transformations fire within `±2 frames` of the spoken trigger word.
+- **HARD CAP `<= 6.0`:**
+  - **Pre-parked blurry ghost words** (dumping all 4–6 words of a 2-line block onto the screen at once so unspoken words sit visibly smudged at `opacity ~0.25–0.35, blur(6px)` for `1+` seconds!).
+  - Fussy mixed blue italic serif inside sans captions, sideways 1-frame flex snapping, or `> 6f` audio-visual sync drift.
 
-### `D9` — Pinned Design System Fidelity & Non-AI Aesthetic (`0–10` · Veto `< 8`)
-- **`9–10`:** Strict `60/30/10` fidelity to one of the 4 pinned styles (`minimalistic`, `blueprint`, `bouncy`, `tech`), self-hosted `Geist` / `Geist Mono` / `Instrument Serif`, zero dark karaoke caption boxes, zero yellow stickers, zero neon glows, zero gradient text, zero raw emojis.
-- **`0–7` (Fail):** Any generic AI-video tell or off-system palette drift.
+### `D9` — Pinned `60/30/10` Design System Craft & Non-AI Polish (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Disciplined `60/30/10` palette (`#FAF9F6` cream + `#FFFFFF` surface + `#2563EB` royal blue / `#0F172A` ink, or pinned `blueprint` / `bouncy` / `tech` tokens), bespoke vector craft, zero generic SaaS wireframe look.
+- **HARD CAP `<= 6.0`:**
+  - Rainbow pastel wireframe boxes (6 different pink/yellow/green/purple tile fills breaking the `60/30/10` palette), dark karaoke boxes, neon glows, or raw emojis.
 
-### `D10` — Earned Payoff, `3:4` Cover & Blind `@reelfactory.dev` Parity (`0–10` · Veto `< 8`)
-- **`9–10`:** Earned, natural `<domain>.com` payoff with `>=30` frames of settled end hold; crisp editorial `*-Cover.png` unclipped inside `3:4` & `1:1` profile grids; unmistakable studio parity with `@reelfactory.dev`.
-- **`0–7` (Fail):** Rushed cutoff, pushy sales tone, clipped Cover, or lower clarity/polish than `@reelfactory.dev`.
+### `D10` — Exact Visual & Verbal Brand/Domain Gate + Earned Payoff (`0–10` · ZERO-TOLERANCE VETO)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):**
+  - **100% Exact Visual Brand & Domain Spelling:** Every caption, browser bar, cover, and end-card matches the product's canonical brand & domain in `product-registry.json` character-for-character (e.g. `SafeZoneCrop` / `safezonecrop.com`; `SplitHue` / `splithue.com`).
+  - **100% Exact Verbal Pronunciation & Word Order:** In the `.mp4` audio, every syllable of the product/domain name is spoken clearly in the **exact canonical word order** (e.g. `"safe zone crop dot com"` — zero slurred syllables, zero transposed words like `"safe crop zone"`, zero spoken `"dash"` or `"hyphen"`).
+  - Natural earned `<domain>.com` end-card with `>= 30` frames of clean hold and unclipped `3:4` & `1:1` Cover PNG.
+- **HARD ZERO-TOLERANCE VETO (`0.0 / 10` AUTOMATIC FAIL):**
+  - **ANY** misspelled, transposed, or wrong product/domain name on screen OR **ANY** slurred, transposed, hyphen-spoken (`"dash"`), or wrong product name in the voiceover audio!

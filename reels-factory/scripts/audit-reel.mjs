@@ -177,10 +177,17 @@ function main() {
   const sizeKb = Math.round(statSync(mp4Path).size / 1024);
   if (sizeKb < 180) throw new Error(`Rendered MP4 suspiciously small (${sizeKb} KB < 180 KB): ${mp4Path}`);
 
-  // 1. Monetization Optionality Gate
+  // 1. Monetization Optionality Gate + ElevenLabs-Only & Canonical Brand/Verbal Name Gate (v5.0)
   const productSlugMatch = mp4Rel.match(/out\/([^/]+)\//);
+  const mp4BaseSlug = mp4Rel.split('/').pop()?.replace(/\.mp4$/i, '') || '';
   if (productSlugMatch) {
-    const prodSrcDir = resolve(rootDir, 'src', 'products', productSlugMatch[1]);
+    const productKey = productSlugMatch[1];
+    const prodSrcDir = resolve(rootDir, 'src', 'products', productKey);
+    const registryPath = resolve(rootDir, 'src', 'products', 'product-registry.json');
+    const productSpec = existsSync(registryPath)
+      ? JSON.parse(readFileSync(registryPath, 'utf8'))[productKey] ?? null
+      : null;
+
     if (existsSync(prodSrcDir)) {
       const LOCK_RE =
         /\b(100%\s*free|free\s+forever|always\s+free|completely\s+free|no\s+paywalls?\s+ever|unlimited\s+(?:free|usage|exports?|scans?|files?|uploads?|crops?|runs?)|100%\s*local|0\s*bytes\s*uploaded|zero\s*bytes\s*uploaded|zero\s*uploads?|never\s+leaves\s+your\s+(?:browser|device|computer|machine))\b/i;
@@ -190,9 +197,86 @@ function main() {
         const m = txt.match(LOCK_RE);
         if (m) {
           console.error(
-            `FAIL: Monetization Optionality violation in src/products/${productSlugMatch[1]}/${fn} ("${m[0]}")!`,
+            `FAIL: Monetization Optionality violation in src/products/${productKey}/${fn} ("${m[0]}")!`,
           );
           process.exit(1);
+        }
+      }
+
+      // Check active composition source & audio manifest for ElevenLabs-only provenance + exact Brand/Domain accuracy!
+      const compTsxPath = resolve(prodSrcDir, `${compId}.tsx`);
+      const manifestPath = resolve(prodSrcDir, `${mp4BaseSlug}-audio-manifest.json`);
+      if (existsSync(compTsxPath) && productSpec) {
+        const compTxt = readFileSync(compTsxPath, 'utf8');
+        const compLower = compTxt.toLowerCase();
+        for (const bad of productSpec.forbiddenTokens ?? []) {
+          if (compLower.includes(bad.toLowerCase())) {
+            console.error(
+              `FAIL [Canonical Visual Brand Gate]: ${compId}.tsx contains wrong/transposed domain or brand "${bad}"! Expected "${productSpec.canonicalDomain}".`,
+            );
+            process.exit(1);
+          }
+        }
+        if (!compLower.includes(productSpec.canonicalDomain.toLowerCase())) {
+          console.error(
+            `FAIL [Canonical Visual Brand Gate]: ${compId}.tsx never displays canonical domain "${productSpec.canonicalDomain}"!`,
+          );
+          process.exit(1);
+        }
+      }
+
+      if (existsSync(manifestPath)) {
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+        if (manifest.ttsProvider !== 'elevenlabs') {
+          console.error(
+            `FAIL [ElevenLabs-Only Voice Gate]: ${mp4BaseSlug}-audio-manifest.json used ttsProvider="${manifest.ttsProvider ?? 'legacy/non-elevenlabs'}"! Only real ElevenLabs voiceovers are permitted.`,
+          );
+          process.exit(1);
+        }
+        if (!manifest.asrVerified || !manifest.asrTranscript) {
+          console.error(
+            `FAIL [Verbal Pronunciation ASR Gate]: ${mp4BaseSlug}-audio-manifest.json is not verified by scribe_v1 ASR (asrVerified=${manifest.asrVerified})!`,
+          );
+          process.exit(1);
+        }
+        if (productSpec) {
+          const heardLower = manifest.asrTranscript.toLowerCase();
+          const heardNorm = heardLower.replace(/[^a-z0-9.\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+          const compactHeard = heardNorm.replace(/[\s.-]+/g, '');
+          if (/\bdash\b/i.test(manifest.asrTranscript)) {
+            console.error(
+              `FAIL [Verbal Pronunciation ASR Gate]: Audio spoke literal "dash" in "${manifest.asrTranscript}"!`,
+            );
+            process.exit(1);
+          }
+          for (const bad of productSpec.forbiddenTokens ?? []) {
+            const badCompact = bad.toLowerCase().replace(/[\s.-]+/g, '');
+            if (badCompact.length >= 6 && compactHeard.includes(badCompact)) {
+              console.error(
+                `FAIL [Verbal Pronunciation ASR Gate]: Audio spoke wrong/transposed brand "${bad}" in "${manifest.asrTranscript}"!`,
+              );
+              process.exit(1);
+            }
+          }
+          const seq = (productSpec.spokenWordSequence ?? []).map((s) => s.toLowerCase());
+          const orderedRegex = new RegExp(
+            seq.map((tok) => (tok === 'dot' ? '(?:dot|\\.)' : tok)).join('[\\s.-]*'),
+            'i',
+          );
+          const expectedCompact = seq.join('');
+          const expectedDotCompact = productSpec.canonicalDomain.toLowerCase().replace(/[\s-]+/g, '');
+          const expectedNoDotCompact = expectedDotCompact.replace(/\./g, '');
+          if (
+            !orderedRegex.test(heardNorm) &&
+            !compactHeard.includes(expectedCompact) &&
+            !heardLower.includes(expectedDotCompact) &&
+            !compactHeard.includes(expectedNoDotCompact)
+          ) {
+            console.error(
+              `FAIL [Verbal Pronunciation ASR Gate]: Audio failed ordered domain check for "${productSpec.spokenDomainPhrase}"! Heard: "${manifest.asrTranscript}"`,
+            );
+            process.exit(1);
+          }
         }
       }
     }

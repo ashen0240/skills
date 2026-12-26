@@ -1,0 +1,90 @@
+{
+  "safezonecrop": {
+    "canonicalBrand": "SafeZoneCrop",
+    "canonicalDomain": "safezonecrop.com",
+    "spokenDomainPhrase": "safe zone crop dot com",
+    "spokenWordSequence": ["safe", "zone", "crop", "dot", "com"],
+    "compactDomainToken": "safezonecrop.com",
+    "forbiddenTokens": [
+      "safecropzone",
+      "safecropzone.com",
+      "zonesafecrop",
+      "cropsafezone",
+      "splithue.com",
+      "cleanpage.com",
+      "cleanpdf.com",
+      "zonescrub.com"
+    ]
+  },
+  "safezonecrop-rf": {
+    "canonicalBrand": "SafeZoneCrop",
+    "canonicalDomain": "safezonecrop.com",
+    "spokenDomainPhrase": "safe zone crop dot com",
+    "spokenWordSequence": ["safe", "zone", "crop", "dot", "com"],
+    "compactDomainToken": "safezonecrop.com",
+    "forbiddenTokens": [
+      "safecropzone",
+      "safecropzone.com",
+      "zonesafecrop",
+      "cropsafezone",
+      "splithue.com",
+      "cleanpage.com",
+      "cleanpdf.com",
+      "zonescrub.com"
+    ]
+  },
+  "splithue": {
+    "canonicalBrand": "SplitHue",
+    "canonicalDomain": "splithue.com",
+    "spokenDomainPhrase": "split hue dot com",
+    "spokenWordSequence": ["split", "hue", "dot", "com"],
+    "compactDomainToken": "splithue.com",
+    "forbiddenTokens": [
+      "huesplit",
+      "huesplit.com",
+      "safezonecrop.com",
+      "safecropzone.com",
+      "cleanpage.com",
+      "zonescrub.com"
+    ]
+  },
+  "splithue-rf": {
+    "canonicalBrand": "SplitHue",
+    "canonicalDomain": "splithue.com",
+    "spokenDomainPhrase": "split hue dot com",
+    "spokenWordSequence": ["split", "hue", "dot", "com"],
+    "compactDomainToken": "splithue.com",
+    "forbiddenTokens": [
+      "huesplit",
+      "huesplit.com",
+      "safezonecrop.com",
+      "safecropzone.com",
+      "cleanpage.com",
+      "zonescrub.com"
+    ]
+  },
+  "cleanpage": {
+    "canonicalBrand": "CleanPage",
+    "canonicalDomain": "cleanpage.com",
+    "spokenDomainPhrase": "clean page dot com",
+    "spokenWordSequence": ["clean", "page", "dot", "com"],
+    "compactDomainToken": "cleanpage.com",
+    "forbiddenTokens": [
+      "pageclean",
+      "safezonecrop.com",
+      "splithue.com"
+    ]
+  },
+  "zonescrub": {
+    "canonicalBrand": "ZoneScrub",
+    "canonicalDomain": "zonescrub.com",
+    "spokenDomainPhrase": "zone scrub dot com",
+    "spokenWordSequence": ["zone", "scrub", "dot", "com"],
+    "compactDomainToken": "zonescrub.com",
+    "forbiddenTokens": [
+      "scrubzone",
+      "safezonecrop.com",
+      "splithue.com"
+    ]
+  }
+}

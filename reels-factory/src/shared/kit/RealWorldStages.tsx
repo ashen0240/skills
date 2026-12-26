@@ -22,12 +22,12 @@ export const LiteralSocialPhoneStage: React.FC<{
   styleId: ReelStyleId;
 }> = ({
   appMode = 'Reels',
-  postHeadline = 'Summer Drop · 30% Off',
-  postCtaText = 'Shop Collection →',
+  postHeadline = '30% OFF',
+  postCtaText = 'Shop Now →',
   fixProgress,
   imageSrc = 'captures/safezonecrop-rf/atelier-carafe-35mm.jpg',
-  statusLabelBroken = 'App Buttons Cover Your Text',
-  statusLabelFixed = 'Clear on TikTok, Reels & Shorts',
+  statusLabelBroken = 'Blocked by App UI',
+  statusLabelFixed = 'Safe Across All 3 Apps',
   styleId,
 }) => {
   const tokens = REEL_STYLES[styleId];
@@ -35,13 +35,23 @@ export const LiteralSocialPhoneStage: React.FC<{
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  // Staggered overlapping follow-through physics (headline leads CTA by 0.14 so elements never move in stiff lockstep!)
+  const headlineP = interpolate(p, [0, 0.86], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const ctaP = interpolate(p, [0.14, 1], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   const isFixed = p > 0.65;
 
-  // Headline glides down from y=74 (tucked cleanly under top tabs without baseline text soup) -> y=174 (clean safe center!)
-  const headlineTop = interpolate(p, [0, 1], [74, 174]);
-  // CTA button glides up & left from y=654, right=22 (buried under @handle + Share rail) -> y=476, centered!
-  const ctaBottom = interpolate(p, [0, 1], [62, 232]);
-  const ctaRightOffset = interpolate(p, [0, 1], [54, 0]);
+  // Starts genuinely overlapped under the top HUD (top=52), glides cleanly down into center Safe Zone (top=182)
+  const headlineTop = interpolate(headlineP, [0, 1], [52, 182]);
+  const headlineScale = interpolate(headlineP, [0, 0.5, 1], [0.97, 1.03, 1]);
+  // Starts genuinely buried behind bottom bar + right icon stack (bottom=46, right offset=56), glides up & centered (bottom=232)
+  const ctaBottom = interpolate(ctaP, [0, 1], [46, 232]);
+  const ctaRightOffset = interpolate(ctaP, [0, 1], [58, 0]);
 
   const appIcon =
     appMode === 'TikTok' ? 'tiktok' : appMode === 'Shorts' ? 'shorts' : appMode === 'Reels' ? 'reels' : 'check';
@@ -52,13 +62,13 @@ export const LiteralSocialPhoneStage: React.FC<{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 20,
+        gap: 18,
       }}
     >
-      {/* Active App Pill Above Phone */}
+      {/* Clean Chunky Vector App Switcher Pill (1–2 words max, >=26px) */}
       <div
         style={{
-          padding: '10px 24px',
+          padding: '10px 26px',
           borderRadius: 999,
           backgroundColor: tokens.surfaceBg,
           border: `2.5px solid ${isFixed ? tokens.accent : tokens.surfaceBorder}`,
@@ -68,26 +78,26 @@ export const LiteralSocialPhoneStage: React.FC<{
           boxShadow: tokens.cardShadow,
         }}
       >
-        <ReelVectorIcon kind={appIcon} size={24} color={tokens.accent} />
+        <ReelVectorIcon kind={appIcon} size={26} color={tokens.accent} />
         <span
           style={{
             fontFamily: REEL_FONTS.sans,
-            fontSize: 26,
+            fontSize: 27,
             fontWeight: 800,
             color: tokens.ink,
-            letterSpacing: '-0.02em',
+            letterSpacing: '-0.025em',
           }}
         >
-          {appMode} View
+          {appMode}
         </span>
       </div>
 
-      {/* Recognizable 9:16 iPhone Screen (436 x 760) */}
+      {/* Bold Zero-Clutter 9:16 Phone Stage (472 x 764 — pure vector UI silhouettes, ZERO 13px fake caption text!) */}
       <div
         style={{
-          width: 436,
-          height: 760,
-          borderRadius: 48,
+          width: 472,
+          height: 764,
+          borderRadius: 50,
           backgroundColor: '#0F172A',
           border: `5px solid ${tokens.isDark ? '#334155' : '#0F172A'}`,
           boxShadow: tokens.cardShadow,
@@ -95,7 +105,6 @@ export const LiteralSocialPhoneStage: React.FC<{
           overflow: 'hidden',
         }}
       >
-        {/* Background Visual Post Photo */}
         <Img
           src={staticFile(imageSrc)}
           style={{
@@ -115,7 +124,7 @@ export const LiteralSocialPhoneStage: React.FC<{
             top: 14,
             left: '50%',
             transform: 'translateX(-50%)',
-            width: 108,
+            width: 112,
             height: 24,
             borderRadius: 999,
             backgroundColor: '#020617',
@@ -123,18 +132,18 @@ export const LiteralSocialPhoneStage: React.FC<{
           }}
         />
 
-        {/* Clean Safe-Zone Guide Box (fades in as fixProgress -> 1) */}
+        {/* Royal-Blue Safe-Zone Frame (snaps in smoothly with corner handles, zero micro-labels!) */}
         <div
           style={{
             position: 'absolute',
-            top: 138,
-            left: 26,
-            right: 88,
-            bottom: 196,
-            borderRadius: 20,
-            border: `3px dashed ${isFixed ? '#38BDF8' : 'rgba(255,255,255,0.45)'}`,
-            backgroundColor: isFixed ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
-            opacity: Math.max(0, p * 1.15 - 0.1),
+            top: 136,
+            left: 28,
+            right: 96,
+            bottom: 192,
+            borderRadius: 22,
+            border: `3.5px dashed ${isFixed ? '#38BDF8' : 'rgba(255,255,255,0.42)'}`,
+            backgroundColor: isFixed ? 'rgba(37, 99, 235, 0.14)' : 'transparent',
+            opacity: Math.max(0, p * 1.2 - 0.08),
             zIndex: 6,
             pointerEvents: 'none',
           }}
@@ -151,6 +160,7 @@ export const LiteralSocialPhoneStage: React.FC<{
                 position: 'absolute',
                 width: 12,
                 height: 12,
+                borderRadius: 3,
                 backgroundColor: '#38BDF8',
                 ...pos,
               }}
@@ -158,42 +168,43 @@ export const LiteralSocialPhoneStage: React.FC<{
           ))}
         </div>
 
-        {/* CREATOR'S VIDEO HEADLINE (starts partially covered under Top Tabs, slides down into Safe Zone!) */}
+        {/* HERO HEADLINE CARD (28px chunky typography, visibly clipped by top HUD at p=0 -> glides cleanly inside!) */}
         <div
           style={{
             position: 'absolute',
             top: headlineTop,
-            left: 28,
-            right: isFixed ? 92 : 28,
-            padding: '11px 14px',
-            borderRadius: 16,
+            left: 34,
+            right: isFixed ? 104 : 34,
+            padding: '13px 18px',
+            borderRadius: 18,
             backgroundColor: isFixed ? '#FFFFFF' : '#FEE2E2',
-            border: `3px solid ${isFixed ? '#2563EB' : '#DC2626'}`,
+            border: `3.5px solid ${isFixed ? '#2563EB' : '#DC2626'}`,
             textAlign: 'center',
             whiteSpace: 'nowrap',
+            transform: `scale(${headlineScale.toFixed(3)})`,
             zIndex: 7,
           }}
         >
           <span
             style={{
               fontFamily: REEL_FONTS.sans,
-              fontSize: 22,
+              fontSize: 28,
               fontWeight: 850,
               color: isFixed ? '#0F172A' : '#991B1B',
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.025em',
             }}
           >
             {postHeadline}
           </span>
         </div>
 
-        {/* CREATOR'S CTA BUTTON (starts buried under @creator + Share buttons, slides into Safe Zone!) */}
+        {/* HERO CTA PILL (26px chunky pill, visibly buried under right/bottom HUD at p=0 -> glides cleanly inside!) */}
         <div
           style={{
             position: 'absolute',
             bottom: ctaBottom,
-            left: 38,
-            right: 38 + ctaRightOffset,
+            left: 36,
+            right: 36 + ctaRightOffset,
             display: 'flex',
             justifyContent: 'center',
             zIndex: 7,
@@ -201,13 +212,13 @@ export const LiteralSocialPhoneStage: React.FC<{
         >
           <div
             style={{
-              padding: '14px 24px',
+              padding: '15px 28px',
               borderRadius: 999,
               backgroundColor: isFixed ? '#2563EB' : '#DC2626',
               border: '3px solid #FFFFFF',
               color: '#FFFFFF',
               fontFamily: REEL_FONTS.sans,
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: 850,
               whiteSpace: 'nowrap',
             }}
@@ -216,127 +227,96 @@ export const LiteralSocialPhoneStage: React.FC<{
           </div>
         </div>
 
-        {/* LITERAL TOP APP TABS OVERLAY (Visibly covers Creator Headline when p = 0!) */}
+        {/* VECTOR TOP HUD TABS OVERLAY (Pure geometric vector tab bars — zero 19px "Following | For You" text soup!) */}
         <div
           style={{
             position: 'absolute',
             top: 0,
             left: 0,
             right: 0,
-            height: 118,
-            paddingTop: 48,
+            height: 112,
+            paddingTop: 52,
             boxSizing: 'border-box',
             background:
               p < 0.5
-                ? 'linear-gradient(180deg, rgba(220,38,38,0.68) 0%, rgba(15,23,42,0.58) 100%)'
-                : 'linear-gradient(180deg, rgba(15,23,42,0.72) 0%, rgba(15,23,42,0.0) 100%)',
+                ? 'linear-gradient(180deg, rgba(220,38,38,0.72) 0%, rgba(15,23,42,0.56) 100%)'
+                : 'linear-gradient(180deg, rgba(15,23,42,0.68) 0%, rgba(15,23,42,0.0) 100%)',
             borderBottom: p < 0.5 ? '2.5px solid #F87171' : 'none',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: 22,
+            gap: 16,
             zIndex: 12,
           }}
         >
-          <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 19, fontWeight: 600, color: 'rgba(255,255,255,0.72)' }}>
-            Following
-          </span>
-          <span
-            style={{
-              fontFamily: REEL_FONTS.sans,
-              fontSize: 20,
-              fontWeight: 850,
-              color: '#FFFFFF',
-              borderBottom: '3px solid #FFFFFF',
-              paddingBottom: 3,
-            }}
-          >
-            For You
-          </span>
+          <div style={{ width: 64, height: 10, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.42)' }} />
+          <div style={{ width: 72, height: 12, borderRadius: 999, backgroundColor: '#FFFFFF' }} />
         </div>
 
-        {/* LITERAL RIGHT-SIDE LIKE / COMMENT / SHARE BUTTON STACK (Visibly blocks right side!) */}
+        {/* VECTOR RIGHT-SIDE LIKE / COMMENT / SHARE RAIL (Pure chunky icons — zero 13px "24K / 418" numbers!) */}
         <div
           style={{
             position: 'absolute',
-            right: 12,
-            bottom: 162,
-            width: 64,
-            padding: '14px 0',
-            borderRadius: 32,
-            backgroundColor: p < 0.5 ? 'rgba(220, 38, 38, 0.56)' : 'rgba(15, 23, 42, 0.45)',
-            border: p < 0.5 ? '2px solid #FCA5A5' : '1.5px solid rgba(255,255,255,0.18)',
+            right: 14,
+            bottom: 168,
+            width: 68,
+            padding: '18px 0',
+            borderRadius: 34,
+            backgroundColor: p < 0.5 ? 'rgba(220, 38, 38, 0.62)' : 'rgba(15, 23, 42, 0.48)',
+            border: p < 0.5 ? '2.5px solid #FCA5A5' : '1.5px solid rgba(255,255,255,0.2)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 18,
+            gap: 22,
             zIndex: 13,
           }}
         >
-          {/* Heart Icon */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-            <svg width={30} height={30} viewBox="0 0 24 24" fill="#FFFFFF">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-            <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 13, fontWeight: 700, color: '#FFFFFF' }}>24K</span>
-          </div>
-          {/* Comment Bubble */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-            <svg width={28} height={28} viewBox="0 0 24 24" fill="#FFFFFF">
-              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
-            </svg>
-            <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 13, fontWeight: 700, color: '#FFFFFF' }}>418</span>
-          </div>
-          {/* Share Arrow */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-            <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth={2.4}>
-              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-            </svg>
-            <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 13, fontWeight: 700, color: '#FFFFFF' }}>Share</span>
-          </div>
+          <svg width={32} height={32} viewBox="0 0 24 24" fill="#FFFFFF">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <svg width={30} height={30} viewBox="0 0 24 24" fill="#FFFFFF">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+          </svg>
+          <svg width={30} height={30} viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth={2.5}>
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
         </div>
 
-        {/* LITERAL BOTTOM @USERNAME + CAPTION + AUDIO BAR (Visibly buries CTA when p = 0!) */}
+        {/* VECTOR BOTTOM CAPTION HUD OVERLAY (Clean avatar + rounded skeleton bars — zero 14px fake caption prose!) */}
         <div
           style={{
             position: 'absolute',
             left: 0,
             right: 0,
             bottom: 0,
-            height: 174,
-            padding: '20px 22px 22px 22px',
+            height: 158,
+            padding: '22px 26px',
             boxSizing: 'border-box',
             background:
               p < 0.5
-                ? 'linear-gradient(0deg, rgba(220,38,38,0.82) 0%, rgba(15,23,42,0.72) 100%)'
-                : 'linear-gradient(0deg, rgba(15,23,42,0.86) 0%, rgba(15,23,42,0.28) 100%)',
-            borderTop: p < 0.5 ? '2.5px solid #F87171' : '1.5px solid rgba(255,255,255,0.2)',
+                ? 'linear-gradient(0deg, rgba(220,38,38,0.82) 0%, rgba(15,23,42,0.68) 100%)'
+                : 'linear-gradient(0deg, rgba(15,23,42,0.86) 0%, rgba(15,23,42,0.24) 100%)',
+            borderTop: p < 0.5 ? '2.5px solid #F87171' : '1.5px solid rgba(255,255,255,0.18)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
-            gap: 8,
+            gap: 12,
             zIndex: 14,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 28, height: 28, borderRadius: '50%', backgroundColor: '#F8FAFC' }} />
-            <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 19, fontWeight: 800, color: '#FFFFFF' }}>
-              @yourbrand
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ width: 32, height: 32, borderRadius: '50%', backgroundColor: '#FFFFFF' }} />
+            <div style={{ width: 132, height: 12, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.88)' }} />
           </div>
-          <div style={{ fontFamily: REEL_FONTS.sans, fontSize: 16, fontWeight: 500, color: 'rgba(255,255,255,0.88)' }}>
-            New summer collection just dropped...
-          </div>
-          <div style={{ fontFamily: REEL_FONTS.mono, fontSize: 14, fontWeight: 600, color: 'rgba(255,255,255,0.72)' }}>
-            Original Audio · @yourbrand
-          </div>
+          <div style={{ width: 236, height: 10, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.52)' }} />
+          <div style={{ width: 164, height: 10, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.34)' }} />
         </div>
       </div>
 
-      {/* Plain-English Self-Explanatory Status Pill Below Phone */}
+      {/* Single Clean Status Pill Below Phone */}
       <div
         style={{
-          padding: '14px 28px',
+          padding: '13px 28px',
           borderRadius: 999,
           backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220, 38, 38, 0.12)',
           border: `2.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
@@ -369,8 +349,8 @@ export const LiteralSocialPhoneStage: React.FC<{
 
 /**
  * 48. LiteralProfileGridStage — 100% Sound-Off Self-Explanatory Instagram 3x2 Profile Grid.
- * Shows an unmistakable Instagram profile page where Reel cover titles get visibly sliced in half
- * by the square/3:4 thumbnail edges (`fixProgress = 0`), then smoothly center & fit inside every square (`fixProgress -> 1`).
+ * Uses strict 60/30/10 editorial palette (ZERO rainbow pastel wireframe tiles!) and staggered wave-cascade physics
+ * as clipped cover headlines snap cleanly inside every thumbnail.
  */
 export const LiteralProfileGridStage: React.FC<{
   handle?: string;
@@ -379,7 +359,7 @@ export const LiteralProfileGridStage: React.FC<{
   cropModeLabel?: string;
   styleId: ReelStyleId;
 }> = ({
-  handle = '@yourstudio',
+  handle = '@studio',
   fixProgress,
   cropModeLabel,
   styleId,
@@ -392,34 +372,31 @@ export const LiteralProfileGridStage: React.FC<{
   const isFixed = p > 0.65;
 
   const posts = [
-    { topWord: 'HOW TO', bottomWord: 'GROW FAST', bg: '#DBEAFE' },
-    { topWord: '3 AD', bottomWord: 'MISTAKES', bg: '#FEF3C7' },
-    { topWord: 'NEW AI', bottomWord: 'WORKFLOW', bg: '#E0E7FF' },
-    { topWord: 'STOP', bottomWord: 'GUESSING', bg: '#FCE7F3' },
-    { topWord: '5 HOOKS', bottomWord: 'THAT WIN', bg: '#DCFCE7' },
-    { topWord: 'DESIGN', bottomWord: 'SYSTEMS', bg: '#F3E8FF' },
+    { topWord: 'NEW', bottomWord: 'DROP' },
+    { topWord: '3 AD', bottomWord: 'TIPS' },
+    { topWord: 'REEL', bottomWord: 'HOOKS' },
+    { topWord: 'SAFE', bottomWord: 'CROP' },
+    { topWord: '5X', bottomWord: 'VIEWS' },
+    { topWord: 'GRID', bottomWord: 'FIT' },
   ];
 
-  // At p=0, topWord is pushed to top=-14px (half sliced off!) and bottomWord to bottom=-14px (half sliced off!)
-  const edgeOffset = interpolate(p, [0, 1], [-15, 28]);
-
   return (
-    <div style={{ width: 780, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
+    <div style={{ width: 800, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
       <div
         style={{
           width: '100%',
-          borderRadius: 34,
+          borderRadius: 36,
           backgroundColor: tokens.surfaceBg,
           border: `3px solid ${tokens.ink}`,
           boxShadow: tokens.cardShadow,
-          padding: '28px 28px 32px 28px',
+          padding: '28px 28px 30px 28px',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
           gap: 22,
         }}
       >
-        {/* Recognizable IG Profile Header */}
+        {/* Clean Editorial IG Profile Header (Single Status Pill — Zero Duplicate Bottom Badge!) */}
         <div
           style={{
             display: 'flex',
@@ -429,19 +406,16 @@ export const LiteralProfileGridStage: React.FC<{
             borderBottom: `2px solid ${tokens.surfaceBorder}`,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div
               style={{
-                width: 56,
-                height: 56,
+                width: 52,
+                height: 52,
                 borderRadius: '50%',
-                background: `linear-gradient(135deg, ${tokens.accent}, #EC4899)`,
-                padding: 3,
-                boxSizing: 'border-box',
+                border: `3px solid ${tokens.accent}`,
+                backgroundColor: tokens.accentSoft,
               }}
-            >
-              <div style={{ width: '100%', height: '100%', borderRadius: '50%', backgroundColor: tokens.surfaceBg }} />
-            </div>
+            />
             <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 30, fontWeight: 850, color: tokens.ink }}>
               {handle}
             </span>
@@ -449,120 +423,122 @@ export const LiteralProfileGridStage: React.FC<{
 
           <span
             style={{
-              padding: '8px 18px',
+              padding: '9px 20px',
               borderRadius: 999,
               backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220,38,38,0.12)',
-              border: `2px solid ${isFixed ? tokens.accent : '#DC2626'}`,
+              border: `2.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
               fontFamily: REEL_FONTS.sans,
-              fontSize: 22,
-              fontWeight: 800,
-              color: isFixed ? tokens.accent : '#DC2626',
+              fontSize: 24,
+              fontWeight: 820,
+              color: isFixed ? (tokens.isDark ? '#FFFFFF' : tokens.accent) : '#DC2626',
             }}
           >
-            {cropModeLabel ?? (isFixed ? 'Profile Grid · Safe' : 'Profile Grid · Cropped')}
+            {cropModeLabel ?? (isFixed ? '3:4 Grid · Fitted' : '3:4 Grid · Sliced')}
           </span>
         </div>
 
-        {/* 3x2 Thumbnail Grid */}
+        {/* 3x2 Thumbnail Grid with Staggered Per-Tile Wave Cascade & Cohesive 60/30/10 Palette */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr 1fr',
-            gap: 14,
+            gap: 16,
           }}
         >
-          {posts.map((post, idx) => (
-            <div
-              key={idx}
-              style={{
-                height: 248,
-                borderRadius: 16,
-                backgroundColor: post.bg,
-                border: `3px solid ${isFixed ? tokens.accent : '#DC2626'}`,
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              {/* Top Title Word (Visibly sliced in half at top edge when p=0!) */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: edgeOffset,
-                  left: 8,
-                  right: 8,
-                  textAlign: 'center',
-                  fontFamily: REEL_FONTS.sans,
-                  fontSize: 29,
-                  fontWeight: 900,
-                  letterSpacing: '-0.03em',
-                  color: '#0F172A',
-                }}
-              >
-                {post.topWord}
-              </div>
+          {posts.map((post, idx) => {
+            const staggerStart = idx * 0.09;
+            const staggerEnd = Math.min(1, staggerStart + 0.55);
+            const tileP = interpolate(p, [staggerStart, staggerEnd], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
+            const tileFixed = tileP > 0.65;
+            const edgeOffset = interpolate(tileP, [0, 1], [-16, 30]);
+            const tileScale = interpolate(tileP, [0, 0.5, 1], [1, 1.035, 1]);
 
-              {/* Center Play Icon */}
+            return (
               <div
+                key={idx}
                 style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: '50%',
-                  backgroundColor: 'rgba(255,255,255,0.85)',
+                  height: 248,
+                  borderRadius: 20,
+                  backgroundColor: tileFixed
+                    ? tokens.accentSoft
+                    : tokens.isDark
+                      ? tokens.surfaceBg
+                      : '#F8FAFC',
+                  border: `3px solid ${tileFixed ? tokens.accent : '#DC2626'}`,
+                  position: 'relative',
+                  overflow: 'hidden',
                   display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  transform: `scale(${tileScale.toFixed(3)})`,
                 }}
               >
-                <ReelVectorIcon kind={isFixed ? 'check' : 'reels'} size={24} color={isFixed ? '#16A34A' : '#0F172A'} />
-              </div>
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: edgeOffset,
+                    left: 8,
+                    right: 8,
+                    textAlign: 'center',
+                    fontFamily: REEL_FONTS.sans,
+                    fontSize: 32,
+                    fontWeight: 900,
+                    letterSpacing: '-0.035em',
+                    color: tileFixed ? tokens.ink : '#991B1B',
+                  }}
+                >
+                  {post.topWord}
+                </div>
 
-              {/* Bottom Title Word (Visibly sliced in half at bottom edge when p=0!) */}
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: edgeOffset,
-                  left: 8,
-                  right: 8,
-                  textAlign: 'center',
-                  fontFamily: REEL_FONTS.sans,
-                  fontSize: 29,
-                  fontWeight: 900,
-                  letterSpacing: '-0.03em',
-                  color: '#0F172A',
-                }}
-              >
-                {post.bottomWord}
-              </div>
+                <div
+                  style={{
+                    width: 50,
+                    height: 50,
+                    borderRadius: '50%',
+                    backgroundColor: tileFixed ? tokens.accent : 'rgba(220,38,38,0.12)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <ReelVectorIcon
+                    kind={tileFixed ? 'check' : 'reels'}
+                    size={24}
+                    color={tileFixed ? (tokens.isDark ? '#090A0E' : '#FFFFFF') : '#DC2626'}
+                  />
+                </div>
 
-              {/* Red Scissors Cut Bars at top & bottom when p < 0.5 */}
-              {!isFixed && (
-                <>
-                  <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: '#DC2626' }} />
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 6, backgroundColor: '#DC2626' }} />
-                </>
-              )}
-            </div>
-          ))}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: edgeOffset,
+                    left: 8,
+                    right: 8,
+                    textAlign: 'center',
+                    fontFamily: REEL_FONTS.sans,
+                    fontSize: 32,
+                    fontWeight: 900,
+                    letterSpacing: '-0.035em',
+                    color: tileFixed ? tokens.ink : '#991B1B',
+                  }}
+                >
+                  {post.bottomWord}
+                </div>
+
+                {!tileFixed && (
+                  <>
+                    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 7, backgroundColor: '#DC2626' }} />
+                    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 7, backgroundColor: '#DC2626' }} />
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
-      </div>
-
-      <div
-        style={{
-          padding: '14px 28px',
-          borderRadius: 999,
-          backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220, 38, 38, 0.12)',
-          border: `2.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
-          fontFamily: REEL_FONTS.sans,
-          fontSize: 28,
-          fontWeight: 820,
-          color: isFixed ? tokens.accent : '#DC2626',
-        }}
-      >
-        {isFixed ? 'Every Cover Title Fits the Grid' : 'Top & Bottom Words Sliced Off'}
       </div>
     </div>
   );

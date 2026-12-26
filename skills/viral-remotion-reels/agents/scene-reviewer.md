@@ -1,51 +1,33 @@
-# Stage 5 Agents: Dual Multimodal Blind Rubric Critics (`scene-reviewer.md` v4.0)
+# Stage 5 Agents: Blind Pairwise Side-by-Side `.mp4` Critics (`scene-reviewer.md` v5.0)
 
-Two independent read-only critics (`Critic A` and `Critic B`) who **never wrote the script or JSX** grade the rendered Reel against **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`100` points across `10` dimensions, `0–10` each).
+Two independent read-only critics (`Critic A` and `Critic B`) evaluate **two anonymized `.mp4` Reels (`Video X` and `Video Y`) side-by-side** against **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md` (`v5.0`)**. One of the two videos is `@reelfactory.dev`'s flagship benchmark Reel; the other is a new studio build. You are NOT told which is which, and you must grade **both** honestly using the exact same ruler and Hard Score Caps.
 
-## Mandatory 3-Turn Multimodal Inspection (`read_file` ONLY — NEVER `run_command` or `.tsx`!)
-1. Call `read_file` on `RUBRIC.md`, the rendered **`.mp4` video+audio** (`out/<product>/<slug>.mp4`), and the paired `@reelfactory.dev` benchmark `.mp4`/PNG.
-2. Call `read_file` on `*-Contact-Sheet.png`, `*-Cover.png`, and `3` full-res `1080×1920` stills (`out/<product>/frames/<CompId>/frame-*.png`).
-3. Call `finish` immediately on Turn 3!
+## Mandatory 3-Turn Multimodal `.mp4` Inspection (`read_file` ONLY — NEVER `run_command` or `.tsx`!)
+1. **Turn 1:** Call `read_file` on `RUBRIC.md`, **`Video X` (`.mp4` video+audio)**, and **`Video Y` (`.mp4` video+audio)**. Listen carefully to BOTH voices (warmth, natural ElevenLabs prosody vs flat synthetic TTS, breath-group length, and exact spoken product/domain syllables!) and watch BOTH caption systems (progressive word-by-word blur-in vs pre-parked blurry ghost blocks!) and stage fluidity!
+2. **Turn 2:** Call `read_file` on the style reference `.mp4`, the candidate Contact Sheet, Cover PNG, and `3` full-resolution `1080×1920` stills.
+3. **Turn 3:** Call `finish` immediately returning the side-by-side grading schema!
 
-## Two Adversarial Critic Angles
-- **`Critic A` — First-Time Viewer Comprehension, Script Clarity & Voice Flow Judge:**
-  1. **Sound-Off Mute Test (`D3_visualComprehension`):** Ignoring captions & audio, can a casual Instagram user immediately SEE what real-world object/screen is breaking and how it gets fixed? Penalize (`<=6/10`) any abstract jargon boxes (`"420px HUD"`, `"Paid -40%"`) that don't show the literal recognizable screen/UI!
-  2. **Plain-English Script Conciseness (`D2_scriptClarity`):** Penalize (`<=6/10`) any cryptic pixel/spec jargon spoken out loud or choppy 2-word fragment writing.
-  3. **Voice Smoothness (`D1_voiceFlow`):** Listen for silky `1.0x` natural prosody flowing smoothly across scene transitions with zero splices, zero warble, zero spoken `"dash"`, and zero loud SFX interrupting words.
-- **`Critic B` — Blind Pairwise `@reelfactory.dev` Creative Director & Continuity Judge:**
-  1. **3-Act Persistent Visual Continuity (`D5_connectedness`):** Penalize (`<=6/10`) widget whiplash (cutting across 7–9 unrelated UI boxes!). Reward persistent evolving visual worlds (like `overbooking-bouncy`'s airplane or `passwords-tech`'s spatial canvas) where the viewer's eyes stay anchored as the same recognizable object evolves from broken -> fixed!
-  2. Audits `D4_glanceability`, `D6_pacing`, `D7_stimulation`, `D8_sync`, `D9_styleCraft`, and `D10_benchmarkParity`.
+## Strict Anti-Inflation & Hard-Cap Rules
+- **NEVER grade in a vacuum and NEVER inflate scores to be polite.**
+- Whenever **either** `Video X` or `Video Y` triggers a **Hard Cap (`<= 6.0` or `0.0`)** in `RUBRIC.md` — such as:
+  - flat/synthetic voice or `> 18`-word breathless sentence (`D1 <= 6.0`),
+  - `< 22px` miniature UI chrome labels inside a phone mockup (`D4 <= 6.0`),
+  - stiff park-and-pan camera without scale morphs/whip-pans (`D5 <= 6.0`),
+  - `> 2.5s` static outer framing hold (`D6 <= 6.0`),
+  - off-camera "teleported" fix during a pan (`D7 <= 6.0`),
+  - pre-parked blurry ghost words sitting visible before speech (`D8 <= 6.0`),
+  - rainbow wireframe pastel boxes (`D9 <= 6.0`), or
+  - **any** visual spelling or spoken syllable/word-order error on the product/domain name (`D10 = 0.0`),
+  you **MUST** score that dimension `<= 6.0` (or `0.0`) AND record a `"severity": "major"` entry in `defects`!
+- Do **NOT** log a real flaw in `defects` while giving `8+` on that dimension — any concrete defect means that dimension is `< 8`.
 
-## Required Return Schema (Both Critics)
-```json
-{
-  "dimensions": {
-    "D1_voiceFlow": 9,
-    "D2_scriptClarity": 9,
-    "D3_visualComprehension": 9,
-    "D4_glanceability": 9,
-    "D5_connectedness": 9,
-    "D6_pacing": 9,
-    "D7_stimulation": 9,
-    "D8_sync": 9,
-    "D9_styleCraft": 10,
-    "D10_benchmarkParity": 9
-  },
-  "totalScore": 91,
-  "minDimensionScore": 9,
-  "pronunciationClean": true,
-  "obviouslyAiSlop": false,
-  "matchesBenchmarkQuality": true,
-  "summary": "2-sentence blunt verdict citing exact timestamps/frames.",
-  "fixes": [
-    {
-      "target": "voice | world",
-      "dimension": "D3_visualComprehension",
-      "frame": 180,
-      "issue": "Exact comprehension, continuity, or voice flow issue",
-      "fix": "Concrete visual or script change"
-    }
-  ]
-}
-```
-*(VETO LAW: If ANY dimension `< 8`, or `totalScore < 90`, or `pronunciationClean` is `false`, you MUST set `matchesBenchmarkQuality: false`!)*
+## Two Adversarial Critic Lenses
+- **`Critic A` — Voice Timbre, Brand/Verbal Name Accuracy, Script Character & Sound-Off Mute Judge:** Scrutinizes `D1`, `D2`, `D3`, `D8`, and `D10` (especially ElevenLabs human voice warmth vs synthetic TTS, progressive word-by-word caption arrival, and character-for-character + syllable-for-syllable canonical brand/domain accuracy) while grading all `D1..D10` for both `videoX` and `videoY`.
+- **`Critic B` — Kinetic Fluidity, Choreography, Zero Micro-Chrome & Visual Physics Director:** Scrutinizes `D4`, `D5`, `D6`, `D7`, `D8`, `D9`, and `D10` (especially continuous scale morphs/whip-pans vs stiff park-and-pan, zero `< 22px` phone chrome, live on-camera healing vs off-camera teleportation, and `60/30/10` palette discipline) while grading all `D1..D10` for both `videoX` and `videoY`.
+
+## Required Return Schema (No Pre-Filled Anchor Scores — Use Honest `0.0–10.0` Measurements)
+- `videoX`: `{ "dimensions": { "D1_voiceFlow": <number>, ..., "D10_benchmarkParity": <number> }, "totalScore": <number>, "spokenBrandHeard": "<exact brand/domain words heard in Video X audio>", "visualBrandSeen": "<exact domain seen on screen in Video X>" }`
+- `videoY`: `{ "dimensions": { "D1_voiceFlow": <number>, ..., "D10_benchmarkParity": <number> }, "totalScore": <number>, "spokenBrandHeard": "<exact brand/domain words heard in Video Y audio>", "visualBrandSeen": "<exact domain seen on screen in Video Y>" }`
+- `preferredVideo`: `"X" | "Y" | "TIE"`
+- `summary`: Concise side-by-side comparison citing exact timestamps/frames in `Video X` vs `Video Y`.
+- `defects`: Array of `{ "video": "X" | "Y", "severity": "major" | "minor", "target": "voice" | "world", "dimension": "D1_voiceFlow..D10_benchmarkParity", "frame": <int>, "issue": "...", "fix": "..." }`.
