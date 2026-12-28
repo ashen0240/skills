@@ -10,13 +10,13 @@
    - **AI Trajectory:** Does this product get **more valuable** or **obsoleted** as AI gets 10x smarter/cheaper over 24 months?
    - **Anti-Clone Moat:** Commit to `>=1` structural moat (*Default `.com` + Hub-and-Spoke SEO + Reels Brand*, *Workflow/Preset Switching Costs*, *Compliance/Vertical Niche*, or *Instant Zero-Signup Speed Moat* — **never** market `"100% free forever"`, `"unlimited"`, or `"100% local / never uploaded"`, preserving full optionality to add cloud compute or paid usage limits later).
 4. **Competitor Teardown (`>=3` Live Rivals):** Live URLs, UX weaknesses, pricing, traffic/acquisition surfaces, and exact wedge.
-5. **High-Traffic Hybrid Web Filter (Ads + Server-Pro — 5 Hard Checks):**
-   - **1. Web-Native Advantage ("Why Browser Beats Download")** · **2. `100k+/mo` Search Volume** · **3. ChatGPT-Proof Interactive UI** · **4. Low Ad-Block Audience (~15–25%)** · **5. `~$0` Client-Side Free Marginal Cost + Variable Cost & Gross Margin Table**.
+5. **Ad-Traffic-Only Browser Utility Filter (Separate `.com` + `$0` Marginal Cost — 5 Hard Checks):**
+   - **1. Web-Native Advantage ("Why Browser Beats Download")** · **2. Mid (`1.5M–2M` PVs/mo) / High (`8M–15M+` PVs/mo) Search + Repeat Traffic Ceiling** · **3. ChatGPT-Proof Interactive UI** · **4. Low Ad-Block Audience (~15–25%)** · **5. `$0` Client-Side Marginal Cost on Static Cloudflare Pages + Zero `Pro`/Paywall Gates**.
 6. **Early SEO Keyword Cluster (Phase-1 SEO Foundation — Do NOT Defer to Step 10!):**
    - Lock the **Exact Primary Search Query** (for `<title>`, `<h1>`, TopBar subtitle) PLUS **5–15 Long-Tail Sub-Intent Queries** (e.g., `/deuteranopia-simulator/`, `/strip-pdf-metadata/`) so Steps 2 & 3A architect the right features and pre-rendered static HTML routes from Day 1.
 7. **Early Legal, Regulatory, AdSense-Eligibility & Trademark Pre-Gate (Kill Blockers Before Coding!):**
-   - **Regulatory & Policy Screen:** Verify ZERO DMCA/ToS-violating scraping/ripping, ZERO COPPA under-13 data collection, ZERO regulated YMYL medical/legal/financial-advice liability (or specify required non-diagnostic disclaimer framing upfront), and **100% compliance with Google AdSense + Stripe/Paddle Acceptable Use Policies**.
-   - **Top 5 `.com` Name Candidates + USPTO / Brand Conflict Check:** Verify `.com` availability via `perl -e 'alarm 4; exec @ARGV' whois -h whois.verisign-grs.com <name>.com | grep -iE "No match|Domain Name:"` AND search USPTO Class 9/42 + Google/App Store to guarantee zero active software trademark conflicts.
+   - **Regulatory & Policy Screen:** Verify ZERO DMCA/ToS-violating scraping/ripping, ZERO COPPA under-13 data collection, ZERO regulated YMYL medical/legal/financial-advice liability (or specify required non-diagnostic disclaimer framing upfront), and **100% compliance with Google AdSense / Header-Bidding Ad Network Acceptable Use Policies**.
+   - **Top 5 Standalone `.com` Name Candidates + USPTO / Brand Conflict Check:** Verify standalone `.com` availability via `perl -e 'alarm 4; exec @ARGV' whois -h whois.verisign-grs.com <name>.com | grep -iE "No match|Domain Name:"` AND search USPTO Class 9/42 + Google/App Store to guarantee zero active software trademark conflicts.
 8. **60-Day Pre-Mortem (*Shreyas Doshi*):** Top 3 failure modes + fastest falsifiable risk test.
 
 ## Mandatory Drive Bootstrap, Step PDF & `QA/Step-01-Brief/Turn-N` Bot Reports

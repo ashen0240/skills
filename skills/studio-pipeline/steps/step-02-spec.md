@@ -12,12 +12,12 @@
    - 3-Second Self-Evident controls, instant Undo + destructive confirmations, and plain-English inline error recovery.
    - Concrete **`Given / When / Then` Acceptance Criteria** for **100% of v1 features** (feeds Step 05 unit tests and Steps 06/08/09B 2-Agent Browser QA).
 4. **State × Action Matrix & All 4 UI States:** Full CRUD + Undo/Reset + Reload persistence across `Empty`, `Loading`, `Error`, and `Populated` + malformed/oversized input handling.
-5. **Early SEO Landing Scope & High-Traffic Hybrid Spec (Ad Zones + Share Loop + Free vs. Pro):**
-   - Select which **5–15 long-tail sub-intent URLs** from Step 01 ship in v1 as pre-configured tool spokes (e.g., `/deuteranopia-simulator/`) + define the below-the-fold Worked-Example & Methodology FAQ topics.
-   - Reserve **1–2 zero-CLS ad zones** (hidden until `>=10k` visits/mo; never adjacent to Download/Export buttons per Google AdSense policy).
-   - Bake in **1 built-in Organic Share Loop** (zero-DB URL state `?z=...` or branded export footer) + optional non-gating *"Email me this report"* hook where natural.
-   - Define the exact **client-side Free (`$0` marginal cost)** vs. **unbypassable server-side Pro** feature split (anchoring Pro on **batch/volume scale, heavy file sizes, saved presets, and ad-free speed** of the core job — while **banning** any UI/SEO claims of `"100% free"`, `"free forever"`, `"unlimited"`, or `"100% local / 0 bytes uploaded"` so pricing and cloud architecture can evolve freely).
-6. **Upfront Google Analytics 4 (GA4-Only) Event Spec:** Lock 6–10 PII-free `snake_case` `object_action` GA4 events covering Acquisition/Share Loop, Activation, Export, and Pro upgrade intent.
+5. **Early SEO Landing Scope & Ad-Traffic-Only Spec (Zero-CLS Ad Zones + Share Loop + Zero Paywalls):**
+   - Select which **5–15 long-tail sub-intent URLs** from Step 01 ship in v1 as pre-configured tool spokes (e.g., `/deuteranopia-simulator/`) + define the below-the-fold `#why-it-matters` bullets, semantic HTML specification `<table>`, and deep Methodology FAQ topics.
+   - Reserve **1–2 zero-CLS ad zones** (hidden until traffic threshold; never adjacent to Download/Export buttons per Google AdSense policy) + optional non-gating contextual partner links.
+   - Bake in **1 built-in Organic Share Loop** (zero-DB URL state `?z=...` or branded export footer).
+   - **Zero `Pro` Paywalls + Optionality Copy Law:** Ship every tool feature free to use with **zero `Pro` buttons, zero `ProModal`/`ProPreviewModal`, zero pricing modals, zero artificial daily/page gates, and zero paid `/functions` endpoints** — while **banning** any UI/SEO/legal claims of `"100% local"`, `"100% browser-local"`, `"100% free"`, `"free forever"`, `"always free"`, `"unlimited"`, `"0 bytes uploaded"`, `"files never leave your device"`, `"never leaves your browser"`, or `"works in Airplane Mode"`. Use truthful operational copy (*"Standard tools run directly in your browser tab. No account required to start."*).
+6. **Upfront Google Analytics 4 (GA4-Only) Event Spec:** Lock 6–10 PII-free `snake_case` `object_action` GA4 events covering Acquisition/Share Loop, Activation, Export, and Repeat/Spoke Engagement.
 
 ## Mandatory Step PDF & `QA/Step-02-Spec/Turn-N` Bot Reports (NEVER SKIP)
 1. Save `SPEC.md` + `BACKLOG.md`.
