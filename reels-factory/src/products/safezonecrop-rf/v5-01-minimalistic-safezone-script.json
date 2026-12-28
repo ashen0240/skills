@@ -9,13 +9,13 @@
   "formatSourceId": "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity",
   "modelId": "eleven_v3",
   "voice": "eric",
-  "stability": 0.50,
-  "targetBreathGapSec": 0.165,
+  "stability": 0.5,
+  "targetBreathGapSec": 0.135,
   "fps": 30,
-  "playbackRate": 1.0,
+  "playbackRate": 1,
   "gapFrames": 0,
   "startOffsetFrames": 2,
-  "outroTailFrames": 36,
+  "outroTailFrames": 28,
   "musicBed": "none",
   "storyboardBeats": [
     "Act 1 (0–2.4s · Fourth-Wall Screen Paradox — v501-c1): Crisp white minimalistic studio grid; the 9:16 screen the viewer is watching fractures to expose almost half its surface as a hidden UI dead zone.",
@@ -86,5 +86,6 @@
         "survives"
       ]
     }
-  ]
+  ],
+  "voiceSpeed": 1.07
 }

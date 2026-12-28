@@ -15,8 +15,8 @@
   "fps": 30,
   "playbackRate": 1,
   "gapFrames": 0,
-  "outroTailFrames": 36,
-  "totalFrames": 670,
+  "outroTailFrames": 28,
+  "totalFrames": 661,
   "fullVoAudioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
   "fullVoStartFrame": 2,
   "asrTranscript": "One clip, three apps fighting over it. Drop it in SafeZone Crop and watch. Fix TikTok, and Shorts slices your forehead. Fix Shorts, and Reels buries your captions. Wait, is any pixel safe? SafeZone Crop lights up one green zone, so drag your edit in, and all three export clean at safezonecrop.com.",
@@ -31,10 +31,10 @@
         "fighting"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 2.233,
+      "rawDurationSec": 2.167,
       "playbackRate": 1,
       "startFrame": 2,
-      "durationInFrames": 67,
+      "durationInFrames": 65,
       "words": [
         {
           "word": "One",
@@ -43,33 +43,33 @@
         },
         {
           "word": "clip,",
-          "startFrame": 9,
-          "endFrame": 19
+          "startFrame": 10,
+          "endFrame": 22
         },
         {
           "word": "three",
-          "startFrame": 21,
-          "endFrame": 33
+          "startFrame": 25,
+          "endFrame": 29
         },
         {
           "word": "apps",
-          "startFrame": 35,
-          "endFrame": 43
+          "startFrame": 32,
+          "endFrame": 41
         },
         {
           "word": "fighting",
-          "startFrame": 44,
-          "endFrame": 52
+          "startFrame": 42,
+          "endFrame": 51
         },
         {
           "word": "over",
-          "startFrame": 54,
-          "endFrame": 60
+          "startFrame": 52,
+          "endFrame": 58
         },
         {
           "word": "it.",
-          "startFrame": 61,
-          "endFrame": 65
+          "startFrame": 60,
+          "endFrame": 64
         }
       ]
     },
@@ -82,50 +82,50 @@
         "watch"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 2.8,
+      "rawDurationSec": 2.567,
       "playbackRate": 1,
-      "startFrame": 69,
-      "durationInFrames": 84,
+      "startFrame": 67,
+      "durationInFrames": 77,
       "words": [
         {
           "word": "Drop",
-          "startFrame": 69,
-          "endFrame": 96
+          "startFrame": 67,
+          "endFrame": 90
         },
         {
           "word": "it",
-          "startFrame": 96,
-          "endFrame": 98
+          "startFrame": 91,
+          "endFrame": 92
         },
         {
           "word": "in",
-          "startFrame": 99,
-          "endFrame": 100
+          "startFrame": 93,
+          "endFrame": 95
         },
         {
           "word": "Safe",
-          "startFrame": 102,
-          "endFrame": 110
+          "startFrame": 97,
+          "endFrame": 104
         },
         {
           "word": "Zone",
-          "startFrame": 111,
-          "endFrame": 115
+          "startFrame": 106,
+          "endFrame": 112
         },
         {
           "word": "Crop",
-          "startFrame": 118,
-          "endFrame": 129
+          "startFrame": 114,
+          "endFrame": 124
         },
         {
           "word": "and",
-          "startFrame": 130,
-          "endFrame": 132
+          "startFrame": 124,
+          "endFrame": 126
         },
         {
           "word": "watch,",
-          "startFrame": 134,
-          "endFrame": 149
+          "startFrame": 128,
+          "endFrame": 141
         }
       ]
     },
@@ -138,45 +138,45 @@
         "forehead"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 2.833,
+      "rawDurationSec": 3.333,
       "playbackRate": 1,
-      "startFrame": 153,
-      "durationInFrames": 85,
+      "startFrame": 144,
+      "durationInFrames": 100,
       "words": [
         {
           "word": "fix",
-          "startFrame": 153,
-          "endFrame": 160
+          "startFrame": 144,
+          "endFrame": 152
         },
         {
           "word": "TikTok,",
-          "startFrame": 162,
-          "endFrame": 178
+          "startFrame": 153,
+          "endFrame": 169
         },
         {
           "word": "and",
-          "startFrame": 181,
-          "endFrame": 190
+          "startFrame": 172,
+          "endFrame": 187
         },
         {
           "word": "Shorts",
-          "startFrame": 192,
-          "endFrame": 202
+          "startFrame": 190,
+          "endFrame": 208
         },
         {
           "word": "slices",
-          "startFrame": 204,
-          "endFrame": 214
+          "startFrame": 210,
+          "endFrame": 220
         },
         {
           "word": "your",
-          "startFrame": 215,
-          "endFrame": 217
+          "startFrame": 221,
+          "endFrame": 225
         },
         {
           "word": "forehead,",
-          "startFrame": 218,
-          "endFrame": 234
+          "startFrame": 227,
+          "endFrame": 241
         }
       ]
     },
@@ -189,45 +189,45 @@
         "captions"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 2.533,
+      "rawDurationSec": 2.7,
       "playbackRate": 1,
-      "startFrame": 238,
-      "durationInFrames": 76,
+      "startFrame": 244,
+      "durationInFrames": 81,
       "words": [
         {
           "word": "fix",
-          "startFrame": 238,
-          "endFrame": 245
+          "startFrame": 244,
+          "endFrame": 251
         },
         {
           "word": "Shorts,",
-          "startFrame": 247,
-          "endFrame": 259
+          "startFrame": 253,
+          "endFrame": 266
         },
         {
           "word": "and",
-          "startFrame": 260,
-          "endFrame": 262
+          "startFrame": 269,
+          "endFrame": 273
         },
         {
           "word": "Reels",
-          "startFrame": 264,
-          "endFrame": 276
-        },
-        {
-          "word": "buries",
-          "startFrame": 278,
-          "endFrame": 288
-        },
-        {
-          "word": "your",
-          "startFrame": 289,
+          "startFrame": 275,
           "endFrame": 290
         },
         {
+          "word": "buries",
+          "startFrame": 292,
+          "endFrame": 299
+        },
+        {
+          "word": "your",
+          "startFrame": 300,
+          "endFrame": 304
+        },
+        {
           "word": "captions.",
-          "startFrame": 293,
-          "endFrame": 311
+          "startFrame": 306,
+          "endFrame": 322
         }
       ]
     },
@@ -240,35 +240,35 @@
         "safe"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 2.267,
+      "rawDurationSec": 2.2,
       "playbackRate": 1,
-      "startFrame": 314,
-      "durationInFrames": 68,
+      "startFrame": 325,
+      "durationInFrames": 66,
       "words": [
         {
           "word": "Wait,",
-          "startFrame": 314,
-          "endFrame": 342
+          "startFrame": 325,
+          "endFrame": 349
         },
         {
           "word": "is",
-          "startFrame": 345,
-          "endFrame": 348
+          "startFrame": 352,
+          "endFrame": 355
         },
         {
           "word": "any",
-          "startFrame": 350,
-          "endFrame": 356
+          "startFrame": 357,
+          "endFrame": 362
         },
         {
           "word": "pixel",
-          "startFrame": 357,
-          "endFrame": 365
+          "startFrame": 364,
+          "endFrame": 374
         },
         {
           "word": "safe?",
-          "startFrame": 368,
-          "endFrame": 378
+          "startFrame": 377,
+          "endFrame": 387
         }
       ]
     },
@@ -282,75 +282,75 @@
         "Drag"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 4.067,
+      "rawDurationSec": 4.367,
       "playbackRate": 1,
-      "startFrame": 382,
-      "durationInFrames": 122,
+      "startFrame": 391,
+      "durationInFrames": 131,
       "words": [
         {
           "word": "Safe",
-          "startFrame": 382,
-          "endFrame": 405
+          "startFrame": 391,
+          "endFrame": 415
         },
         {
           "word": "Zone",
-          "startFrame": 406,
-          "endFrame": 412
+          "startFrame": 417,
+          "endFrame": 423
         },
         {
           "word": "Crop",
-          "startFrame": 414,
-          "endFrame": 424
+          "startFrame": 426,
+          "endFrame": 437
         },
         {
           "word": "lights",
-          "startFrame": 425,
-          "endFrame": 431
+          "startFrame": 438,
+          "endFrame": 444
         },
         {
           "word": "up",
-          "startFrame": 433,
-          "endFrame": 436
+          "startFrame": 446,
+          "endFrame": 449
         },
         {
           "word": "one",
-          "startFrame": 438,
-          "endFrame": 443
+          "startFrame": 451,
+          "endFrame": 456
         },
         {
           "word": "green",
-          "startFrame": 445,
-          "endFrame": 453
+          "startFrame": 458,
+          "endFrame": 468
         },
         {
           "word": "zone,",
-          "startFrame": 455,
-          "endFrame": 465
+          "startFrame": 471,
+          "endFrame": 481
         },
         {
           "word": "so",
-          "startFrame": 466,
-          "endFrame": 469
+          "startFrame": 484,
+          "endFrame": 488
         },
         {
           "word": "drag",
-          "startFrame": 471,
-          "endFrame": 479
+          "startFrame": 489,
+          "endFrame": 497
         },
         {
           "word": "your",
-          "startFrame": 480,
-          "endFrame": 484
+          "startFrame": 498,
+          "endFrame": 502
         },
         {
           "word": "edit",
-          "startFrame": 485,
-          "endFrame": 491
+          "startFrame": 503,
+          "endFrame": 509
         },
         {
           "word": "in,",
-          "startFrame": 493,
-          "endFrame": 501
+          "startFrame": 512,
+          "endFrame": 519
         }
       ]
     },
@@ -362,65 +362,65 @@
         "safezonecrop.com"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-04-tech-multiapp-full-vo.mp3",
-      "rawDurationSec": 4.333,
+      "rawDurationSec": 3.7,
       "playbackRate": 1,
-      "startFrame": 504,
-      "durationInFrames": 130,
+      "startFrame": 522,
+      "durationInFrames": 111,
       "words": [
         {
           "word": "and",
-          "startFrame": 504,
-          "endFrame": 515
+          "startFrame": 522,
+          "endFrame": 531
         },
         {
           "word": "all",
-          "startFrame": 517,
-          "endFrame": 525
+          "startFrame": 533,
+          "endFrame": 540
         },
         {
           "word": "three",
-          "startFrame": 526,
-          "endFrame": 534
+          "startFrame": 542,
+          "endFrame": 550
         },
         {
           "word": "export",
-          "startFrame": 537,
-          "endFrame": 551
+          "startFrame": 552,
+          "endFrame": 564
         },
         {
           "word": "clean",
-          "startFrame": 553,
-          "endFrame": 565
+          "startFrame": 566,
+          "endFrame": 576
         },
         {
           "word": "at",
-          "startFrame": 571,
-          "endFrame": 582
+          "startFrame": 578,
+          "endFrame": 581
         },
         {
           "word": "Safe",
-          "startFrame": 584,
-          "endFrame": 589
+          "startFrame": 583,
+          "endFrame": 588
         },
         {
           "word": "Zone",
-          "startFrame": 591,
-          "endFrame": 597
+          "startFrame": 590,
+          "endFrame": 598
         },
         {
           "word": "Crop",
-          "startFrame": 599,
-          "endFrame": 606
+          "startFrame": 600,
+          "endFrame": 608
         },
         {
           "word": "dot",
-          "startFrame": 607,
-          "endFrame": 609
+          "startFrame": 609,
+          "endFrame": 612
         },
         {
           "word": "com.",
-          "startFrame": 612,
-          "endFrame": 633
+          "startFrame": 616,
+          "endFrame": 632
         }
       ]
     }

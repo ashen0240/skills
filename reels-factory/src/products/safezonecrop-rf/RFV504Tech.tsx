@@ -27,12 +27,12 @@ const AMBER = '#F59E0B';
 
 const TOTAL = manifest.totalFrames; // 670
 
-// Continuous 4-Act boundaries aligned to v5-04-tech-multiapp-audio-manifest.json
+// Continuous 4-Act boundaries dynamically anchored to v5-04-tech-multiapp-audio-manifest.json
 const ACT1_START = 0;
-const ACT2_START = 150;
-const ACT3_START = 380;
-const ACT4_START = 540;
-const ACT4_CTA_START = 594;
+const ACT2_START = manifest.clips[2]?.startFrame ?? 144;
+const ACT3_START = manifest.clips[5]?.startFrame ?? 391;
+const ACT4_START = manifest.clips[6]?.startFrame ?? 522;
+const ACT4_CTA_START = Math.max(ACT4_START + 54, TOTAL - 74);
 
 const CHAPTER_STEPS = [
   { num: '01', label: 'CONFLICT' },
@@ -54,7 +54,7 @@ const WhipPan: React.FC<{ dir?: 'left' | 'right'; dur: number; children: React.R
     frame > dur - 8
       ? interpolate(frame, [dur - 8, dur], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
       : 0;
-  const shift = (1 - enterP) * 1080 - exitP * 1080;
+  const shift = (1 - enterP) * 420 - exitP * 520;
   const tx = dir === 'left' ? shift : -shift;
   const blur = Math.max(Math.abs(1 - enterP), exitP) * 8;
   return (
@@ -425,7 +425,7 @@ const Act01ConflictToDrop: React.FC = () => {
     frame >= 146
       ? interpolate(frame, [146, 150], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
       : 0;
-  const exitTx = -exitWhipP * 1080;
+  const exitTx = -exitWhipP * 520;
   const exitBlur = exitWhipP * 8;
 
   return (
@@ -552,7 +552,7 @@ const Act02ThreeAppTugOfWar: React.FC = () => {
     frame >= 226
       ? interpolate(frame, [226, 230], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
       : 0;
-  const whipTx = enterRem * 1080 - exitWhipP * 1080;
+  const whipTx = enterRem * 420 - exitWhipP * 520;
   const whipBlur = Math.max(enterRem, exitWhipP) * 8;
 
   // Exact word-synced triggers (local = global - 150)

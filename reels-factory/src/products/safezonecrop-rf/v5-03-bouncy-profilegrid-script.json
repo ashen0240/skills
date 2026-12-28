@@ -9,13 +9,13 @@
   "formatSourceId": "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson",
   "modelId": "eleven_v3",
   "voice": "jessica",
-  "stability": 0.50,
-  "targetBreathGapSec": 0.185,
+  "stability": 0.5,
+  "targetBreathGapSec": 0.135,
   "fps": 30,
-  "playbackRate": 1.0,
+  "playbackRate": 1,
   "gapFrames": 0,
   "startOffsetFrames": 2,
-  "outroTailFrames": 36,
+  "outroTailFrames": 28,
   "musicBed": "none",
   "storyboardBeats": [
     "Act 1 (0–4.5s · Cut-In-Half Mystery & Magazine Full-Screen): Warm drafting-paper bouncy canvas with 4-handle Figma selection captions; a bold 9:16 Reel cover headline looks spotless like a magazine.",
@@ -93,5 +93,6 @@
         "safezonecrop.com"
       ]
     }
-  ]
+  ],
+  "voiceSpeed": 1.07
 }

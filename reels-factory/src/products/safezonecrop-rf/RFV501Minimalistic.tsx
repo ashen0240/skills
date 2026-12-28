@@ -900,9 +900,14 @@ export const RFV501Minimalistic: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  // SOFT_SELL subtle ~1.5s (45f: frames 388..433) domain cameo pill
-  const cameoVisible = frame >= 388 && frame <= 433;
-  const cameoP = spring({ frame: frame - 388, fps, config: { damping: 16, stiffness: 185 } });
+  // SOFT_SELL subtle visible product placement (NEVER in clips[0] Hook!):
+  // 1) Subtle corner/stage watermark ("SafeZoneCrop") from clips[1] onward
+  // 2) Clean subtle studio pill ("SafeZoneCrop · safezonecrop.com") during the final postcard reveal
+  const fPostHook = manifest.clips[1]?.startFrame ?? 78;
+  const subtleMarkP = spring({ frame: frame - fPostHook, fps, config: { damping: 18, stiffness: 150 } });
+  const cameoStart = Math.max(fPostHook + 10, fPostcard - 4);
+  const cameoVisible = frame >= cameoStart;
+  const cameoP = spring({ frame: frame - cameoStart, fps, config: { damping: 16, stiffness: 185 } });
 
   // Phone morph transform into slot 1 (top-center) of the 3x2 Profile Grid
   const phoneGridY = gridActive * -178;
@@ -1040,7 +1045,41 @@ export const RFV501Minimalistic: React.FC = () => {
             </div>
           </div>
 
-          {/* SOFT_SELL subtle ~1.5s (45f: frames 388..433) domain cameo pill */}
+          {/* SOFT_SELL subtle visible product mark (post-hook only, never in clips[0]!) */}
+          {frame >= fPostHook && !cameoVisible && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: 18,
+                display: 'flex',
+                justifyContent: 'center',
+                pointerEvents: 'none',
+                zIndex: 18,
+                opacity: subtleMarkP * 0.62,
+              }}
+            >
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 9,
+                  padding: '6px 16px',
+                  borderRadius: 999,
+                  backgroundColor: 'rgba(255, 255, 255, 0.72)',
+                  border: `1.5px solid ${HAIRLINE}`,
+                }}
+              >
+                <ReelVectorIcon kind="crop" size={18} color={BLUE} />
+                <span style={{ fontFamily: FONT_SANS, fontSize: 22, fontWeight: 700, color: SLATE, letterSpacing: '-0.01em' }}>
+                  SafeZoneCrop
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* SOFT_SELL clean subtle payoff pill ("SafeZoneCrop · safezonecrop.com") during final postcard reveal */}
           {cameoVisible && (
             <div
               style={{
@@ -1058,17 +1097,21 @@ export const RFV501Minimalistic: React.FC = () => {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 14,
-                  padding: '12px 28px',
+                  gap: 12,
+                  padding: '11px 26px',
                   borderRadius: 999,
                   backgroundColor: SURFACE,
-                  border: `3.5px solid ${INK}`,
-                  transform: `translateY(${((1 - cameoP) * 20).toFixed(1)}px)`,
-                  boxShadow: '0 12px 28px rgba(15, 23, 42, 0.12)',
+                  border: `3px solid ${INK}`,
+                  transform: `translateY(${((1 - cameoP) * 18).toFixed(1)}px)`,
+                  boxShadow: '0 10px 24px rgba(15, 23, 42, 0.12)',
                 }}
               >
-                <ReelVectorIcon kind="crop" size={26} color={BLUE} />
-                <span style={{ fontFamily: FONT_MONO, fontSize: 28, fontWeight: 700, color: INK, letterSpacing: '-0.01em' }}>
+                <ReelVectorIcon kind="crop" size={24} color={BLUE} />
+                <span style={{ fontFamily: FONT_SANS, fontSize: 26, fontWeight: 800, color: INK, letterSpacing: '-0.02em' }}>
+                  SafeZoneCrop
+                </span>
+                <span style={{ fontFamily: FONT_SANS, fontSize: 22, fontWeight: 600, color: HAIRLINE }}>·</span>
+                <span style={{ fontFamily: FONT_MONO, fontSize: 23, fontWeight: 600, color: SLATE, letterSpacing: '-0.01em' }}>
                   safezonecrop.com
                 </span>
               </div>

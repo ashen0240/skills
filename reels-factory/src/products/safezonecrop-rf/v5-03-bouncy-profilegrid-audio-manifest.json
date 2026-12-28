@@ -15,11 +15,11 @@
   "fps": 30,
   "playbackRate": 1,
   "gapFrames": 0,
-  "outroTailFrames": 36,
-  "totalFrames": 649,
+  "outroTailFrames": 28,
+  "totalFrames": 638,
   "fullVoAudioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
   "fullVoStartFrame": 2,
-  "asrTranscript": "Instagram stole half your Reel cover. Full screen, it looks like a magazine, until someone taps your profile. The grid crops it square and slices both ends off, so six Reels read like typos. That's why smart covers hug the center square. Preview your grid on SafeZoneCrop.com.",
+  "asrTranscript": "Instagram stole half your reel cover. Full screen, it looks like a magazine until someone taps your profile. The grid crops it square and slices both ends off, so six reels read like typos. That's why smart covers hug the center square. Preview your grid on SafeZoneCrop.com.",
   "asrVerified": true,
   "clips": [
     {
@@ -30,40 +30,40 @@
         "half"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 2.667,
+      "rawDurationSec": 2.467,
       "playbackRate": 1,
       "startFrame": 2,
-      "durationInFrames": 80,
+      "durationInFrames": 74,
       "words": [
         {
           "word": "Instagram",
           "startFrame": 2,
-          "endFrame": 21
+          "endFrame": 19
         },
         {
           "word": "stole",
-          "startFrame": 23,
+          "startFrame": 21,
           "endFrame": 31
         },
         {
           "word": "half",
           "startFrame": 34,
-          "endFrame": 48
+          "endFrame": 45
         },
         {
           "word": "your",
-          "startFrame": 49,
-          "endFrame": 55
+          "startFrame": 47,
+          "endFrame": 52
         },
         {
           "word": "Reel",
-          "startFrame": 56,
-          "endFrame": 62
+          "startFrame": 54,
+          "endFrame": 60
         },
         {
           "word": "cover.",
-          "startFrame": 64,
-          "endFrame": 77
+          "startFrame": 62,
+          "endFrame": 73
         }
       ]
     },
@@ -75,45 +75,45 @@
         "magazine"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 2.267,
+      "rawDurationSec": 2.4,
       "playbackRate": 1,
-      "startFrame": 82,
-      "durationInFrames": 68,
+      "startFrame": 76,
+      "durationInFrames": 72,
       "words": [
         {
           "word": "Full",
-          "startFrame": 82,
-          "endFrame": 93
+          "startFrame": 76,
+          "endFrame": 85
         },
         {
           "word": "screen",
-          "startFrame": 95,
-          "endFrame": 105
+          "startFrame": 88,
+          "endFrame": 102
         },
         {
           "word": "it",
-          "startFrame": 108,
-          "endFrame": 113
+          "startFrame": 104,
+          "endFrame": 107
         },
         {
           "word": "looks",
-          "startFrame": 114,
-          "endFrame": 120
+          "startFrame": 108,
+          "endFrame": 112
         },
         {
           "word": "like",
-          "startFrame": 121,
-          "endFrame": 125
+          "startFrame": 113,
+          "endFrame": 116
         },
         {
           "word": "a",
-          "startFrame": 126,
-          "endFrame": 127
+          "startFrame": 118,
+          "endFrame": 119
         },
         {
           "word": "magazine,",
-          "startFrame": 129,
-          "endFrame": 146
+          "startFrame": 122,
+          "endFrame": 145
         }
       ]
     },
@@ -125,35 +125,35 @@
         "profile"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 2.3,
+      "rawDurationSec": 1.967,
       "playbackRate": 1,
-      "startFrame": 150,
-      "durationInFrames": 69,
+      "startFrame": 148,
+      "durationInFrames": 59,
       "words": [
         {
           "word": "until",
-          "startFrame": 150,
-          "endFrame": 170
+          "startFrame": 148,
+          "endFrame": 164
         },
         {
           "word": "someone",
-          "startFrame": 172,
-          "endFrame": 182
+          "startFrame": 166,
+          "endFrame": 174
         },
         {
           "word": "taps",
-          "startFrame": 185,
-          "endFrame": 194
+          "startFrame": 176,
+          "endFrame": 184
         },
         {
           "word": "your",
-          "startFrame": 195,
-          "endFrame": 197
+          "startFrame": 184,
+          "endFrame": 186
         },
         {
           "word": "profile.",
-          "startFrame": 199,
-          "endFrame": 214
+          "startFrame": 188,
+          "endFrame": 204
         }
       ]
     },
@@ -165,60 +165,60 @@
         "slices"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 3.967,
+      "rawDurationSec": 4.367,
       "playbackRate": 1,
-      "startFrame": 219,
-      "durationInFrames": 119,
+      "startFrame": 207,
+      "durationInFrames": 131,
       "words": [
         {
           "word": "The",
-          "startFrame": 219,
-          "endFrame": 232
+          "startFrame": 207,
+          "endFrame": 223
         },
         {
           "word": "grid",
-          "startFrame": 234,
-          "endFrame": 244
+          "startFrame": 226,
+          "endFrame": 235
         },
         {
           "word": "crops",
-          "startFrame": 246,
-          "endFrame": 258
+          "startFrame": 238,
+          "endFrame": 250
         },
         {
           "word": "it",
-          "startFrame": 259,
-          "endFrame": 260
+          "startFrame": 251,
+          "endFrame": 254
         },
         {
           "word": "square",
-          "startFrame": 263,
-          "endFrame": 277
+          "startFrame": 256,
+          "endFrame": 269
         },
         {
           "word": "and",
-          "startFrame": 279,
-          "endFrame": 284
+          "startFrame": 272,
+          "endFrame": 283
         },
         {
           "word": "slices",
-          "startFrame": 287,
-          "endFrame": 304
+          "startFrame": 286,
+          "endFrame": 300
         },
         {
           "word": "both",
-          "startFrame": 306,
-          "endFrame": 313
+          "startFrame": 302,
+          "endFrame": 312
         },
         {
           "word": "ends",
-          "startFrame": 316,
-          "endFrame": 325
+          "startFrame": 314,
+          "endFrame": 324
         },
         {
           "word": "off,",
-          "startFrame": 327,
-          "endFrame": 333
+          "startFrame": 326,
+          "endFrame": 334
         }
       ]
     },
@@ -230,39 +230,39 @@
         "typos"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 2.5,
+      "rawDurationSec": 2.433,
       "playbackRate": 1,
       "startFrame": 338,
-      "durationInFrames": 75,
+      "durationInFrames": 73,
       "words": [
         {
           "word": "so",
           "startFrame": 338,
-          "endFrame": 341
+          "endFrame": 342
         },
         {
           "word": "six",
-          "startFrame": 344,
-          "endFrame": 353
+          "startFrame": 345,
+          "endFrame": 352
         },
         {
           "word": "Reels",
-          "startFrame": 355,
-          "endFrame": 365
+          "startFrame": 354,
+          "endFrame": 366
         },
         {
           "word": "read",
-          "startFrame": 368,
-          "endFrame": 377
+          "startFrame": 369,
+          "endFrame": 378
         },
         {
           "word": "like",
-          "startFrame": 379,
-          "endFrame": 384
+          "startFrame": 380,
+          "endFrame": 386
         },
         {
           "word": "typos.",
-          "startFrame": 387,
+          "startFrame": 388,
           "endFrame": 408
         }
       ]
@@ -275,50 +275,50 @@
         "center"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 3.3,
+      "rawDurationSec": 3.067,
       "playbackRate": 1,
-      "startFrame": 413,
-      "durationInFrames": 99,
+      "startFrame": 411,
+      "durationInFrames": 92,
       "words": [
         {
           "word": "That's",
-          "startFrame": 413,
-          "endFrame": 432
+          "startFrame": 411,
+          "endFrame": 427
         },
         {
           "word": "why",
-          "startFrame": 434,
-          "endFrame": 437
+          "startFrame": 428,
+          "endFrame": 432
         },
         {
           "word": "smart",
-          "startFrame": 439,
-          "endFrame": 449
+          "startFrame": 434,
+          "endFrame": 444
         },
         {
           "word": "covers",
-          "startFrame": 451,
-          "endFrame": 464
+          "startFrame": 446,
+          "endFrame": 458
         },
         {
           "word": "hug",
-          "startFrame": 467,
-          "endFrame": 478
+          "startFrame": 462,
+          "endFrame": 473
         },
         {
           "word": "the",
-          "startFrame": 479,
-          "endFrame": 480
+          "startFrame": 474,
+          "endFrame": 477
         },
         {
           "word": "center",
-          "startFrame": 482,
-          "endFrame": 492
+          "startFrame": 479,
+          "endFrame": 487
         },
         {
           "word": "square.",
-          "startFrame": 494,
-          "endFrame": 508
+          "startFrame": 489,
+          "endFrame": 500
         }
       ]
     },
@@ -329,55 +329,55 @@
         "safezonecrop.com"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
-      "rawDurationSec": 3.367,
+      "rawDurationSec": 3.567,
       "playbackRate": 1,
-      "startFrame": 512,
-      "durationInFrames": 101,
+      "startFrame": 503,
+      "durationInFrames": 107,
       "words": [
         {
           "word": "Preview",
-          "startFrame": 512,
-          "endFrame": 527
+          "startFrame": 503,
+          "endFrame": 526
         },
         {
           "word": "your",
           "startFrame": 528,
-          "endFrame": 534
+          "endFrame": 533
         },
         {
           "word": "grid",
-          "startFrame": 536,
-          "endFrame": 544
+          "startFrame": 535,
+          "endFrame": 543
         },
         {
           "word": "on",
           "startFrame": 547,
-          "endFrame": 553
+          "endFrame": 555
         },
         {
           "word": "Safe",
-          "startFrame": 555,
-          "endFrame": 563
+          "startFrame": 557,
+          "endFrame": 565
         },
         {
           "word": "Zone",
-          "startFrame": 565,
-          "endFrame": 575
+          "startFrame": 567,
+          "endFrame": 574
         },
         {
           "word": "Crop",
-          "startFrame": 577,
-          "endFrame": 585
+          "startFrame": 576,
+          "endFrame": 584
         },
         {
           "word": "dot",
-          "startFrame": 586,
+          "startFrame": 585,
           "endFrame": 589
         },
         {
           "word": "com.",
           "startFrame": 592,
-          "endFrame": 611
+          "endFrame": 608
         }
       ]
     }

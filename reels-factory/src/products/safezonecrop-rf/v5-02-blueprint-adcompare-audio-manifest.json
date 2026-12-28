@@ -15,8 +15,8 @@
   "fps": 30,
   "playbackRate": 1,
   "gapFrames": 0,
-  "outroTailFrames": 36,
-  "totalFrames": 628,
+  "outroTailFrames": 28,
+  "totalFrames": 574,
   "fullVoAudioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
   "fullVoStartFrame": 2,
   "asrTranscript": "I paid 200 bucks and nobody tapped. 10,000 people saw my sneaker ad. So what broke? In my editor, it looked spotless, but Instagram's caption box swallowed \"Shop Now\" whole. I paid to advertise a button nobody saw. Check yours on safezonecrop.com.",
@@ -30,10 +30,10 @@
         "nobody"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 2.933,
+      "rawDurationSec": 2.533,
       "playbackRate": 1,
       "startFrame": 2,
-      "durationInFrames": 88,
+      "durationInFrames": 76,
       "words": [
         {
           "word": "I",
@@ -53,27 +53,27 @@
         {
           "word": "hundred",
           "startFrame": 20,
-          "endFrame": 28
+          "endFrame": 26
         },
         {
           "word": "bucks",
-          "startFrame": 30,
-          "endFrame": 40
+          "startFrame": 28,
+          "endFrame": 38
         },
         {
           "word": "and",
-          "startFrame": 43,
-          "endFrame": 52
+          "startFrame": 40,
+          "endFrame": 48
         },
         {
           "word": "nobody",
-          "startFrame": 55,
-          "endFrame": 69
+          "startFrame": 50,
+          "endFrame": 62
         },
         {
           "word": "tapped.",
-          "startFrame": 72,
-          "endFrame": 87
+          "startFrame": 64,
+          "endFrame": 75
         }
       ]
     },
@@ -85,45 +85,45 @@
         "sneaker"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 3,
+      "rawDurationSec": 2.333,
       "playbackRate": 1,
-      "startFrame": 90,
-      "durationInFrames": 90,
+      "startFrame": 78,
+      "durationInFrames": 70,
       "words": [
         {
           "word": "Ten",
-          "startFrame": 90,
-          "endFrame": 116
+          "startFrame": 78,
+          "endFrame": 82
         },
         {
           "word": "thousand",
-          "startFrame": 117,
-          "endFrame": 130
+          "startFrame": 84,
+          "endFrame": 98
         },
         {
           "word": "people",
-          "startFrame": 132,
-          "endFrame": 142
+          "startFrame": 100,
+          "endFrame": 108
         },
         {
           "word": "saw",
-          "startFrame": 144,
-          "endFrame": 149
+          "startFrame": 110,
+          "endFrame": 115
         },
         {
           "word": "my",
-          "startFrame": 151,
-          "endFrame": 154
+          "startFrame": 118,
+          "endFrame": 122
         },
         {
           "word": "sneaker",
-          "startFrame": 156,
-          "endFrame": 166
+          "startFrame": 124,
+          "endFrame": 134
         },
         {
           "word": "ad.",
-          "startFrame": 169,
-          "endFrame": 176
+          "startFrame": 138,
+          "endFrame": 145
         }
       ]
     },
@@ -134,25 +134,25 @@
         "broke"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 1.433,
+      "rawDurationSec": 1.067,
       "playbackRate": 1,
-      "startFrame": 180,
-      "durationInFrames": 43,
+      "startFrame": 148,
+      "durationInFrames": 32,
       "words": [
         {
           "word": "So",
-          "startFrame": 180,
-          "endFrame": 198
+          "startFrame": 148,
+          "endFrame": 159
         },
         {
           "word": "what",
-          "startFrame": 199,
-          "endFrame": 205
+          "startFrame": 160,
+          "endFrame": 164
         },
         {
           "word": "broke?",
-          "startFrame": 207,
-          "endFrame": 220
+          "startFrame": 166,
+          "endFrame": 177
         }
       ]
     },
@@ -164,40 +164,40 @@
         "spotless"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 2.333,
+      "rawDurationSec": 2.233,
       "playbackRate": 1,
-      "startFrame": 223,
-      "durationInFrames": 70,
+      "startFrame": 180,
+      "durationInFrames": 67,
       "words": [
         {
           "word": "In",
-          "startFrame": 223,
-          "endFrame": 234
+          "startFrame": 180,
+          "endFrame": 187
         },
         {
           "word": "my",
-          "startFrame": 235,
-          "endFrame": 239
+          "startFrame": 189,
+          "endFrame": 192
         },
         {
           "word": "editor",
-          "startFrame": 240,
-          "endFrame": 251
+          "startFrame": 194,
+          "endFrame": 207
         },
         {
           "word": "it",
-          "startFrame": 254,
-          "endFrame": 260
+          "startFrame": 211,
+          "endFrame": 219
         },
         {
           "word": "looked",
-          "startFrame": 261,
-          "endFrame": 267
+          "startFrame": 219,
+          "endFrame": 223
         },
         {
           "word": "spotless,",
-          "startFrame": 270,
-          "endFrame": 290
+          "startFrame": 226,
+          "endFrame": 243
         }
       ]
     },
@@ -209,50 +209,50 @@
         "swallowed"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 3.633,
+      "rawDurationSec": 3.833,
       "playbackRate": 1,
-      "startFrame": 293,
-      "durationInFrames": 109,
+      "startFrame": 247,
+      "durationInFrames": 115,
       "words": [
         {
           "word": "but",
-          "startFrame": 293,
-          "endFrame": 297
+          "startFrame": 247,
+          "endFrame": 250
         },
         {
           "word": "Instagram's",
-          "startFrame": 299,
-          "endFrame": 316
+          "startFrame": 252,
+          "endFrame": 274
         },
         {
           "word": "caption",
-          "startFrame": 318,
-          "endFrame": 328
+          "startFrame": 276,
+          "endFrame": 286
         },
         {
           "word": "box",
-          "startFrame": 331,
-          "endFrame": 340
+          "startFrame": 289,
+          "endFrame": 298
         },
         {
           "word": "swallowed",
-          "startFrame": 342,
-          "endFrame": 359
+          "startFrame": 300,
+          "endFrame": 320
         },
         {
           "word": "Shop",
-          "startFrame": 361,
-          "endFrame": 369
+          "startFrame": 322,
+          "endFrame": 332
         },
         {
           "word": "Now",
-          "startFrame": 372,
-          "endFrame": 381
+          "startFrame": 335,
+          "endFrame": 344
         },
         {
           "word": "whole.",
-          "startFrame": 384,
-          "endFrame": 399
+          "startFrame": 346,
+          "endFrame": 359
         }
       ]
     },
@@ -264,50 +264,50 @@
         "nobody"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 3.2,
+      "rawDurationSec": 2.967,
       "playbackRate": 1,
-      "startFrame": 402,
-      "durationInFrames": 96,
+      "startFrame": 362,
+      "durationInFrames": 89,
       "words": [
         {
           "word": "I",
-          "startFrame": 402,
-          "endFrame": 412
+          "startFrame": 362,
+          "endFrame": 368
         },
         {
           "word": "paid",
-          "startFrame": 414,
-          "endFrame": 421
+          "startFrame": 371,
+          "endFrame": 380
         },
         {
           "word": "to",
-          "startFrame": 423,
-          "endFrame": 426
+          "startFrame": 382,
+          "endFrame": 385
         },
         {
           "word": "advertise",
-          "startFrame": 428,
-          "endFrame": 441
+          "startFrame": 387,
+          "endFrame": 402
         },
         {
           "word": "a",
-          "startFrame": 443,
-          "endFrame": 445
+          "startFrame": 403,
+          "endFrame": 404
         },
         {
           "word": "button",
-          "startFrame": 447,
-          "endFrame": 457
+          "startFrame": 406,
+          "endFrame": 416
         },
         {
           "word": "nobody",
-          "startFrame": 460,
-          "endFrame": 479
+          "startFrame": 419,
+          "endFrame": 438
         },
         {
           "word": "saw.",
-          "startFrame": 483,
-          "endFrame": 494
+          "startFrame": 440,
+          "endFrame": 448
         }
       ]
     },
@@ -318,50 +318,50 @@
         "safezonecrop.com"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
-      "rawDurationSec": 3.133,
+      "rawDurationSec": 3.167,
       "playbackRate": 1,
-      "startFrame": 498,
-      "durationInFrames": 94,
+      "startFrame": 451,
+      "durationInFrames": 95,
       "words": [
         {
           "word": "Check",
-          "startFrame": 498,
-          "endFrame": 516
+          "startFrame": 451,
+          "endFrame": 466
         },
         {
           "word": "yours",
-          "startFrame": 518,
-          "endFrame": 528
+          "startFrame": 468,
+          "endFrame": 478
         },
         {
           "word": "on",
-          "startFrame": 530,
-          "endFrame": 535
+          "startFrame": 481,
+          "endFrame": 487
         },
         {
           "word": "Safe",
-          "startFrame": 537,
-          "endFrame": 545
+          "startFrame": 489,
+          "endFrame": 494
         },
         {
           "word": "Zone",
-          "startFrame": 546,
-          "endFrame": 554
+          "startFrame": 497,
+          "endFrame": 506
         },
         {
           "word": "Crop",
-          "startFrame": 556,
-          "endFrame": 564
+          "startFrame": 508,
+          "endFrame": 516
         },
         {
           "word": "dot",
-          "startFrame": 565,
-          "endFrame": 569
+          "startFrame": 517,
+          "endFrame": 521
         },
         {
           "word": "com.",
-          "startFrame": 572,
-          "endFrame": 590
+          "startFrame": 524,
+          "endFrame": 545
         }
       ]
     }

@@ -70,13 +70,13 @@ const F_BORDER_C6 = wordFrame(5, 'border', 421);
 const F_NOBODY_C6 = wordFrame(5, 'nobody', 450);
 const F_DOMAIN_C7 = wordFrame(6, 'split', 511);
 
-// Bold spatial silhouette boundaries (shifting every 1.5s–2.2s)
-const ACT1B_START = 72;
-const ACT2_START = 145;
-const ACT3A_START = 255;
-const ACT3B_START = 330;
-const ACT3C_START = 395;
-const ACT4_START = C7_START; // 484
+// Bold spatial silhouette boundaries (manifest-synced, shifting every 1.3s–2.0s)
+const ACT1B_START = Math.max(48, Math.min(C2_START - 12, F_DELETE_C1 + 8));
+const ACT2_START = Math.max(ACT1B_START + 42, C3_START - 16);
+const ACT3A_START = Math.max(ACT2_START + 54, F_ONE_C4 - 12);
+const ACT3B_START = Math.max(ACT3A_START + 48, F_OLIVE_C4 + 8);
+const ACT3C_START = Math.max(ACT3B_START + 44, F_BLUE_C6 - 6);
+const ACT4_START = Math.max(ACT3C_START + 42, C7_START);
 
 const WHIP_FRAMES = 9;
 const WHIP_DIST = 1140;

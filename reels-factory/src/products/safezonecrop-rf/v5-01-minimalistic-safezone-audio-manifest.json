@@ -15,8 +15,8 @@
   "fps": 30,
   "playbackRate": 1,
   "gapFrames": 0,
-  "outroTailFrames": 36,
-  "totalFrames": 578,
+  "outroTailFrames": 28,
+  "totalFrames": 544,
   "fullVoAudioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
   "fullVoStartFrame": 2,
   "asrTranscript": "Almost half the screen you're watching is a lie. Look right. Four buttons eat that whole edge. Captions and a spinning disc swallow the bottom third. Think the top is safe? Not even. Your Instagram grid chops that off too. Only this tiny postcard in the middle survives.",
@@ -30,10 +30,10 @@
         "lie"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
-      "rawDurationSec": 3.333,
+      "rawDurationSec": 3.1,
       "playbackRate": 1,
       "startFrame": 2,
-      "durationInFrames": 100,
+      "durationInFrames": 93,
       "words": [
         {
           "word": "Almost",
@@ -67,18 +67,18 @@
         },
         {
           "word": "is",
-          "startFrame": 57,
-          "endFrame": 80
+          "startFrame": 59,
+          "endFrame": 72
         },
         {
           "word": "a",
-          "startFrame": 82,
-          "endFrame": 85
+          "startFrame": 73,
+          "endFrame": 74
         },
         {
           "word": "lie.",
-          "startFrame": 88,
-          "endFrame": 97
+          "startFrame": 78,
+          "endFrame": 92
         }
       ]
     },
@@ -90,50 +90,50 @@
         "buttons"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
-      "rawDurationSec": 3.3,
+      "rawDurationSec": 2.933,
       "playbackRate": 1,
-      "startFrame": 102,
-      "durationInFrames": 99,
+      "startFrame": 95,
+      "durationInFrames": 88,
       "words": [
         {
           "word": "Look",
-          "startFrame": 102,
-          "endFrame": 117
+          "startFrame": 95,
+          "endFrame": 106
         },
         {
           "word": "right.",
-          "startFrame": 118,
-          "endFrame": 129
+          "startFrame": 108,
+          "endFrame": 117
         },
         {
           "word": "Four",
-          "startFrame": 133,
-          "endFrame": 150
+          "startFrame": 120,
+          "endFrame": 131
         },
         {
           "word": "buttons",
-          "startFrame": 152,
-          "endFrame": 162
+          "startFrame": 132,
+          "endFrame": 143
         },
         {
           "word": "eat",
-          "startFrame": 164,
-          "endFrame": 167
+          "startFrame": 144,
+          "endFrame": 147
         },
         {
           "word": "that",
-          "startFrame": 168,
-          "endFrame": 172
+          "startFrame": 148,
+          "endFrame": 152
         },
         {
           "word": "whole",
-          "startFrame": 174,
-          "endFrame": 184
+          "startFrame": 154,
+          "endFrame": 164
         },
         {
           "word": "edge.",
-          "startFrame": 186,
-          "endFrame": 197
+          "startFrame": 167,
+          "endFrame": 179
         }
       ]
     },
@@ -145,55 +145,55 @@
         "bottom"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
-      "rawDurationSec": 3.167,
+      "rawDurationSec": 3.367,
       "playbackRate": 1,
-      "startFrame": 201,
-      "durationInFrames": 95,
+      "startFrame": 183,
+      "durationInFrames": 101,
       "words": [
         {
           "word": "Captions",
-          "startFrame": 201,
-          "endFrame": 217
+          "startFrame": 183,
+          "endFrame": 205
         },
         {
           "word": "and",
-          "startFrame": 217,
-          "endFrame": 219
+          "startFrame": 206,
+          "endFrame": 208
         },
         {
           "word": "a",
-          "startFrame": 220,
-          "endFrame": 222
+          "startFrame": 209,
+          "endFrame": 210
         },
         {
           "word": "spinning",
-          "startFrame": 223,
-          "endFrame": 234
+          "startFrame": 211,
+          "endFrame": 222
         },
         {
           "word": "disc",
-          "startFrame": 236,
-          "endFrame": 246
+          "startFrame": 224,
+          "endFrame": 234
         },
         {
           "word": "swallow",
-          "startFrame": 248,
-          "endFrame": 267
+          "startFrame": 237,
+          "endFrame": 256
         },
         {
           "word": "the",
-          "startFrame": 268,
-          "endFrame": 270
+          "startFrame": 256,
+          "endFrame": 258
         },
         {
           "word": "bottom",
-          "startFrame": 271,
-          "endFrame": 279
+          "startFrame": 259,
+          "endFrame": 268
         },
         {
           "word": "third.",
-          "startFrame": 281,
-          "endFrame": 292
+          "startFrame": 270,
+          "endFrame": 280
         }
       ]
     },
@@ -204,35 +204,35 @@
         "safe"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
-      "rawDurationSec": 1.467,
+      "rawDurationSec": 1.333,
       "playbackRate": 1,
-      "startFrame": 296,
-      "durationInFrames": 44,
+      "startFrame": 284,
+      "durationInFrames": 40,
       "words": [
         {
           "word": "Think",
-          "startFrame": 296,
-          "endFrame": 308
+          "startFrame": 284,
+          "endFrame": 294
         },
         {
           "word": "the",
-          "startFrame": 309,
-          "endFrame": 313
+          "startFrame": 294,
+          "endFrame": 296
         },
         {
           "word": "top",
-          "startFrame": 315,
-          "endFrame": 320
+          "startFrame": 298,
+          "endFrame": 303
         },
         {
           "word": "is",
-          "startFrame": 321,
-          "endFrame": 323
+          "startFrame": 305,
+          "endFrame": 308
         },
         {
           "word": "safe?",
-          "startFrame": 325,
-          "endFrame": 336
+          "startFrame": 310,
+          "endFrame": 321
         }
       ]
     },
@@ -244,55 +244,55 @@
         "chops"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
-      "rawDurationSec": 3.2,
+      "rawDurationSec": 3.333,
       "playbackRate": 1,
-      "startFrame": 340,
-      "durationInFrames": 96,
+      "startFrame": 324,
+      "durationInFrames": 100,
       "words": [
         {
           "word": "Not",
-          "startFrame": 340,
-          "endFrame": 348
+          "startFrame": 324,
+          "endFrame": 331
         },
         {
           "word": "even.",
-          "startFrame": 350,
-          "endFrame": 358
+          "startFrame": 333,
+          "endFrame": 342
         },
         {
           "word": "Your",
-          "startFrame": 362,
-          "endFrame": 374
+          "startFrame": 345,
+          "endFrame": 360
         },
         {
           "word": "Instagram",
-          "startFrame": 375,
-          "endFrame": 388
+          "startFrame": 362,
+          "endFrame": 377
         },
         {
           "word": "grid",
-          "startFrame": 390,
-          "endFrame": 398
+          "startFrame": 379,
+          "endFrame": 387
         },
         {
           "word": "chops",
-          "startFrame": 399,
-          "endFrame": 407
+          "startFrame": 388,
+          "endFrame": 396
         },
         {
           "word": "that",
-          "startFrame": 409,
-          "endFrame": 415
+          "startFrame": 398,
+          "endFrame": 403
         },
         {
           "word": "off",
-          "startFrame": 416,
-          "endFrame": 419
+          "startFrame": 405,
+          "endFrame": 408
         },
         {
           "word": "too.",
-          "startFrame": 422,
-          "endFrame": 432
+          "startFrame": 411,
+          "endFrame": 421
         }
       ]
     },
@@ -304,50 +304,50 @@
         "survives"
       ],
       "audioFile": "audio/safezonecrop-rf/v5-01-minimalistic-safezone-full-vo.mp3",
-      "rawDurationSec": 3.533,
+      "rawDurationSec": 3.067,
       "playbackRate": 1,
-      "startFrame": 436,
-      "durationInFrames": 106,
+      "startFrame": 424,
+      "durationInFrames": 92,
       "words": [
         {
           "word": "Only",
-          "startFrame": 436,
-          "endFrame": 452
+          "startFrame": 424,
+          "endFrame": 440
         },
         {
           "word": "this",
-          "startFrame": 453,
-          "endFrame": 459
+          "startFrame": 441,
+          "endFrame": 447
         },
         {
           "word": "tiny",
-          "startFrame": 462,
-          "endFrame": 473
+          "startFrame": 449,
+          "endFrame": 459
         },
         {
           "word": "postcard",
-          "startFrame": 476,
-          "endFrame": 490
+          "startFrame": 461,
+          "endFrame": 473
         },
         {
           "word": "in",
-          "startFrame": 491,
-          "endFrame": 492
+          "startFrame": 474,
+          "endFrame": 476
         },
         {
           "word": "the",
-          "startFrame": 493,
-          "endFrame": 495
+          "startFrame": 476,
+          "endFrame": 478
         },
         {
           "word": "middle",
-          "startFrame": 497,
-          "endFrame": 507
+          "startFrame": 479,
+          "endFrame": 485
         },
         {
           "word": "survives.",
-          "startFrame": 510,
-          "endFrame": 540
+          "startFrame": 487,
+          "endFrame": 514
         }
       ]
     }

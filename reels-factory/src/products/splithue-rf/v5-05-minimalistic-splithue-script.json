@@ -9,13 +9,13 @@
   "formatSourceId": "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas",
   "modelId": "eleven_v3",
   "voice": "chris",
-  "stability": 0.50,
-  "targetBreathGapSec": 0.165,
+  "stability": 0.5,
+  "targetBreathGapSec": 0.135,
   "fps": 30,
-  "playbackRate": 1.0,
+  "playbackRate": 1,
   "gapFrames": 0,
   "startOffsetFrames": 2,
-  "outroTailFrames": 36,
+  "outroTailFrames": 28,
   "musicBed": "none",
   "storyboardBeats": [
     "Act 1 (0–3.5s · 2-Second Reflex Challenge): Crisp white minimalistic studio grid; two chunky buttons sit under a 2.0s timer daring the viewer to pick Save without deleting everything.",
@@ -92,5 +92,6 @@
         "splithue.com"
       ]
     }
-  ]
+  ],
+  "voiceSpeed": 1.07
 }

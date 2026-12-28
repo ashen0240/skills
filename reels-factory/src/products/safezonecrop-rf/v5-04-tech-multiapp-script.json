@@ -9,13 +9,13 @@
   "formatSourceId": "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature",
   "modelId": "eleven_v3",
   "voice": "will",
-  "stability": 0.50,
-  "targetBreathGapSec": 0.145,
+  "stability": 0.5,
+  "targetBreathGapSec": 0.135,
   "fps": 30,
-  "playbackRate": 1.0,
+  "playbackRate": 1,
   "gapFrames": 0,
   "startOffsetFrames": 2,
-  "outroTailFrames": 36,
+  "outroTailFrames": 28,
   "musicBed": "none",
   "storyboardBeats": [
     "Act 1 (0–3.5s · 3-App Conflict Hook & Drop-In — v504-c1..c2): Dark carbon obsidian tech grid with #BEF264 lime accents; one 9:16 clip gets pulled three ways by TikTok, Reels, and Shorts overlays, then drops into SafeZoneCrop.",
@@ -106,5 +106,6 @@
         "safezonecrop.com"
       ]
     }
-  ]
+  ],
+  "voiceSpeed": 1.07
 }

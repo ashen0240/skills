@@ -110,10 +110,28 @@ function computeHash(obj) {
 }
 
 function probeDurationSec(filePath) {
-  const out = execFileSync('/usr/bin/afinfo', [filePath], { encoding: 'utf8' });
-  const match = out.match(/estimated duration:\s*([0-9.]+)\s*sec/i);
-  if (!match) throw new Error(`Could not parse audio duration from afinfo for ${filePath}`);
-  return parseFloat(match[1]);
+  if (existsSync('/usr/bin/afinfo')) {
+    const out = execFileSync('/usr/bin/afinfo', [filePath], { encoding: 'utf8' });
+    const match = out.match(/estimated duration:\s*([0-9.]+)\s*sec/i);
+    if (match) return parseFloat(match[1]);
+  }
+  const ff = findFfmpegRunner(rootDir);
+  if (ff?.bin) {
+    const ffprobeBin = ff.bin.replace(/ffmpeg(\.exe)?$/i, 'ffprobe$1');
+    if (ffprobeBin !== ff.bin && existsSync(ffprobeBin)) {
+      const pr = spawnSync(
+        ffprobeBin,
+        ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', filePath],
+        { encoding: 'utf8', env: ff.env },
+      );
+      const val = parseFloat(String(pr.stdout || '').trim());
+      if (Number.isFinite(val) && val > 0) return val;
+    }
+    const res = spawnSync(ff.bin, ['-hide_banner', '-i', filePath], { encoding: 'utf8', env: ff.env });
+    const m = String(res.stderr || '').match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+    if (m) return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseFloat(m[3]);
+  }
+  throw new Error(`Could not probe audio duration (afinfo/ffprobe/ffmpeg unavailable) for ${filePath}`);
 }
 
 function validateScriptBreathAndBrand(fullText, clips, productSpec, sellIntensity = 'MEDIUM_SELL') {
