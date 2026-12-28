@@ -1,5 +1,6 @@
 import React from 'react';
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import productRegistry from '../products/product-registry.json';
 import { REEL_FONTS, REEL_STYLES, REEL_V2_LAYOUT, ReelStyleId } from './reelStyles';
 import { ClipManifestEntry, WordTimestamp } from './springPresets';
 
@@ -8,7 +9,7 @@ export interface EditorialCaptionsProps {
   styleId: ReelStyleId;
   /** Kept for backwards compatibility; v5.0 enforces pure geometric Geist sans matching DhSXCN0uq96 */
   serifWords?: string[];
-  /** Compact words per upper-third beat (default 3, max 4 keeps crisp 1-line DhSXCN0uq96 cadence) */
+  /** Compact words per upper-third beat (default 4 keeps natural 3-4 word 1-line DhSXCN0uq96 phrase cadence) */
   maxWordsPerPhrase?: number;
   hasChapterPill?: boolean;
   topOverride?: number;
@@ -36,7 +37,7 @@ const PHONETIC_DISPLAY_MAP: Record<string, string> = {
   'point-eight-two': '0.82×',
 };
 
-const MULTIWORD_DOMAIN_PREFIXES: Array<{ parts: string[]; joined: string }> = [
+const STATIC_DOMAIN_PREFIXES: Array<{ parts: string[]; joined: string }> = [
   { parts: ['safe', 'zone', 'crop'], joined: 'safezonecrop' },
   { parts: ['safe-zone', 'crop'], joined: 'safezonecrop' },
   { parts: ['split', 'hue'], joined: 'splithue' },
@@ -51,7 +52,28 @@ const MULTIWORD_DOMAIN_PREFIXES: Array<{ parts: string[]; joined: string }> = [
   { parts: ['reel-factory'], joined: 'ReelFactory' },
 ];
 
+const REGISTRY_DOMAIN_PREFIXES: Array<{ parts: string[]; joined: string }> = Object.values(
+  productRegistry as Record<string, { canonicalDomain?: string; spokenWordSequence?: string[] }>,
+).flatMap((entry) => {
+  const seq = (entry.spokenWordSequence ?? []).map((s) => s.toLowerCase());
+  const dotIdx = seq.indexOf('dot');
+  const parts = dotIdx > 0 ? seq.slice(0, dotIdx) : [];
+  const joined = (entry.canonicalDomain ?? '').split('.')[0] || '';
+  return parts.length >= 2 && joined ? [{ parts, joined }] : [];
+});
+
+const MULTIWORD_DOMAIN_PREFIXES: Array<{ parts: string[]; joined: string }> = [
+  ...REGISTRY_DOMAIN_PREFIXES,
+  ...STATIC_DOMAIN_PREFIXES,
+];
+
 const MULTIWORD_NUMBER_MERGES: Array<{ parts: string[]; display: string }> = [
+  { parts: ['safe', 'zone', "crop's"], display: "SafeZoneCrop's" },
+  { parts: ['safe', 'zone', 'crop'], display: 'SafeZoneCrop' },
+  { parts: ['split', "hue's"], display: "SplitHue's" },
+  { parts: ['split', 'hue'], display: 'SplitHue' },
+  { parts: ['two', 'hundred', 'dollars'], display: '$200' },
+  { parts: ['two', 'hundred', 'bucks'], display: '$200' },
   { parts: ['seven', 'twenty', 'pixel'], display: '720px' },
   { parts: ['seven', 'twenty', 'pixels'], display: '720px' },
   { parts: ['four', 'twenty', 'pixel'], display: '420px' },
@@ -177,16 +199,84 @@ function formatDisplayWords(rawWords: WordTimestamp[]): WordTimestamp[] {
 }
 
 const SOLO_PIVOT_OPENERS = new Set(['but', 'so', 'wait', 'now']);
+const WEAK_PHRASE_OPENERS = new Set(['the', 'a', 'an']);
+const WEAK_PREPOSITION_OPENERS = new Set(['of', 'to', 'in', 'on', 'at', 'by']);
+const DANGLING_PHRASE_ENDERS = new Set([
+  'the', 'a', 'an', 'and', 'or', 'but', 'to', 'of', 'in', 'on', 'at', 'for', 'with', 'by',
+  'your', 'my', 'our', 'their', 'its',
+]);
+
+function partitionClauseBalanced(clause: WordTimestamp[], effectiveMax: number): WordTimestamp[][] {
+  const n = clause.length;
+  if (n === 0) return [];
+  if (n <= effectiveMax) {
+    const joinedLen = clause.reduce((acc, w, idx) => acc + w.word.length + (idx > 0 ? 1 : 0), 0);
+    if (joinedLen <= 29) return [clause];
+  }
+  // Allow 5 short words on one single line if <= 23 chars (e.g. "So drop your frame in,")
+  if (n === 5) {
+    const joinedLen = clause.reduce((acc, w, idx) => acc + w.word.length + (idx > 0 ? 1 : 0), 0);
+    if (joinedLen <= 23) return [clause];
+  }
+
+  const dpCost = new Array<number>(n + 1).fill(Number.POSITIVE_INFINITY);
+  const dpNext = new Array<number>(n + 1).fill(n);
+  dpCost[n] = 0;
+
+  for (let i = n - 1; i >= 0; i--) {
+    let chars = 0;
+    for (let j = i; j < Math.min(n, i + Math.max(effectiveMax, 4)); j++) {
+      const w = clause[j]!;
+      chars += w.word.length + (j > i ? 1 : 0);
+      const count = j - i + 1;
+      if (count > effectiveMax && !(count === 5 && chars <= 22)) break;
+      if (count >= 2 && chars > 29) break;
+
+      let cost = 0;
+      const firstBare = stripPunctLower(clause[i]!.word);
+      const lastBare = stripPunctLower(clause[j]!.word);
+      const isLastChunk = j === n - 1;
+
+      if (count === 1 && n > 1) cost += 52;
+      else if (count === 2 && n > 2) cost += 6;
+      else if (count === 4 && chars > 26) cost += 4;
+
+      if (i > 0 && WEAK_PHRASE_OPENERS.has(firstBare)) cost += 62;
+      if (i > 0 && WEAK_PREPOSITION_OPENERS.has(firstBare)) cost += 18;
+      if (!isLastChunk && DANGLING_PHRASE_ENDERS.has(lastBare)) cost += 58;
+
+      const cand = cost + dpCost[j + 1]!;
+      if (cand < dpCost[i]!) {
+        dpCost[i] = cand;
+        dpNext[i] = j + 1;
+      }
+    }
+  }
+
+  const out: WordTimestamp[][] = [];
+  let cur = 0;
+  while (cur < n) {
+    const nxt = dpNext[cur] ?? Math.min(n, cur + effectiveMax);
+    out.push(clause.slice(cur, Math.max(cur + 1, nxt)));
+    cur = Math.max(cur + 1, nxt);
+  }
+  return out;
+}
 
 /**
- * Splits spoken words into crisp DhSXCN0uq96-style 1–4 word single-line beats (<= 23 chars typical).
- * Gives dramatic pause pivot words ("But,", "So,") or natural pause gaps (>= 7 frames) clean phrase boundaries.
+ * Splits spoken words into natural DhSXCN0uq96-style 3–4 word single-line phrase beats (<= 29 chars),
+ * preventing orphan function words ("the", "and") from stranding at phrase boundaries.
  */
 function buildEditorialPhrases(words: WordTimestamp[], maxWords: number): WordTimestamp[][] {
   const effectiveMax = Math.min(Math.max(2, maxWords), 4);
   const phrases: WordTimestamp[][] = [];
-  let buf: WordTimestamp[] = [];
-  let bufChars = 0;
+  let clauseBuf: WordTimestamp[] = [];
+
+  const flushClause = () => {
+    if (clauseBuf.length === 0) return;
+    phrases.push(...partitionClauseBalanced(clauseBuf, effectiveMax));
+    clauseBuf = [];
+  };
 
   for (let i = 0; i < words.length; i++) {
     const w = words[i]!;
@@ -195,37 +285,18 @@ function buildEditorialPhrases(words: WordTimestamp[], maxWords: number): WordTi
     const endsClause = /[,.;:?!—–]$/.test(w.word);
     const pauseBeforeNext = next ? next.startFrame - w.endFrame : 99;
 
-    // If a pivot word ("But,", "So,") starts a new beat and has punctuation or >=6f breath pause, give it a crisp solo beat
-    if (buf.length === 0 && SOLO_PIVOT_OPENERS.has(bare) && (endsClause || pauseBeforeNext >= 6)) {
+    // Dramatic punctuated or >=8f-paused solo pivot opener ("But,", "So,")
+    if (clauseBuf.length === 0 && SOLO_PIVOT_OPENERS.has(bare) && (endsClause || pauseBeforeNext >= 8)) {
       phrases.push([w]);
       continue;
     }
 
-    buf.push(w);
-    bufChars += w.word.length + (buf.length > 1 ? 1 : 0);
-
-    const nextLen = next ? next.word.length : 0;
-    const wouldOverflowLine = next ? bufChars + 1 + nextLen > 24 : false;
-    const nextEndsClause = next ? /[,.;:?!—–]$/.test(next.word) : false;
-    const remaining = words.length - 1 - i;
-
-    if (endsClause || pauseBeforeNext >= 8) {
-      phrases.push(buf);
-      buf = [];
-      bufChars = 0;
-    } else if (
-      (buf.length >= effectiveMax || (buf.length >= 2 && wouldOverflowLine)) &&
-      !(buf.length < 4 && nextEndsClause && nextLen <= 5 && remaining === 1)
-    ) {
-      phrases.push(buf);
-      buf = [];
-      bufChars = 0;
+    clauseBuf.push(w);
+    if (endsClause || pauseBeforeNext >= 9) {
+      flushClause();
     }
   }
-
-  if (buf.length > 0) {
-    phrases.push(buf);
-  }
+  flushClause();
   return phrases;
 }
 
@@ -238,7 +309,7 @@ const STOP_CONTEXT_WORDS = new Set([
 export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
   clips,
   styleId,
-  maxWordsPerPhrase = 3,
+  maxWordsPerPhrase = 4,
   hasChapterPill = false,
   topOverride,
 }) => {
@@ -248,10 +319,15 @@ export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
 
   const activeClipIndex = clips.findIndex((c, idx) => {
     const isLast = idx === clips.length - 1;
+    const nextStart = clips[idx + 1]?.startFrame ?? c.startFrame + c.durationInFrames + 18;
+    const lastWordEnd =
+      c.words.length > 0 ? c.words[c.words.length - 1]!.endFrame : c.startFrame + c.durationInFrames;
     const upperBound = isLast
       ? Number.POSITIVE_INFINITY
-      : (clips[idx + 1]?.startFrame ?? c.startFrame + c.durationInFrames + 18);
-    const lowerBound = idx === 0 ? 0 : c.startFrame;
+      : nextStart - lastWordEnd > 10
+        ? Math.min(nextStart - 2, lastWordEnd + 8)
+        : nextStart;
+    const lowerBound = idx === 0 ? 0 : Math.max(0, c.startFrame - 4);
     return frame >= lowerBound && frame < upperBound;
   });
   if (activeClipIndex === -1) return null;

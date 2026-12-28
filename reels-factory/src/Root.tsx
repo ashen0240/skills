@@ -21,10 +21,98 @@ import {
   RFV405SplitHue,
   RFV405SplitHueCover,
 } from './products/splithue-rf/RFV405SplitHue';
+import {
+  RFV501Minimalistic,
+  RFV501MinimalisticCover,
+} from './products/safezonecrop-rf/RFV501Minimalistic';
 
+import { RFV502Blueprint, RFV502BlueprintCover } from './products/safezonecrop-rf/RFV502Blueprint';
+import { RFV503Bouncy, RFV503BouncyCover } from './products/safezonecrop-rf/RFV503Bouncy';
+import { RFV504Tech, RFV504TechCover } from './products/safezonecrop-rf/RFV504Tech';
+import { RFV505SplitHue, RFV505SplitHueCover } from './products/splithue-rf/RFV505SplitHue';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="RFV505SplitHue"
+        component={RFV505SplitHue}
+        durationInFrames={582}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV505SplitHueCover"
+        component={RFV505SplitHueCover}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV504Tech"
+        component={RFV504Tech}
+        durationInFrames={704}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV504TechCover"
+        component={RFV504TechCover}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV503Bouncy"
+        component={RFV503Bouncy}
+        durationInFrames={651}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV503BouncyCover"
+        component={RFV503BouncyCover}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV502Blueprint"
+        component={RFV502Blueprint}
+        durationInFrames={613}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV502BlueprintCover"
+        component={RFV502BlueprintCover}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV501Minimalistic"
+        component={RFV501Minimalistic}
+        durationInFrames={578}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RFV501MinimalisticCover"
+        component={RFV501MinimalisticCover}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="RFV401Minimalistic"
         component={RFV401Minimalistic}

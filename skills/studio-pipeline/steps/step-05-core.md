@@ -17,14 +17,14 @@
 ## Mandatory Step PDF & `QA/Step-05-Core/Turn-N` Bot Reports (NEVER SKIP)
 1. Create `Step-05-Core` inside `<qaFolderId>` (`node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "Step-05-Core" <qaFolderId>`).
 2. On **every critic turn (`Turn 1..3`)**, save and upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` into `QA/Step-05-Core/`.
-3. Write `docs/steps/05-Core-and-Tests.md` (module summary, **Step 02 BDD -> Unit Test traceability table**, **raw terminal stdout** of `npm test`, `npm run lint`, `verify-repo-gates.mjs --stage=core`), render `05-Core-and-Tests.pdf`, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
+3. Write `docs/steps/05-Core-and-Tests.md` (module summary, **Step 02 BDD -> Unit Test traceability table**, **raw terminal stdout** of `npm test`, `npm run lint`, `verify-repo-gates.mjs --stage=core`), render `05-Core-and-Tests.pdf`, and upload to `<productFolderId>`.
 
 ## Automated Gate (Objective Pass/Fail)
 - `npm test`, `npm run lint` (`--max-warnings 0`), `npx tsc --noEmit`, and `verify-repo-gates.mjs . --stage=core` all exit `0`.
 - `node ~/repos/skills/scripts/upload-drive-safe.mjs ls` confirms `05-Core-and-Tests.pdf` and all `Turn-N-Critic-*.pdf` bot reports.
 
 ## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
-- **Critic A (Testing & Clean-Core Rubric)** + **Critic B (Freeform Adversarial Systems Engineer)** loop up to 3 turns until **both `>=80%`**, then update `05-Core-and-Tests.pdf` + `00-Executive-Summary.pdf`.
+- **Critic A (Testing & Clean-Core Rubric)** + **Critic B (Freeform Adversarial Systems Engineer)** loop up to 3 turns until **both `>=80%`**, then update `05-Core-and-Tests.pdf`.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to `Step 06`.

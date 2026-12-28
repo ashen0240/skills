@@ -10,7 +10,8 @@ Two independent read-only critics (`Critic A` and `Critic B`) evaluate **two ano
 ## Strict Anti-Inflation & Hard-Cap Rules
 - **NEVER grade in a vacuum and NEVER inflate scores to be polite.**
 - Whenever **either** `Video X` or `Video Y` triggers a **Hard Cap (`<= 6.0` or `0.0`)** in `RUBRIC.md` — such as:
-  - flat/synthetic voice or `> 18`-word breathless sentence (`D1 <= 6.0`),
+  - flat/synthetic voice, `> 400ms` cue-card dead-air pauses, or `> 18`-word breathless sentence (`D1 <= 6.0`),
+  - boring tutorial/ad-first hook, OR violating the assigned `SOFT_SELL` (must have **ZERO** spoken product/domain callout — visual cameo for `~1–2.5s` only!), `MEDIUM_SELL` (must be `85–90%` entertaining story first and call out `<domain>.com` **ONLY in the final sentence**!), or `HARD_SELL` (must call out product **early & throughout** with a live demo!) tier rule (`D2 <= 6.0`),
   - `< 22px` miniature UI chrome labels inside a phone mockup (`D4 <= 6.0`),
   - stiff park-and-pan camera without scale morphs/whip-pans (`D5 <= 6.0`),
   - `> 2.5s` static outer framing hold (`D6 <= 6.0`),
@@ -26,8 +27,8 @@ Two independent read-only critics (`Critic A` and `Critic B`) evaluate **two ano
 - **`Critic B` — Kinetic Fluidity, Choreography, Zero Micro-Chrome & Visual Physics Director:** Scrutinizes `D4`, `D5`, `D6`, `D7`, `D8`, `D9`, and `D10` (especially continuous scale morphs/whip-pans vs stiff park-and-pan, zero `< 22px` phone chrome, live on-camera healing vs off-camera teleportation, and `60/30/10` palette discipline) while grading all `D1..D10` for both `videoX` and `videoY`.
 
 ## Required Return Schema (No Pre-Filled Anchor Scores — Use Honest `0.0–10.0` Measurements)
-- `videoX`: `{ "dimensions": { "D1_voiceFlow": <number>, ..., "D10_benchmarkParity": <number> }, "totalScore": <number>, "spokenBrandHeard": "<exact brand/domain words heard in Video X audio>", "visualBrandSeen": "<exact domain seen on screen in Video X>" }`
-- `videoY`: `{ "dimensions": { "D1_voiceFlow": <number>, ..., "D10_benchmarkParity": <number> }, "totalScore": <number>, "spokenBrandHeard": "<exact brand/domain words heard in Video Y audio>", "visualBrandSeen": "<exact domain seen on screen in Video Y>" }`
+- `videoX`: `{ "dimensions": { "D1_voiceFlow": <number>, ..., "D10_benchmarkParity": <number> }, "totalScore": <number>, "spokenBrandHeard": "<exact brand/domain words heard in Video X audio, or \"none\" if unspoken>", "visualBrandSeen": "<exact domain/brand seen on screen in Video X>" }`
+- `videoY`: `{ "dimensions": { "D1_voiceFlow": <number>, ..., "D10_benchmarkParity": <number> }, "totalScore": <number>, "spokenBrandHeard": "<exact brand/domain words heard in Video Y audio, or \"none\" if unspoken>", "visualBrandSeen": "<exact domain/brand seen on screen in Video Y>" }`
 - `preferredVideo`: `"X" | "Y" | "TIE"`
 - `summary`: Concise side-by-side comparison citing exact timestamps/frames in `Video X` vs `Video Y`.
 - `defects`: Array of `{ "video": "X" | "Y", "severity": "major" | "minor", "target": "voice" | "world", "dimension": "D1_voiceFlow..D10_benchmarkParity", "frame": <int>, "issue": "...", "fix": "..." }`.

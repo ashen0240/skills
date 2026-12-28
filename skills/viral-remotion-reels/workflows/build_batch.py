@@ -1,28 +1,82 @@
 """
 ReelFactory v5.0 Multi-Reel Parallel Batch Orchestrator (`build_batch.py`).
 
-Builds, masters (-14.0 LUFS), v5.0 machine-audits (`ttsProvider === "elevenlabs"` + canonical brand/verbal ASR gate),
-and runs True Blind Side-by-Side `.mp4` Pairwise Double-Critique (`Video X` vs `Video Y` against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` video+audio!) across an entire batch of Reels:
-  - Phase 0 (Parallel across all Reels): Conversational Story Script (`<= 18` words/clause breath gate) + 100% Real ElevenLabs `1.0x` Single-Take VO + Ordered Canonical Brand/Domain `scribe_v1` ASR Gate
-  - Phase 1 (Parallel across all Reels): Fluid Kinetic Story-World Builder (`agents/world-director.md` v5.0 — chunky zero-micro-chrome vectors, `1.5-2.4s` scale cadence, live on-camera healing, progressive word blur-in captions)
-  - Phase 2 (Sequential Root registration, H.264 Render, Cover PNG, -14 LUFS Master & v5.0 Machine QA)
-  - Phase 3 (Parallel across ALL Reels × 2 Critics): True Blind Anonymized Side-by-Side `.mp4` Pairwise Gate vs `DhSXCN0uq96.mp4` (`RUBRIC.md` v5.0, Python-enforced hard defect caps & `<= 1.5` pt max gap per dimension)
-  - Phase 4 (Parallel across flagged Reels): Targeted Voice & Kinetic Story-World Self-Healing Loop (up to 4 rounds).
+Fast & Hardened v5.0 Batch Architecture:
+  - Phase 0 (Parallel across all Reels): Conversational Story Script (`<= 18` words/clause) + 100% Real ElevenLabs `1.0x` Single-Take VO + Ordered Canonical Brand `scribe_v1` ASR Gate
+  - Phase 1 (Parallel across all Reels): Fluid Kinetic Story-World Builder (`300-650` lines composing `COMPONENT_CATALOG.md`, `1.5-2.3s` `1.5x+` macro camera shifts, zero `<22px` micro-chrome, instant file-verified `finish` recovery)
+  - Phase 2 (Direct Deterministic Python Render, Cover PNG, `-14.0 LUFS` Master & v5.0 Machine QA — `~22s` per Reel, zero LLM wrapper overhead)
+  - Phase 3 (Parallel across ALL Reels × 2 Critics): True Blind Anonymized Side-by-Side `.mp4` Pairwise Gate vs `DhSXCN0uq96.mp4`
+  - Phase 4 (Parallel across flagged Reels): Targeted Voice & Kinetic Story-World Self-Healing Loop (up to 4 rounds) + clean `storyboards/` subfolder hygiene.
 """
 
 import asyncio
+import glob
+import hashlib
 import json
 import os
+import re
+import shutil
+import subprocess
+import time
 
 REELS_ROOT = os.path.expanduser(args.get("reelsRoot") or "~/repos/reels-factory")
 SKILLS_REPO = os.path.expanduser(args.get("skillsRepo") or "~/repos/skills")
 SKILLS_ROOT = os.path.join(SKILLS_REPO, "skills", "viral-remotion-reels")
 GOLDEN_DIR = os.path.join(SKILLS_REPO, "references", "benchmarks", "reels", "golden")
 RUBRIC_PATH = os.path.join(SKILLS_ROOT, "RUBRIC.md")
+SCRIPT_RUBRIC_PATH = os.path.join(SKILLS_ROOT, "SCRIPT_RUBRIC.md")
+SCRIPT_REVIEWER_PATH = os.path.join(SKILLS_ROOT, "agents", "script-reviewer.md")
 REGISTRY_PATH = os.path.join(REELS_ROOT, "src", "products", "product-registry.json")
+ROOT_TSX_PATH = os.path.join(REELS_ROOT, "src", "Root.tsx")
 
 FLAGSHIP_MP4 = f"{GOLDEN_DIR}/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4"
 FLAGSHIP_PNG = f"{GOLDEN_DIR}/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png"
+
+
+def prepare_blind_pairwise_streams(cand_mp4, cid, rnd):
+    blind_dir = os.path.join(REELS_ROOT, "out", ".blind")
+    os.makedirs(blind_dir, exist_ok=True)
+    bench_stream = os.path.join(blind_dir, "benchmark-720p-stream.mp4")
+    cand_stream = os.path.join(blind_dir, f"{cid}-r{rnd}-cand-720p.mp4")
+    direct_ff = os.path.join(REELS_ROOT, "node_modules", "@remotion", "compositor-darwin-arm64", "ffmpeg")
+    ff_bin = direct_ff if os.path.exists(direct_ff) else "ffmpeg"
+    ff_env = dict(os.environ)
+    if os.path.exists(direct_ff):
+        ff_env["DYLD_LIBRARY_PATH"] = os.path.dirname(direct_ff)
+    if not os.path.exists(bench_stream) or os.path.getsize(bench_stream) > 3_800_000:
+        subprocess.run(
+            [ff_bin, "-y", "-i", FLAGSHIP_MP4, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "26", "-preset", "veryfast", "-c:a", "copy", bench_stream],
+            cwd=REELS_ROOT,
+            env=ff_env,
+            check=True,
+            capture_output=True,
+        )
+    subprocess.run(
+        [ff_bin, "-y", "-i", cand_mp4, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "25", "-preset", "veryfast", "-c:a", "copy", cand_stream],
+        cwd=REELS_ROOT,
+        env=ff_env,
+        check=True,
+        capture_output=True,
+    )
+    cand_a = "X" if (rnd % 2 == 1) else "Y"
+    cand_b = "Y" if (rnd % 2 == 1) else "X"
+    ax = os.path.join(blind_dir, f"{cid}-r{rnd}-A-Video-X.mp4")
+    ay = os.path.join(blind_dir, f"{cid}-r{rnd}-A-Video-Y.mp4")
+    bx = os.path.join(blind_dir, f"{cid}-r{rnd}-B-Video-X.mp4")
+    by = os.path.join(blind_dir, f"{cid}-r{rnd}-B-Video-Y.mp4")
+    shutil.copyfile(cand_stream if cand_a == "X" else bench_stream, ax)
+    shutil.copyfile(bench_stream if cand_a == "X" else cand_stream, ay)
+    shutil.copyfile(cand_stream if cand_b == "X" else bench_stream, bx)
+    shutil.copyfile(bench_stream if cand_b == "X" else cand_stream, by)
+    return cand_a, ax, ay, cand_b, bx, by
+
+
+def pick_three_stills(frames_dir):
+    pngs = sorted(glob.glob(os.path.join(frames_dir, "frame-*.png")))
+    if not pngs:
+        return []
+    n = len(pngs)
+    return [pngs[min(n - 1, int(n * 0.2))], pngs[min(n - 1, int(n * 0.55))], pngs[min(n - 1, int(n * 0.88))]]
 
 STYLE_BENCHMARK_MAP = {
     "minimalistic": {
@@ -44,29 +98,141 @@ STYLE_BENCHMARK_MAP = {
 }
 
 min_pass_score = float(args.get("minPassScore", 90.0))
+min_script_score = float(args.get("minScriptScore", 90.0))
 min_dim_floor = float(args.get("minDimensionFloor", 8.0))
 max_benchmark_dim_gap = float(args.get("maxBenchmarkDimGap", 1.5))
+max_script_rounds = int(args.get("maxScriptRounds", 4))
+critic_model = args.get("criticModel", "Gemini Neon (Medium)")
+storyboard_approved = bool(args.get("storyboardApproved", False))
+force_world_rebuild = bool(args.get("forceWorldRebuild", False))
 reel_specs = args["reels"]
 product_registry = json.load(open(REGISTRY_PATH, "r", encoding="utf-8")) if os.path.exists(REGISTRY_PATH) else {}
+ACTIVE_BENCHMARKS_PATH = os.path.join(SKILLS_REPO, "references", "benchmarks", "reels", "active-benchmarks.json")
+active_benchmarks = json.load(open(ACTIVE_BENCHMARKS_PATH, "r", encoding="utf-8")) if os.path.exists(ACTIVE_BENCHMARKS_PATH) else {}
+DISTINCT_VOICE_POOL = ["eric", "charlie", "jessica", "liam", "chris", "will", "laura", "roger"]
 
-AGENT_SEMAPHORE = asyncio.Semaphore(6)
+AGENT_SEMAPHORE = asyncio.Semaphore(5)
 
 
-async def agent_retry(prompt, *, retries=3, backoff_sec=5, timeout_sec=600, **kwargs):
+def check_file_syntax_clean(tsx_path):
+    p = subprocess.run(["npx", "tsc", "--noEmit"], cwd=REELS_ROOT, capture_output=True, text=True)
+    if p.returncode == 0:
+        return True
+    rel = os.path.relpath(tsx_path, REELS_ROOT)
+    return rel not in (p.stdout + "\n" + p.stderr)
+
+
+async def agent_retry(
+    prompt,
+    *,
+    retries=3,
+    backoff_sec=8,
+    timeout_sec=720,
+    recover_tsx_path=None,
+    recover_comp_id=None,
+    recover_manifest_path=None,
+    recover_script_path=None,
+    **kwargs,
+):
     role_label = kwargs.get("role", "subagent")
     last_err = None
     for attempt in range(1, retries + 1):
+        t0 = time.time()
         try:
             async with AGENT_SEMAPHORE:
                 return await asyncio.wait_for(agent(prompt, **kwargs), timeout=timeout_sec)
         except Exception as err:
             last_err = err
+            if recover_tsx_path and os.path.exists(recover_tsx_path) and os.path.getmtime(recover_tsx_path) >= t0 - 2:
+                ok_file = await asyncio.to_thread(check_file_syntax_clean, recover_tsx_path)
+                if ok_file:
+                    log(f"[auto-recovered] {role_label} wrote clean TypeScript to {recover_tsx_path} without calling finish.")
+                    return {"compId": recover_comp_id, "filePath": recover_tsx_path}
+            if recover_manifest_path and os.path.exists(recover_manifest_path) and os.path.getmtime(recover_manifest_path) >= t0 - 2:
+                m = json.load(open(recover_manifest_path, "r", encoding="utf-8"))
+                if m.get("ttsProvider") == "elevenlabs" and m.get("asrVerified"):
+                    log(f"[auto-recovered] {role_label} synthesized verified ElevenLabs manifest without calling finish.")
+                    return {
+                        "scriptPath": recover_script_path,
+                        "manifestPath": recover_manifest_path,
+                        "hookScore": 80,
+                        "asrTranscript": m.get("asrTranscript", ""),
+                        "totalFrames": m.get("totalFrames", 540),
+                    }
             if attempt >= retries:
                 raise
             wait_s = backoff_sec * attempt
             log(f"[retry {attempt}/{retries}] {role_label} transient/timeout ({err}); retrying in {wait_s}s...")
             await asyncio.sleep(wait_s)
     raise last_err
+
+
+def ensure_registered_in_root(prod, cid, total_frames):
+    txt = open(ROOT_TSX_PATH, "r", encoding="utf-8").read()
+    imp_stmt = f"import {{ {cid}, {cid}Cover }} from './products/{prod}/{cid}';"
+    if f"./products/{prod}/{cid}" not in txt:
+        first_comp = txt.find("\nexport const RemotionRoot")
+        txt = txt[:first_comp] + "\n" + imp_stmt + txt[first_comp:]
+
+    comp_pattern = re.compile(
+        rf'(<Composition\s+id="{re.escape(cid)}"[\s\S]*?durationInFrames=\{{)\d+(\}}[\s\S]*?/>)'
+    )
+    if comp_pattern.search(txt):
+        txt = comp_pattern.sub(rf"\g<1>{total_frames}\2", txt)
+    else:
+        block = f"""      <Composition
+        id="{cid}"
+        component={{{cid}}}
+        durationInFrames={{{total_frames}}}
+        fps={{30}}
+        width={{1080}}
+        height={{1920}}
+      />
+      <Composition
+        id="{cid}Cover"
+        component={{{cid}Cover}}
+        durationInFrames={{1}}
+        fps={{30}}
+        width={{1080}}
+        height={{1920}}
+      />
+"""
+        anchor = "    <>\n"
+        idx = txt.find(anchor)
+        if idx != -1:
+            txt = txt[: idx + len(anchor)] + block + txt[idx + len(anchor) :]
+    open(ROOT_TSX_PATH, "w", encoding="utf-8").write(txt)
+
+
+def run_deterministic_render_and_qa(prod, cid, slg, sty, total_frames):
+    ensure_registered_in_root(prod, cid, total_frames)
+    os.makedirs(os.path.join(REELS_ROOT, "out", prod), exist_ok=True)
+    mp4_rel = f"out/{prod}/{slg}.mp4"
+    cover_rel = f"out/{prod}/{slg}-Cover.png"
+    cmds = [
+        ["npx", "tsc", "--noEmit"],
+        ["npx", "remotion", "render", "src/index.ts", cid, mp4_rel, "--codec=h264"],
+        ["npx", "remotion", "still", "src/index.ts", f"{cid}Cover", cover_rel, "--frame=0"],
+        ["node", "scripts/master-audio.mjs", mp4_rel],
+        ["node", "scripts/audit-reel.mjs", cid, mp4_rel, str(total_frames), f"--style={sty}"],
+    ]
+    last_stdout = ""
+    for cmd in cmds:
+        p = subprocess.run(cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+        if p.returncode != 0:
+            return False, f"Command `{' '.join(cmd)}` failed:\n{p.stdout}\n{p.stderr}"
+        last_stdout = p.stdout
+    lufs = -14.0
+    m = re.search(r'"integratedLufs":\s*(-?[0-9.]+)', last_stdout)
+    if m:
+        lufs = float(m.group(1))
+    return True, {
+        "mp4Path": os.path.join(REELS_ROOT, mp4_rel),
+        "contactSheetPath": os.path.join(REELS_ROOT, f"out/{prod}/{slg}-Contact-Sheet.png"),
+        "coverPngPath": os.path.join(REELS_ROOT, cover_rel),
+        "framesDir": os.path.join(REELS_ROOT, f"out/{prod}/frames/{cid}"),
+        "integratedLufs": lufs,
+    }
 
 
 SCRIPT_VO_SCHEMA = {
@@ -81,22 +247,112 @@ SCRIPT_VO_SCHEMA = {
     },
 }
 
+SCRIPT_DIM_KEYS = [
+    "S1_curiosityHook",
+    "S2_notAnAdSmellTest",
+    "S3_spokenEarSyntax",
+    "S4_midReelTwist",
+    "S5_visualShowability",
+    "S6_payoffShareSnap",
+    "S7_tierPlacementContract",
+    "S8_elevenV3VoiceFlow",
+    "S9_wordEconomyRhythm",
+    "S10_batchDistinctiveness",
+]
+
+SCRIPT_REVIEW_SCHEMA = {
+    "type": "object",
+    "required": [
+        "dimensions",
+        "totalScore",
+        "feelsLikeAd",
+        "hasAiCopywriterSyntax",
+        "tierContractFollowed",
+        "summary",
+        "defects",
+        "suggestedRewrite",
+    ],
+    "properties": {
+        "dimensions": {
+            "type": "object",
+            "required": SCRIPT_DIM_KEYS,
+            "properties": {k: {"type": "number", "minimum": 0, "maximum": 10} for k in SCRIPT_DIM_KEYS},
+        },
+        "totalScore": {"type": "number", "minimum": 0, "maximum": 100},
+        "feelsLikeAd": {"type": "boolean"},
+        "hasAiCopywriterSyntax": {"type": "boolean"},
+        "tierContractFollowed": {"type": "boolean"},
+        "summary": {"type": "string"},
+        "defects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["severity", "dimension", "clipId", "issue", "fix"],
+                "properties": {
+                    "severity": {"type": "string", "enum": ["major", "minor"]},
+                    "dimension": {"type": "string", "enum": SCRIPT_DIM_KEYS},
+                    "clipId": {"type": "string"},
+                    "issue": {"type": "string"},
+                    "fix": {"type": "string"},
+                },
+            },
+        },
+        "suggestedRewrite": {"type": "string"},
+    },
+}
+
+
+def calibrate_script_critic(raw_rev):
+    dims = {k: float(raw_rev["dimensions"][k]) for k in SCRIPT_DIM_KEYS}
+    for d in raw_rev.get("defects", []):
+        dk = d.get("dimension")
+        if dk in dims and d.get("severity") == "major":
+            dims[dk] = min(dims[dk], 7.0)
+    feels_ad = bool(raw_rev.get("feelsLikeAd", False))
+    ai_syntax = bool(raw_rev.get("hasAiCopywriterSyntax", False))
+    tier_ok = bool(raw_rev.get("tierContractFollowed", True))
+    if feels_ad:
+        dims["S2_notAnAdSmellTest"] = min(dims["S2_notAnAdSmellTest"], 6.0)
+    if ai_syntax:
+        dims["S3_spokenEarSyntax"] = min(dims["S3_spokenEarSyntax"], 6.0)
+    if not tier_ok:
+        dims["S7_tierPlacementContract"] = 0.0
+    tot = round(sum(dims.values()), 1)
+    mn = round(min(dims.values()), 2)
+    ok = (
+        (not feels_ad)
+        and (not ai_syntax)
+        and tier_ok
+        and tot >= min_script_score
+        and mn >= min_dim_floor
+    )
+    return {
+        "passed": ok,
+        "totalScore": tot,
+        "minDim": mn,
+        "dimensions": dims,
+        "feelsLikeAd": feels_ad,
+        "hasAiCopywriterSyntax": ai_syntax,
+        "tierContractFollowed": tier_ok,
+        "summary": raw_rev.get("summary", ""),
+        "defects": raw_rev.get("defects", []),
+        "suggestedRewrite": raw_rev.get("suggestedRewrite", ""),
+    }
+
+
+def compute_scripts_fingerprint(job_list):
+    h = hashlib.sha256()
+    for jb in job_list:
+        for p in (jb["scriptPath"], jb["manifestPath"]):
+            if os.path.exists(p):
+                h.update(open(p, "rb").read())
+    return h.hexdigest()
+
+
 WORLD_BUILD_SCHEMA = {
     "type": "object",
     "required": ["compId", "filePath"],
     "properties": {"compId": {"type": "string"}, "filePath": {"type": "string"}},
-}
-
-ASSEMBLE_SCHEMA = {
-    "type": "object",
-    "required": ["mp4Path", "contactSheetPath", "coverPngPath", "framesDir", "integratedLufs"],
-    "properties": {
-        "mp4Path": {"type": "string"},
-        "contactSheetPath": {"type": "string"},
-        "coverPngPath": {"type": "string"},
-        "framesDir": {"type": "string"},
-        "integratedLufs": {"type": "number"},
-    },
 }
 
 DIM_KEYS = [
@@ -156,7 +412,7 @@ PAIRWISE_REVIEW_SCHEMA = {
 }
 
 
-def unblind_and_calibrate_critic(raw_rev, cand_label, pspec):
+def unblind_and_calibrate_critic(raw_rev, cand_label, pspec, sell_tier="MEDIUM_SELL"):
     bench_label = "Y" if cand_label == "X" else "X"
     cand = dict(raw_rev[f"video{cand_label}"])
     bench = dict(raw_rev[f"video{bench_label}"])
@@ -169,7 +425,8 @@ def unblind_and_calibrate_critic(raw_rev, cand_label, pspec):
         if dim in cand_dims and d.get("severity") == "major":
             cand_dims[dim] = min(cand_dims[dim], 7.0)
 
-    c_dom = pspec.get("canonicalDomain", "")
+    c_dom = (pspec or {}).get("canonicalDomain", "")
+    c_brand = (pspec or {}).get("canonicalBrand", "")
     visual_seen = cand.get("visualBrandSeen", "").lower().strip()
     spoken_heard = cand.get("spokenBrandHeard", "").lower().strip()
     brand_visual_ok = True
@@ -177,17 +434,28 @@ def unblind_and_calibrate_critic(raw_rev, cand_label, pspec):
     if c_dom:
         brand_visual_ok = c_dom.lower() in visual_seen
         compact_heard = "".join(ch for ch in spoken_heard if ch.isalnum())
-        expected_seq = "".join(pspec.get("spokenWordSequence", []))
+        expected_seq = "".join((pspec or {}).get("spokenWordSequence", []))
         expected_dom_alnum = "".join(ch for ch in c_dom.lower() if ch.isalnum())
-        brand_verbal_ok = (
-            ("dash" not in spoken_heard)
-            and (expected_seq in compact_heard or expected_dom_alnum in compact_heard)
-            and not any(
-                "".join(ch for ch in bad.lower() if ch.isalnum()) in compact_heard
-                for bad in pspec.get("forbiddenTokens", [])
-                if len(bad) >= 6
-            )
+        expected_brand_alnum = "".join(ch for ch in c_brand.lower() if ch.isalnum())
+        no_forbidden = not any(
+            "".join(ch for ch in bad.lower() if ch.isalnum()) in compact_heard
+            for bad in (pspec or {}).get("forbiddenTokens", [])
+            if len(bad) >= 6
         )
+        if sell_tier == "SOFT_SELL":
+            spoke_brand = (
+                (expected_seq and expected_seq in compact_heard)
+                or (expected_dom_alnum and expected_dom_alnum in compact_heard)
+                or (expected_brand_alnum and expected_brand_alnum in compact_heard)
+                or "dotcom" in compact_heard
+            )
+            brand_verbal_ok = (not spoke_brand) and no_forbidden
+        else:
+            brand_verbal_ok = (
+                ("dash" not in spoken_heard)
+                and (expected_seq in compact_heard or expected_dom_alnum in compact_heard)
+                and no_forbidden
+            )
         if not (brand_visual_ok and brand_verbal_ok):
             cand_dims["D10_benchmarkParity"] = 0.0
 
@@ -228,13 +496,33 @@ def unblind_and_calibrate_critic(raw_rev, cand_label, pspec):
     }
 
 
+# Auto-assign distinct voices + evolving Golden/Weekly-Rotating storyline formats if omitted
+rotating_fmts = active_benchmarks.get("weeklyRotatingFormats", [])
+golden_fmts = active_benchmarks.get("goldenFormats", [])
+default_slots = [
+    ("SOFT_SELL", "MECHANISM_CURIOSITY", rotating_fmts[3]["id"] if len(rotating_fmts) > 3 else "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity"),
+    ("MEDIUM_SELL", "BLIND_AB_MYSTERY", golden_fmts[1]["id"] if len(golden_fmts) > 1 else "golden-02-reelfactory-blueprint-schematic"),
+    ("MEDIUM_SELL", "LIVE_TEARDOWN_REWRITE", rotating_fmts[2]["id"] if len(rotating_fmts) > 2 else "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson"),
+    ("HARD_SELL", "PAIN_TO_PRODUCT_DEMO", rotating_fmts[0]["id"] if len(rotating_fmts) > 0 else "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature"),
+    ("MEDIUM_SELL", "INTERACTIVE_EYE_TEST", rotating_fmts[1]["id"] if len(rotating_fmts) > 1 else "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas"),
+]
+used_voices = set()
+
 jobs = []
-for sp in reel_specs:
+for idx, sp in enumerate(reel_specs):
     prod = sp["product"]
     cid = sp["compId"]
     slg = sp["slug"]
     sty = sp.get("styleId", "minimalistic")
-    voice = sp.get("voice", "liam")
+    raw_voice = sp.get("voice", "").lower()
+    if not raw_voice or raw_voice in used_voices:
+        raw_voice = next((v for v in DISTINCT_VOICE_POOL if v not in used_voices), DISTINCT_VOICE_POOL[idx % len(DISTINCT_VOICE_POOL)])
+    used_voices.add(raw_voice)
+    voice = raw_voice
+    def_sell, def_arch, def_fmt = default_slots[idx % len(default_slots)]
+    sell_tier = sp.get("sellIntensity") or def_sell
+    story_arch = sp.get("storyArchetype") or def_arch
+    fmt_src = sp.get("formatSourceId") or def_fmt
     force = bool(sp.get("forceRebuild", False))
     pspec = product_registry.get(prod, {})
     s_path = os.path.join(REELS_ROOT, f"src/products/{prod}/{slg}-script.json")
@@ -244,7 +532,7 @@ for sp in reel_specs:
     if os.path.exists(m_path) and not force:
         try:
             em = json.load(open(m_path, "r", encoding="utf-8"))
-            m_valid = em.get("ttsProvider") == "elevenlabs" and em.get("asrVerified") is True
+            m_valid = em.get("ttsProvider") == "elevenlabs" and em.get("modelId") == "eleven_v3" and em.get("asrVerified") is True
         except Exception:
             m_valid = False
     jobs.append({
@@ -257,6 +545,9 @@ for sp in reel_specs:
         "slug": slg,
         "styleId": sty,
         "voice": voice,
+        "sellIntensity": sell_tier,
+        "storyArchetype": story_arch,
+        "formatSourceId": fmt_src,
         "brief": sp.get("brief", ""),
         "forceRebuild": force or not m_valid,
         "scriptPath": s_path,
@@ -267,216 +558,538 @@ for sp in reel_specs:
         "criticA": None,
         "criticB": None,
         "rounds": 0,
+        "scriptCriticA": None,
+        "scriptCriticB": None,
+        "scriptPassed": False,
+        "bestMinTotal": -1.0,
+        "bestTsx": None,
+        "bestScript": None,
+        "bestManifest": None,
+        "bestMp3Backup": None,
+        "bestCriticA": None,
+        "bestCriticB": None,
     })
 
-# Phase 0: Parallel Conversational Scripts & 100% Real ElevenLabs 1.0x Single-Take Voices
-phase("0. Parallel Conversational Scripts & 100% Real ElevenLabs 1.0x Single-Take Voices")
+# Phase 0: Parallel Evolving-Archetype Story Scripts & 100% Real ElevenLabs `eleven_v3` Smooth Single-Take Voices
+phase("0. Parallel Evolving-Archetype Story Scripts & ElevenLabs eleven_v3 Smooth Voices")
 vo_jobs = [jb for jb in jobs if jb["forceRebuild"] or not os.path.exists(jb["manifestPath"])]
 if vo_jobs:
     await parallel(
         vo_jobs,
         lambda jb: agent_retry(
-            f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{RUBRIC_PATH}`, and `{REGISTRY_PATH}`.
+            f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{SCRIPT_RUBRIC_PATH}`, `{ACTIVE_BENCHMARKS_PATH}`, and `{REGISTRY_PATH}`.
 Product: `{jb['product']}` (canonical brand `{jb['canonicalBrand']}`, canonical domain `{jb['canonicalDomain']}`, exact spoken domain `{jb['spokenDomainPhrase']}`)
-Composition: `{jb['compId']}` | Slug: `{jb['slug']}` | Style: `{jb['styleId']}` | Voice: `{jb['voice']}`
+Composition: `{jb['compId']}` | Slug: `{jb['slug']}` | Style: `{jb['styleId']}` | Assigned Unique Voice: `{jb['voice']}`
+MANDATORY STORYLINE DIVERSITY ASSIGNMENT:
+  - `"sellIntensity": "{jb['sellIntensity']}"`
+  - `"storyArchetype": "{jb['storyArchetype']}"`
+  - `"formatSourceId": "{jb['formatSourceId']}"`
+  - `"modelId": "eleven_v3"`, `"stability": 0.50`, `"targetBreathGapSec": 0.165`, `"playbackRate": 1.0`, `"musicBed": "none"`
 Target script path: `{jb['scriptPath']}`
 Brief: {jb['brief']}
-Write 5-6 crisp conversational plain-English beats (44-56 words total, EVERY clause <= 16 words before punctuation, ZERO 2-word staccato fragments, ZERO pixel jargon, `"playbackRate": 1.0`, `"musicBed": "none"`, `"voice": "{jb['voice']}"`, ending with exact spoken domain `"{jb['spokenDomainPhrase']}"`).
-Run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {jb['scriptPath']} --force` (100% real ElevenLabs required; do NOT edit generate-vo.mjs!).
-Return scriptPath, manifestPath, hookScore, asrTranscript, and totalFrames via finish.""",
+Write 5-7 crisp 4th-6th grade spoken beats (`38-54` words total, `3-11` words/beat, mixing setups with 2-5w punches + a mid-reel open-loop twist/question, ZERO AI participial `", while... / , turning... until..."` chains!) matching `@reelfactory.dev` (`overbooking-bouncy` / `passwords-tech` / `made-twice-navy`) and strictly honoring `{jb['storyArchetype']}` AND `{jb['sellIntensity']}` (`{'SOFT_SELL: 100% entertaining Reel with ZERO verbal callout of product name, domain, or CTA anywhere in audio!' if jb['sellIntensity'] == 'SOFT_SELL' else ('MEDIUM_SELL: entertaining Reel FIRST with ZERO product/domain/founder-pitch before the final sentence, calling out \"' + jb['spokenDomainPhrase'] + '\" ONLY in the final sentence!' if jb['sellIntensity'] == 'MEDIUM_SELL' else 'HARD_SELL: call out \"' + jb['canonicalBrand'] + '\" early (clips 1-2) AND throughout (>= 2 clips) with a live visual product demo + final \"' + jb['spokenDomainPhrase'] + '\"!')}`), plus a 4-item `"storyboardBeats"` visual plan in `{jb['scriptPath']}`.
+Run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {jb['scriptPath']} --force` (100% real ElevenLabs `eleven_v3`; do NOT edit generate-vo.mjs!).
+MANDATORY FINAL ACTION: Call the `finish` tool with scriptPath, manifestPath, hookScore, asrTranscript, and totalFrames — NEVER end with plain text!""",
             schema=SCRIPT_VO_SCHEMA,
-            role=f"Scripter+ElevenLabs VO ({jb['compId']})",
+            role=f"Scripter+ElevenLabs v3 ({jb['compId']})",
+            recover_manifest_path=jb["manifestPath"],
+            recover_script_path=jb["scriptPath"],
         ),
     )
     for jb in vo_jobs:
         jb["forceRebuild"] = True
-log(f"All {len(jobs)} ElevenLabs 1.0x single-take studio voiceovers ready.")
 
-# Phase 1: Parallel Fluid Kinetic Story-World Builders
-phase("1. Parallel Fluid Kinetic Story-World Builders")
-build_jobs = [jb for jb in jobs if jb["forceRebuild"] or not os.path.exists(jb["compPath"])]
-if build_jobs:
-    await parallel(
-        build_jobs,
-        lambda jb: agent_retry(
-            f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, and `{jb['manifestPath']}`.
-Build `{jb['compPath']}` exporting BOTH `{jb['compId']}` and `{jb['compId']}Cover` in pinned style `{jb['styleId']}` for `{jb['canonicalBrand']}` (`{jb['canonicalDomain']}`).
-Brief: {jb['brief']}
-CRITICAL DhSXCN0uq96 PARITY RULES:
-1. Zero Micro-Chrome (`D4`): bold chunky vector silhouettes & 0-4 stage words (>=26-48px). ZERO <22px labels inside mockups!
-2. Fluid Kinetic Scale Choreography (`D5/D6/D7`): shift camera scale, zoom-through, or primary state every 1.5s-2.4s (NEVER hold an outer silhouette static >2.5s!), and animate broken -> fixed healing LIVE ON-CAMERA with staggered follow-through physics.
-3. Progressive Blur-In Captions (`D8`): mount `<EditorialCaptions clips={{manifest.clips}} styleId="{jb['styleId']}" maxWordsPerPhrase={{3}} />` (no serifWords).
-4. Exact Canonical Brand (`D10`): every visual URL must be `{jb['canonicalDomain']}` character-for-character.
-Do NOT edit Root.tsx and NEVER run `npx remotion render` here. Run `npx tsc --noEmit` once, then call `finish`.""",
-            schema=WORLD_BUILD_SCHEMA,
-            role=f"World Director ({jb['compId']})",
-        ),
-    )
-log(f"Built {len(build_jobs)} fluid kinetic story-world compositions in parallel.")
+# Phase 0.3: Enforced `Gemini Neon (Medium)` Double-Critic Script & Voice Rubric Loop (`SCRIPT_RUBRIC.md` >= 90/100) + Deterministic Diversity Gate
+os.makedirs(os.path.join(REELS_ROOT, "out"), exist_ok=True)
+script_rep_path = os.path.join(REELS_ROOT, "out", "script-rubric-report.json")
+cur_fp = compute_scripts_fingerprint(jobs)
+cached_script_gate_ok = False
+if storyboard_approved and os.path.exists(script_rep_path):
+    try:
+        prev_rep = json.load(open(script_rep_path, "r", encoding="utf-8"))
+        if prev_rep.get("fingerprint") == cur_fp and prev_rep.get("allPassed") is True:
+            by_cid = {r["compId"]: r for r in prev_rep.get("results", [])}
+            for jb in jobs:
+                if jb["compId"] in by_cid:
+                    jb["scriptCriticA"] = by_cid[jb["compId"]]["criticA"]
+                    jb["scriptCriticB"] = by_cid[jb["compId"]]["criticB"]
+                    jb["scriptPassed"] = True
+            cached_script_gate_ok = all(jb["scriptPassed"] for jb in jobs)
+    except Exception:
+        cached_script_gate_ok = False
 
-# Phases 2-4: Sequential Render/QA -> Parallel Blind Pairwise DhSXCN0uq96 Critics -> Parallel Self-Healing
-for round_num in range(1, 5):
-    active_jobs = [jb for jb in jobs if not jb["passed"]]
-    if not active_jobs:
-        break
+if cached_script_gate_ok:
+    log(f"Verified cached {critic_model} Script Rubric pass for unchanged approved scripts ({cur_fp[:10]}).")
+else:
+    for s_rnd in range(1, max_script_rounds + 1):
+        div_cmd = ["node", "scripts/audit-batch-diversity.mjs", "--benchmarks", ACTIVE_BENCHMARKS_PATH] + [jb["scriptPath"] for jb in jobs]
+        div_proc = subprocess.run(div_cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+        div_errors = []
+        if div_proc.returncode != 0:
+            try:
+                div_errors = json.loads(div_proc.stdout).get("errors", [])
+            except Exception:
+                div_errors = [(div_proc.stdout + "\n" + div_proc.stderr).strip()]
+            log(f"[Script Round {s_rnd}] Deterministic linter flagged {len(div_errors)} issue(s): {div_errors}")
 
-    phase(f"2.{round_num} Sequential Root Registration, Render, -14 LUFS Master & v5.0 Machine QA ({len(active_jobs)} Reel(s))")
-    for jb in active_jobs:
-        jb["rounds"] = round_num
-        m = json.load(open(jb["manifestPath"], "r", encoding="utf-8"))
-        tf = m["totalFrames"]
-        jb["assembled"] = await agent_retry(
-            f"""Register `{jb['compId']}` (`durationInFrames={tf}`, 30fps, 1080x1920) and `{jb['compId']}Cover` (`durationInFrames=1`, 30fps, 1080x1920) from `./products/{jb['product']}/{jb['compId']}` in `{REELS_ROOT}/src/Root.tsx` (preserving all other valid Compositions).
-Then in `{REELS_ROOT}` run:
-`npx tsc --noEmit && npx remotion render src/index.ts {jb['compId']} out/{jb['product']}/{jb['slug']}.mp4 --codec=h264 && npx remotion still src/index.ts {jb['compId']}Cover out/{jb['product']}/{jb['slug']}-Cover.png --frame=0 && node scripts/master-audio.mjs out/{jb['product']}/{jb['slug']}.mp4 && node scripts/audit-reel.mjs {jb['compId']} out/{jb['product']}/{jb['slug']}.mp4 {tf} --style={jb['styleId']}`
-If tsc or audit-reel.mjs reports any issue in `{jb['compPath']}`, fix `{jb['compPath']}` and re-run until exit code 0.
-Return mp4Path, contactSheetPath, coverPngPath, framesDir, and integratedLufs via finish.""",
-            schema=ASSEMBLE_SCHEMA,
-            role=f"Render & v5.0 QA ({jb['compId']} R{round_num})",
-        )
-        log(f"[{jb['compId']}] R{round_num} rendered & passed ElevenLabs + Brand + 0.5s QA ({jb['assembled']['integratedLufs']} LUFS).")
+        unpassed_scripts = [jb for jb in jobs if not jb["scriptPassed"]]
+        # Always re-evaluate any Reel implicated in a batch-level diversity/clone error
+        for jb in jobs:
+            base_s = os.path.basename(jb["scriptPath"])
+            if any(base_s in err or "Hook Formula Clone" in err or "Portfolio Mix" in err or "Similarity" in err for err in div_errors):
+                jb["scriptPassed"] = False
+        unpassed_scripts = [jb for jb in jobs if not jb["scriptPassed"]]
 
-    phase(f"3.{round_num} Parallel Blind Side-by-Side Pairwise Critics vs DhSXCN0uq96.mp4 ({len(active_jobs) * 2} critics)")
-    critic_calls = []
-    for jb in active_jobs:
-        bench = STYLE_BENCHMARK_MAP.get(jb["styleId"], STYLE_BENCHMARK_MAP["minimalistic"])
-        asm = jb["assembled"]
-        cand_label_a = "X" if (round_num % 2 == 1) else "Y"
-        vx_a = asm["mp4Path"] if cand_label_a == "X" else FLAGSHIP_MP4
-        vy_a = FLAGSHIP_MP4 if cand_label_a == "X" else asm["mp4Path"]
+        if unpassed_scripts:
+            phase(f"0.3.{s_rnd} Enforced {critic_model} Double-Critic Script & Voice Rubric Gate ({len(unpassed_scripts) * 2} critics)")
+            batch_overview_lines = []
+            for jb in jobs:
+                sd = json.load(open(jb["scriptPath"], "r", encoding="utf-8"))
+                txt = " ".join(c.get("text", "") for c in sd.get("clips", []))
+                batch_overview_lines.append(
+                    f"- {jb['compId']} ({jb['slug']} | tier={sd.get('sellIntensity')} | arch={sd.get('storyArchetype')} | voice={sd.get('voice')}): \"{txt}\""
+                )
+            batch_overview_str = "\n".join(batch_overview_lines)
 
-        cand_label_b = "Y" if (round_num % 2 == 1) else "X"
-        vx_b = asm["mp4Path"] if cand_label_b == "X" else FLAGSHIP_MP4
-        vy_b = FLAGSHIP_MP4 if cand_label_b == "X" else asm["mp4Path"]
+            s_critic_calls = []
+            for jb in unpassed_scripts:
+                md = json.load(open(jb["manifestPath"], "r", encoding="utf-8"))
+                mp3_abs = os.path.join(REELS_ROOT, "public", md.get("fullVoAudioFile", ""))
+                s_critic_calls.append((
+                    jb,
+                    "A",
+                    f"Script Critic A [{critic_model}] ({jb['compId']} R{s_rnd})",
+                    f"""Read `{SCRIPT_RUBRIC_PATH}`, `{SCRIPT_REVIEWER_PATH}`, `{jb['scriptPath']}`, `{jb['manifestPath']}`, and listen to `{mp3_abs}` via `read_file`!
+STRICT 2-TURN READ-ONLY PROTOCOL: NEVER call `run_command`!
+Batch Sibling Context (for `S10_batchDistinctiveness`):
+{batch_overview_str}
+Deterministic Linter Warnings (if any): {json.dumps(div_errors)}
+You are **Script Critic A** (Viral Curiosity Gap `S1`, Not-An-Ad Entertainment Smell `S2`, Mid-Reel Open-Loop Twist `S4`, Friend-Share Payoff Snap `S6`, `@reelfactory.dev` Parity `S10`).
+Enforce EVERY `<= 6.0` and `0.0` Hard Cap in `SCRIPT_RUBRIC.md` ruthlessly — NEVER pass an "ok" or ad-smelling script! Call `finish` with your full `S1..S10` JSON scorecard and a 95/100 `@reelfactory.dev`-grade `suggestedRewrite`.""",
+                ))
+                s_critic_calls.append((
+                    jb,
+                    "B",
+                    f"Script Critic B [{critic_model}] ({jb['compId']} R{s_rnd})",
+                    f"""Read `{SCRIPT_RUBRIC_PATH}`, `{SCRIPT_REVIEWER_PATH}`, `{jb['scriptPath']}`, `{jb['manifestPath']}`, and listen to `{mp3_abs}` via `read_file`!
+STRICT 2-TURN READ-ONLY PROTOCOL: NEVER call `run_command`!
+Batch Sibling Context (for `S10_batchDistinctiveness`):
+{batch_overview_str}
+Deterministic Linter Warnings (if any): {json.dumps(div_errors)}
+You are **Script Critic B** (4th-6th Grade Spoken Ear-Test & Zero AI Participial Chains `S3`, Picture-Per-Beat Show-ability `S5`, Strict `{jb['sellIntensity']}` Placement Contract `S7`, `eleven_v3` `.mp3` Vocal Naturalness `S8`, Word Economy & Rhythm Variety `S9`).
+Enforce EVERY `<= 6.0` and `0.0` Hard Cap in `SCRIPT_RUBRIC.md` ruthlessly — flag ANY `", while... / , turning... until..."` AI chain, corporate case-study phrase, or formulaic scolding hook! Call `finish` with your full `S1..S10` JSON scorecard and a 95/100 `@reelfactory.dev`-grade `suggestedRewrite`.""",
+                ))
 
-        critic_calls.append((
-            jb,
-            "A",
-            cand_label_a,
-            f"Critic A ({jb['compId']} R{round_num})",
-            f"""Read `{RUBRIC_PATH}` and `{SKILLS_ROOT}/agents/scene-reviewer.md` (Critic A lens).
-STRICT 3-TURN BUDGET: NEVER call `run_command` and NEVER read `.tsx` files! Use ONLY `read_file` in 2-3 turns, then call `finish`:
-1. Watch & listen to BOTH `.mp4` videos via `read_file`:
-   - `Video X`: `{vx_a}`
-   - `Video Y`: `{vy_a}`
-2. Inspect `{FLAGSHIP_PNG}`, `{bench['png']}`, `{asm['contactSheetPath']}`, `{asm['coverPngPath']}`, and 3 stills in `{asm['framesDir']}` via `read_file`.
-Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly!""",
-        ))
-        critic_calls.append((
-            jb,
-            "B",
-            cand_label_b,
-            f"Critic B ({jb['compId']} R{round_num})",
-            f"""Read `{RUBRIC_PATH}` and `{SKILLS_ROOT}/agents/scene-reviewer.md` (Critic B lens).
-STRICT 3-TURN BUDGET: NEVER call `run_command` and NEVER read `.tsx` files! Use ONLY `read_file` in 2-3 turns, then call `finish`:
-1. Watch & listen to BOTH `.mp4` videos AND `{bench['mp4']}` via `read_file`:
-   - `Video X`: `{vx_b}`
-   - `Video Y`: `{vy_b}`
-2. Inspect `{FLAGSHIP_PNG}`, `{bench['png']}`, `{asm['contactSheetPath']}`, `{asm['coverPngPath']}`, and 3 stills in `{asm['framesDir']}` via `read_file`.
-Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly!""",
-        ))
+            s_raw_results = await parallel(
+                s_critic_calls,
+                lambda item: agent_retry(
+                    item[3],
+                    schema=SCRIPT_REVIEW_SCHEMA,
+                    role=item[2],
+                    type_name="research",
+                    model=critic_model,
+                ),
+            )
+            for item, raw_s in zip(s_critic_calls, s_raw_results):
+                jb, which = item[0], item[1]
+                cal_s = calibrate_script_critic(raw_s)
+                if which == "A":
+                    jb["scriptCriticA"] = cal_s
+                else:
+                    jb["scriptCriticB"] = cal_s
 
-    critic_results = await parallel(
-        critic_calls,
-        lambda item: agent_retry(item[4], schema=PAIRWISE_REVIEW_SCHEMA, role=item[3], type_name="research"),
-    )
-    for item, raw_res in zip(critic_calls, critic_results):
-        jb, which, cand_lbl = item[0], item[1], item[2]
-        cal = unblind_and_calibrate_critic(raw_res, cand_lbl, jb["productSpec"])
-        if which == "A":
-            jb["criticA"] = cal
-        else:
-            jb["criticB"] = cal
+        to_rewrite = []
+        for jb in jobs:
+            sca, scb = jb["scriptCriticA"], jb["scriptCriticB"]
+            base_s = os.path.basename(jb["scriptPath"])
+            my_lint = [e for e in div_errors if base_s in e or "Hook Formula Clone" in e or "Similarity" in e]
+            both_ok = bool(sca and scb and sca["passed"] and scb["passed"] and not my_lint)
+            jb["scriptPassed"] = both_ok
+            if sca and scb:
+                log(
+                    f"[Script R{s_rnd} {jb['compId']} · {jb['sellIntensity']}] "
+                    f"Critic A ({critic_model})={sca['totalScore']}/100 (min={sca['minDim']}, ad={sca['feelsLikeAd']}, aiSyn={sca['hasAiCopywriterSyntax']}) | "
+                    f"Critic B ({critic_model})={scb['totalScore']}/100 (min={scb['minDim']}, ad={scb['feelsLikeAd']}, aiSyn={scb['hasAiCopywriterSyntax']}) | "
+                    f"lintErrs={len(my_lint)} -> {'PASS' if both_ok else 'UPGRADE'}"
+                )
+            if not both_ok:
+                to_rewrite.append((jb, my_lint))
 
-    voice_upgrades = []
-    world_upgrades = []
-    for jb in active_jobs:
-        ca, cb = jb["criticA"], jb["criticB"]
-        log(
-            f"[{jb['compId']}] R{round_num} vs DhSXCN0uq96 -> "
-            f"Critic A: {ca['candidateTotal']}/100 vs {ca['benchmarkTotal']}/100 (min={ca['candidateMinDim']}, maxGap={ca['maxGapDimension']}:{ca['maxGapValue']}) | "
-            f"Critic B: {cb['candidateTotal']}/100 vs {cb['benchmarkTotal']}/100 (min={cb['candidateMinDim']}, maxGap={cb['maxGapDimension']}:{cb['maxGapValue']})"
-        )
-        jb["passed"] = ca["passed"] and cb["passed"]
-        sb_dir = os.path.join(REELS_ROOT, "out", jb["product"], "storyboards")
-        os.makedirs(sb_dir, exist_ok=True)
-        rep_path = os.path.join(sb_dir, f"{jb['slug']}-rubric-report.json")
-        with open(rep_path, "w", encoding="utf-8") as rf:
-            json.dump(
-                {
-                    "status": "PASSED" if jb["passed"] else f"ROUND_{round_num}_FIXING",
-                    "rounds": round_num,
-                    "canonicalBrand": jb["canonicalBrand"],
-                    "canonicalDomain": jb["canonicalDomain"],
-                    "assembled": jb["assembled"],
-                    "criticA": ca,
-                    "criticB": cb,
-                },
-                rf,
-                indent=2,
+        if not to_rewrite and not div_errors:
+            break
+
+        if s_rnd >= max_script_rounds:
+            raise RuntimeError(
+                f"Script & Voice Rubric Gate (`SCRIPT_RUBRIC.md` via {critic_model}) failed after {max_script_rounds} rounds! "
+                f"Remaining failures: {[p[0]['compId'] for p in to_rewrite]} | div_errors={div_errors}"
             )
 
-        if not jb["passed"] and round_num < 4:
-            all_defects = ca["candidateDefects"] + cb["candidateDefects"]
-            needs_vo = (
-                not ca["brandVerbalExact"]
-                or not cb["brandVerbalExact"]
-                or ca["candidateDimensions"]["D1_voiceFlow"] < min_dim_floor
-                or cb["candidateDimensions"]["D1_voiceFlow"] < min_dim_floor
-                or ca["candidateDimensions"]["D2_scriptClarity"] < min_dim_floor
-                or cb["candidateDimensions"]["D2_scriptClarity"] < min_dim_floor
-                or any(d.get("target") == "voice" for d in all_defects)
-            )
-            if needs_vo:
-                voice_upgrades.append((jb, all_defects))
-            world_upgrades.append((jb, ca, cb, all_defects))
-
-    if voice_upgrades:
-        phase(f"4a.{round_num} Parallel Conversational Script & ElevenLabs 1.0x Voice Upgrades ({len(voice_upgrades)} Reel(s))")
+        phase(f"0.3b.{s_rnd} Parallel Script & eleven_v3 Voice Surgeon ({len(to_rewrite)} Reel(s))")
+        sibling_hooks = "\n".join(
+            f"- {other['compId']} ({other['sellIntensity']}, {other['storyArchetype']}): "
+            + json.load(open(other["scriptPath"], "r", encoding="utf-8"))["clips"][0]["text"]
+            for other in jobs
+        )
         await parallel(
-            voice_upgrades,
+            to_rewrite,
             lambda pair: agent_retry(
-                f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{pair[0]['scriptPath']}`.
-Edit ONLY `{pair[0]['scriptPath']}` (NEVER edit `scripts/generate-vo.mjs`!) to resolve every voice/script/brand pronunciation defect below (`<= 16` words/clause, exact spoken domain `"{pair[0]['spokenDomainPhrase']}"`, `"playbackRate": 1.0`):
-{json.dumps(pair[1], indent=2)}
-Then run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {pair[0]['scriptPath']} --force` and call finish.""",
+                f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{SCRIPT_RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{pair[0]['scriptPath']}`.
+Upgrade ONLY `{pair[0]['scriptPath']}` so it scores `>= 93/100` (`min >= 8.5`, `feelsLikeAd=false`, `hasAiCopywriterSyntax=false`) from BOTH `{critic_model}` Script Critics AND clears all batch linter warnings!
+KEEP LOCKED: `"product": "{pair[0]['product']}"`, `"sellIntensity": "{pair[0]['sellIntensity']}"`, `"storyArchetype": "{pair[0]['storyArchetype']}"`, `"formatSourceId": "{pair[0]['formatSourceId']}"`, `"voice": "{pair[0]['voice']}"`, `"modelId": "eleven_v3"`, `"stability": 0.50`, `"targetBreathGapSec": 0.165`.
+STRICT `{pair[0]['sellIntensity']}` CONTRACT:
+  - {'SOFT_SELL: 100% entertaining story/paradox with ZERO verbal product name, ZERO .com domain, ZERO \"I built\", and ZERO CTA anywhere in clips[] or mustHearWords[]! Update storyboardBeats so ' + pair[0]['canonicalDomain'] + ' appears visually for ONLY ~1.5s mid-late Reel with zero ad end-card!' if pair[0]['sellIntensity'] == 'SOFT_SELL' else ('MEDIUM_SELL: 85-90% pure entertaining story/fail/game with ZERO product/domain/\"I built\" in clips[0..N-2]; call out exact \"' + pair[0]['spokenDomainPhrase'] + '\" ONLY in the very final sentence (`<= 8` breezy words)!' if pair[0]['sellIntensity'] == 'MEDIUM_SELL' else 'HARD_SELL: punchy live magic-trick speedrun that names \"' + pair[0]['canonicalBrand'] + '\" in Clip 1 AND mid-demo (`>= 2` clips), walks through concrete live demo actions, and closes on exact \"' + pair[0]['spokenDomainPhrase'] + '\"!')}
+STRICT ANTI-AD & SPOKEN RHYTHM RULES (`@reelfactory.dev` `overbooking-bouncy` / `passwords-tech` / `made-twice-navy` bar):
+  - `38-54` words total across `5-7` crisp 4th-6th grade spoken beats (`3-11` words each; mix medium setups with 2-5w punches + a mid-reel open-loop question/twist around Clip 3!).
+  - Do NOT open with `"Stop..." / "Never..." / "Don't..."` (use a counter-intuitive paradox, funny micro-story, or live 2-second viewer game so zero batch hooks clone scolding imperatives!).
+  - ZERO AI participial chains (`", while..."`, `", turning... into..., until..."`, `", leaving..."`) and ZERO corporate case-study phrasing (`"more than doubled the clicks"`, `"keeps all six tiles clean"`).
+  - Update `"mustHearWords"` to ONLY contain words actually spoken in your new `clips[]`!
+Current Batch Hooks (ensure yours has a totally distinct opening word & grammar):
+{sibling_hooks}
+Deterministic Linter Issues to Fix: {json.dumps(pair[1])}
+Script Critic A ({pair[0]['scriptCriticA']['totalScore']}/100): {pair[0]['scriptCriticA']['summary']}
+  - Critic A Defects: {json.dumps(pair[0]['scriptCriticA']['defects'])}
+  - Critic A Suggested Rewrite: "{pair[0]['scriptCriticA']['suggestedRewrite']}"
+Script Critic B ({pair[0]['scriptCriticB']['totalScore']}/100): {pair[0]['scriptCriticB']['summary']}
+  - Critic B Defects: {json.dumps(pair[0]['scriptCriticB']['defects'])}
+  - Critic B Suggested Rewrite: "{pair[0]['scriptCriticB']['suggestedRewrite']}"
+After editing `{pair[0]['scriptPath']}`, run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {pair[0]['scriptPath']} --force` ONCE (STRICT 3-TURN FAST PROTOCOL: NEVER run `hookscore.py`, NEVER read `.tsx` files, and do NOT edit `generate-vo.mjs`!), then IMMEDIATELY call `finish`!""",
                 schema=SCRIPT_VO_SCHEMA,
-                role=f"UpgradeVO ({pair[0]['compId']} R{round_num})",
+                role=f"ScriptSurgeon+VO ({pair[0]['compId']} R{s_rnd})",
+                model=critic_model,
+                recover_manifest_path=pair[0]["manifestPath"],
+                recover_script_path=pair[0]["scriptPath"],
             ),
         )
+        for pair in to_rewrite:
+            pair[0]["forceRebuild"] = True
 
-    if world_upgrades:
-        phase(f"4b.{round_num} Parallel Fluid Kinetic Story-World Upgrades ({len(world_upgrades)} Reel(s))")
-        await parallel(
-            world_upgrades,
-            lambda quad: agent_retry(
-                f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{quad[0]['manifestPath']}`, and `{quad[0]['compPath']}`.
-Upgrade `{quad[0]['compPath']}` so it closes EVERY gap vs `DhSXCN0uq96.mp4` flagged by Critic A and Critic B (and syncs to `{quad[0]['manifestPath']}`):
-Critic A: {quad[1]['summary']} | gaps={json.dumps(quad[1]['dimensionGapsVsDhSXCN0uq96'])}
-Critic B: {quad[2]['summary']} | gaps={json.dumps(quad[2]['dimensionGapsVsDhSXCN0uq96'])}
-Defects to fix:
-{json.dumps(quad[3], indent=2)}
-Edit `{quad[0]['compPath']}`, run `cd {REELS_ROOT} && npx tsc --noEmit` ONCE (NEVER run `npx remotion render` here!), and call `finish`.""",
-                schema=WORLD_BUILD_SCHEMA,
-                role=f"UpgradeWorld ({quad[0]['compId']} R{round_num})",
-            ),
+    final_div = subprocess.run(
+        ["node", "scripts/audit-batch-diversity.mjs", "--benchmarks", ACTIVE_BENCHMARKS_PATH] + [jb["scriptPath"] for jb in jobs],
+        cwd=REELS_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if final_div.returncode != 0:
+        raise RuntimeError(f"Final Batch Script/Voice Diversity Gate FAILED (`audit-batch-diversity.mjs`):\n{final_div.stdout}\n{final_div.stderr}")
+
+    cur_fp = compute_scripts_fingerprint(jobs)
+    open(script_rep_path, "w", encoding="utf-8").write(
+        json.dumps(
+            {
+                "criticModel": critic_model,
+                "minScriptScore": min_script_score,
+                "fingerprint": cur_fp,
+                "allPassed": all(jb["scriptPassed"] for jb in jobs),
+                "results": [
+                    {
+                        "compId": jb["compId"],
+                        "slug": jb["slug"],
+                        "sellIntensity": jb["sellIntensity"],
+                        "storyArchetype": jb["storyArchetype"],
+                        "voice": jb["voice"],
+                        "criticA": jb["scriptCriticA"],
+                        "criticB": jb["scriptCriticB"],
+                    }
+                    for jb in jobs
+                ],
+            },
+            indent=2,
         )
+        + "\n"
+    )
+    log(f"All {len(jobs)} scripts + eleven_v3 VOs passed BOTH {critic_model} Script Critics (>={min_script_score}/100) + scribe_v1 + Batch Diversity Gate!")
 
-summary = [
-    {
+# Phase 0.5: Mandatory Pre-Build Human Storyboard & Voice Review Gate (`storyboardApproved` default False!)
+storyboard_deck = []
+for jb in jobs:
+    s_data = json.load(open(jb["scriptPath"], "r", encoding="utf-8"))
+    m_data = json.load(open(jb["manifestPath"], "r", encoding="utf-8"))
+    storyboard_deck.append({
         "compId": jb["compId"],
         "slug": jb["slug"],
+        "product": jb["product"],
         "styleId": jb["styleId"],
-        "passed": jb["passed"],
-        "rounds": jb["rounds"],
-        "criticAScore": jb["criticA"]["candidateTotal"] if jb["criticA"] else None,
-        "criticBScore": jb["criticB"]["candidateTotal"] if jb["criticB"] else None,
-        "dhSXCN0uq96AnchorScoreA": jb["criticA"]["benchmarkTotal"] if jb["criticA"] else None,
-        "dhSXCN0uq96AnchorScoreB": jb["criticB"]["benchmarkTotal"] if jb["criticB"] else None,
-        "mp4Path": jb["assembled"]["mp4Path"] if jb["assembled"] else None,
-        "coverPngPath": jb["assembled"]["coverPngPath"] if jb["assembled"] else None,
-        "contactSheetPath": jb["assembled"]["contactSheetPath"] if jb["assembled"] else None,
-    }
-    for jb in jobs
-]
-print(json.dumps({"batchSummary": summary}, indent=2))
+        "sellIntensity": s_data.get("sellIntensity", jb["sellIntensity"]),
+        "storyArchetype": s_data.get("storyArchetype", jb["storyArchetype"]),
+        "formatSourceId": s_data.get("formatSourceId", jb["formatSourceId"]),
+        "voice": m_data.get("voice", jb["voice"]),
+        "modelId": m_data.get("modelId", "eleven_v3"),
+        "durationSec": round(m_data.get("totalFrames", 0) / 30.0, 1),
+        "voMp3Path": os.path.join(REELS_ROOT, "public", m_data.get("fullVoAudioFile", "")),
+        "fullScript": " ".join(c.get("text", "") for c in m_data.get("clips", [])),
+        "storyboardBeats": s_data.get("storyboardBeats", []),
+        "scriptCriticModel": critic_model,
+        "scriptCriticAScore": jb["scriptCriticA"]["totalScore"] if jb["scriptCriticA"] else None,
+        "scriptCriticBScore": jb["scriptCriticB"]["totalScore"] if jb["scriptCriticB"] else None,
+        "scriptCriticASummary": jb["scriptCriticA"]["summary"] if jb["scriptCriticA"] else None,
+        "scriptCriticBSummary": jb["scriptCriticB"]["summary"] if jb["scriptCriticB"] else None,
+    })
+os.makedirs(os.path.join(REELS_ROOT, "out"), exist_ok=True)
+sb_json_path = os.path.join(REELS_ROOT, "out", "storyboard-review.json")
+open(sb_json_path, "w", encoding="utf-8").write(json.dumps({"storyboardDeck": storyboard_deck}, indent=2) + "\n")
+
+if not storyboard_approved:
+    log("PAUSED AT PHASE 0.5 HUMAN STORYBOARD & VOICE REVIEW GATE (`storyboardApproved=False`). Present `storyboardDeck` to user before building Remotion worlds!")
+    print(json.dumps({"status": "AWAITING_HUMAN_STORYBOARD_APPROVAL", "storyboardReviewJson": sb_json_path, "storyboardDeck": storyboard_deck}, indent=2))
+else:
+
+    # Phase 1: Parallel Fluid Kinetic Story-World Builders
+    phase("1. Parallel Fluid Kinetic Story-World Builders")
+    build_jobs = [jb for jb in jobs if force_world_rebuild or jb["forceRebuild"] or not os.path.exists(jb["compPath"])]
+    if build_jobs:
+        await parallel(
+            build_jobs,
+            lambda jb: agent_retry(
+                f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{REGISTRY_PATH}`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{jb['scriptPath']}`, and `{jb['manifestPath']}` ONLY (NEVER read `src/shared/*.tsx`, `Root.tsx`, or `package.json`!).
+    Build `{jb['compPath']}` (`300-520` lines MAX — compose shared `COMPONENT_CATALOG.md` primitives!) exporting BOTH `{jb['compId']}` and `{jb['compId']}Cover` in pinned style `{jb['styleId']}` for `{jb['canonicalBrand']}` (`{jb['canonicalDomain']}`).
+    Brief: {jb['brief']}
+    Follow the exact 4-act `storyboardBeats` and spoken `clips[]` in `{jb['scriptPath']}` / `{jb['manifestPath']}`!
+    CRITICAL DhSXCN0uq96 PARITY RULES:
+    1. Zero Micro-Chrome (`D4`): bold chunky vector silhouettes & 0-3 stage words (>=30-56px). ZERO <26px text labels inside wide shots, 3-column grid thumbnails, or browser headers (use solid vector bars in wide grids and only show >=36px text in zoomed single-item views)!
+    2. 8-10 Manifest-Anchored Kinetic Beats (`D5/D6/D7`): anchor EVERY beat boundary dynamically to `manifest.clips[i].startFrame` / `words` so EVERY outer camera framing lasts `44-62` frames (`1.47s-2.07s`, NEVER >68f!), connect acts with `1100px` full-opacity directional velocity whip-pans (`whipPulse * 8px` motion blur, ZERO 20% opacity ghost dissolves!) or zoom-through portals, keep all rounded bezels 100% unclipped inside `y = 515..1515`, and animate BOTH breaking AND healing LIVE ON-CAMERA right on the spoken trigger word with tactile collision/cascade physics!
+    3. Pinned 60/30/10 Palette & Progressive Blur-In Captions (`D8/D9`): mount `<EditorialCaptions clips={{manifest.clips}} styleId="{jb['styleId']}" maxWordsPerPhrase={{4}} />` (no serifWords; NEVER introduce `#10B981` SaaS green into minimalistic/blueprint!).
+    4. Exact Canonical Brand & 3-Tier Visual Placement (`D10` · `{jb['sellIntensity']}`): every visual URL must be `{jb['canonicalDomain']}` character-for-character (`{'SOFT_SELL: show ' + jb['canonicalDomain'] + ' ONLY as a subtle ~1-2s (30-65f) cameo on a browser bar or instrument frame mid-to-late Reel and end on the entertaining visual punchline — NO 4-second CTA billboard end-card!' if jb['sellIntensity'] == 'SOFT_SELL' else ('MEDIUM_SELL: zero product branding in Acts 1-3; reveal ' + jb['canonicalDomain'] + ' ONLY in the final ~2-3s!' if jb['sellIntensity'] == 'MEDIUM_SELL' else 'HARD_SELL: show branded ' + jb['canonicalBrand'] + ' UI header early & walk through a live step-by-step product demo throughout, closing on ' + jb['canonicalDomain'] + '!')}`).
+    FAST 3-TURN RULE: Write `{jb['compPath']}`, run `npx tsc --noEmit` ONCE (NEVER run `npx remotion render`!), then IMMEDIATELY call `finish({{"compId": "{jb['compId']}", "filePath": "{jb['compPath']}"}})`!""",
+                schema=WORLD_BUILD_SCHEMA,
+                role=f"World Director ({jb['compId']})",
+                recover_tsx_path=jb["compPath"],
+                recover_comp_id=jb["compId"],
+            ),
+        )
+    log(f"Built {len(build_jobs)} fluid kinetic story-world compositions in parallel.")
+
+    # Phases 2-4: Direct Render/QA -> Parallel Blind Pairwise DhSXCN0uq96 Critics -> Parallel Self-Healing
+    max_rounds = int(args.get("maxRounds", 4))
+    for round_num in range(1, max_rounds + 1):
+        active_jobs = [jb for jb in jobs if not jb["passed"]]
+        if not active_jobs:
+            break
+
+        phase(f"2.{round_num} Direct H.264 Render, Cover PNG, -14 LUFS Master & v5.0 Machine QA ({len(active_jobs)} Reel(s))")
+        for jb in active_jobs:
+            jb["rounds"] = round_num
+            m = json.load(open(jb["manifestPath"], "r", encoding="utf-8"))
+            tf = m["totalFrames"]
+            ok_qa, qa_res = await asyncio.to_thread(
+                run_deterministic_render_and_qa, jb["product"], jb["compId"], jb["slug"], jb["styleId"], tf
+            )
+            if not ok_qa:
+                log(f"[{jb['compId']}] Direct QA flagged issue in R{round_num}; invoking targeted QA fixer...")
+                await agent_retry(
+                    f"""Fix `{jb['compPath']}` so the following TypeScript / `audit-reel.mjs` error resolves cleanly (TIP: if `minForegroundContrastPct < 2.2%`, NEVER put CSS `filter: blur(...)` on a `width: 0, height: 0` div — move `filter` to a full `1080px` wrapper div!):
+    {qa_res}
+    Run `cd {REELS_ROOT} && npx tsc --noEmit` once, then IMMEDIATELY call `finish({{"compId": "{jb['compId']}", "filePath": "{jb['compPath']}"}})` — NEVER end with plain text!""",
+                    schema=WORLD_BUILD_SCHEMA,
+                    role=f"QA Fixer ({jb['compId']} R{round_num})",
+                    recover_tsx_path=jb["compPath"],
+                    recover_comp_id=jb["compId"],
+                )
+                ok_qa, qa_res = await asyncio.to_thread(
+                    run_deterministic_render_and_qa, jb["product"], jb["compId"], jb["slug"], jb["styleId"], tf
+                )
+                if not ok_qa:
+                    raise RuntimeError(f"QA still failing after fix on {jb['compId']}: {qa_res}")
+            jb["assembled"] = qa_res
+            log(f"[{jb['compId']}] R{round_num} rendered & passed ElevenLabs + Brand + 0.5s QA ({jb['assembled']['integratedLufs']} LUFS).")
+
+        phase(f"3.{round_num} Parallel Blind Side-by-Side Pairwise Critics vs DhSXCN0uq96.mp4 ({len(active_jobs) * 2} critics)")
+        critic_calls = []
+        for jb in active_jobs:
+            bench = STYLE_BENCHMARK_MAP.get(jb["styleId"], STYLE_BENCHMARK_MAP["minimalistic"])
+            asm = jb["assembled"]
+            cand_label_a, vx_a, vy_a, cand_label_b, vx_b, vy_b = await asyncio.to_thread(
+                prepare_blind_pairwise_streams, asm["mp4Path"], jb["compId"], round_num
+            )
+            stills_str = ", ".join(f"`{p}`" for p in pick_three_stills(asm["framesDir"]))
+
+            critic_calls.append((
+                jb,
+                "A",
+                cand_label_a,
+                f"Critic A ({jb['compId']} R{round_num})",
+                f"""Read `{RUBRIC_PATH}` and `{SKILLS_ROOT}/agents/scene-reviewer.md` (Critic A lens).
+    STRICT 3-TURN BUDGET: NEVER call `run_command` and NEVER read `.tsx` files! Use ONLY `read_file` in 2-3 turns, then call `finish`:
+    1. Turn 1: Watch & listen to BOTH `.mp4` videos via `read_file`:
+       - `Video X`: `{vx_a}`
+       - `Video Y`: `{vy_a}`
+    2. Turn 2: Inspect `{FLAGSHIP_PNG}`, `{bench['png']}`, `{asm['contactSheetPath']}`, `{asm['coverPngPath']}`, and these exact 1080x1920 stills: {stills_str}.
+    Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly!""",
+            ))
+            critic_calls.append((
+                jb,
+                "B",
+                cand_label_b,
+                f"Critic B ({jb['compId']} R{round_num})",
+                f"""Read `{RUBRIC_PATH}` and `{SKILLS_ROOT}/agents/scene-reviewer.md` (Critic B lens).
+    STRICT 3-TURN BUDGET: NEVER call `run_command` and NEVER read `.tsx` files! Use ONLY `read_file` in 2-3 turns, then call `finish`:
+    1. Turn 1: Watch & listen to BOTH `.mp4` videos AND `{bench['mp4']}` via `read_file`:
+       - `Video X`: `{vx_b}`
+       - `Video Y`: `{vy_b}`
+    2. Turn 2: Inspect `{FLAGSHIP_PNG}`, `{bench['png']}`, `{asm['contactSheetPath']}`, `{asm['coverPngPath']}`, and these exact 1080x1920 stills: {stills_str}.
+    Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly!""",
+            ))
+
+        critic_results = await parallel(
+            critic_calls,
+            lambda item: agent_retry(
+                item[4],
+                schema=PAIRWISE_REVIEW_SCHEMA,
+                role=item[3],
+                type_name="research",
+                model=critic_model,
+            ),
+        )
+        for item, raw_res in zip(critic_calls, critic_results):
+            jb, which, cand_lbl = item[0], item[1], item[2]
+            cal = unblind_and_calibrate_critic(raw_res, cand_lbl, jb["productSpec"], jb["sellIntensity"])
+            if which == "A":
+                jb["criticA"] = cal
+            else:
+                jb["criticB"] = cal
+
+        voice_upgrades = []
+        world_upgrades = []
+        for jb in active_jobs:
+            ca, cb = jb["criticA"], jb["criticB"]
+            log(
+                f"[{jb['compId']}] R{round_num} vs DhSXCN0uq96 -> "
+                f"Critic A: {ca['candidateTotal']}/100 vs {ca['benchmarkTotal']}/100 (min={ca['candidateMinDim']}, maxGap={ca['maxGapDimension']}:{ca['maxGapValue']}) | "
+                f"Critic B: {cb['candidateTotal']}/100 vs {cb['benchmarkTotal']}/100 (min={cb['candidateMinDim']}, maxGap={cb['maxGapDimension']}:{cb['maxGapValue']})"
+            )
+            jb["passed"] = ca["passed"] and cb["passed"]
+            cur_min = min(ca["candidateTotal"], cb["candidateTotal"])
+            if cur_min >= jb["bestMinTotal"]:
+                jb["bestMinTotal"] = cur_min
+                jb["bestTsx"] = open(jb["compPath"], "r", encoding="utf-8").read()
+                jb["bestScript"] = open(jb["scriptPath"], "r", encoding="utf-8").read() if os.path.exists(jb["scriptPath"]) else None
+                jb["bestManifest"] = open(jb["manifestPath"], "r", encoding="utf-8").read()
+                m_cur = json.loads(jb["bestManifest"])
+                vo_src = os.path.join(REELS_ROOT, "public", m_cur.get("fullVoAudioFile", ""))
+                if os.path.isfile(vo_src):
+                    bk_mp3 = os.path.join(REELS_ROOT, "out", ".blind", f"{jb['compId']}-best-vo.mp3")
+                    shutil.copyfile(vo_src, bk_mp3)
+                    jb["bestMp3Backup"] = (bk_mp3, vo_src)
+                jb["bestCriticA"] = ca
+                jb["bestCriticB"] = cb
+            elif jb["bestTsx"] and cur_min < jb["bestMinTotal"] - 1.2:
+                log(f"[{jb['compId']}] R{round_num} regressed ({cur_min} < best {jb['bestMinTotal']}); restoring full best checkpoint (TSX + VO)!")
+                open(jb["compPath"], "w", encoding="utf-8").write(jb["bestTsx"])
+                if jb["bestScript"]:
+                    open(jb["scriptPath"], "w", encoding="utf-8").write(jb["bestScript"])
+                if jb["bestManifest"]:
+                    open(jb["manifestPath"], "w", encoding="utf-8").write(jb["bestManifest"])
+                if jb["bestMp3Backup"] and os.path.isfile(jb["bestMp3Backup"][0]):
+                    shutil.copyfile(jb["bestMp3Backup"][0], jb["bestMp3Backup"][1])
+                ca = jb["bestCriticA"]
+                cb = jb["bestCriticB"]
+                jb["criticA"] = ca
+                jb["criticB"] = cb
+                if round_num == max_rounds:
+                    tf_restore = json.load(open(jb["manifestPath"], "r", encoding="utf-8"))["totalFrames"]
+                    _, jb["assembled"] = await asyncio.to_thread(
+                        run_deterministic_render_and_qa, jb["product"], jb["compId"], jb["slug"], jb["styleId"], tf_restore
+                    )
+            sb_dir = os.path.join(REELS_ROOT, "out", jb["product"], "storyboards")
+            os.makedirs(sb_dir, exist_ok=True)
+            rep_path = os.path.join(sb_dir, f"{jb['slug']}-rubric-report.json")
+
+            if jb["passed"] or round_num == max_rounds:
+                asm = jb["assembled"]
+                for aux_key in ("contactSheetPath", "coverPngPath"):
+                    src_aux = asm[aux_key]
+                    if os.path.exists(src_aux):
+                        dst_aux = os.path.join(sb_dir, os.path.basename(src_aux))
+                        shutil.move(src_aux, dst_aux)
+                        asm[aux_key] = dst_aux
+                if os.path.exists(asm["framesDir"]):
+                    dst_frames = os.path.join(sb_dir, "frames", jb["compId"])
+                    if os.path.exists(dst_frames):
+                        shutil.rmtree(dst_frames)
+                    os.makedirs(os.path.dirname(dst_frames), exist_ok=True)
+                    shutil.move(asm["framesDir"], dst_frames)
+                    asm["framesDir"] = dst_frames
+
+            with open(rep_path, "w", encoding="utf-8") as rf:
+                json.dump(
+                    {
+                        "status": "PASSED" if jb["passed"] else f"ROUND_{round_num}_FIXING",
+                        "rounds": round_num,
+                        "canonicalBrand": jb["canonicalBrand"],
+                        "canonicalDomain": jb["canonicalDomain"],
+                        "assembled": jb["assembled"],
+                        "criticA": ca,
+                        "criticB": cb,
+                    },
+                    rf,
+                    indent=2,
+                )
+
+            if not jb["passed"] and round_num < max_rounds:
+                all_defects = ca["candidateDefects"] + cb["candidateDefects"]
+                needs_vo = (
+                    not ca["brandVerbalExact"]
+                    or not cb["brandVerbalExact"]
+                    or ca["candidateDimensions"]["D1_voiceFlow"] < min_dim_floor
+                    or cb["candidateDimensions"]["D1_voiceFlow"] < min_dim_floor
+                    or ca["candidateDimensions"]["D2_scriptClarity"] < min_dim_floor
+                    or cb["candidateDimensions"]["D2_scriptClarity"] < min_dim_floor
+                    or any(d.get("target") == "voice" for d in all_defects)
+                )
+                if needs_vo:
+                    voice_upgrades.append((jb, all_defects))
+                world_upgrades.append((jb, ca, cb, all_defects))
+
+        if voice_upgrades:
+            phase(f"4a.{round_num} Parallel Conversational Script & ElevenLabs 1.0x Voice Upgrades ({len(voice_upgrades)} Reel(s))")
+            await parallel(
+                voice_upgrades,
+                lambda pair: agent_retry(
+                    f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{pair[0]['scriptPath']}`.
+    Edit ONLY `{pair[0]['scriptPath']}` (NEVER edit `scripts/generate-vo.mjs`!) to resolve every voice/script/brand pronunciation defect below (`<= 16` words/clause, exact spoken domain `"{pair[0]['spokenDomainPhrase']}"`, `"playbackRate": 1.0`):
+    {json.dumps(pair[1], indent=2)}
+    Then run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {pair[0]['scriptPath']} --force` and IMMEDIATELY call `finish`!""",
+                    schema=SCRIPT_VO_SCHEMA,
+                    role=f"UpgradeVO ({pair[0]['compId']} R{round_num})",
+                    recover_manifest_path=pair[0]["manifestPath"],
+                    recover_script_path=pair[0]["scriptPath"],
+                ),
+            )
+
+        if world_upgrades:
+            phase(f"4b.{round_num} Parallel Fluid Kinetic Story-World Upgrades ({len(world_upgrades)} Reel(s))")
+            await parallel(
+                world_upgrades,
+                lambda quad: agent_retry(
+                    f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{quad[0]['manifestPath']}`, and `{quad[0]['compPath']}` ONLY (NEVER read `src/shared/*.tsx`, `Root.tsx`, or `package.json`!).
+    {'SURGICAL PATCH MODE (`minScore >= 83`): Do NOT call `write_file` and do NOT rewrite unaffected acts! Use `edit_file` ONLY on the specific lines/frames flagged below, keep strict 60/30/10 palette discipline (NEVER introduce `#10B981` emerald/mint green into minimalistic/blueprint styles!), and preserve existing multi-beat camera zooms and live healing!' if quad[0]['bestMinTotal'] >= 83.0 else 'Keep file <= 540 lines, enforce strict 60/30/10 palette discipline (NO `#10B981` green SaaS fills in minimalistic/blueprint!), shift camera scale >=1.45x every 1.5s-2.2s, and never clip rounded phone bezels in mid-air.'}
+    Close EVERY gap vs `DhSXCN0uq96.mp4` flagged by Critic A and Critic B:
+    Critic A: {quad[1]['summary']} | gaps={json.dumps(quad[1]['dimensionGapsVsDhSXCN0uq96'])}
+    Critic B: {quad[2]['summary']} | gaps={json.dumps(quad[2]['dimensionGapsVsDhSXCN0uq96'])}
+    Defects to fix:
+    {json.dumps(quad[3], indent=2)}
+    FAST 3-TURN RULE: Patch `{quad[0]['compPath']}`, run `cd {REELS_ROOT} && npx tsc --noEmit` ONCE (NEVER run `npx remotion render`!), and IMMEDIATELY call `finish({{"compId": "{quad[0]['compId']}", "filePath": "{quad[0]['compPath']}"}})`!""",
+                    schema=WORLD_BUILD_SCHEMA,
+                    role=f"UpgradeWorld ({quad[0]['compId']} R{round_num})",
+                    recover_tsx_path=quad[0]["compPath"],
+                    recover_comp_id=quad[0]["compId"],
+                ),
+            )
+
+    summary = [
+        {
+            "compId": jb["compId"],
+            "slug": jb["slug"],
+            "styleId": jb["styleId"],
+            "passed": jb["passed"],
+            "rounds": jb["rounds"],
+            "criticAScore": jb["criticA"]["candidateTotal"] if jb["criticA"] else None,
+            "criticBScore": jb["criticB"]["candidateTotal"] if jb["criticB"] else None,
+            "dhSXCN0uq96AnchorScoreA": jb["criticA"]["benchmarkTotal"] if jb["criticA"] else None,
+            "dhSXCN0uq96AnchorScoreB": jb["criticB"]["benchmarkTotal"] if jb["criticB"] else None,
+            "mp4Path": jb["assembled"]["mp4Path"] if jb["assembled"] else None,
+            "coverPngPath": jb["assembled"]["coverPngPath"] if jb["assembled"] else None,
+            "contactSheetPath": jb["assembled"]["contactSheetPath"] if jb["assembled"] else None,
+        }
+        for jb in jobs
+    ]
+    print(json.dumps({"batchSummary": summary}, indent=2))

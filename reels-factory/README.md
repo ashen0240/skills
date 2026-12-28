@@ -1,6 +1,6 @@
 # Reels Factory v5.0 (`~/repos/reels-factory`)
 
-Pure-AI Remotion (`1080×1920 @ 30fps`) + **100% ElevenLabs** (`eleven_v3` / `eleven_multilingual_v2` single-take `/with-timestamps` + `scribe_v1` ASR) Motion-UI video engine paired with `skills/viral-remotion-reels` (`Step 09` & `Step 15`).
+Pure-AI Remotion (`1080×1920 @ 30fps`) + **100% ElevenLabs** (`eleven_v3` / `eleven_multilingual_v2` single-take `/with-timestamps` + `scribe_v1` ASR) Motion-UI video engine paired with `skills/viral-remotion-reels` (`Step 13`, `Step 14` & `Step 15`).
 
 ## Core Engine Highlights (`src/shared/`)
 - **4 Pinned Design Systems (`reelStyles.ts`):** `minimalistic` (`DhSXCN0uq96` light studio grid), `blueprint` (technical navy CAD schematic), `bouncy` (warm paper + 4-handle Figma selection box), and `tech` (dark carbon multi-surface depth camera).

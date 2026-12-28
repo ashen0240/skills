@@ -6,26 +6,27 @@
 
 ## Mandatory Sections (Expert Frameworks: *Clean Architecture*, *OWASP ASVS Level 1*)
 
-### 1. 3-Layer Frontend vs. Backend & Storage/DB Decision Matrix (HARD STUDIO RULES)
-Explicitly justify every layer in `ARCHITECTURE.md` using these locked rules (zero framework roulette):
-- **Frontend vs. Backend Rule (Default = 100% Browser Frontend):**
-  - **100% Browser Client (`Canvas`, `Web Workers`, `WASM`, `pdf.js`, `pdf-lib` on Cloudflare Pages — `$0/mo`):** Mandatory default for all file transforms, calculators, simulators, and single-user editors.
-  - **Stateless Backend (`Cloudflare Pages Functions` in `functions/api/*.ts` — `$0/mo`, NO Database):** Use *only* when browser CORS blocks external URL fetching (e.g. Site Audit) or a stateless secret API key is needed (e.g. Resend email) without user logins.
-  - **Stateful Backend (`Supabase` Auth + Postgres + RLS + Edge Functions — Spend Cap ON):** Spin up a Supabase project **ONLY** when the app requires **User Login / Cross-Device Sync**, **Multi-User Shared Records**, or **Paid Pro Subscriptions** *(protects against Supabase's 2-free-project org limit and 7-day idle pause on free anonymous utilities)*.
-  - **Heavy Compute Escape Hatch (`Railway` / `Fly.io` ~`$5/mo` capped Docker worker):** Use *only* for `>30s` FFmpeg/Python/Chromium jobs physically impossible in browser WASM or Edge Functions.
-- **Storage & Database Rule (Never Spin Up Postgres for Anonymous Tools):**
-  - **URL Query / Hash State (`?z=...`, `<2KB`):** Default for **1-click shareable links** (`$0` DB cost).
-  - **`localStorage` (Versioned JSON, `<2MB`):** Default for user settings, recent history, theme, and small presets (`schemaVersion` + corrupt-JSON backup/fallback mandatory).
-  - **`IndexedDB` (`2MB–250MB`):** Default for local drafts containing large binary files (PDFs, images, audio).
-  - **`Supabase Postgres` (`RLS` ON Day 1; `SELECT`-only client RLS on billing/entitlement tables):** Use *only* for authenticated user records, multi-user data, and Stripe/Paddle Pro entitlements.
-  - **`Cloudflare R2` (`$0` egress) / `Supabase Storage`:** Use if Paid Pro stores server-side files `>1MB` — **never** store binary blobs in Postgres rows.
+### 1. 100% All-Browser Mandate & Escape-Hatch Matrix (HARD STUDIO RULES)
+Explicitly confirm in `ARCHITECTURE.md` that the product uses the **100% Browser Client Default** (zero backend maintenance across a 20–100 site traffic portfolio):
+- **Frontend vs. Backend Rule (STRONG DEFAULT = 100% Static Browser Client on Cloudflare Pages — `$0/mo` at `15M` PVs/mo):**
+  - **100% Browser Client (`Canvas`, `Web Workers`, `WASM`, `WebAudio`, `WebGL`, `pdf.js`, `pdf-lib`, deterministic `YYYY-MM-DD` daily game seeds on Cloudflare Pages — `$0/mo`, ZERO Servers/DB/Auth):** Mandatory studio default for **95%+ of builds**! If a feature would require a backend server, re-architect it to run locally in browser WASM/Workers/IndexedDB or cut that sub-feature so the site scales from `1k` to `15M` PVs/mo with `$0` infra and `0` ops alerts.
+  - **Rare Opt-In Escape Hatches (ONLY When Explicitly Approved by Founder — NEVER Default):**
+    - *Stateless Proxy (`Cloudflare Pages Functions` `functions/api/*.ts` — `$0/mo`, NO DB):* Only if the core product is physically impossible without a stateless server CORS fetch.
+    - *Stateful Backend (`Supabase` Auth + Postgres + RLS, Spend Cap ON) / Compute Worker:* Only if the founder explicitly requested logins or a paid Server-Pro tier (protects against Supabase's 2-free-project org limit, 7-day idle pause, and maintenance drag).
+- **Storage & State Rule (100% Zero-DB Browser Persistence):**
+  - **URL Query / Hash State (`?z=...`, `<2KB`):** Default for **1-click shareable links & deep-linked presets** (`$0` DB cost).
+  - **`localStorage` (Versioned JSON, `<2MB`):** Default for user settings, daily game streaks/stats, recent history, theme, and presets (`schemaVersion` + corrupt-JSON fallback mandatory).
+  - **`IndexedDB` (`2MB–250MB`):** Default for local drafts/workspaces containing large binary files (PDFs, images, audio, video frames).
 
-### 2. Unbypassable Server-Side Pro Split + Clean Core Decoupling
-- **Pro Tier (ALWAYS UNBYPASSABLE):** Every paid Pro capability & entitlement MUST execute and verify **server-side** (Edge Function checking signed JWT + Postgres `subscriptions` row; **never** a client-side `if (isPro)` flag).
-- **Clean Architecture (`src/core/`):** Pure framework-free domain engine (`src/core/` with zero React/DOM/browser globals) cleanly separated from thin views (`src/components/`), browser I/O (`src/lib/`), and server routes (`functions/` or `supabase/functions/`).
+### 2. Clean Core Decoupling (`src/core/`) (+ Server-Side Rule *Only If* Opt-In Pro Exists)
+- **Clean Architecture (`src/core/`):** Pure framework-free domain/game engine (`src/core/` with zero React/DOM/browser globals) cleanly separated from thin views (`src/components/`) and browser I/O (`src/lib/`).
+- *(If—and only if—an opt-in paid Pro tier was explicitly requested, enforce entitlements server-side via signed JWT + `SELECT`-only RLS, never via a client-side `if (isPro)` flag.)*
 
-### 3. Early SEO Pre-Rendered URL Route Map (One-Way Door — Plan Before Coding!)
-- Define the exact **Static / Build-Time Pre-Rendered HTML Route Architecture** for `/` + Step 02's **5–15 long-tail SEO spoke routes** (`/<sub-tool>/`) + legal routes (`/privacy/`, `/terms/`, `/about/`, `/contact/`), mapping each route's unique static `<title>`, `<h1>`, `<meta description>`, `<link rel="canonical">`, tool preset config, and `FAQPage` JSON-LD so Googlebot & AI crawlers (`OAI-SearchBot`, `PerplexityBot`) never hit an empty `<div id="root">`.
+### 3. Hub-Domain Multi-Tool Subfolder vs. Standalone Pre-Rendered Route Map (One-Way Door!)
+- **Default Hub Monorepo Architecture (`https://<hub>.com/<tool-slug>/`):**
+  - Mount each new tool/game as a **code-split, lazy-loaded module (`src/tools/<tool-slug>/`)** inside its Topical Hub repository (`~/repos/<hub-name>`) so visiting `/<tool-slug>/` downloads **only** that tool's JS/WASM bundle while sharing 1 unified design system, 1 `seo-routes.json`, 1 `/llms.txt`, 1 `/ads.txt`, 1 GA4 property, 1 CMP, and shared `/privacy/`, `/terms/`, `/about/`, `/contact/` legal pages!
+  - Pre-render static HTML (`dist/<tool-slug>/index.html` + `5–15` preset sub-spokes `dist/<tool-slug>/<preset>/index.html`) with unique `<title>`, `<h1>`, `<meta description>`, canonical URL, **`800–1,500`-word rich methodology/FAQ `#seo-editorial` section** (eliminating AdSense "Thin Content" rejections), and `SoftwareApplication` + `FAQPage` JSON-LD so Googlebot & AI crawlers never hit an empty `<div id="root">`.
+  - *(When bootstrapping a brand-new Hub #1–#4 or an approved standalone `.com`, apply the exact same static pre-rendered route architecture at root `/` + `/<spoke>/`.)*
 
 ### 4. OWASP ASVS L1 Security & One-Way Doors Register
 - Flag One-Way Doors (`.com` domain, public SEO URL slugs, storage/DB schema, client-vs-server Pro boundary).
@@ -34,16 +35,16 @@ Explicitly justify every layer in `ARCHITECTURE.md` using these locked rules (ze
 ## Mandatory Step PDF & `QA/Step-03A-Architecture/Turn-N` Bot Reports (NEVER SKIP)
 1. Save `ARCHITECTURE.md` and create `Step-03A-Architecture` inside `<qaFolderId>`.
 2. On **every critic turn (`Turn 1..3`)**, upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` to `QA/Step-03A-Architecture/`.
-3. Render `03A-Architecture.pdf` via `export-step-pdf.mjs`, upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
+3. Render `03A-Architecture.pdf` via `export-step-pdf.mjs` and upload to `<productFolderId>`.
 
 ## Automated Gate (Objective Pass/Fail)
-- Stack/Storage Justification table, `src/core/` isolation tree, Static Pre-Rendered SEO Route Map, 0 client-only Pro gates, and OWASP ASVS L1 controls verified.
+- 100% All-Browser `$0/mo` Justification, `src/core/` isolation tree, Static Pre-Rendered SEO Route Map, and OWASP ASVS L1 controls verified.
 - `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `03A-Architecture.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
 ## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
 - **Critic A (Staff Architect, SEO Routing & OWASP Rubric):** Audits Frontend/Backend/DB choices, static HTML SEO pre-rendering, `$0` free scalability, RLS write-protection, and OWASP ASVS L1 -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform Security & Cost Attacker):** Tries to unlock Pro in DevTools/PostgREST, force unnecessary DB costs, break SSRF/XSS, or expose blank SPA HTML to Googlebot -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
-- Loop up to 3 turns until **both `>=80%`**, then update `03A-Architecture.pdf` + `00-Executive-Summary.pdf`.
+- Loop up to 3 turns until **both `>=80%`**, then update `03A-Architecture.pdf`.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to `Step 03B`.

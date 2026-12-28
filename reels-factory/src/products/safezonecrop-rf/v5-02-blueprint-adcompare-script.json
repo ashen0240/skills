@@ -1,0 +1,98 @@
+{
+  "product": "safezonecrop-rf",
+  "canonicalBrand": "SafeZoneCrop",
+  "canonicalDomain": "safezonecrop.com",
+  "spokenDomainPhrase": "safe zone crop dot com",
+  "styleId": "blueprint",
+  "sellIntensity": "MEDIUM_SELL",
+  "storyArchetype": "BLIND_AB_MYSTERY",
+  "formatSourceId": "golden-02-reelfactory-blueprint-schematic",
+  "modelId": "eleven_v3",
+  "voice": "charlie",
+  "stability": 0.50,
+  "targetBreathGapSec": 0.145,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "none",
+  "storyboardBeats": [
+    "Act 1 (0–4.8s · The $200 / 10,000-View Mystery): Deep navy CAD blueprint grid; $200 spend meter and 10,000-view sneaker ad schematic spin up while the tap counter stays frozen at 0.",
+    "Act 2 (4.8–6.2s · Mid-Reel Open-Loop Pivot): Camera punches into the blinking 0 TAPS badge and splits the blueprint stage into twin 9:16 frames on 'So what broke?'",
+    "Act 3 (6.2–15.5s · Twin Schematic Reveal — Spotless Editor vs. Swallowed Button): Left CAD frame shows Shop Now sitting spotless in the editor; right live Instagram frame drops the coral-hatched caption box straight over Shop Now, swallowing the button whole.",
+    "Act 4 (15.5–18.5s · End-Only REV B Callout): Blueprint dimension guide marks the clear safe zone above the caption box and flips to a crisp light REV B card revealing safezonecrop.com ONLY in the final 2.5 seconds."
+  ],
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "paid",
+    "two hundred",
+    "tapped",
+    "sneaker",
+    "broke",
+    "editor",
+    "spotless",
+    "instagram",
+    "caption",
+    "swallowed",
+    "button"
+  ],
+  "clips": [
+    {
+      "id": "v502-c1",
+      "text": "I paid two hundred bucks and nobody tapped.",
+      "highlightWords": [
+        "$200",
+        "nobody"
+      ]
+    },
+    {
+      "id": "v502-c2",
+      "text": "Ten thousand people saw my sneaker ad.",
+      "highlightWords": [
+        "thousand",
+        "sneaker"
+      ]
+    },
+    {
+      "id": "v502-c3",
+      "text": "So what broke?",
+      "highlightWords": [
+        "broke"
+      ]
+    },
+    {
+      "id": "v502-c4",
+      "text": "In my editor it looked spotless,",
+      "highlightWords": [
+        "editor",
+        "spotless"
+      ]
+    },
+    {
+      "id": "v502-c5",
+      "text": "but Instagram's caption box swallowed Shop Now whole.",
+      "highlightWords": [
+        "caption",
+        "swallowed"
+      ]
+    },
+    {
+      "id": "v502-c6",
+      "text": "I paid to advertise a button nobody saw.",
+      "highlightWords": [
+        "button",
+        "nobody"
+      ]
+    },
+    {
+      "id": "v502-c7",
+      "text": "Check yours on safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop.com"
+      ]
+    }
+  ]
+}

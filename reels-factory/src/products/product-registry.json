@@ -71,6 +71,7 @@
     "compactDomainToken": "cleanpage.com",
     "forbiddenTokens": [
       "pageclean",
+      "pageclean.com",
       "safezonecrop.com",
       "splithue.com"
     ]
@@ -83,8 +84,34 @@
     "compactDomainToken": "zonescrub.com",
     "forbiddenTokens": [
       "scrubzone",
+      "scrubzone.com",
       "safezonecrop.com",
       "splithue.com"
+    ]
+  },
+  "framecut": {
+    "canonicalBrand": "FrameCut",
+    "canonicalDomain": "framecut.com",
+    "spokenDomainPhrase": "frame cut dot com",
+    "spokenWordSequence": ["frame", "cut", "dot", "com"],
+    "compactDomainToken": "framecut.com",
+    "forbiddenTokens": [
+      "cutframe",
+      "cutframe.com",
+      "safezonecrop.com",
+      "splithue.com"
+    ]
+  },
+  "swifttabs": {
+    "canonicalBrand": "SwiftTabs",
+    "canonicalDomain": "swifttabs.com",
+    "spokenDomainPhrase": "swift tabs dot com",
+    "spokenWordSequence": ["swift", "tabs", "dot", "com"],
+    "compactDomainToken": "swifttabs.com",
+    "forbiddenTokens": [
+      "tabsswift",
+      "tabsswift.com",
+      "tabswift.com"
     ]
   }
 }

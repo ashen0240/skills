@@ -1,15 +1,15 @@
 ---
 name: viral-remotion-reels
 description: >-
-  ReelFactory-grade pure-AI vertical motion-UI video engine (1080x1920 @ 30fps)
-  for Remotion + ElevenLabs v3. Implements 4 pinned versioned design systems
-  (Minimalistic, Blueprint, Bouncy, Tech), borderless upper-third editorial
-  word-timed captions with Gaussian focus-snap, Hook Stack scripting, bespoke
-  vector/UI motion primitives, -14 LUFS mastered audio, 0.5s machine QA, and
-  blind pairwise DhSXCN0uq96 benchmark gating.
+  ReelFactory v5.0 pure-AI vertical motion-UI video engine (1080x1920 @ 30fps)
+  for Remotion + 100% ElevenLabs v3 single-take voiceovers. Implements 4 pinned
+  design systems (Minimalistic, Blueprint, Bouncy, Tech), progressive word-by-word
+  Gaussian blur-in captions, 49 zero-micro-chrome motion components, scribe_v1
+  canonical brand ASR gate, -14 LUFS mastering, 0.5s machine QA, and blind
+  Video X vs. Video Y pairwise DhSXCN0uq96.mp4 critic gating.
 ---
 
-# Viral Remotion Reels v5.0 — Complete ReelFactory-Parity 6-Agent System (`100% ElevenLabs 1.0x Voice -> Progressive Word Blur-In Captions -> Fluid Zero-Micro-Chrome Vector World -> Blind Pairwise DhSXCN0uq96.mp4 Critic Gate -> Post -> Learn`)
+# Viral Remotion Reels v5.0 — Complete ReelFactory-Parity 3-Agent System (`100% ElevenLabs 1.0x Voice -> Progressive Word Blur-In Captions -> Fluid Zero-Micro-Chrome Vector World -> Blind Pairwise DhSXCN0uq96.mp4 Critic Gate -> Post -> Learn`)
 
 You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel (`1080×1920`, `30fps`, `16s–45s`) + `3:4` Profile-Grid Cover PNG** at 1:1 quality and feature parity with `@reelfactory.dev` (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4`).
 
@@ -83,7 +83,7 @@ Never invent ad-hoc palettes. Pin every Reel to one of the **4 canonical ReelFac
 
 ---
 
-## 4. The 8-Step Quality-Gated AI Reel Pipeline
+## 4. The 5-Step Quality-Gated AI Reel Pipeline
 
 Execute every step in sequence; **do not advance past a failed gate**:
 
@@ -92,19 +92,24 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
 1. **`0 – 3s` The Hook:** Power word + active doing verb in the first clause + foreshadows the payoff. Never open with *"This is..."*, *"Today..."*, or product feature lists.
 2. **`3 – 7s` The Lock-In Zone:** Narrow who it is for (*"If you run paid TikTok ads..."*, *"If you edit vertical video..."*) and twist the concrete pain.
 3. **`<10s` Something to Wait For:** Name a count, milestone, or final payoff (*"Three numbers decide whether your CTA survives..."*, *"Watch what happens to the bottom badge..."*), plus one midway **Rehook** (*"Now look at the right edge."*).
-- **Gate 1:** `python3 ~/repos/skills/skills/ig-reels-scout/scripts/hookscore.py --hook "<first line>"` scores **`>= 70`**.
+- **Gate 1:** Zero `hookscore.py` dealbreaker flags (`"Hey guys"`, `"Stop scrolling"`, `"In this video"`, hashtags/emojis) and **`>= 90.0 / 100` from BOTH `Gemini Neon (Medium)` Script Critics (`SCRIPT_RUBRIC.md`)**.
 
 ### Step 2 — Script Anti-Slop, Sentence-Per-Picture & Monetization Optionality Gate
 - Keep utility/product Reels tight (`45–95` words / `16–32s`) or 5-step deep dives (`95–150` words / `32–50s`).
 - **One visual idea per sentence** — every sentence maps to one concrete drawing or UI state transformation. End on the final visual action/URL or comment trigger with zero summary fluff.
-- **Anti-Pitch Rule (`85%` problem/insight/proof · `<=15%` tool reveal):** Teach or prove something visually undeniable first; reveal `<domain>.com` naturally in the final beat as the instrument doing the work.
+- **Entertainment-First & Strict 3-Tier Sell Rule:**
+  - **`SOFT_SELL`:** `100%` entertaining story/reveal from first word to final punchline — **ZERO verbal product/domain callout in audio**; product only flashes **visually on screen for `~1–2s`**.
+  - **`MEDIUM_SELL`:** `85–90%` entertaining game, dare, mystery, or roast first (`0` product/domain/`"I built"` mentions before the final sentence) — **calls out `<domain>.com` ONLY at the very end (`<= 3s`)**.
+  - **`HARD_SELL`:** Hooky high-energy showcase (`<= 1` per batch) that **calls out the product early (`0–3s`) & throughout (`>= 2` verbal callouts + final `<domain>.com`) while giving a live step-by-step product demo**.
 - **Monetization Optionality Hard Ban (`v7.4+`):** **NEVER** say or display `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, `"0 bytes uploaded"`, or `"never leaves your browser"`.
-- **Gate 2:** Run `beats.py` (`hook <= 3.0s`, zero static beats `>4.0s`), `detect.py` (`PASS`), and regex-verify zero Monetization Optionality violations.
+- **Gate 2:** Run `beats.py --reel` (`hook <= 3.8s`, `<= 18`-word breath clauses) and `detect.py --reel` (`PASS`), and regex-verify zero Monetization Optionality violations.
 
-### Step 3 — 100% Real ElevenLabs Single-Take Voice & Ordered Brand `scribe_v1` ASR Gate
-- Run `node scripts/generate-vo.mjs <script.json> --force` (strictly ElevenLabs-only — non-ElevenLabs fallbacks are disabled; auto-negotiates `mp3_44100_192` on Creator+ or `mp3_44100_128` on Starter).
-- Rotate expressive creator voices (`liam`, `chris`, `will`, `jessica`, `charlie`, `laura`, `roger` — **never** `Adam` or `Brian`), keep every clause `<= 18` words so the narrator breathes naturally, and end with the exact plain space-separated `spokenDomainPhrase` from `src/products/product-registry.json`.
-- **Gate 3:** Manifest stamped `ttsProvider: "elevenlabs"` and `asrVerified: true` (`scribe_v1` confirms exact ordered product/domain syllables and zero spoken `"dash"`).
+### Step 3 — 100% Real ElevenLabs `eleven_v3` Smooth Single-Take Voice, Batch Diversity Linter & Pre-Build Human Storyboard Gate
+- Run `node scripts/generate-vo.mjs <script.json> --force` (defaults to **`eleven_v3`** with automatic **`~165ms` inter-sentence dead-air breath tightening** so cross-scene narration glides smoothly without cue-card pauses or `atempo` pitch warble).
+- Run `node scripts/audit-batch-diversity.mjs <script1.json> ...` — hard-blocks any batch with duplicate `storyArchetype`s, duplicate voices, `> 1` `HARD_SELL` / `"So I built..."` pitch, `< 40%` `weeklyRotatingFormats` from `active-benchmarks.json`, or `> 30%` pairwise lexical Jaccard overlap.
+- **Gate 3A (Machine):** Manifest stamped `ttsProvider: "elevenlabs"`, `modelId: "eleven_v3"`, `asrVerified: true`, and `audit-batch-diversity.mjs` exits `0` (enforcing strict `SOFT/MEDIUM/HARD` placement, zero AI participial tells, max `1` scolding imperative opener per batch, unique archetypes, and unique `eleven_v3` voices).
+- **Gate 3B (Enforced `Gemini Neon (Medium)` Double-Critic Script & Voice Gate — `SCRIPT_RUBRIC.md`):** Before human storyboard review or Remotion rendering, **two independent `Gemini Neon (Medium)` rating agents (`Script Critic A` and `Script Critic B`, `agents/script-reviewer.md`)** read `SCRIPT_RUBRIC.md` (anchored to verbatim `@reelfactory.dev` & `4.57M`-view viral transcripts) and listen directly to `<slug>-full-vo.mp3`. Every script + VO MUST score **`>= 90.0 / 100` (`min(S1..S10) >= 8.0`, `feelsLikeAd == False`, `hasAiCopywriterSyntax == False`)** from **BOTH** `Gemini Neon (Medium)` critics (auto-looping a Script & `eleven_v3` Voice Surgeon up to 4 rounds if either critic rejects!).
+- **Gate 3C (Mandatory Pre-Build Human Storyboard & Voice Review Gate):** `build_batch.py` defaults to `storyboardApproved: False` — pausing at **Phase 0.5** after all scripts pass BOTH `Gemini Neon (Medium)` critics so the human reviews the `>= 90/100` storylines, critic scorecards, & `eleven_v3` `.mp3` voiceovers (`out/storyboard-review.json`) **before** spending 30+ minutes rendering Remotion worlds (`storyboardApproved: True` resumes Phases 1–4, where both pairwise video critics also run on `Gemini Neon (Medium)`).
 
 ### Step 4 — Automated End-to-End Orchestration (`workflows/build_reel.py` & `workflows/build_batch.py`)
 Invoke `run_workflow` on `workflows/build_reel.py` (single Reel) or `workflows/build_batch.py` (parallel 4–5 Reel product batch):
@@ -120,6 +125,9 @@ run_workflow(
         "slug": "<reel-slug>",
         "styleId": "<minimalistic|blueprint|bouncy|tech>",
         "voice": "liam",
+        "canonicalBrand": "<BrandName>",
+        "canonicalDomain": "<domain>.com",
+        "spokenDomainPhrase": "<word1> <word2> dot com",
         "brief": "<story hook, zero-micro-chrome visual stage arc, and canonical domain payoff>"
     }
 )
@@ -135,9 +143,10 @@ Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles usin
   - `Critic A` and `Critic B` watch & listen to **BOTH `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` AND the candidate `.mp4`** shuffled anonymously as `Video X` and `Video Y` (with pass cutoffs hidden).
   - Python unblinds the scores, enforces hard `<= 7.0` caps on any dimension with a logged `"major"` defect, requires `0/10` veto on any visual/verbal brand mismatch, and loops targeted voice/world fixes (`<= 4` rounds) until **BOTH** critics score `>= 90/100`, `minDimension >= 8/10`, and `<= 1.5`-pt max deficit per category vs `DhSXCN0uq96`.
 
-### Step 5 — Clean Folder Hygiene, Trial-Reel Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
+### Step 5 — Clean Folder Hygiene, Dual-Mode Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
 - **Clean Folder Rule:** Keep **ONLY final `.mp4` files** at the top level of `out/<product>/` and `Products/<Product>/Reels/`; place all Contact Sheets, Cover PNGs, and Rubric JSON/PDF reports inside `storyboards/` (`Storyboards/` on Drive).
-- **Publish / Schedule (`scripts/publish-ig-reel.mjs`):**
+- **Mode A — Brand-New Accounts, TikTok & YouTube Shorts (Native iPhone Rule):** Warm up 3–5 days in-niche, save `.mp4` from Drive onto iPhone Photos, attach a trending native track at `3–6%` volume in-app, and post natively (avoids `<200`-view bot throttling on cold accounts).
+- **Mode B — Warmed Instagram Creator/Business Accounts (`scripts/publish-ig-reel.mjs`):**
   ```bash
   node ~/repos/skills/skills/viral-remotion-reels/scripts/publish-ig-reel.mjs \
     --mp4 ~/repos/reels-factory/out/<product>/<slug>.mp4 \

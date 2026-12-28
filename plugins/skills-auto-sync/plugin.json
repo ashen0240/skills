@@ -1,0 +1,6 @@
+{
+  "name": "skills-auto-sync",
+  "displayName": "Skills Auto-Sync",
+  "version": "1.0.0",
+  "description": "Keeps the local skills monorepo automatically synced with GitHub (ashen0240/skills) on every update while blocking secrets."
+}

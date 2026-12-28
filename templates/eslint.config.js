@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
 /**
- * Standardized `studio-pipeline` v7.2 Hardened ESLint Configuration
+ * Standardized `studio-pipeline` v7.6 Hardened ESLint Configuration
  * Incorporates Lauren Tan's ("All Code Is Slop (Except Mine)" / Grok Build) Trust Pyramid:
  *   "A rule in a markdown file is a request; a lint rule is a fact."
  *

@@ -1,0 +1,385 @@
+{
+  "product": "safezonecrop-rf",
+  "canonicalBrand": "SafeZoneCrop",
+  "canonicalDomain": "safezonecrop.com",
+  "styleId": "bouncy",
+  "sellIntensity": "MEDIUM_SELL",
+  "storyArchetype": "LIVE_TEARDOWN_REWRITE",
+  "formatSourceId": "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson",
+  "ttsProvider": "elevenlabs",
+  "modelId": "eleven_v3",
+  "outputFormat": "mp3_44100_128",
+  "voice": "jessica",
+  "voiceId": "cgSgspJ2msm6clMCkdW9",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "totalFrames": 649,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "Instagram stole half your Reel cover. Full screen, it looks like a magazine, until someone taps your profile. The grid crops it square and slices both ends off, so six Reels read like typos. That's why smart covers hug the center square. Preview your grid on SafeZoneCrop.com.",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v503-c1",
+      "text": "Instagram stole half your Reel cover.",
+      "highlightWords": [
+        "stole",
+        "half"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.667,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 80,
+      "words": [
+        {
+          "word": "Instagram",
+          "startFrame": 2,
+          "endFrame": 21
+        },
+        {
+          "word": "stole",
+          "startFrame": 23,
+          "endFrame": 31
+        },
+        {
+          "word": "half",
+          "startFrame": 34,
+          "endFrame": 48
+        },
+        {
+          "word": "your",
+          "startFrame": 49,
+          "endFrame": 55
+        },
+        {
+          "word": "Reel",
+          "startFrame": 56,
+          "endFrame": 62
+        },
+        {
+          "word": "cover.",
+          "startFrame": 64,
+          "endFrame": 77
+        }
+      ]
+    },
+    {
+      "id": "v503-c2",
+      "text": "Full screen it looks like a magazine,",
+      "highlightWords": [
+        "Full",
+        "magazine"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.267,
+      "playbackRate": 1,
+      "startFrame": 82,
+      "durationInFrames": 68,
+      "words": [
+        {
+          "word": "Full",
+          "startFrame": 82,
+          "endFrame": 93
+        },
+        {
+          "word": "screen",
+          "startFrame": 95,
+          "endFrame": 105
+        },
+        {
+          "word": "it",
+          "startFrame": 108,
+          "endFrame": 113
+        },
+        {
+          "word": "looks",
+          "startFrame": 114,
+          "endFrame": 120
+        },
+        {
+          "word": "like",
+          "startFrame": 121,
+          "endFrame": 125
+        },
+        {
+          "word": "a",
+          "startFrame": 126,
+          "endFrame": 127
+        },
+        {
+          "word": "magazine,",
+          "startFrame": 129,
+          "endFrame": 146
+        }
+      ]
+    },
+    {
+      "id": "v503-c3",
+      "text": "until someone taps your profile.",
+      "highlightWords": [
+        "taps",
+        "profile"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.3,
+      "playbackRate": 1,
+      "startFrame": 150,
+      "durationInFrames": 69,
+      "words": [
+        {
+          "word": "until",
+          "startFrame": 150,
+          "endFrame": 170
+        },
+        {
+          "word": "someone",
+          "startFrame": 172,
+          "endFrame": 182
+        },
+        {
+          "word": "taps",
+          "startFrame": 185,
+          "endFrame": 194
+        },
+        {
+          "word": "your",
+          "startFrame": 195,
+          "endFrame": 197
+        },
+        {
+          "word": "profile.",
+          "startFrame": 199,
+          "endFrame": 214
+        }
+      ]
+    },
+    {
+      "id": "v503-c4",
+      "text": "The grid crops it square and slices both ends off,",
+      "highlightWords": [
+        "square",
+        "slices"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 3.967,
+      "playbackRate": 1,
+      "startFrame": 219,
+      "durationInFrames": 119,
+      "words": [
+        {
+          "word": "The",
+          "startFrame": 219,
+          "endFrame": 232
+        },
+        {
+          "word": "grid",
+          "startFrame": 234,
+          "endFrame": 244
+        },
+        {
+          "word": "crops",
+          "startFrame": 246,
+          "endFrame": 258
+        },
+        {
+          "word": "it",
+          "startFrame": 259,
+          "endFrame": 260
+        },
+        {
+          "word": "square",
+          "startFrame": 263,
+          "endFrame": 277
+        },
+        {
+          "word": "and",
+          "startFrame": 279,
+          "endFrame": 284
+        },
+        {
+          "word": "slices",
+          "startFrame": 287,
+          "endFrame": 304
+        },
+        {
+          "word": "both",
+          "startFrame": 306,
+          "endFrame": 313
+        },
+        {
+          "word": "ends",
+          "startFrame": 316,
+          "endFrame": 325
+        },
+        {
+          "word": "off,",
+          "startFrame": 327,
+          "endFrame": 333
+        }
+      ]
+    },
+    {
+      "id": "v503-c5",
+      "text": "so six Reels read like typos.",
+      "highlightWords": [
+        "six",
+        "typos"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 2.5,
+      "playbackRate": 1,
+      "startFrame": 338,
+      "durationInFrames": 75,
+      "words": [
+        {
+          "word": "so",
+          "startFrame": 338,
+          "endFrame": 341
+        },
+        {
+          "word": "six",
+          "startFrame": 344,
+          "endFrame": 353
+        },
+        {
+          "word": "Reels",
+          "startFrame": 355,
+          "endFrame": 365
+        },
+        {
+          "word": "read",
+          "startFrame": 368,
+          "endFrame": 377
+        },
+        {
+          "word": "like",
+          "startFrame": 379,
+          "endFrame": 384
+        },
+        {
+          "word": "typos.",
+          "startFrame": 387,
+          "endFrame": 408
+        }
+      ]
+    },
+    {
+      "id": "v503-c6",
+      "text": "That's why smart covers hug the center square.",
+      "highlightWords": [
+        "hug",
+        "center"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 3.3,
+      "playbackRate": 1,
+      "startFrame": 413,
+      "durationInFrames": 99,
+      "words": [
+        {
+          "word": "That's",
+          "startFrame": 413,
+          "endFrame": 432
+        },
+        {
+          "word": "why",
+          "startFrame": 434,
+          "endFrame": 437
+        },
+        {
+          "word": "smart",
+          "startFrame": 439,
+          "endFrame": 449
+        },
+        {
+          "word": "covers",
+          "startFrame": 451,
+          "endFrame": 464
+        },
+        {
+          "word": "hug",
+          "startFrame": 467,
+          "endFrame": 478
+        },
+        {
+          "word": "the",
+          "startFrame": 479,
+          "endFrame": 480
+        },
+        {
+          "word": "center",
+          "startFrame": 482,
+          "endFrame": 492
+        },
+        {
+          "word": "square.",
+          "startFrame": 494,
+          "endFrame": 508
+        }
+      ]
+    },
+    {
+      "id": "v503-c7",
+      "text": "Preview your grid on Safe Zone Crop dot com.",
+      "highlightWords": [
+        "safezonecrop.com"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-03-bouncy-profilegrid-full-vo.mp3",
+      "rawDurationSec": 3.367,
+      "playbackRate": 1,
+      "startFrame": 512,
+      "durationInFrames": 101,
+      "words": [
+        {
+          "word": "Preview",
+          "startFrame": 512,
+          "endFrame": 527
+        },
+        {
+          "word": "your",
+          "startFrame": 528,
+          "endFrame": 534
+        },
+        {
+          "word": "grid",
+          "startFrame": 536,
+          "endFrame": 544
+        },
+        {
+          "word": "on",
+          "startFrame": 547,
+          "endFrame": 553
+        },
+        {
+          "word": "Safe",
+          "startFrame": 555,
+          "endFrame": 563
+        },
+        {
+          "word": "Zone",
+          "startFrame": 565,
+          "endFrame": 575
+        },
+        {
+          "word": "Crop",
+          "startFrame": 577,
+          "endFrame": 585
+        },
+        {
+          "word": "dot",
+          "startFrame": 586,
+          "endFrame": 589
+        },
+        {
+          "word": "com.",
+          "startFrame": 592,
+          "endFrame": 611
+        }
+      ]
+    }
+  ]
+}

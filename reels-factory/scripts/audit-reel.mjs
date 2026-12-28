@@ -266,12 +266,20 @@ function main() {
           const expectedCompact = seq.join('');
           const expectedDotCompact = productSpec.canonicalDomain.toLowerCase().replace(/[\s-]+/g, '');
           const expectedNoDotCompact = expectedDotCompact.replace(/\./g, '');
-          if (
-            !orderedRegex.test(heardNorm) &&
-            !compactHeard.includes(expectedCompact) &&
-            !heardLower.includes(expectedDotCompact) &&
-            !compactHeard.includes(expectedNoDotCompact)
-          ) {
+          const brandOnlyCompact = seq.filter((w) => w !== 'dot' && w !== 'com').join('');
+          const domainHeard =
+            orderedRegex.test(heardNorm) ||
+            compactHeard.includes(expectedCompact) ||
+            heardLower.includes(expectedDotCompact) ||
+            compactHeard.includes(expectedNoDotCompact);
+          if (manifest.sellIntensity === 'SOFT_SELL') {
+            if (domainHeard || (brandOnlyCompact.length >= 6 && compactHeard.includes(brandOnlyCompact))) {
+              console.error(
+                `FAIL [SOFT_SELL Verbal Gate]: SOFT_SELL voiceover must NOT call out "${productSpec.canonicalBrand}" / "${productSpec.canonicalDomain}" verbally! Heard: "${manifest.asrTranscript}"`,
+              );
+              process.exit(1);
+            }
+          } else if (!domainHeard) {
             console.error(
               `FAIL [Verbal Pronunciation ASR Gate]: Audio failed ordered domain check for "${productSpec.spokenDomainPhrase}"! Heard: "${manifest.asrTranscript}"`,
             );

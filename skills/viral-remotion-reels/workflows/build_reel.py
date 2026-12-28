@@ -1,27 +1,81 @@
 """
 ReelFactory v5.0 Single-Reel End-to-End Orchestrator (`build_reel.py`).
 
-Upgraded v5.0 Architecture ("100% ElevenLabs + Progressive Word Blur-In + True Blind A/B Pairwise DhSXCN0uq96 Critic Gate"):
-  Phase 0: Conversational Story Scripter (`<= 18` words/clause breath gate) + 100% Real ElevenLabs `1.0x` Single-Take VO + Ordered Canonical Brand/Domain `scribe_v1` ASR Gate
-  Phase 1: Fluid Kinetic Story-World Director-Builder (`agents/world-director.md` v5.0 — chunky zero-micro-chrome vectors, `1.5-2.4s` scale cadence, live on-camera healing)
-  Phase 2: Root Registration, H.264 Render, `3:4` Cover PNG, `-14.0 LUFS` Studio Master & `0.5s` Machine QA (`audit-reel.mjs` v5.0 enforces `ttsProvider === "elevenlabs"` + `product-registry.json` visual & verbal brand match)
-  Phase 3: True Blind Anonymized Side-by-Side `.mp4` Pairwise Double-Critic Gate (`Video X` vs `Video Y` against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` video+audio!) with Python-enforced Hard Defect Caps & Relative Benchmark Gap Checks (`<= 1.5` pt max deficit per dimension!)
-  Phase 4: Targeted Voice or Kinetic Story-World Self-Healing Loop (up to 4 rounds).
+Fast & Hardened v5.0 Architecture:
+  Phase 0: Conversational Story Scripter (`<= 18` words/clause) + 100% Real ElevenLabs `1.0x` Single-Take VO + Ordered Canonical Brand `scribe_v1` ASR Gate
+  Phase 1: Fluid Kinetic Story-World Director-Builder (`300-650` lines composing `COMPONENT_CATALOG.md`, `1.5-2.3s` `1.5x+` macro camera shifts, zero `<22px` micro-chrome, instant file-verified `finish` recovery)
+  Phase 2: Direct Deterministic Python Render, `3:4` Cover PNG, `-14.0 LUFS` Master & v5.0 Machine QA (`~22s`, zero LLM wrapper overhead; invokes targeted fixer agent only if `tsc` or `audit-reel.mjs` fails)
+  Phase 3: True Blind Anonymized Side-by-Side `.mp4` Pairwise Double-Critic Gate (`Video X` vs `Video Y` against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` video+audio!)
+  Phase 4: Targeted Voice or Kinetic Story-World Self-Healing Loop (up to 4 rounds) + clean `storyboards/` subfolder hygiene.
 """
 
 import asyncio
+import glob
 import json
 import os
+import re
+import shutil
+import subprocess
+import time
 
 REELS_ROOT = os.path.expanduser(args.get("reelsRoot") or "~/repos/reels-factory")
 SKILLS_REPO = os.path.expanduser(args.get("skillsRepo") or "~/repos/skills")
 SKILLS_ROOT = os.path.join(SKILLS_REPO, "skills", "viral-remotion-reels")
 GOLDEN_DIR = os.path.join(SKILLS_REPO, "references", "benchmarks", "reels", "golden")
 RUBRIC_PATH = os.path.join(SKILLS_ROOT, "RUBRIC.md")
+SCRIPT_RUBRIC_PATH = os.path.join(SKILLS_ROOT, "SCRIPT_RUBRIC.md")
+SCRIPT_REVIEWER_PATH = os.path.join(SKILLS_ROOT, "agents", "script-reviewer.md")
 REGISTRY_PATH = os.path.join(REELS_ROOT, "src", "products", "product-registry.json")
+ROOT_TSX_PATH = os.path.join(REELS_ROOT, "src", "Root.tsx")
 
 FLAGSHIP_MP4 = f"{GOLDEN_DIR}/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4"
 FLAGSHIP_PNG = f"{GOLDEN_DIR}/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png"
+
+
+def prepare_blind_pairwise_streams(cand_mp4, cid, rnd):
+    blind_dir = os.path.join(REELS_ROOT, "out", ".blind")
+    os.makedirs(blind_dir, exist_ok=True)
+    bench_stream = os.path.join(blind_dir, "benchmark-720p-stream.mp4")
+    cand_stream = os.path.join(blind_dir, f"{cid}-r{rnd}-cand-720p.mp4")
+    direct_ff = os.path.join(REELS_ROOT, "node_modules", "@remotion", "compositor-darwin-arm64", "ffmpeg")
+    ff_bin = direct_ff if os.path.exists(direct_ff) else "ffmpeg"
+    ff_env = dict(os.environ)
+    if os.path.exists(direct_ff):
+        ff_env["DYLD_LIBRARY_PATH"] = os.path.dirname(direct_ff)
+    if not os.path.exists(bench_stream) or os.path.getsize(bench_stream) > 3_800_000:
+        subprocess.run(
+            [ff_bin, "-y", "-i", FLAGSHIP_MP4, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "26", "-preset", "veryfast", "-c:a", "copy", bench_stream],
+            cwd=REELS_ROOT,
+            env=ff_env,
+            check=True,
+            capture_output=True,
+        )
+    subprocess.run(
+        [ff_bin, "-y", "-i", cand_mp4, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "25", "-preset", "veryfast", "-c:a", "copy", cand_stream],
+        cwd=REELS_ROOT,
+        env=ff_env,
+        check=True,
+        capture_output=True,
+    )
+    cand_a = "X" if (rnd % 2 == 1) else "Y"
+    cand_b = "Y" if (rnd % 2 == 1) else "X"
+    ax = os.path.join(blind_dir, f"{cid}-r{rnd}-A-Video-X.mp4")
+    ay = os.path.join(blind_dir, f"{cid}-r{rnd}-A-Video-Y.mp4")
+    bx = os.path.join(blind_dir, f"{cid}-r{rnd}-B-Video-X.mp4")
+    by = os.path.join(blind_dir, f"{cid}-r{rnd}-B-Video-Y.mp4")
+    shutil.copyfile(cand_stream if cand_a == "X" else bench_stream, ax)
+    shutil.copyfile(bench_stream if cand_a == "X" else cand_stream, ay)
+    shutil.copyfile(cand_stream if cand_b == "X" else bench_stream, bx)
+    shutil.copyfile(bench_stream if cand_b == "X" else cand_stream, by)
+    return cand_a, ax, ay, cand_b, bx, by
+
+
+def pick_three_stills(frames_dir):
+    pngs = sorted(glob.glob(os.path.join(frames_dir, "frame-*.png")))
+    if not pngs:
+        return []
+    n = len(pngs)
+    return [pngs[min(n - 1, int(n * 0.2))], pngs[min(n - 1, int(n * 0.55))], pngs[min(n - 1, int(n * 0.88))]]
 
 STYLE_BENCHMARK_MAP = {
     "minimalistic": {
@@ -46,12 +100,16 @@ product = args["product"]
 comp_id = args["compId"]
 slug = args["slug"]
 style_id = args.get("styleId", "minimalistic")
+sell_intensity = args.get("sellIntensity", "MEDIUM_SELL")
 voice = args.get("voice", "liam")
 brief = args.get("brief", "")
 force_rebuild = bool(args.get("forceRebuild", False))
 min_pass_score = float(args.get("minPassScore", 90.0))
+min_script_score = float(args.get("minScriptScore", 90.0))
 min_dim_floor = float(args.get("minDimensionFloor", 8.0))
 max_benchmark_dim_gap = float(args.get("maxBenchmarkDimGap", 1.5))
+max_script_rounds = int(args.get("maxScriptRounds", 4))
+critic_model = args.get("criticModel", "Gemini Neon (Medium)")
 
 product_registry = json.load(open(REGISTRY_PATH, "r", encoding="utf-8")) if os.path.exists(REGISTRY_PATH) else {}
 product_spec = product_registry.get(product, {})
@@ -67,21 +125,123 @@ style_bench = STYLE_BENCHMARK_MAP.get(style_id, STYLE_BENCHMARK_MAP["minimalisti
 AGENT_SEMAPHORE = asyncio.Semaphore(6)
 
 
-async def agent_retry(prompt, *, retries=3, backoff_sec=5, timeout_sec=600, **kwargs):
+def check_tsc_clean():
+    p = subprocess.run(["npx", "tsc", "--noEmit"], cwd=REELS_ROOT, capture_output=True, text=True)
+    return p.returncode == 0, (p.stdout + "\n" + p.stderr).strip()
+
+
+async def agent_retry(
+    prompt,
+    *,
+    retries=2,
+    backoff_sec=4,
+    timeout_sec=720,
+    recover_tsx_path=None,
+    recover_comp_id=None,
+    recover_manifest_path=None,
+    recover_script_path=None,
+    **kwargs,
+):
     role_label = kwargs.get("role", "subagent")
     last_err = None
     for attempt in range(1, retries + 1):
+        t0 = time.time()
         try:
             async with AGENT_SEMAPHORE:
                 return await asyncio.wait_for(agent(prompt, **kwargs), timeout=timeout_sec)
         except Exception as err:
             last_err = err
+            # Instant recovery if coding/VO subagent completed file writes cleanly and simply forgot to call `finish`!
+            if recover_tsx_path and os.path.exists(recover_tsx_path) and os.path.getmtime(recover_tsx_path) >= t0 - 2:
+                ok_tsc, _ = await asyncio.to_thread(check_tsc_clean)
+                if ok_tsc:
+                    log(f"[auto-recovered] {role_label} wrote valid TypeScript to {recover_tsx_path} without calling finish.")
+                    return {"compId": recover_comp_id, "filePath": recover_tsx_path}
+            if recover_manifest_path and os.path.exists(recover_manifest_path) and os.path.getmtime(recover_manifest_path) >= t0 - 2:
+                m = json.load(open(recover_manifest_path, "r", encoding="utf-8"))
+                if m.get("ttsProvider") == "elevenlabs" and m.get("asrVerified"):
+                    log(f"[auto-recovered] {role_label} synthesized verified ElevenLabs manifest without calling finish.")
+                    return {
+                        "scriptPath": recover_script_path,
+                        "manifestPath": recover_manifest_path,
+                        "hookScore": 80,
+                        "asrTranscript": m.get("asrTranscript", ""),
+                        "totalFrames": m.get("totalFrames", 540),
+                    }
             if attempt >= retries:
                 raise
             wait_s = backoff_sec * attempt
             log(f"[retry {attempt}/{retries}] {role_label} transient/timeout ({err}); retrying in {wait_s}s...")
             await asyncio.sleep(wait_s)
     raise last_err
+
+
+def ensure_registered_in_root(prod, cid, total_frames):
+    txt = open(ROOT_TSX_PATH, "r", encoding="utf-8").read()
+    imp_stmt = f"import {{ {cid}, {cid}Cover }} from './products/{prod}/{cid}';"
+    if f"./products/{prod}/{cid}" not in txt:
+        first_comp = txt.find("\nexport const RemotionRoot")
+        txt = txt[:first_comp] + "\n" + imp_stmt + txt[first_comp:]
+
+    comp_pattern = re.compile(
+        rf'(<Composition\s+id="{re.escape(cid)}"[\s\S]*?durationInFrames=\{{)\d+(\}}[\s\S]*?/>)'
+    )
+    if comp_pattern.search(txt):
+        txt = comp_pattern.sub(rf"\g<1>{total_frames}\2", txt)
+    else:
+        block = f"""      <Composition
+        id="{cid}"
+        component={{{cid}}}
+        durationInFrames={{{total_frames}}}
+        fps={{30}}
+        width={{1080}}
+        height={{1920}}
+      />
+      <Composition
+        id="{cid}Cover"
+        component={{{cid}Cover}}
+        durationInFrames={{1}}
+        fps={{30}}
+        width={{1080}}
+        height={{1920}}
+      />
+"""
+        anchor = "    <>\n"
+        idx = txt.find(anchor)
+        if idx != -1:
+            txt = txt[: idx + len(anchor)] + block + txt[idx + len(anchor) :]
+    open(ROOT_TSX_PATH, "w", encoding="utf-8").write(txt)
+
+
+def run_deterministic_render_and_qa(prod, cid, slg, sty, total_frames):
+    ensure_registered_in_root(prod, cid, total_frames)
+    os.makedirs(os.path.join(REELS_ROOT, "out", prod), exist_ok=True)
+    mp4_rel = f"out/{prod}/{slg}.mp4"
+    cover_rel = f"out/{prod}/{slg}-Cover.png"
+    cmds = [
+        ["npx", "tsc", "--noEmit"],
+        ["npx", "remotion", "render", "src/index.ts", cid, mp4_rel, "--codec=h264"],
+        ["npx", "remotion", "still", "src/index.ts", f"{cid}Cover", cover_rel, "--frame=0"],
+        ["node", "scripts/master-audio.mjs", mp4_rel],
+        ["node", "scripts/audit-reel.mjs", cid, mp4_rel, str(total_frames), f"--style={sty}"],
+    ]
+    last_stdout = ""
+    for cmd in cmds:
+        p = subprocess.run(cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+        if p.returncode != 0:
+            return False, f"Command `{' '.join(cmd)}` failed:\n{p.stdout}\n{p.stderr}"
+        last_stdout = p.stdout
+    lufs = -14.0
+    m = re.search(r'"integratedLufs":\s*(-?[0-9.]+)', last_stdout)
+    if m:
+        lufs = float(m.group(1))
+    return True, {
+        "mp4Path": os.path.join(REELS_ROOT, mp4_rel),
+        "contactSheetPath": os.path.join(REELS_ROOT, f"out/{prod}/{slg}-Contact-Sheet.png"),
+        "coverPngPath": os.path.join(REELS_ROOT, cover_rel),
+        "framesDir": os.path.join(REELS_ROOT, f"out/{prod}/frames/{cid}"),
+        "integratedLufs": lufs,
+    }
 
 
 SCRIPT_VO_SCHEMA = {
@@ -96,22 +256,97 @@ SCRIPT_VO_SCHEMA = {
     },
 }
 
+SCRIPT_DIM_KEYS = [
+    "S1_curiosityHook",
+    "S2_notAnAdSmellTest",
+    "S3_spokenEarSyntax",
+    "S4_midReelTwist",
+    "S5_visualShowability",
+    "S6_payoffShareSnap",
+    "S7_tierPlacementContract",
+    "S8_elevenV3VoiceFlow",
+    "S9_wordEconomyRhythm",
+    "S10_batchDistinctiveness",
+]
+
+SCRIPT_REVIEW_SCHEMA = {
+    "type": "object",
+    "required": [
+        "dimensions",
+        "totalScore",
+        "feelsLikeAd",
+        "hasAiCopywriterSyntax",
+        "tierContractFollowed",
+        "summary",
+        "defects",
+        "suggestedRewrite",
+    ],
+    "properties": {
+        "dimensions": {
+            "type": "object",
+            "required": SCRIPT_DIM_KEYS,
+            "properties": {k: {"type": "number", "minimum": 0, "maximum": 10} for k in SCRIPT_DIM_KEYS},
+        },
+        "totalScore": {"type": "number", "minimum": 0, "maximum": 100},
+        "feelsLikeAd": {"type": "boolean"},
+        "hasAiCopywriterSyntax": {"type": "boolean"},
+        "tierContractFollowed": {"type": "boolean"},
+        "summary": {"type": "string"},
+        "defects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["severity", "dimension", "clipId", "issue", "fix"],
+                "properties": {
+                    "severity": {"type": "string", "enum": ["major", "minor"]},
+                    "dimension": {"type": "string", "enum": SCRIPT_DIM_KEYS},
+                    "clipId": {"type": "string"},
+                    "issue": {"type": "string"},
+                    "fix": {"type": "string"},
+                },
+            },
+        },
+        "suggestedRewrite": {"type": "string"},
+    },
+}
+
+
+def calibrate_script_critic(raw_rev):
+    dims = {k: float(raw_rev["dimensions"][k]) for k in SCRIPT_DIM_KEYS}
+    for d in raw_rev.get("defects", []):
+        dk = d.get("dimension")
+        if dk in dims and d.get("severity") == "major":
+            dims[dk] = min(dims[dk], 7.0)
+    feels_ad = bool(raw_rev.get("feelsLikeAd", False))
+    ai_syntax = bool(raw_rev.get("hasAiCopywriterSyntax", False))
+    tier_ok = bool(raw_rev.get("tierContractFollowed", True))
+    if feels_ad:
+        dims["S2_notAnAdSmellTest"] = min(dims["S2_notAnAdSmellTest"], 6.0)
+    if ai_syntax:
+        dims["S3_spokenEarSyntax"] = min(dims["S3_spokenEarSyntax"], 6.0)
+    if not tier_ok:
+        dims["S7_tierPlacementContract"] = 0.0
+    tot = round(sum(dims.values()), 1)
+    mn = round(min(dims.values()), 2)
+    ok = (not feels_ad) and (not ai_syntax) and tier_ok and tot >= min_script_score and mn >= min_dim_floor
+    return {
+        "passed": ok,
+        "totalScore": tot,
+        "minDim": mn,
+        "dimensions": dims,
+        "feelsLikeAd": feels_ad,
+        "hasAiCopywriterSyntax": ai_syntax,
+        "tierContractFollowed": tier_ok,
+        "summary": raw_rev.get("summary", ""),
+        "defects": raw_rev.get("defects", []),
+        "suggestedRewrite": raw_rev.get("suggestedRewrite", ""),
+    }
+
+
 WORLD_BUILD_SCHEMA = {
     "type": "object",
     "required": ["compId", "filePath"],
     "properties": {"compId": {"type": "string"}, "filePath": {"type": "string"}},
-}
-
-ASSEMBLE_SCHEMA = {
-    "type": "object",
-    "required": ["mp4Path", "contactSheetPath", "coverPngPath", "framesDir", "integratedLufs"],
-    "properties": {
-        "mp4Path": {"type": "string"},
-        "contactSheetPath": {"type": "string"},
-        "coverPngPath": {"type": "string"},
-        "framesDir": {"type": "string"},
-        "integratedLufs": {"type": "number"},
-    },
 }
 
 DIM_KEYS = [
@@ -177,16 +412,20 @@ def unblind_and_calibrate_critic(raw_rev, cand_label):
     bench = dict(raw_rev[f"video{bench_label}"])
     cand_dims = dict(cand["dimensions"])
     bench_dims = dict(bench["dimensions"])
-
     cand_defects = [d for d in raw_rev.get("defects", []) if d.get("video") == cand_label]
 
-    # Python Anti-Leniency Enforcement: any logged "major" defect caps that dimension at <= 7.0!
     for d in cand_defects:
         dim = d.get("dimension")
         if dim in cand_dims and d.get("severity") == "major":
             cand_dims[dim] = min(cand_dims[dim], 7.0)
 
-    # Zero-tolerance Brand & Verbal Name Gate check in Python:
+    active_sell = sell_intensity
+    if os.path.exists(script_path):
+        try:
+            active_sell = json.load(open(script_path, "r", encoding="utf-8")).get("sellIntensity", sell_intensity)
+        except Exception:
+            active_sell = sell_intensity
+
     visual_seen = cand.get("visualBrandSeen", "").lower().strip()
     spoken_heard = cand.get("spokenBrandHeard", "").lower().strip()
     brand_visual_ok = True
@@ -196,22 +435,32 @@ def unblind_and_calibrate_critic(raw_rev, cand_label):
         compact_heard = "".join(ch for ch in spoken_heard if ch.isalnum())
         expected_seq = "".join(product_spec.get("spokenWordSequence", []))
         expected_dom_alnum = "".join(ch for ch in canonical_domain.lower() if ch.isalnum())
-        brand_verbal_ok = (
-            ("dash" not in spoken_heard)
-            and (expected_seq in compact_heard or expected_dom_alnum in compact_heard)
-            and not any(
-                "".join(ch for ch in bad.lower() if ch.isalnum()) in compact_heard
-                for bad in product_spec.get("forbiddenTokens", [])
-                if len(bad) >= 6
-            )
+        expected_brand_alnum = "".join(ch for ch in canonical_brand.lower() if ch.isalnum())
+        no_forbidden = not any(
+            "".join(ch for ch in bad.lower() if ch.isalnum()) in compact_heard
+            for bad in product_spec.get("forbiddenTokens", [])
+            if len(bad) >= 6
         )
+        if active_sell == "SOFT_SELL":
+            spoke_brand = (
+                (expected_seq and expected_seq in compact_heard)
+                or (expected_dom_alnum and expected_dom_alnum in compact_heard)
+                or (expected_brand_alnum and expected_brand_alnum in compact_heard)
+                or "dotcom" in compact_heard
+            )
+            brand_verbal_ok = (not spoke_brand) and no_forbidden
+        else:
+            brand_verbal_ok = (
+                ("dash" not in spoken_heard)
+                and (expected_seq in compact_heard or expected_dom_alnum in compact_heard)
+                and no_forbidden
+            )
         if not (brand_visual_ok and brand_verbal_ok):
             cand_dims["D10_benchmarkParity"] = 0.0
 
     cand_total = round(sum(cand_dims.values()), 1)
     bench_total = round(sum(bench_dims.values()), 1)
     cand_min = min(cand_dims.values())
-
     dim_gaps = {k: round(bench_dims[k] - cand_dims[k], 2) for k in DIM_KEYS}
     max_gap_dim = max(dim_gaps, key=lambda k: dim_gaps[k])
     max_gap_val = dim_gaps[max_gap_dim]
@@ -252,7 +501,7 @@ manifest_valid = False
 if os.path.exists(manifest_path) and not force_rebuild:
     try:
         existing_m = json.load(open(manifest_path, "r", encoding="utf-8"))
-        manifest_valid = existing_m.get("ttsProvider") == "elevenlabs" and existing_m.get("asrVerified") is True
+        manifest_valid = existing_m.get("ttsProvider") == "elevenlabs" and existing_m.get("modelId") == "eleven_v3" and existing_m.get("asrVerified") is True
     except Exception:
         manifest_valid = False
 
@@ -262,14 +511,67 @@ if force_rebuild or not os.path.exists(script_path) or not manifest_valid:
 Create `{script_path}` for product `{product}` (canonical brand `{canonical_brand}`, canonical domain `{canonical_domain}`, exact spoken domain `{spoken_domain_phrase}`) in style `{style_id}`:
 Brief: {brief}
 STRICT RULES:
-1. Write 5-6 crisp conversational plain-English beats (44-56 words total, EVERY clause <= 16 words before punctuation so the voice breathes naturally, ZERO 2-word staccato fragments, ZERO pixel jargon, `"playbackRate": 1.0`, `"musicBed": "none"`, `"voice": "{voice}"`).
+1. Write 5-6 smoothly connected plain-English clauses matching an active storyline archetype in `references/benchmarks/reels/active-benchmarks.json` (44-58 words total, EVERY clause <= 15 words before punctuation, connected with natural scene-bridging transitions, ZERO 2-word staccato fragments, ZERO pixel jargon, `"modelId": "eleven_v3"`, `"stability": 0.50`, `"targetBreathGapSec": 0.165`, `"playbackRate": 1.0`, `"musicBed": "none"`, `"voice": "{voice}"`).
 2. End naturally with exact spoken domain `"{spoken_domain_phrase}"` (ZERO hyphens, ZERO transposed words!).
 3. Run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {script_path} --force` (100% real ElevenLabs required; do NOT edit generate-vo.mjs!).
-Return scriptPath, manifestPath, hookScore, asrTranscript, and totalFrames via finish.""",
+MANDATORY FINAL ACTION: Call the `finish` tool with scriptPath, manifestPath, hookScore, asrTranscript, and totalFrames — NEVER end with plain text!""",
         schema=SCRIPT_VO_SCHEMA,
         role=f"Scripter+ElevenLabs VO ({comp_id})",
+        recover_manifest_path=manifest_path,
+        recover_script_path=script_path,
     )
     log(f"ElevenLabs 1.0x Single-Take VO ready ({vo_res['totalFrames']}f): \"{vo_res['asrTranscript']}\"")
+    force_rebuild = True
+
+manifest = json.load(open(manifest_path, "r", encoding="utf-8"))
+
+# Phase 0.3: Enforced `Gemini Neon (Medium)` Double-Critic Script & Voice Rubric Gate (`SCRIPT_RUBRIC.md` >= 90/100)
+for s_rnd in range(1, max_script_rounds + 1):
+    phase(f"0.3.{s_rnd} Enforced {critic_model} Double-Critic Script & Voice Rubric Gate")
+    manifest = json.load(open(manifest_path, "r", encoding="utf-8"))
+    mp3_abs = os.path.join(REELS_ROOT, "public", manifest.get("fullVoAudioFile", ""))
+    cur_sell = json.load(open(script_path, "r", encoding="utf-8")).get("sellIntensity", sell_intensity)
+    s_raw = await parallel(
+        [
+            (
+                f"Script Critic A [{critic_model}] ({comp_id} R{s_rnd})",
+                f"""Read `{SCRIPT_RUBRIC_PATH}`, `{SCRIPT_REVIEWER_PATH}`, `{script_path}`, `{manifest_path}`, and listen to `{mp3_abs}` via `read_file`!
+STRICT 2-TURN READ-ONLY PROTOCOL: NEVER call `run_command`!
+You are **Script Critic A** (Viral Curiosity Gap `S1`, Not-An-Ad Entertainment Smell `S2`, Mid-Reel Twist `S4`, Friend-Share Payoff Snap `S6`, `@reelfactory.dev` Parity `S10`).
+Enforce EVERY `<= 6.0` and `0.0` Hard Cap in `SCRIPT_RUBRIC.md` ruthlessly and call `finish` with your `S1..S10` scorecard + 95/100 `suggestedRewrite`.""",
+            ),
+            (
+                f"Script Critic B [{critic_model}] ({comp_id} R{s_rnd})",
+                f"""Read `{SCRIPT_RUBRIC_PATH}`, `{SCRIPT_REVIEWER_PATH}`, `{script_path}`, `{manifest_path}`, and listen to `{mp3_abs}` via `read_file`!
+STRICT 2-TURN READ-ONLY PROTOCOL: NEVER call `run_command`!
+You are **Script Critic B** (4th-6th Grade Spoken Ear-Test & Zero AI Participial Chains `S3`, Picture-Per-Beat Show-ability `S5`, Strict `{cur_sell}` Placement Contract `S7`, `eleven_v3` `.mp3` Vocal Naturalness `S8`, Word Economy & Rhythm `S9`).
+Enforce EVERY `<= 6.0` and `0.0` Hard Cap in `SCRIPT_RUBRIC.md` ruthlessly and call `finish` with your `S1..S10` scorecard + 95/100 `suggestedRewrite`.""",
+            ),
+        ],
+        lambda sp: agent_retry(sp[1], schema=SCRIPT_REVIEW_SCHEMA, role=sp[0], type_name="research", model=critic_model),
+    )
+    sca = calibrate_script_critic(s_raw[0])
+    scb = calibrate_script_critic(s_raw[1])
+    log(
+        f"[Script R{s_rnd} {comp_id}] Critic A ({critic_model})={sca['totalScore']}/100 (min={sca['minDim']}) | "
+        f"Critic B ({critic_model})={scb['totalScore']}/100 (min={scb['minDim']})"
+    )
+    if sca["passed"] and scb["passed"]:
+        break
+    if s_rnd >= max_script_rounds:
+        raise RuntimeError(f"Script & Voice Rubric Gate failed after {max_script_rounds} rounds on {comp_id}!")
+    await agent_retry(
+        f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{SCRIPT_RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{script_path}`.
+Upgrade ONLY `{script_path}` (`38-54` words, `3-11`w spoken beats + mid-reel open-loop twist, ZERO AI participial chains, strict `{cur_sell}` placement!) to resolve EVERY defect flagged by `{critic_model}`:
+Critic A ({sca['totalScore']}/100): {sca['summary']} | defects={json.dumps(sca['defects'])} | rewrite="{sca['suggestedRewrite']}"
+Critic B ({scb['totalScore']}/100): {scb['summary']} | defects={json.dumps(scb['defects'])} | rewrite="{scb['suggestedRewrite']}"
+Run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {script_path} --force` ONCE (STRICT 3-TURN FAST PROTOCOL: NEVER run `hookscore.py` and NEVER read `.tsx` files!) and IMMEDIATELY call `finish`!""",
+        schema=SCRIPT_VO_SCHEMA,
+        role=f"ScriptSurgeon+VO ({comp_id} R{s_rnd})",
+        model=critic_model,
+        recover_manifest_path=manifest_path,
+        recover_script_path=script_path,
+    )
     force_rebuild = True
 
 manifest = json.load(open(manifest_path, "r", encoding="utf-8"))
@@ -278,44 +580,57 @@ manifest = json.load(open(manifest_path, "r", encoding="utf-8"))
 phase("1. Fluid Kinetic Story-World Director-Builder")
 if force_rebuild or not os.path.exists(comp_path):
     await agent_retry(
-        f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, and `{manifest_path}`.
-Build `{comp_path}` exporting BOTH `{comp_id}` and `{comp_id}Cover` in pinned style `{style_id}` for `{canonical_brand}` (`{canonical_domain}`).
+        f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{REGISTRY_PATH}`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, and `{manifest_path}` (NEVER read `src/shared/*.tsx`, `Root.tsx`, or `package.json`!).
+Build `{comp_path}` (`300-520` lines MAX — compose shared `COMPONENT_CATALOG.md` primitives!) exporting BOTH `{comp_id}` and `{comp_id}Cover` in pinned style `{style_id}` for `{canonical_brand}` (`{canonical_domain}`).
 Brief: {brief}
 CRITICAL DhSXCN0uq96 PARITY RULES:
-1. Zero Micro-Chrome (`D4`): bold chunky vector silhouettes & 0-4 stage words (>=26-48px). ZERO <22px labels inside mockups!
-2. Fluid Kinetic Scale Choreography (`D5/D6/D7`): shift camera scale, zoom-through, or primary state every 1.5s-2.4s (NEVER hold an outer silhouette static >2.5s!), and animate broken -> fixed healing LIVE ON-CAMERA (NEVER teleport a fix during a pan!) with staggered secondary follow-through physics.
-3. Progressive Blur-In Captions (`D8`): mount `<EditorialCaptions clips={{manifest.clips}} styleId="{style_id}" maxWordsPerPhrase={{3}} />` (no serifWords).
+1. Zero Micro-Chrome (`D4`): bold chunky vector silhouettes & 0-3 stage words (>=30-56px). ZERO <26px text labels inside wide shots, 3-column grid thumbnails, or browser headers!
+2. 8-10 Manifest-Anchored Kinetic Beats (`D5/D6/D7`): anchor EVERY beat boundary dynamically to `manifest.clips[i].startFrame` / `words` so EVERY outer camera framing lasts `44-62` frames (`1.47s-2.07s`, NEVER >68f!), connect acts with `1100px` full-opacity directional velocity whip-pans (`whipPulse * 8px` motion blur, ZERO 20% opacity ghost dissolves!) or zoom-through portals, keep all rounded bezels 100% unclipped inside `y = 515..1515`, and animate BOTH breaking AND healing LIVE ON-CAMERA right on the spoken trigger word!
+3. Pinned 60/30/10 Palette & Progressive Blur-In Captions (`D8/D9`): mount `<EditorialCaptions clips={{manifest.clips}} styleId="{style_id}" maxWordsPerPhrase={{4}} />` (no serifWords; NEVER introduce `#10B981` SaaS green into minimalistic/blueprint!).
 4. Exact Canonical Brand (`D10`): every visual URL must be `{canonical_domain}` character-for-character.
-Do NOT edit Root.tsx and NEVER run `npx remotion render` here. Run `npx tsc --noEmit` once, then call `finish`.""",
+FAST 3-TURN RULE: Write `{comp_path}`, run `npx tsc --noEmit` ONCE (NEVER run `npx remotion render`!), then IMMEDIATELY call `finish({{"compId": "{comp_id}", "filePath": "{comp_path}"}})`!""",
         schema=WORLD_BUILD_SCHEMA,
         role=f"World Director ({comp_id})",
+        recover_tsx_path=comp_path,
+        recover_comp_id=comp_id,
     )
 
-# Phases 2-4: Render, Master, 0.5s QA & Blind Pairwise DhSXCN0uq96 `.mp4` Double-Critic Loop
+# Phases 2-4: Direct Render/Master/QA -> Blind Pairwise DhSXCN0uq96 `.mp4` Critics -> Best-Checkpoint Surgical Self-Healing
+best_ckpt = {"minTotal": -1.0, "tsx": None, "calA": None, "calB": None}
+
 for round_num in range(1, 5):
-    phase(f"2.{round_num} Register Root, Render MP4 + Cover, -14 LUFS Master & v5.0 Machine QA")
+    phase(f"2.{round_num} Direct H.264 Render, Cover PNG, -14 LUFS Master & v5.0 Machine QA")
     manifest = json.load(open(manifest_path, "r", encoding="utf-8"))
     total_frames = manifest["totalFrames"]
-    assembled = await agent_retry(
-        f"""Register `{comp_id}` (`durationInFrames={total_frames}`, 30fps, 1080x1920) and `{comp_id}Cover` (`durationInFrames=1`, 30fps, 1080x1920) from `./products/{product}/{comp_id}` in `{REELS_ROOT}/src/Root.tsx` (preserving existing Compositions).
-Then in `{REELS_ROOT}` run:
-`npx tsc --noEmit && npx remotion render src/index.ts {comp_id} out/{product}/{slug}.mp4 --codec=h264 && npx remotion still src/index.ts {comp_id}Cover out/{product}/{slug}-Cover.png --frame=0 && node scripts/master-audio.mjs out/{product}/{slug}.mp4 && node scripts/audit-reel.mjs {comp_id} out/{product}/{slug}.mp4 {total_frames} --style={style_id}`
-If tsc or audit-reel.mjs reports any issue in `{comp_path}`, fix `{comp_path}` and re-run until exit code 0.
-Return mp4Path, contactSheetPath, coverPngPath, framesDir, and integratedLufs via finish.""",
-        schema=ASSEMBLE_SCHEMA,
-        role=f"Render & v5.0 QA ({comp_id} R{round_num})",
+    ok_qa, qa_res = await asyncio.to_thread(
+        run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames
     )
+    if not ok_qa:
+        log(f"Direct QA flagged issue in R{round_num}; invoking targeted QA fixer...")
+        await agent_retry(
+            f"""Fix `{comp_path}` using `edit_file` so the following TypeScript / `audit-reel.mjs` error resolves cleanly (TIP: if `minForegroundContrastPct < 2.2%`, NEVER put CSS `filter: blur(...)` on a `width: 0, height: 0` div — move `filter` to a full `1080px` wrapper div!):
+{qa_res}
+Run `cd {REELS_ROOT} && npx tsc --noEmit` once, then IMMEDIATELY call `finish({{"compId": "{comp_id}", "filePath": "{comp_path}"}})` — NEVER end with plain text!""",
+            schema=WORLD_BUILD_SCHEMA,
+            role=f"QA Fixer ({comp_id} R{round_num})",
+            recover_tsx_path=comp_path,
+            recover_comp_id=comp_id,
+        )
+        ok_qa, qa_res = await asyncio.to_thread(
+            run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames
+        )
+        if not ok_qa:
+            raise RuntimeError(f"QA still failing after fix on {comp_id}: {qa_res}")
+
+    assembled = qa_res
     log(f"Round {round_num} rendered & passed ElevenLabs + Brand + 0.5s Machine QA ({assembled['integratedLufs']} LUFS).")
 
     phase(f"3.{round_num} Blind Side-by-Side Pairwise Critics vs Golden-01-IG-DhSXCN0uq96.mp4")
-    # Opposite X/Y assignments across Critic A and Critic B eliminate positional bias!
-    cand_label_a = "X" if (round_num % 2 == 1) else "Y"
-    video_x_a = assembled["mp4Path"] if cand_label_a == "X" else FLAGSHIP_MP4
-    video_y_a = FLAGSHIP_MP4 if cand_label_a == "X" else assembled["mp4Path"]
-
-    cand_label_b = "Y" if (round_num % 2 == 1) else "X"
-    video_x_b = assembled["mp4Path"] if cand_label_b == "X" else FLAGSHIP_MP4
-    video_y_b = FLAGSHIP_MP4 if cand_label_b == "X" else assembled["mp4Path"]
+    cand_label_a, video_x_a, video_y_a, cand_label_b, video_x_b, video_y_b = await asyncio.to_thread(
+        prepare_blind_pairwise_streams, assembled["mp4Path"], comp_id, round_num
+    )
+    still_list = pick_three_stills(assembled["framesDir"])
+    stills_str = ", ".join(f"`{p}`" for p in still_list)
 
     critic_specs = [
         (
@@ -323,28 +638,28 @@ Return mp4Path, contactSheetPath, coverPngPath, framesDir, and integratedLufs vi
             cand_label_a,
             f"""Read `{RUBRIC_PATH}` and `{SKILLS_ROOT}/agents/scene-reviewer.md` (Critic A lens).
 STRICT 3-TURN BUDGET: NEVER call `run_command` and NEVER read `.tsx` files! Use ONLY `read_file` in 2-3 turns, then call `finish`:
-1. Watch & listen to BOTH `.mp4` videos via `read_file`:
+1. Turn 1: Watch & listen to BOTH `.mp4` videos via `read_file`:
    - `Video X`: `{video_x_a}`
    - `Video Y`: `{video_y_a}`
-2. Inspect `{FLAGSHIP_PNG}`, `{style_bench['png']}`, `{assembled['contactSheetPath']}`, `{assembled['coverPngPath']}`, and 3 stills in `{assembled['framesDir']}` via `read_file`.
-Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly (voice warmth & breath beats `D1`, story character `D2`, mute test `D3`, progressive word-by-word blur-in captions vs pre-parked blurry ghost blocks `D8`, and exact visual + spoken product/domain name `D10`!).""",
+2. Turn 2: Inspect `{FLAGSHIP_PNG}`, `{style_bench['png']}`, `{assembled['contactSheetPath']}`, `{assembled['coverPngPath']}`, and these exact 1080x1920 stills: {stills_str}.
+Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly!""",
         ),
         (
             f"Critic B Fluidity, Physics & Clutter (R{round_num})",
             cand_label_b,
             f"""Read `{RUBRIC_PATH}` and `{SKILLS_ROOT}/agents/scene-reviewer.md` (Critic B lens).
 STRICT 3-TURN BUDGET: NEVER call `run_command` and NEVER read `.tsx` files! Use ONLY `read_file` in 2-3 turns, then call `finish`:
-1. Watch & listen to BOTH `.mp4` videos AND `{style_bench['mp4']}` via `read_file`:
+1. Turn 1: Watch & listen to BOTH `.mp4` videos AND `{style_bench['mp4']}` via `read_file`:
    - `Video X`: `{video_x_b}`
    - `Video Y`: `{video_y_b}`
-2. Inspect `{FLAGSHIP_PNG}`, `{style_bench['png']}`, `{assembled['contactSheetPath']}`, `{assembled['coverPngPath']}`, and 3 stills in `{assembled['framesDir']}` via `read_file`.
-Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly (zero `<22px` phone micro-chrome `D4`, continuous scale morphs/whip-pans vs stiff park-and-pan `D5`, zero `>2.5s` static outer holds `D6`, live on-camera healing vs off-camera teleportation `D7`, progressive word blur-in `D8`, `60/30/10` palette `D9`, and exact brand/domain `D10`!).""",
+2. Turn 2: Inspect `{FLAGSHIP_PNG}`, `{style_bench['png']}`, `{assembled['contactSheetPath']}`, `{assembled['coverPngPath']}`, and these exact 1080x1920 stills: {stills_str}.
+Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dimensions enforcing EVERY `<= 6.0` and `0.0` Hard Score Cap honestly!""",
         ),
     ]
 
     raw_reviews = await parallel(
         critic_specs,
-        lambda cs: agent_retry(cs[2], schema=PAIRWISE_REVIEW_SCHEMA, role=cs[0], type_name="research"),
+        lambda cs: agent_retry(cs[2], schema=PAIRWISE_REVIEW_SCHEMA, role=cs[0], type_name="research", model=critic_model),
     )
     cal_a = unblind_and_calibrate_critic(raw_reviews[0], cand_label_a)
     cal_b = unblind_and_calibrate_critic(raw_reviews[1], cand_label_b)
@@ -358,9 +673,43 @@ Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dim
     )
 
     passed = cal_a["passed"] and cal_b["passed"]
+    cur_min_total = min(cal_a["candidateTotal"], cal_b["candidateTotal"])
+    if cur_min_total >= best_ckpt["minTotal"]:
+        best_ckpt = {
+            "minTotal": cur_min_total,
+            "tsx": open(comp_path, "r", encoding="utf-8").read(),
+            "calA": cal_a,
+            "calB": cal_b,
+        }
+    elif best_ckpt["tsx"] and cur_min_total < best_ckpt["minTotal"] - 1.2:
+        log(f"Round {round_num} regressed ({cur_min_total} < best {best_ckpt['minTotal']}); restoring best TSX checkpoint!")
+        open(comp_path, "w", encoding="utf-8").write(best_ckpt["tsx"])
+        cal_a = best_ckpt["calA"]
+        cal_b = best_ckpt["calB"]
+        if round_num == 4:
+            _, assembled = await asyncio.to_thread(
+                run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames
+            )
     storyboards_dir = os.path.join(REELS_ROOT, "out", product, "storyboards")
     os.makedirs(storyboards_dir, exist_ok=True)
     report_path = os.path.join(storyboards_dir, f"{slug}-rubric-report.json")
+
+    if passed or round_num == 4:
+        # Clean top-level folder hygiene: keep ONLY .mp4 at top level; move Contact Sheet, Cover & frames into storyboards/
+        for aux_key in ("contactSheetPath", "coverPngPath"):
+            src_aux = assembled[aux_key]
+            if os.path.exists(src_aux):
+                dst_aux = os.path.join(storyboards_dir, os.path.basename(src_aux))
+                shutil.move(src_aux, dst_aux)
+                assembled[aux_key] = dst_aux
+        if os.path.exists(assembled["framesDir"]):
+            dst_frames = os.path.join(storyboards_dir, "frames", comp_id)
+            if os.path.exists(dst_frames):
+                shutil.rmtree(dst_frames)
+            os.makedirs(os.path.dirname(dst_frames), exist_ok=True)
+            shutil.move(assembled["framesDir"], dst_frames)
+            assembled["framesDir"] = dst_frames
+
     result_payload = {
         "status": "PASSED" if passed else ("MAX_ROUNDS_REACHED" if round_num == 4 else f"ROUND_{round_num}_FIXING"),
         "rounds": round_num,
@@ -394,20 +743,30 @@ Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dim
             f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{script_path}`.
 Edit ONLY `{script_path}` (NEVER edit `scripts/generate-vo.mjs`!) to resolve every voice/script/brand pronunciation defect below (`<= 16` words per clause, conversational human character, exact spoken domain `"{spoken_domain_phrase}"`, `"playbackRate": 1.0`):
 {json.dumps(all_defects, indent=2)}
-Then run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {script_path} --force` and call finish.""",
+Then run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {script_path} --force` and IMMEDIATELY call `finish`!""",
             schema=SCRIPT_VO_SCHEMA,
             role=f"Upgrade Script+VO ({comp_id} R{round_num})",
+            recover_manifest_path=manifest_path,
+            recover_script_path=script_path,
         )
 
     phase(f"4b.{round_num} Fluid Kinetic Story-World Upgrade")
+    surgical_note = (
+        "SURGICAL PATCH MODE (`minScore >= 83`): Do NOT call `write_file` and do NOT rewrite unaffected acts! Use `edit_file` ONLY on the specific lines/frames flagged below, keep strict 60/30/10 palette discipline (NEVER introduce `#10B981` emerald/mint green into minimalistic/blueprint styles!), and preserve existing multi-beat camera zooms and live healing!"
+        if best_ckpt["minTotal"] >= 83.0
+        else "Keep `comp_path` <= 540 lines, enforce strict 60/30/10 palette discipline (NO `#10B981` green traffic-light SaaS fills in minimalistic/blueprint!), shift camera scale >=1.45x every 1.5s-2.2s, and never clip rounded phone bezels in mid-air."
+    )
     await agent_retry(
-        f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{manifest_path}`, and `{comp_path}`.
-Upgrade `{comp_path}` so it closes EVERY gap vs `DhSXCN0uq96.mp4` flagged by Critic A and Critic B (and syncs to `{manifest_path}`):
+        f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{manifest_path}`, and `{comp_path}` ONLY (NEVER read `src/shared/*.tsx`, `Root.tsx`, or `package.json`!).
+{surgical_note}
+Close EVERY gap vs `DhSXCN0uq96.mp4` flagged by Critic A and Critic B:
 Critic A summary & gaps: {cal_a['summary']} | gaps={json.dumps(cal_a['dimensionGapsVsDhSXCN0uq96'])}
 Critic B summary & gaps: {cal_b['summary']} | gaps={json.dumps(cal_b['dimensionGapsVsDhSXCN0uq96'])}
 Defects to fix:
 {json.dumps(all_defects, indent=2)}
-Edit `{comp_path}`, run `cd {REELS_ROOT} && npx tsc --noEmit` ONCE (NEVER run `npx remotion render` here!), and call `finish`.""",
+FAST 3-TURN RULE: Patch `{comp_path}`, run `cd {REELS_ROOT} && npx tsc --noEmit` ONCE (NEVER run `npx remotion render`!), and IMMEDIATELY call `finish({{"compId": "{comp_id}", "filePath": "{comp_path}"}})`!""",
         schema=WORLD_BUILD_SCHEMA,
         role=f"Upgrade World ({comp_id} R{round_num})",
+        recover_tsx_path=comp_path,
+        recover_comp_id=comp_id,
     )

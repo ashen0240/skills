@@ -1,0 +1,394 @@
+{
+  "product": "splithue-rf",
+  "canonicalBrand": "SplitHue",
+  "canonicalDomain": "splithue.com",
+  "styleId": "minimalistic",
+  "sellIntensity": "MEDIUM_SELL",
+  "storyArchetype": "INTERACTIVE_EYE_TEST",
+  "formatSourceId": "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas",
+  "ttsProvider": "elevenlabs",
+  "modelId": "eleven_v3",
+  "outputFormat": "mp3_44100_128",
+  "voice": "chris",
+  "voiceId": "iP95p4xoKVk53GoZ742B",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "totalFrames": 582,
+  "fullVoAudioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "Two buttons. Pick save, or you delete everything. Green means save, red means delete. How could you miss? Now look through colorblind eyes. For one in 12 men, both turn olive. It's a coin flip. Swap green for blue, add a border. Now nobody guesses. Test your buttons on splithue.com.",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v505-c1",
+      "text": "Two buttons: pick Save, or you delete everything.",
+      "highlightWords": [
+        "Save",
+        "delete"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.8,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 84,
+      "words": [
+        {
+          "word": "Two",
+          "startFrame": 2,
+          "endFrame": 4
+        },
+        {
+          "word": "buttons:",
+          "startFrame": 6,
+          "endFrame": 19
+        },
+        {
+          "word": "pick",
+          "startFrame": 20,
+          "endFrame": 24
+        },
+        {
+          "word": "Save,",
+          "startFrame": 26,
+          "endFrame": 39
+        },
+        {
+          "word": "or",
+          "startFrame": 43,
+          "endFrame": 49
+        },
+        {
+          "word": "you",
+          "startFrame": 52,
+          "endFrame": 61
+        },
+        {
+          "word": "delete",
+          "startFrame": 62,
+          "endFrame": 69
+        },
+        {
+          "word": "everything.",
+          "startFrame": 70,
+          "endFrame": 83
+        }
+      ]
+    },
+    {
+      "id": "v505-c2",
+      "text": "Green means Save, red means Delete.",
+      "highlightWords": [
+        "Save",
+        "Delete"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.533,
+      "playbackRate": 1,
+      "startFrame": 86,
+      "durationInFrames": 76,
+      "words": [
+        {
+          "word": "Green",
+          "startFrame": 86,
+          "endFrame": 102
+        },
+        {
+          "word": "means",
+          "startFrame": 103,
+          "endFrame": 109
+        },
+        {
+          "word": "Save,",
+          "startFrame": 112,
+          "endFrame": 122
+        },
+        {
+          "word": "red",
+          "startFrame": 126,
+          "endFrame": 135
+        },
+        {
+          "word": "means",
+          "startFrame": 136,
+          "endFrame": 142
+        },
+        {
+          "word": "Delete.",
+          "startFrame": 145,
+          "endFrame": 158
+        }
+      ]
+    },
+    {
+      "id": "v505-c3",
+      "text": "How could you miss? Now look through colorblind eyes.",
+      "highlightWords": [
+        "miss",
+        "colorblind"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 3.133,
+      "playbackRate": 1,
+      "startFrame": 162,
+      "durationInFrames": 94,
+      "words": [
+        {
+          "word": "How",
+          "startFrame": 162,
+          "endFrame": 173
+        },
+        {
+          "word": "could",
+          "startFrame": 173,
+          "endFrame": 177
+        },
+        {
+          "word": "you",
+          "startFrame": 178,
+          "endFrame": 180
+        },
+        {
+          "word": "miss?",
+          "startFrame": 182,
+          "endFrame": 193
+        },
+        {
+          "word": "Now",
+          "startFrame": 197,
+          "endFrame": 205
+        },
+        {
+          "word": "look",
+          "startFrame": 206,
+          "endFrame": 210
+        },
+        {
+          "word": "through",
+          "startFrame": 211,
+          "endFrame": 217
+        },
+        {
+          "word": "colorblind",
+          "startFrame": 219,
+          "endFrame": 238
+        },
+        {
+          "word": "eyes.",
+          "startFrame": 241,
+          "endFrame": 253
+        }
+      ]
+    },
+    {
+      "id": "v505-c4",
+      "text": "For one in twelve men, both turn olive.",
+      "highlightWords": [
+        "twelve",
+        "olive"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.633,
+      "playbackRate": 1,
+      "startFrame": 256,
+      "durationInFrames": 79,
+      "words": [
+        {
+          "word": "For",
+          "startFrame": 256,
+          "endFrame": 267
+        },
+        {
+          "word": "one",
+          "startFrame": 268,
+          "endFrame": 272
+        },
+        {
+          "word": "in",
+          "startFrame": 274,
+          "endFrame": 279
+        },
+        {
+          "word": "twelve",
+          "startFrame": 280,
+          "endFrame": 286
+        },
+        {
+          "word": "men,",
+          "startFrame": 288,
+          "endFrame": 298
+        },
+        {
+          "word": "both",
+          "startFrame": 300,
+          "endFrame": 308
+        },
+        {
+          "word": "turn",
+          "startFrame": 310,
+          "endFrame": 318
+        },
+        {
+          "word": "olive.",
+          "startFrame": 320,
+          "endFrame": 331
+        }
+      ]
+    },
+    {
+      "id": "v505-c5",
+      "text": "It's a coin flip.",
+      "highlightWords": [
+        "coin"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 1.2,
+      "playbackRate": 1,
+      "startFrame": 335,
+      "durationInFrames": 36,
+      "words": [
+        {
+          "word": "It's",
+          "startFrame": 335,
+          "endFrame": 347
+        },
+        {
+          "word": "a",
+          "startFrame": 348,
+          "endFrame": 348
+        },
+        {
+          "word": "coin",
+          "startFrame": 350,
+          "endFrame": 355
+        },
+        {
+          "word": "flip.",
+          "startFrame": 357,
+          "endFrame": 367
+        }
+      ]
+    },
+    {
+      "id": "v505-c6",
+      "text": "Swap green for blue, add a border. Now nobody guesses.",
+      "highlightWords": [
+        "blue",
+        "nobody"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 3.767,
+      "playbackRate": 1,
+      "startFrame": 371,
+      "durationInFrames": 113,
+      "words": [
+        {
+          "word": "Swap",
+          "startFrame": 371,
+          "endFrame": 384
+        },
+        {
+          "word": "green",
+          "startFrame": 386,
+          "endFrame": 394
+        },
+        {
+          "word": "for",
+          "startFrame": 395,
+          "endFrame": 399
+        },
+        {
+          "word": "blue,",
+          "startFrame": 401,
+          "endFrame": 409
+        },
+        {
+          "word": "add",
+          "startFrame": 413,
+          "endFrame": 417
+        },
+        {
+          "word": "a",
+          "startFrame": 418,
+          "endFrame": 419
+        },
+        {
+          "word": "border.",
+          "startFrame": 421,
+          "endFrame": 436
+        },
+        {
+          "word": "Now",
+          "startFrame": 439,
+          "endFrame": 448
+        },
+        {
+          "word": "nobody",
+          "startFrame": 450,
+          "endFrame": 462
+        },
+        {
+          "word": "guesses.",
+          "startFrame": 464,
+          "endFrame": 480
+        }
+      ]
+    },
+    {
+      "id": "v505-c7",
+      "text": "Test your buttons on Split Hue dot com.",
+      "highlightWords": [
+        "splithue.com"
+      ],
+      "audioFile": "audio/splithue-rf/v5-05-minimalistic-splithue-full-vo.mp3",
+      "rawDurationSec": 2.067,
+      "playbackRate": 1,
+      "startFrame": 484,
+      "durationInFrames": 62,
+      "words": [
+        {
+          "word": "Test",
+          "startFrame": 484,
+          "endFrame": 491
+        },
+        {
+          "word": "your",
+          "startFrame": 491,
+          "endFrame": 493
+        },
+        {
+          "word": "buttons",
+          "startFrame": 494,
+          "endFrame": 503
+        },
+        {
+          "word": "on",
+          "startFrame": 505,
+          "endFrame": 510
+        },
+        {
+          "word": "Split",
+          "startFrame": 511,
+          "endFrame": 517
+        },
+        {
+          "word": "Hue",
+          "startFrame": 520,
+          "endFrame": 527
+        },
+        {
+          "word": "dot",
+          "startFrame": 527,
+          "endFrame": 529
+        },
+        {
+          "word": "com.",
+          "startFrame": 532,
+          "endFrame": 544
+        }
+      ]
+    }
+  ]
+}

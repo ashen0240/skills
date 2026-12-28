@@ -1,22 +1,75 @@
 {
-  "version": "3.0",
-  "targetTheme": "DESIGNED_MOTION_UI_EDITORIAL",
+  "version": "4.0",
+  "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
   "aiCodeNativeOnly": true,
-  "policy": "STRICT THEME MATCH ONLY: Voiced, code-rendered / programmatic motion-UI & architectural editorial infographic Reels (structured grid canvas, kinetic editorial typography, vector UI cards/charts/diagrams, smooth virtual camera). Rejects human talking heads, meme/B-roll collages (e.g. Fireship), silent website slideshows, 3D cartoons, and raw unstyled desktop screencasts. Every accepted reference MUST score >= 85/100 on skills/viral-remotion-reels/RUBRIC.md.",
+  "policy": "MIMIC-ELIGIBILITY FIRST (M1-M5), PERFORMANCE RANKING SECOND: Every candidate Reel must pass ALL 5 Mimic Gates before ranking by outlier multiple (views / median), raw views, likes, and comment rate: (M1) 100% Faceless Designed UI / Motion Graphics, (M2) Sells or Demos a Website / Software Product (rejects general trivia/news explainers like @voxdotcom or airline overbooking), (M3) Voiced Hook -> Problem -> Visual Proof -> CTA (14s-68s), (M4) Replicable in our 49-component Remotion Motion-UI engine, and (M5) Craft Floor (machine craft >= 72 & multimodal RUBRIC.md >= 80 discovery / >= 85 weekly rotating). Newly discovered accounts producing verified M1-M5 winners auto-snowball into accounts[].",
   "driveHub": {
     "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
     "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
     "weeklyRotatingFolderId": "19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B"
   },
+  "broadDiscovery": {
+    "enabled": true,
+    "autoSnowballWinners": true,
+    "minRubricScoreForSnowball": 80,
+    "minRubricScoreForWeeklyBenchmark": 85,
+    "portfolioMix": {
+      "HARD_SELL": 1,
+      "MEDIUM_SELL": 2,
+      "SOFT_SELL": 1
+    },
+    "resultsPerQuery": 15,
+    "dateWindow": "last-month",
+    "queries": [
+      "saas",
+      "ai tool",
+      "web app",
+      "free web tool",
+      "built a website",
+      "saas motion graphics",
+      "comment link tool",
+      "chrome extension"
+    ],
+    "hashtags": [
+      "saas",
+      "aitools",
+      "webapp",
+      "microsaas",
+      "webtools",
+      "buildinpublic",
+      "productdemo"
+    ],
+    "zeroKeyVerticalQueries": [
+      "built a free web tool #shorts",
+      "saas product demo motion graphics #shorts",
+      "free website tool .com #shorts",
+      "ai web app demo #shorts",
+      "chrome extension tool demo #shorts"
+    ]
+  },
+  "mimicGateThresholds": {
+    "minDurationSeconds": 14.0,
+    "maxDurationSeconds": 96.0,
+    "minSpokenWords": 32,
+    "minWpm": 105,
+    "maxWpm": 235,
+    "minHookScore": 45.0,
+    "minStructuredCanvasRatio": 0.5,
+    "maxPhotographicSkinFrameRatio": 0.34,
+    "minMachineCraftScore": 72.0,
+    "minDiscoveryRubricScore": 80.0,
+    "minWeeklyBenchmarkRubricScore": 85.0
+  },
   "outlierThresholds": {
-    "minAccountMedianViews": 2000,
-    "minOutlierMultiple": 2.0,
-    "preferredOutlierMultiple": 3.5,
-    "minSpokenWords": 35,
-    "minWpm": 115,
-    "maxWpm": 215,
+    "minColdAudienceViews": 2500,
+    "minAccountMedianViews": 1000,
+    "minOutlierMultiple": 1.5,
+    "preferredOutlierMultiple": 3.0,
+    "minSpokenWords": 32,
+    "minWpm": 105,
+    "maxWpm": 235,
     "minDurationSeconds": 14,
-    "maxDurationSeconds": 68,
+    "maxDurationSeconds": 96,
     "minRubricScore": 85
   },
   "bannedThemes": [
@@ -25,57 +78,104 @@
     "SILENT_PORTFOLIO_MONTAGE",
     "RAW_DESKTOP_SCREENCAST",
     "3D_CHARACTER_CARTOON",
-    "AI_DIFFUSION_SLIDESHOW"
+    "AI_DIFFUSION_SLIDESHOW",
+    "GENERAL_TRIVIA_NON_PRODUCT"
   ],
   "accounts": [
     {
       "bucket": "motion_ui_flagship",
-      "label": "ReelFactory (Flagship Code-Rendered Motion-UI Reels)",
+      "label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
       "instagram": "reelfactory.dev",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "100% Remotion/Claude programmatic motion graphics, upper-third focus-pull captions, 4 pinned style systems"
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "notes": "100% Remotion/Claude programmatic product motion graphics, upper-third blur-in captions, 4 pinned style systems"
     },
     {
       "bucket": "motion_ui_flagship",
-      "label": "Radarius AI (Code-Rendered Workflow & Diagram Reels)",
-      "instagram": "radarius_ai",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "100% pure-AI code-rendered explainers and workflow diagrams"
-    },
-    {
-      "bucket": "motion_ui_flagship",
-      "label": "Infusion Lab (Code-Rendered Service & Metric Reels)",
-      "instagram": "infusionlab.sd",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "100% pure-AI motion-UI client & service explainers"
-    },
-    {
-      "bucket": "motion_ui_flagship",
-      "label": "MrTradesFX (Code-Rendered Chart & Blueprint Reels)",
-      "instagram": "mrtradesfx",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "100% pure-AI technical blueprint & chart motion explainers"
+      "label": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "instagram": "sultanmotions",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "notes": "High-performing motion-UI SaaS & product explainer Reels (filtered strictly through M1-M5)"
     },
     {
       "bucket": "product_design_motion",
-      "label": "Figma (Filter strictly to voiced UI-canvas motion explainers)",
+      "label": "Figma (Filter strictly to voiced UI-canvas product feature Reels)",
       "instagram": "figma",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "Accept ONLY voiced UI canvas / vector selection-handle motion explainers; reject human interviews & silent montages"
+      "youtubeShorts": "Figma",
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "notes": "Accept ONLY faceless voiced UI canvas / vector selection-handle feature explainers; reject human interviews & silent montages"
     },
     {
       "bucket": "product_design_motion",
-      "label": "Raycast (Filter strictly to voiced dark-canvas UI motion Reels)",
+      "label": "Raycast (Filter strictly to voiced dark-canvas utility & extension Reels)",
       "instagram": "raycastapp",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "Accept ONLY voiced dark-grid command-bar & multi-window UI motion explainers"
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "notes": "Accept ONLY faceless voiced dark-grid command-bar & multi-window product utility explainers"
     },
     {
-      "bucket": "editorial_diagram_motion",
-      "label": "Vox (Filter strictly to voiced paper-grid animated chart Reels)",
-      "instagram": "voxdotcom",
-      "expectedTheme": "DESIGNED_MOTION_UI_EDITORIAL",
-      "notes": "Accept ONLY 100% paper-grid animated chart/diagram explainers; reject any clip containing human camera footage or B-roll"
+      "bucket": "product_design_motion",
+      "label": "Supabase (Filter strictly to voiced developer/SaaS UI motion Reels)",
+      "instagram": "supabase",
+      "youtubeShorts": "Supabase",
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "notes": "Accept ONLY faceless voiced dark/light UI & architecture motion demos"
+    },
+    {
+      "bucket": "snowballed_product_motion",
+      "label": "Noah MGFX (Voiced SaaS Motion-UI Product Reels)",
+      "instagram": "noahmgfx",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "discoveredVia": "ig-query:saas explainer animation",
+      "discoveredAt": "2026-12-27",
+      "sampleReelUrl": "https://www.instagram.com/reel/DYSC48Xo9Dy/",
+      "notes": "Auto-snowballed on 2026-12-27 via ig-query:saas explainer animation, RUBRIC 88.0/100 after passing M1-M5 Product Motion-UI Gate"
+    },
+    {
+      "bucket": "snowballed_product_motion",
+      "label": "Nav Kapoor (Code-Rendered Remotion Product Reels)",
+      "instagram": "navkapoor.tech",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "discoveredVia": "ig-query:remotion",
+      "discoveredAt": "2026-12-27",
+      "sampleReelUrl": "https://www.instagram.com/reel/DehAXjXv0Dy/",
+      "notes": "Auto-snowballed on 2026-12-27 via ig-query:remotion, RUBRIC 89.0/100 after passing M1-M5 Product Motion-UI Gate"
+    },
+    {
+      "bucket": "snowballed_product_motion",
+      "label": "Post2All (Medium-Sell Remotion SaaS & Value-First Reels)",
+      "instagram": "_post2all",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "discoveredVia": "ig-query:remotion claude",
+      "discoveredAt": "2026-12-27",
+      "sampleReelUrl": "https://www.instagram.com/reel/DfrvfEtHP8j/",
+      "notes": "Auto-snowballed on 2026-12-27 via ig-query:remotion claude, RUBRIC 94.0/100 after passing M1-M5 Product Motion-UI Gate"
+    },
+    {
+      "bucket": "snowballed_product_motion",
+      "label": "App Engineering (Soft-Sell Tech & Software Mechanism Motion Reels)",
+      "instagram": "app.engineering",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "discoveredVia": "ig-query:how apps work animation",
+      "discoveredAt": "2026-12-27",
+      "sampleReelUrl": "https://www.instagram.com/reel/DegBX3qB-FP/",
+      "notes": "Auto-snowballed on 2026-12-27 via ig-query:how apps work animation, RUBRIC 93.0/100 after passing M1-M5 Product Motion-UI Gate"
+    },
+    {
+      "bucket": "snowballed_product_motion",
+      "label": "Divyansh FX (Medium-Sell Minimalist Product Clarity Motion Reels)",
+      "instagram": "divyansh.fx_",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "discoveredVia": "ig-query:kinetic typography explainer",
+      "discoveredAt": "2026-12-27",
+      "sampleReelUrl": "https://www.instagram.com/reel/Da0DayIpsie/",
+      "notes": "Auto-snowballed on 2026-12-27 via ig-query:kinetic typography explainer, RUBRIC 87.0/100 after passing M1-M5 Product Motion-UI Gate"
     }
   ]
 }

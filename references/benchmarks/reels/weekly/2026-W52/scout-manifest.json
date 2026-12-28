@@ -1,0 +1,1404 @@
+{
+  "schema_version": "4.0",
+  "generated_at": "2026-12-26T16:34:55.318995+00:00",
+  "week": "2026-W52",
+  "adapter": "apify",
+  "apify_free_tier_budget": {
+    "start": {
+      "usedUsd": 0.252,
+      "limitUsd": 5.0,
+      "remainingUsd": 4.748,
+      "usedPct": 5.0,
+      "swapReminderTriggered": false
+    },
+    "end": {
+      "usedUsd": 0.775,
+      "limitUsd": 5.0,
+      "remainingUsd": 4.225,
+      "usedPct": 15.5,
+      "swapReminderTriggered": false
+    }
+  },
+  "pipeline_order": "Stage-1 M1-M5 Mimic-Eligibility Gate FIRST -> Stage-2 Outlier/Views/Likes/Comments Ranking SECOND",
+  "total_posts_collected": 76,
+  "broad_discovery_posts": 59,
+  "candidates_inspected": 14,
+  "mimic_eligible_survivors_count": 2,
+  "accounts_scanned": 2,
+  "account_summaries": [
+    {
+      "account": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "handle": "@reelfactory.dev",
+      "bucket": "motion_ui_flagship",
+      "posts_scanned": 12,
+      "median_views": 1570,
+      "max_views": 5300,
+      "max_outlier": 3.38
+    },
+    {
+      "account": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "handle": "@sultanmotions",
+      "bucket": "motion_ui_flagship",
+      "posts_scanned": 5,
+      "median_views": 14853,
+      "max_views": 1009474,
+      "max_outlier": 67.96
+    }
+  ],
+  "ranked_mimic_survivors": [
+    {
+      "id": "DhZjJNbtIkK",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhZjJNbtIkK/",
+      "download_url": "https://scontent-sjc6-1.cdninstagram.com/o1/v/t2/f2/m367/AQPOmFI6h0sP7UHGTfTREWyMbqgEmuPOSXarpLMWykSG4SecJYuixbCXI1z9_rAforLiHkwM7--mfXvi3wdnNgGFFkmdspgUoEDlgsCJ6goTZw.mp4?_nc_cat=101&_nc_sid=9ca052&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_ohc=CWkNgNRtwLIQ7kNvwGTc8Sk&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6bnVsbCwib2lsX3VybGdlbl9hcHBfaWQiOjkzNjYxOTc0MzM5MjQ1OSwiY2xpZW50X25hbWUiOiJpZyIsInhwdl9hc3NldF9pZCI6MTY2MDMxNzE4MjA1NTc1NCwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo1MCwiYml0cmF0ZSI6MTAxODkxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=MJkxHaggUhQvqIaan8dwgw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwVBAAAAA&_nc_enc=U_frjDqudsw7gc4xAtnMwbr4oTd1m1NMb0OUK47vrSkB56WVnvY3B-vrY3RTCPs6Gl-j0te7iWQBSJHnJILsMY3BONag4S14dtUDO8JSXkVfJyotPe3WPZPFxAg&oh=00_AQX-bVXMmBC8SBQZSgMQ_AsnBhFsL1boycQOUKdcOl9ttQ&oe=6B35A5A7",
+      "audio_url": "https://scontent-sjc3-1.cdninstagram.com/o1/v/t2/f2/m78/AQM9C40W43iu5aDcBktgSq9n5L8jg_e06pJIqzdr8oFauLs1or9EGv-Ri_sFSqHHVNglFA94_jusbia2C_U4Z79id7nz_G0OObySORA.mp4?_nc_cat=108&_nc_sid=9ca052&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_ohc=CcmJXbp3GEEQ7kNvwHfniff&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxNjYwMzE3MTgyMDU1NzU0LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjUwLCJiaXRyYXRlIjo1NTcwMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=MJkxHaggUhQvqIaan8dwgw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=U1wkaUm5naV36tg2qc0IFhco_JuhjGeQZf00j8U7jmo_iq97u_5DPS8QSGFUMHbMi8RHsvyl8k-xfvsC4AlTqxN3fquj_NqEVfOx2YOlQfVsvj3e7_ZZujPXT24&oh=00_AQVvrm6nFEC8pf2dpoVBMEv3265OSBGUeRIKqU841MKJGA&oe=6B31B55D",
+      "title": "Comment APP and I'll send you the prompt that sets it up.",
+      "caption": "Comment APP and I'll send you the prompt that sets it up.\n\nHow to connect Claude to your Instagram and have it make your reels: Claude Code does the work, on Opus 5.6, with ReelFactory.\n\n1. Open Claude Code and paste one prompt. It installs everything it needs to make videos.\n2. Connect your Instagram. One sign-in, and you let it post and read your numbers.\n3. It reads how every reel on your account did: the views, the skips, the comments.\n4. Tell it once what you sell and who buys it.\n5. Name a few creators in your niche. It finds their best reels and works out why they won.\n6. It makes a whole week of reels in your brand: hooks, scripts, voice, motion graphics, and captions on every word.\n7. If you want, it posts them for you, one every day.\n\n#ClaudeCode #ClaudeAI #InstagramReels #InstagramMarketing #AIMotionGraphics",
+      "views": 5300,
+      "views_estimated": false,
+      "likes": 34,
+      "comments": 67,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1570,
+      "outlier_multiple": 3.38,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-11-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-11-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-11-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        7.36,
+        14.47,
+        21.58,
+        28.69,
+        35.8,
+        42.91,
+        50.02
+      ],
+      "video_metrics": {
+        "duration_sec": 50.37,
+        "resolution": "1080x1920",
+        "scene_cuts": 23,
+        "avg_sec_per_cut": 2.1,
+        "cut_timestamps": [
+          2.4,
+          4.4,
+          6.0,
+          8.8,
+          9.6,
+          12.8,
+          14.8,
+          19.2,
+          22.8,
+          29.2,
+          32.0,
+          32.8,
+          34.0,
+          35.2,
+          37.2,
+          39.2,
+          40.4,
+          41.2,
+          43.6,
+          46.0,
+          46.8,
+          48.0,
+          49.2
+        ]
+      },
+      "transcript": {
+        "text": "Most people don't know this, but you can just give Opus 5.6 your Instagram, and a whole week of reels is ready. Here's how to connect them, then watch what it does. First, open Claude Code and paste one prompt. I'll give it to you at the end. It installs everything it needs to make videos. Then connect your Instagram. One sign-in, and you let it post and read your numbers. That's it. Claude and your Instagram are connected. Now watch. It reads how every reel on your account did, the views, the skips, the comments. You tell it once what you sell and who buys it. Then you name a few creators in your niche, and it finds their best reels and works out why they won. Then it makes you a whole week of reels, the hooks, the scripts, the voice, the motion graphics, and captions on every word, like the one you're watching right now, all in your brand. And if you want, it posts them for you, one every day. It's called Reel Factory. Comment \"app,\" and I'll send you the prompt that sets it up.",
+        "language_code": "eng",
+        "audio_duration_secs": 50.346,
+        "timeline_lines": [
+          "[ 0.1s] Most people don't know this, but you can just give Opus 5.6 your Instagram,",
+          "[ 3.8s] and a whole week of reels is ready. Here's how to connect them, then watch what it does.",
+          "[ 8.5s] First, open Claude Code and paste one prompt. I'll give it to you at the end.",
+          "[12.3s] It installs everything it needs to make videos. Then connect your Instagram.",
+          "[16.1s] One sign-in, and you let it post and read your numbers. That's it. Claude and your Instagram are",
+          "[20.6s] connected. Now watch. It reads how every reel on your account did,",
+          "[24.3s] the views, the skips, the comments. You tell it once what you sell and who buys it.",
+          "[28.9s] Then you name a few creators in your niche, and it finds their best reels and works out why they won.",
+          "[33.6s] Then it makes you a whole week of reels, the hooks, the scripts,",
+          "[37.2s] the voice, the motion graphics, and captions on every word, like the one you're watching right now,",
+          "[41.9s] all in your brand. And if you want, it posts them for you, one every day.",
+          "[46.2s] It's called Reel Factory. Comment \"app,\" and I'll send you the prompt that sets it up."
+        ],
+        "hook_0_3s": "Most people don't know this, but you can just give Opus 5.6 your Instagram,"
+      },
+      "hook_analysis": {
+        "hook_text": "Most people don't know this, but you can just give Opus 5.6 your Instagram,",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 76.6,
+        "verdict": "STRONG",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 191,
+        "notes": [
+          "Beat 1 takes 5.5s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 2, 5, 8 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Beats 8-10 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "named_product_intro:called Reel",
+              "website_reference:paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:paste"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (named_product_intro:called Reel, website_reference:paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 190,
+            "wpm": 226.3,
+            "hookScore": 100.0,
+            "sentenceCount": 18,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 92.5,
+            "slopHumanVoiceScore": 78.1,
+            "multimodalRubricScore": 95.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "Minimalistic + Dark-Hook Canvas Flood (DhZjJNbtIkK, 3.38x outlier, 1.26% comment CTA rate): EditorialCaptions, SpatialWorldCamera, StepPillProgression, BentoMetricCard, CleanPromptEndCard"
+          }
+        },
+        "wordCount": 190,
+        "wpm": 226.3,
+        "hookScore": 100.0,
+        "machineCraftScore": 92.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "named_product_intro:called Reel",
+              "website_reference:paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:paste"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (named_product_intro:called Reel, website_reference:paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 190,
+            "wpm": 226.3,
+            "hookScore": 100.0,
+            "sentenceCount": 18,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 92.5,
+            "slopHumanVoiceScore": 78.1,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 190,
+        "wpm": 226.3,
+        "hookScore": 100.0,
+        "machineCraftScore": 92.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 0.64,
+      "comment_rate_pct": 1.264,
+      "performance_ranking": {
+        "performanceScore": 60.5,
+        "outlierMultiple": 3.38,
+        "views": 5300,
+        "likes": 34,
+        "comments": 67,
+        "likeRatePct": 0.64,
+        "commentRatePct": 1.264,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 34.1,
+          "reachPoints": 4.8,
+          "likePoints": 1.6,
+          "commentPoints": 20.0
+        }
+      },
+      "mimic_rank": 1
+    },
+    {
+      "id": "DhaFocTIpRg",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhaFocTIpRg/",
+      "download_url": "https://scontent-iad6-1.cdninstagram.com/o1/v/t2/f2/m86/AQOK3Vk9XRbA0yTx5PjRH52CEwz20oMUjpqAcYlQir2w1oX9YLKpFfBI7XBU6qkrL5OPWHWO9lAcK3NaZHtaRQU_VZekig2eP-CY_1I.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=bxzEtgYapBwQ7kNvwG3jbUr&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTk0NTAxOTg0MzUwMDE2NCwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo5MywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=59f425f908076d98&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8zNzE0QjEyMzM5QTY0MUM2OUZFRkRGQzkyOEE3N0U0RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzJDRkMwRURFREVEOTREOTA4OTlCMDQ1MDc1MzkxNkU0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaI4tKNh7_0BhUCKAJDMywXQFdAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=9Vxw10qKEOIqpRNQzmmD4A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=Ux_f5-aYeo65xAYOvHNXa3JD9_BUjwSlBXhcSLe19F6TaqkL9oelgoxVdks4mvjQBFsBWnMfjEloNKrQ6zQr9FsdHwDTLhe8tROIhL0h0vzMZr8mDJFJVzgKE0M&oh=00_AQWdtbG1LDuS7qDbCfPU8rzl0Qoe2NsFcpZERa_s8LmSfw&oe=6B31D6B1",
+      "audio_url": "https://scontent-iad3-2.cdninstagram.com/o1/v/t2/f2/m78/AQNQ7MF9YSHElDqbXK8bnNUb_8cDgfX99QYnATOIqi3-umBFG1ewGXs-sx-VpMUK9GLQnYRUfQ8uO41Y-ClPs-xjQwkUD2L_EknRhAY.mp4?_nc_cat=101&_nc_sid=9ca052&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=71FMpyWJIAwQ7kNvwH4qimb&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxOTQ1MDE5ODQzNTAwMTY0LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjkzLCJiaXRyYXRlIjo1Njg2NiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=9Vxw10qKEOIqpRNQzmmD4A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=U16WpaCoh0p8ra1VRDAV4NCLE67rYWfwVB4X_C6RZLPcWyUizOT_uIrW_c2_aJvrdwGXbrRxWVxqnPZ1pe91s-HGgwZZpyeo2kvgFbskp7wKwjV7IkBEmEnm9x0&oh=00_AQV8FO-6-meD3el1316iLawiJMahrf0Zhxjdkk7LDf-Hhg&oe=6B31CD72",
+      "title": "Comment APP and I'll send you the prompt that sets it up.",
+      "caption": "Comment APP and I'll send you the prompt that sets it up.\n\nHow to make Instagram reels with Claude Code and Sonnet 5.6: one setup, then one line per reel, from the script to the posted video and what to make next.\n\n1. Install the Claude desktop app. The browser version can't touch your files.\n2. Paste one prompt into Claude Code. It installs the animation tools, a voice and captions timed to every word.\n3. Pick your colours, your font and your voice. Every reel after that comes out in your brand.\n4. Type /ReelFactory and what the reel is about, in one line. It writes the script and shows you, records the voice and builds every scene.\n5. If something feels off, say it the way you'd tell an editor. It changes just that.\n6. Post it. Claude schedules the reel to your Instagram, as a trial reel if you want to reach people who don't follow you yet.\n7. Ask Claude how your reels did. It reads the views, the skips and the comments, finds your winners and makes more like them.\n\nSteps one to three take two minutes, and you only do them once.\n\n#claudecode #claudeai #instagramreels #motiongraphics #contentcreation",
+      "views": 3156,
+      "views_estimated": false,
+      "likes": 35,
+      "comments": 25,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1570,
+      "outlier_multiple": 2.01,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-12-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-12-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-12-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        13.47,
+        26.68,
+        39.9,
+        53.12,
+        66.34,
+        79.55,
+        92.77
+      ],
+      "video_metrics": {
+        "duration_sec": 93.12,
+        "resolution": "720x1280",
+        "scene_cuts": 27,
+        "avg_sec_per_cut": 3.33,
+        "cut_timestamps": [
+          7.6,
+          9.2,
+          16.8,
+          20.0,
+          21.6,
+          22.8,
+          23.6,
+          25.6,
+          28.4,
+          29.6,
+          34.8,
+          43.2,
+          45.2,
+          46.8,
+          47.6,
+          55.6,
+          62.4,
+          66.4,
+          68.4,
+          71.6,
+          72.8,
+          78.8,
+          83.2,
+          86.0
+        ]
+      },
+      "transcript": {
+        "text": "Sonnet 5.6 can make your reels now for half the price of Opus. Here's how to get it to make them, post them, and learn which ones win. Reels like the one you're watching right now. It takes seven steps. Sounds like a lot. It's not. Claude sets everything up in two minutes with one prompt, and you only do that once. And stay for step seven. It's the one that turns this into a machine. Step one, install the Claude desktop app. The browser version can't touch your files, so it can't make a video. Step two, paste one prompt into Claude Code. I'll give you the prompt at the end. Claude installs everything it needs, the animation tools, a voice, and captions timed to every word. And it learns what good motion looks like and to check its own frames. Step three, pick your colors, your font, and your voice. Every reel after that comes out in your brand. That's the setup. Two minutes, and you never do it again. Now the fun part. Step four, type /reelfactory and what the reel is about in one line. Something like /reelfactory, why your consultancies proposals sit unread. It writes the script and shows you. It records the voice, builds every scene, lands each caption on its word, and checks its own frames. Step five, if something feels off, say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just that. Most people would stop here. Don't. The last two steps are where the customers come from. Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want it to reach people who don't follow you yet. And step seven, the one that turns it into a machine, ask Claude how your reels did. It reads the views, the skips, and the comments, finds your winners, and makes more like them. That's the whole loop, from one line to reels that learn. Comment app, and I'll send you the prompt that sets it up.",
+        "language_code": "eng",
+        "audio_duration_secs": 93.0133125,
+        "timeline_lines": [
+          "[ 0.1s] Sonnet 5.6 can make your reels now for half the price of Opus.",
+          "[ 3.9s] Here's how to get it to make them, post them, and learn which ones win. Reels like the one you're watching right",
+          "[ 8.3s] now. It takes seven steps. Sounds like a lot. It's not. Claude sets everything up",
+          "[13.0s] in two minutes with one prompt, and you only do that once. And stay for step seven.",
+          "[17.4s] It's the one that turns this into a machine. Step one, install the Claude desktop app.",
+          "[22.1s] The browser version can't touch your files, so it can't make a video. Step two,",
+          "[25.9s] paste one prompt into Claude Code. I'll give you the prompt at the end. Claude installs everything it",
+          "[30.2s] needs, the animation tools, a voice, and captions timed to every word.",
+          "[34.4s] And it learns what good motion looks like and to check its own frames. Step three,",
+          "[38.3s] pick your colors, your font, and your voice. Every reel after that comes out in your brand.",
+          "[43.1s] That's the setup. Two minutes, and you never do it again. Now the fun part.",
+          "[47.0s] Step four, type /reelfactory and what the reel is about in one line.",
+          "[51.1s] Something like /reelfactory, why your consultancies proposals sit unread.",
+          "[55.1s] It writes the script and shows you. It records the voice, builds every scene,",
+          "[58.9s] lands each caption on its word, and checks its own frames. Step five,",
+          "[62.7s] if something feels off, say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just",
+          "[67.4s] that. Most people would stop here. Don't. The last two steps are where the customers come from.",
+          "[72.4s] Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want",
+          "[76.7s] it to reach people who don't follow you yet. And step seven, the one that turns it into a machine,",
+          "[81.1s] ask Claude how your reels did. It reads the views, the skips, and the comments,",
+          "[85.0s] finds your winners, and makes more like them. That's the whole loop, from one line to reels that",
+          "[89.6s] learn. Comment app, and I'll send you the prompt that sets it up."
+        ],
+        "hook_0_3s": "Sonnet 5.6 can make your reels now for half the price of Opus."
+      },
+      "hook_analysis": {
+        "hook_text": "Sonnet 5.6 can make your reels now for half the price of Opus.",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 50.7,
+        "verdict": "OK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 347,
+        "notes": [
+          "Beat 1 takes 5.1s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 2, 7, 16, 18, 19, 21 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Beats 12-14 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (software_product_category:desktop app, website_reference:Paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 346,
+            "wpm": 222.9,
+            "hookScore": 58.4,
+            "sentenceCount": 35,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 77.2,
+            "slopHumanVoiceScore": 52.6,
+            "multimodalRubricScore": 93.8,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "Minimalistic 93s 7-Step Deep-Dive + 01:08 Dark-Contrast Retention Break (DhaFocTIpRg, 2.01x outlier, 0.79% comment CTA rate): EditorialCaptions, StepPillProgression, SpatialWorldCamera, LiveCounterMetric, CleanPromptEndCard"
+          }
+        },
+        "wordCount": 346,
+        "wpm": 222.9,
+        "hookScore": 58.4,
+        "machineCraftScore": 77.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (software_product_category:desktop app, website_reference:Paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 346,
+            "wpm": 222.9,
+            "hookScore": 58.4,
+            "sentenceCount": 35,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 77.2,
+            "slopHumanVoiceScore": 52.6,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 346,
+        "wpm": 222.9,
+        "hookScore": 58.4,
+        "machineCraftScore": 77.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 1.11,
+      "comment_rate_pct": 0.792,
+      "performance_ranking": {
+        "performanceScore": 51.5,
+        "outlierMultiple": 2.01,
+        "views": 3156,
+        "likes": 35,
+        "comments": 25,
+        "likeRatePct": 1.11,
+        "commentRatePct": 0.792,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 25.4,
+          "reachPoints": 3.3,
+          "likePoints": 2.8,
+          "commentPoints": 20.0
+        }
+      },
+      "mimic_rank": 2
+    }
+  ],
+  "deconstructed_candidates": [
+    {
+      "id": "DhZjJNbtIkK",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhZjJNbtIkK/",
+      "download_url": "https://scontent-sjc6-1.cdninstagram.com/o1/v/t2/f2/m367/AQPOmFI6h0sP7UHGTfTREWyMbqgEmuPOSXarpLMWykSG4SecJYuixbCXI1z9_rAforLiHkwM7--mfXvi3wdnNgGFFkmdspgUoEDlgsCJ6goTZw.mp4?_nc_cat=101&_nc_sid=9ca052&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_ohc=CWkNgNRtwLIQ7kNvwGTc8Sk&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6bnVsbCwib2lsX3VybGdlbl9hcHBfaWQiOjkzNjYxOTc0MzM5MjQ1OSwiY2xpZW50X25hbWUiOiJpZyIsInhwdl9hc3NldF9pZCI6MTY2MDMxNzE4MjA1NTc1NCwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo1MCwiYml0cmF0ZSI6MTAxODkxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=MJkxHaggUhQvqIaan8dwgw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwVBAAAAA&_nc_enc=U_frjDqudsw7gc4xAtnMwbr4oTd1m1NMb0OUK47vrSkB56WVnvY3B-vrY3RTCPs6Gl-j0te7iWQBSJHnJILsMY3BONag4S14dtUDO8JSXkVfJyotPe3WPZPFxAg&oh=00_AQX-bVXMmBC8SBQZSgMQ_AsnBhFsL1boycQOUKdcOl9ttQ&oe=6B35A5A7",
+      "audio_url": "https://scontent-sjc3-1.cdninstagram.com/o1/v/t2/f2/m78/AQM9C40W43iu5aDcBktgSq9n5L8jg_e06pJIqzdr8oFauLs1or9EGv-Ri_sFSqHHVNglFA94_jusbia2C_U4Z79id7nz_G0OObySORA.mp4?_nc_cat=108&_nc_sid=9ca052&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_ohc=CcmJXbp3GEEQ7kNvwHfniff&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxNjYwMzE3MTgyMDU1NzU0LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjUwLCJiaXRyYXRlIjo1NTcwMSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=MJkxHaggUhQvqIaan8dwgw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=U1wkaUm5naV36tg2qc0IFhco_JuhjGeQZf00j8U7jmo_iq97u_5DPS8QSGFUMHbMi8RHsvyl8k-xfvsC4AlTqxN3fquj_NqEVfOx2YOlQfVsvj3e7_ZZujPXT24&oh=00_AQVvrm6nFEC8pf2dpoVBMEv3265OSBGUeRIKqU841MKJGA&oe=6B31B55D",
+      "title": "Comment APP and I'll send you the prompt that sets it up.",
+      "caption": "Comment APP and I'll send you the prompt that sets it up.\n\nHow to connect Claude to your Instagram and have it make your reels: Claude Code does the work, on Opus 5.6, with ReelFactory.\n\n1. Open Claude Code and paste one prompt. It installs everything it needs to make videos.\n2. Connect your Instagram. One sign-in, and you let it post and read your numbers.\n3. It reads how every reel on your account did: the views, the skips, the comments.\n4. Tell it once what you sell and who buys it.\n5. Name a few creators in your niche. It finds their best reels and works out why they won.\n6. It makes a whole week of reels in your brand: hooks, scripts, voice, motion graphics, and captions on every word.\n7. If you want, it posts them for you, one every day.\n\n#ClaudeCode #ClaudeAI #InstagramReels #InstagramMarketing #AIMotionGraphics",
+      "views": 5300,
+      "views_estimated": false,
+      "likes": 34,
+      "comments": 67,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1570,
+      "outlier_multiple": 3.38,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-11-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-11-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-11-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        7.36,
+        14.47,
+        21.58,
+        28.69,
+        35.8,
+        42.91,
+        50.02
+      ],
+      "video_metrics": {
+        "duration_sec": 50.37,
+        "resolution": "1080x1920",
+        "scene_cuts": 23,
+        "avg_sec_per_cut": 2.1,
+        "cut_timestamps": [
+          2.4,
+          4.4,
+          6.0,
+          8.8,
+          9.6,
+          12.8,
+          14.8,
+          19.2,
+          22.8,
+          29.2,
+          32.0,
+          32.8,
+          34.0,
+          35.2,
+          37.2,
+          39.2,
+          40.4,
+          41.2,
+          43.6,
+          46.0,
+          46.8,
+          48.0,
+          49.2
+        ]
+      },
+      "transcript": {
+        "text": "Most people don't know this, but you can just give Opus 5.6 your Instagram, and a whole week of reels is ready. Here's how to connect them, then watch what it does. First, open Claude Code and paste one prompt. I'll give it to you at the end. It installs everything it needs to make videos. Then connect your Instagram. One sign-in, and you let it post and read your numbers. That's it. Claude and your Instagram are connected. Now watch. It reads how every reel on your account did, the views, the skips, the comments. You tell it once what you sell and who buys it. Then you name a few creators in your niche, and it finds their best reels and works out why they won. Then it makes you a whole week of reels, the hooks, the scripts, the voice, the motion graphics, and captions on every word, like the one you're watching right now, all in your brand. And if you want, it posts them for you, one every day. It's called Reel Factory. Comment \"app,\" and I'll send you the prompt that sets it up.",
+        "language_code": "eng",
+        "audio_duration_secs": 50.346,
+        "timeline_lines": [
+          "[ 0.1s] Most people don't know this, but you can just give Opus 5.6 your Instagram,",
+          "[ 3.8s] and a whole week of reels is ready. Here's how to connect them, then watch what it does.",
+          "[ 8.5s] First, open Claude Code and paste one prompt. I'll give it to you at the end.",
+          "[12.3s] It installs everything it needs to make videos. Then connect your Instagram.",
+          "[16.1s] One sign-in, and you let it post and read your numbers. That's it. Claude and your Instagram are",
+          "[20.6s] connected. Now watch. It reads how every reel on your account did,",
+          "[24.3s] the views, the skips, the comments. You tell it once what you sell and who buys it.",
+          "[28.9s] Then you name a few creators in your niche, and it finds their best reels and works out why they won.",
+          "[33.6s] Then it makes you a whole week of reels, the hooks, the scripts,",
+          "[37.2s] the voice, the motion graphics, and captions on every word, like the one you're watching right now,",
+          "[41.9s] all in your brand. And if you want, it posts them for you, one every day.",
+          "[46.2s] It's called Reel Factory. Comment \"app,\" and I'll send you the prompt that sets it up."
+        ],
+        "hook_0_3s": "Most people don't know this, but you can just give Opus 5.6 your Instagram,"
+      },
+      "hook_analysis": {
+        "hook_text": "Most people don't know this, but you can just give Opus 5.6 your Instagram,",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 76.6,
+        "verdict": "STRONG",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 191,
+        "notes": [
+          "Beat 1 takes 5.5s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 2, 5, 8 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Beats 8-10 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "named_product_intro:called Reel",
+              "website_reference:paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:paste"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (named_product_intro:called Reel, website_reference:paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 190,
+            "wpm": 226.3,
+            "hookScore": 100.0,
+            "sentenceCount": 18,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 92.5,
+            "slopHumanVoiceScore": 78.1,
+            "multimodalRubricScore": 95.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "Minimalistic + Dark-Hook Canvas Flood (DhZjJNbtIkK, 3.38x outlier, 1.26% comment CTA rate): EditorialCaptions, SpatialWorldCamera, StepPillProgression, BentoMetricCard, CleanPromptEndCard"
+          }
+        },
+        "wordCount": 190,
+        "wpm": 226.3,
+        "hookScore": 100.0,
+        "machineCraftScore": 92.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "named_product_intro:called Reel",
+              "website_reference:paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:paste"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (named_product_intro:called Reel, website_reference:paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 190,
+            "wpm": 226.3,
+            "hookScore": 100.0,
+            "sentenceCount": 18,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 92.5,
+            "slopHumanVoiceScore": 78.1,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 190,
+        "wpm": 226.3,
+        "hookScore": 100.0,
+        "machineCraftScore": 92.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 0.64,
+      "comment_rate_pct": 1.264,
+      "performance_ranking": {
+        "performanceScore": 60.5,
+        "outlierMultiple": 3.38,
+        "views": 5300,
+        "likes": 34,
+        "comments": 67,
+        "likeRatePct": 0.64,
+        "commentRatePct": 1.264,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 34.1,
+          "reachPoints": 4.8,
+          "likePoints": 1.6,
+          "commentPoints": 20.0
+        }
+      },
+      "mimic_rank": 1
+    },
+    {
+      "id": "DhaFocTIpRg",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhaFocTIpRg/",
+      "download_url": "https://scontent-iad6-1.cdninstagram.com/o1/v/t2/f2/m86/AQOK3Vk9XRbA0yTx5PjRH52CEwz20oMUjpqAcYlQir2w1oX9YLKpFfBI7XBU6qkrL5OPWHWO9lAcK3NaZHtaRQU_VZekig2eP-CY_1I.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=bxzEtgYapBwQ7kNvwG3jbUr&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTk0NTAxOTg0MzUwMDE2NCwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo5MywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=59f425f908076d98&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8zNzE0QjEyMzM5QTY0MUM2OUZFRkRGQzkyOEE3N0U0RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzJDRkMwRURFREVEOTREOTA4OTlCMDQ1MDc1MzkxNkU0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaI4tKNh7_0BhUCKAJDMywXQFdAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=9Vxw10qKEOIqpRNQzmmD4A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=Ux_f5-aYeo65xAYOvHNXa3JD9_BUjwSlBXhcSLe19F6TaqkL9oelgoxVdks4mvjQBFsBWnMfjEloNKrQ6zQr9FsdHwDTLhe8tROIhL0h0vzMZr8mDJFJVzgKE0M&oh=00_AQWdtbG1LDuS7qDbCfPU8rzl0Qoe2NsFcpZERa_s8LmSfw&oe=6B31D6B1",
+      "audio_url": "https://scontent-iad3-2.cdninstagram.com/o1/v/t2/f2/m78/AQNQ7MF9YSHElDqbXK8bnNUb_8cDgfX99QYnATOIqi3-umBFG1ewGXs-sx-VpMUK9GLQnYRUfQ8uO41Y-ClPs-xjQwkUD2L_EknRhAY.mp4?_nc_cat=101&_nc_sid=9ca052&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=71FMpyWJIAwQ7kNvwH4qimb&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxOTQ1MDE5ODQzNTAwMTY0LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjkzLCJiaXRyYXRlIjo1Njg2NiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=9Vxw10qKEOIqpRNQzmmD4A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=U16WpaCoh0p8ra1VRDAV4NCLE67rYWfwVB4X_C6RZLPcWyUizOT_uIrW_c2_aJvrdwGXbrRxWVxqnPZ1pe91s-HGgwZZpyeo2kvgFbskp7wKwjV7IkBEmEnm9x0&oh=00_AQV8FO-6-meD3el1316iLawiJMahrf0Zhxjdkk7LDf-Hhg&oe=6B31CD72",
+      "title": "Comment APP and I'll send you the prompt that sets it up.",
+      "caption": "Comment APP and I'll send you the prompt that sets it up.\n\nHow to make Instagram reels with Claude Code and Sonnet 5.6: one setup, then one line per reel, from the script to the posted video and what to make next.\n\n1. Install the Claude desktop app. The browser version can't touch your files.\n2. Paste one prompt into Claude Code. It installs the animation tools, a voice and captions timed to every word.\n3. Pick your colours, your font and your voice. Every reel after that comes out in your brand.\n4. Type /ReelFactory and what the reel is about, in one line. It writes the script and shows you, records the voice and builds every scene.\n5. If something feels off, say it the way you'd tell an editor. It changes just that.\n6. Post it. Claude schedules the reel to your Instagram, as a trial reel if you want to reach people who don't follow you yet.\n7. Ask Claude how your reels did. It reads the views, the skips and the comments, finds your winners and makes more like them.\n\nSteps one to three take two minutes, and you only do them once.\n\n#claudecode #claudeai #instagramreels #motiongraphics #contentcreation",
+      "views": 3156,
+      "views_estimated": false,
+      "likes": 35,
+      "comments": 25,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1570,
+      "outlier_multiple": 2.01,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-12-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-12-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/Users/andy/repos/skills/references/benchmarks/reels/weekly/2026-W52/Candidate-12-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        13.47,
+        26.68,
+        39.9,
+        53.12,
+        66.34,
+        79.55,
+        92.77
+      ],
+      "video_metrics": {
+        "duration_sec": 93.12,
+        "resolution": "720x1280",
+        "scene_cuts": 27,
+        "avg_sec_per_cut": 3.33,
+        "cut_timestamps": [
+          7.6,
+          9.2,
+          16.8,
+          20.0,
+          21.6,
+          22.8,
+          23.6,
+          25.6,
+          28.4,
+          29.6,
+          34.8,
+          43.2,
+          45.2,
+          46.8,
+          47.6,
+          55.6,
+          62.4,
+          66.4,
+          68.4,
+          71.6,
+          72.8,
+          78.8,
+          83.2,
+          86.0
+        ]
+      },
+      "transcript": {
+        "text": "Sonnet 5.6 can make your reels now for half the price of Opus. Here's how to get it to make them, post them, and learn which ones win. Reels like the one you're watching right now. It takes seven steps. Sounds like a lot. It's not. Claude sets everything up in two minutes with one prompt, and you only do that once. And stay for step seven. It's the one that turns this into a machine. Step one, install the Claude desktop app. The browser version can't touch your files, so it can't make a video. Step two, paste one prompt into Claude Code. I'll give you the prompt at the end. Claude installs everything it needs, the animation tools, a voice, and captions timed to every word. And it learns what good motion looks like and to check its own frames. Step three, pick your colors, your font, and your voice. Every reel after that comes out in your brand. That's the setup. Two minutes, and you never do it again. Now the fun part. Step four, type /reelfactory and what the reel is about in one line. Something like /reelfactory, why your consultancies proposals sit unread. It writes the script and shows you. It records the voice, builds every scene, lands each caption on its word, and checks its own frames. Step five, if something feels off, say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just that. Most people would stop here. Don't. The last two steps are where the customers come from. Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want it to reach people who don't follow you yet. And step seven, the one that turns it into a machine, ask Claude how your reels did. It reads the views, the skips, and the comments, finds your winners, and makes more like them. That's the whole loop, from one line to reels that learn. Comment app, and I'll send you the prompt that sets it up.",
+        "language_code": "eng",
+        "audio_duration_secs": 93.0133125,
+        "timeline_lines": [
+          "[ 0.1s] Sonnet 5.6 can make your reels now for half the price of Opus.",
+          "[ 3.9s] Here's how to get it to make them, post them, and learn which ones win. Reels like the one you're watching right",
+          "[ 8.3s] now. It takes seven steps. Sounds like a lot. It's not. Claude sets everything up",
+          "[13.0s] in two minutes with one prompt, and you only do that once. And stay for step seven.",
+          "[17.4s] It's the one that turns this into a machine. Step one, install the Claude desktop app.",
+          "[22.1s] The browser version can't touch your files, so it can't make a video. Step two,",
+          "[25.9s] paste one prompt into Claude Code. I'll give you the prompt at the end. Claude installs everything it",
+          "[30.2s] needs, the animation tools, a voice, and captions timed to every word.",
+          "[34.4s] And it learns what good motion looks like and to check its own frames. Step three,",
+          "[38.3s] pick your colors, your font, and your voice. Every reel after that comes out in your brand.",
+          "[43.1s] That's the setup. Two minutes, and you never do it again. Now the fun part.",
+          "[47.0s] Step four, type /reelfactory and what the reel is about in one line.",
+          "[51.1s] Something like /reelfactory, why your consultancies proposals sit unread.",
+          "[55.1s] It writes the script and shows you. It records the voice, builds every scene,",
+          "[58.9s] lands each caption on its word, and checks its own frames. Step five,",
+          "[62.7s] if something feels off, say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just",
+          "[67.4s] that. Most people would stop here. Don't. The last two steps are where the customers come from.",
+          "[72.4s] Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want",
+          "[76.7s] it to reach people who don't follow you yet. And step seven, the one that turns it into a machine,",
+          "[81.1s] ask Claude how your reels did. It reads the views, the skips, and the comments,",
+          "[85.0s] finds your winners, and makes more like them. That's the whole loop, from one line to reels that",
+          "[89.6s] learn. Comment app, and I'll send you the prompt that sets it up."
+        ],
+        "hook_0_3s": "Sonnet 5.6 can make your reels now for half the price of Opus."
+      },
+      "hook_analysis": {
+        "hook_text": "Sonnet 5.6 can make your reels now for half the price of Opus.",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 50.7,
+        "verdict": "OK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 347,
+        "notes": [
+          "Beat 1 takes 5.1s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 2, 7, 16, 18, 19, 21 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Beats 12-14 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (software_product_category:desktop app, website_reference:Paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 346,
+            "wpm": 222.9,
+            "hookScore": 58.4,
+            "sentenceCount": 35,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 77.2,
+            "slopHumanVoiceScore": 52.6,
+            "multimodalRubricScore": 93.8,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "Minimalistic 93s 7-Step Deep-Dive + 01:08 Dark-Contrast Retention Break (DhaFocTIpRg, 2.01x outlier, 0.79% comment CTA rate): EditorialCaptions, StepPillProgression, SpatialWorldCamera, LiveCounterMetric, CleanPromptEndCard"
+          }
+        },
+        "wordCount": 346,
+        "wpm": 222.9,
+        "hookScore": 58.4,
+        "machineCraftScore": 77.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified product/website pitch (software_product_category:desktop app, website_reference:Paste one prompt, comment_keyword_cta:Comment APP and I'll send)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 346,
+            "wpm": 222.9,
+            "hookScore": 58.4,
+            "sentenceCount": 35,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 77.2,
+            "slopHumanVoiceScore": 52.6,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 346,
+        "wpm": 222.9,
+        "hookScore": 58.4,
+        "machineCraftScore": 77.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 1.11,
+      "comment_rate_pct": 0.792,
+      "performance_ranking": {
+        "performanceScore": 51.5,
+        "outlierMultiple": 2.01,
+        "views": 3156,
+        "likes": 35,
+        "comments": 25,
+        "likeRatePct": 1.11,
+        "commentRatePct": 0.792,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 25.4,
+          "reachPoints": 3.3,
+          "likePoints": 2.8,
+          "commentPoints": 20.0
+        }
+      },
+      "mimic_rank": 2
+    }
+  ],
+  "snowball_candidates": [],
+  "auto_snowballed_accounts": [],
+  "rejected_candidates_log": [
+    {
+      "url": "https://www.instagram.com/p/DYZs_xXIi3n/",
+      "account": "@itdaxstudio",
+      "stage": "M3_duration",
+      "reasons": [
+        "Duration 13.95s outside 14s-96s window"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DGv6eCdCdxG/",
+      "account": "@theiboost",
+      "views": 124005,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='deu')",
+        "[M3] Rejected SILENT_PORTFOLIO_MONTAGE (2 spoken words < 32 minimum; requires voiced narration)",
+        "[M3] Weak/preamble opening hook (33.2 < 45.0)",
+        "[M5] Machine craft score 67.4 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DX6WHZVDdGO/",
+      "account": "@abhishek.side",
+      "views": 445181,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')",
+        "[M3] Abnormal speech cadence (235.3 WPM outside 105-235 WPM conversational range)",
+        "[M3] Weak/preamble opening hook (37.8 < 45.0)",
+        "[M3] Missing multi-step Hook -> Problem/Proof -> Payoff sentence progression (<3 clauses)",
+        "[M5] Machine craft score 62.5 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DgfgnWUjd0k/",
+      "account": "@viktoroddy",
+      "views": 113492,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected SILENT_PORTFOLIO_MONTAGE (0 spoken words < 32 minimum; requires voiced narration)",
+        "[M3] Weak/preamble opening hook (0.0 < 45.0)",
+        "[M5] Machine craft score 63.4 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DhNKtz0MaPN/",
+      "account": "@tubearn.ai",
+      "views": 66306,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DgsdT4dtrJt/",
+      "account": "@joanna.stoffregen",
+      "views": 1021356,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M5] Machine craft score 60.4 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DhEz03qSYyb/",
+      "account": "@techbabetalks",
+      "views": 24987,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 100% of frames",
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DdZBYYrvG9o/",
+      "account": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "views": 9932,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M2] Rejected NON_PRODUCT_REEL — missing website/SaaS/tool identifier (.com/.ai/.io, named app/plugin/tool) + product demo or CTA",
+        "[M3] Weak/preamble opening hook (36.6 < 45.0)",
+        "[M4] Landscape 1276x720 video — not vertical 9:16 short-form",
+        "[M5] Machine craft score 65.1 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgcn4lfB3XV/",
+      "account": "@srii_tech_",
+      "views": 529565,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected SILENT_PORTFOLIO_MONTAGE (24 spoken words < 32 minimum; requires voiced narration)",
+        "[M3] Weak/preamble opening hook (28.2 < 45.0)",
+        "[M5] Machine craft score 71.1 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DcLzGYovY9B/",
+      "account": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "views": 1009474,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Rejected NON_GRID_FOOTAGE (studio canvas uniformity 0.17 < 0.50 — camera/meme/B-roll footage)",
+        "[M4] Landscape 960x720 video — not vertical 9:16 short-form",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 53.2 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DSEInFVD-iq/",
+      "account": "@thermahugcompany",
+      "stage": "M3_duration",
+      "reasons": [
+        "Duration 13.72s outside 14s-96s window"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/C8H7jjuteqZ/",
+      "account": "@awakpenn",
+      "views": 67930954,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Rejected NON_GRID_FOOTAGE (studio canvas uniformity 0.17 < 0.50 — camera/meme/B-roll footage)",
+        "[M3] Rejected NON_ENGLISH_REEL (Spoken narration is not English (Romanized non-English speech detected))",
+        "[M3] Abnormal speech cadence (68.4 WPM outside 105-235 WPM conversational range)",
+        "[M3] Weak/preamble opening hook (42.0 < 45.0)",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 46.5 < 72.0 floor"
+      ]
+    }
+  ]
+}

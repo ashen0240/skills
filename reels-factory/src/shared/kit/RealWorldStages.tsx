@@ -19,6 +19,8 @@ export const LiteralSocialPhoneStage: React.FC<{
   imageSrc?: string;
   statusLabelBroken?: string;
   statusLabelFixed?: string;
+  showTopAppPill?: boolean;
+  showBottomStatusPill?: boolean;
   styleId: ReelStyleId;
 }> = ({
   appMode = 'Reels',
@@ -28,6 +30,8 @@ export const LiteralSocialPhoneStage: React.FC<{
   imageSrc = 'captures/safezonecrop-rf/atelier-carafe-35mm.jpg',
   statusLabelBroken = 'Blocked by App UI',
   statusLabelFixed = 'Safe Across All 3 Apps',
+  showTopAppPill = true,
+  showBottomStatusPill = true,
   styleId,
 }) => {
   const tokens = REEL_STYLES[styleId];
@@ -66,31 +70,33 @@ export const LiteralSocialPhoneStage: React.FC<{
       }}
     >
       {/* Clean Chunky Vector App Switcher Pill (1–2 words max, >=26px) */}
-      <div
-        style={{
-          padding: '10px 26px',
-          borderRadius: 999,
-          backgroundColor: tokens.surfaceBg,
-          border: `2.5px solid ${isFixed ? tokens.accent : tokens.surfaceBorder}`,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 12,
-          boxShadow: tokens.cardShadow,
-        }}
-      >
-        <ReelVectorIcon kind={appIcon} size={26} color={tokens.accent} />
-        <span
+      {showTopAppPill && (
+        <div
           style={{
-            fontFamily: REEL_FONTS.sans,
-            fontSize: 27,
-            fontWeight: 800,
-            color: tokens.ink,
-            letterSpacing: '-0.025em',
+            padding: '10px 26px',
+            borderRadius: 999,
+            backgroundColor: tokens.surfaceBg,
+            border: `2.5px solid ${isFixed ? tokens.accent : tokens.surfaceBorder}`,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 12,
+            boxShadow: tokens.cardShadow,
           }}
         >
-          {appMode}
-        </span>
-      </div>
+          <ReelVectorIcon kind={appIcon} size={26} color={tokens.accent} />
+          <span
+            style={{
+              fontFamily: REEL_FONTS.sans,
+              fontSize: 27,
+              fontWeight: 800,
+              color: tokens.ink,
+              letterSpacing: '-0.025em',
+            }}
+          >
+            {appMode}
+          </span>
+        </div>
+      )}
 
       {/* Bold Zero-Clutter 9:16 Phone Stage (472 x 764 — pure vector UI silhouettes, ZERO 13px fake caption text!) */}
       <div
@@ -195,6 +201,33 @@ export const LiteralSocialPhoneStage: React.FC<{
             }}
           >
             {postHeadline}
+          </span>
+        </div>
+
+        {/* RIGHT-EDGE PRICE PILL (26px chunky pill literally overlapped behind right Heart/Comment rail at p=0 -> glides left into Safe Zone!) */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 416,
+            right: interpolate(headlineP, [0, 1], [10, 118]),
+            padding: '10px 18px',
+            borderRadius: 999,
+            backgroundColor: isFixed ? '#FFFFFF' : '#FEE2E2',
+            border: `3.5px solid ${isFixed ? '#2563EB' : '#DC2626'}`,
+            zIndex: 7,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: REEL_FONTS.sans,
+              fontSize: 26,
+              fontWeight: 850,
+              color: isFixed ? '#0F172A' : '#991B1B',
+              letterSpacing: '-0.02em',
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            $48
           </span>
         </div>
 
@@ -314,35 +347,37 @@ export const LiteralSocialPhoneStage: React.FC<{
       </div>
 
       {/* Single Clean Status Pill Below Phone */}
-      <div
-        style={{
-          padding: '13px 28px',
-          borderRadius: 999,
-          backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220, 38, 38, 0.12)',
-          border: `2.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 12,
-          whiteSpace: 'nowrap',
-        }}
-      >
-        <ReelVectorIcon
-          kind={isFixed ? 'check' : 'alert'}
-          size={26}
-          color={isFixed ? tokens.accent : '#DC2626'}
-        />
-        <span
+      {showBottomStatusPill && (
+        <div
           style={{
-            fontFamily: REEL_FONTS.sans,
-            fontSize: 28,
-            fontWeight: 820,
-            color: isFixed ? (tokens.isDark ? '#FFFFFF' : tokens.accent) : '#DC2626',
-            letterSpacing: '-0.02em',
+            padding: '13px 28px',
+            borderRadius: 999,
+            backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220, 38, 38, 0.12)',
+            border: `2.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 12,
+            whiteSpace: 'nowrap',
           }}
         >
-          {isFixed ? statusLabelFixed : statusLabelBroken}
-        </span>
-      </div>
+          <ReelVectorIcon
+            kind={isFixed ? 'check' : 'alert'}
+            size={26}
+            color={isFixed ? tokens.accent : '#DC2626'}
+          />
+          <span
+            style={{
+              fontFamily: REEL_FONTS.sans,
+              fontSize: 28,
+              fontWeight: 820,
+              color: isFixed ? (tokens.isDark ? '#FFFFFF' : tokens.accent) : '#DC2626',
+              letterSpacing: '-0.02em',
+            }}
+          >
+            {isFixed ? statusLabelFixed : statusLabelBroken}
+          </span>
+        </div>
+      )}
     </div>
   );
 };
@@ -372,12 +407,12 @@ export const LiteralProfileGridStage: React.FC<{
   const isFixed = p > 0.65;
 
   const posts = [
-    { topWord: 'NEW', bottomWord: 'DROP' },
-    { topWord: '3 AD', bottomWord: 'TIPS' },
-    { topWord: 'REEL', bottomWord: 'HOOKS' },
-    { topWord: 'SAFE', bottomWord: 'CROP' },
-    { topWord: '5X', bottomWord: 'VIEWS' },
-    { topWord: 'GRID', bottomWord: 'FIT' },
+    { isHero: true, topWord: 'NEW', bottomWord: 'DROP' },
+    { isHero: false, topWord: '', bottomWord: '' },
+    { isHero: false, topWord: '', bottomWord: '' },
+    { isHero: false, topWord: '', bottomWord: '' },
+    { isHero: false, topWord: '', bottomWord: '' },
+    { isHero: false, topWord: '', bottomWord: '' },
   ];
 
   return (
@@ -396,7 +431,7 @@ export const LiteralProfileGridStage: React.FC<{
           gap: 22,
         }}
       >
-        {/* Clean Editorial IG Profile Header (Single Status Pill — Zero Duplicate Bottom Badge!) */}
+        {/* Pure Geometric Vector IG Profile Header (Zero <22px micro-text — avatar + skeleton handle + status badge!) */}
         <div
           style={{
             display: 'flex',
@@ -406,34 +441,50 @@ export const LiteralProfileGridStage: React.FC<{
             borderBottom: `2px solid ${tokens.surfaceBorder}`,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <div
               style={{
-                width: 52,
-                height: 52,
+                width: 54,
+                height: 54,
                 borderRadius: '50%',
-                border: `3px solid ${tokens.accent}`,
-                backgroundColor: tokens.accentSoft,
+                border: `3.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
+                backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220,38,38,0.1)',
               }}
             />
-            <span style={{ fontFamily: REEL_FONTS.sans, fontSize: 30, fontWeight: 850, color: tokens.ink }}>
-              {handle}
-            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div
+                style={{
+                  width: 164,
+                  height: 16,
+                  borderRadius: 999,
+                  backgroundColor: tokens.ink,
+                  opacity: 0.85,
+                }}
+              />
+              <div style={{ display: 'flex', gap: 10 }}>
+                <div style={{ width: 54, height: 10, borderRadius: 999, backgroundColor: tokens.mutedInk, opacity: 0.4 }} />
+                <div style={{ width: 54, height: 10, borderRadius: 999, backgroundColor: tokens.mutedInk, opacity: 0.4 }} />
+              </div>
+            </div>
           </div>
 
           <span
             style={{
-              padding: '9px 20px',
+              padding: '10px 22px',
               borderRadius: 999,
               backgroundColor: isFixed ? tokens.accentSoft : 'rgba(220,38,38,0.12)',
               border: `2.5px solid ${isFixed ? tokens.accent : '#DC2626'}`,
               fontFamily: REEL_FONTS.sans,
-              fontSize: 24,
-              fontWeight: 820,
+              fontSize: 27,
+              fontWeight: 840,
               color: isFixed ? (tokens.isDark ? '#FFFFFF' : tokens.accent) : '#DC2626',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10,
             }}
           >
-            {cropModeLabel ?? (isFixed ? '3:4 Grid · Fitted' : '3:4 Grid · Sliced')}
+            <ReelVectorIcon kind={isFixed ? 'check' : 'crop'} size={24} color={isFixed ? tokens.accent : '#DC2626'} />
+            {cropModeLabel ?? (isFixed ? '3:4 Safe' : '3:4 Sliced')}
           </span>
         </div>
 
@@ -467,7 +518,7 @@ export const LiteralProfileGridStage: React.FC<{
                     : tokens.isDark
                       ? tokens.surfaceBg
                       : '#F8FAFC',
-                  border: `3px solid ${tileFixed ? tokens.accent : '#DC2626'}`,
+                  border: `${post.isHero ? 3.5 : 2.5}px solid ${tileFixed ? tokens.accent : '#DC2626'}`,
                   position: 'relative',
                   overflow: 'hidden',
                   display: 'flex',
@@ -477,57 +528,98 @@ export const LiteralProfileGridStage: React.FC<{
                   transform: `scale(${tileScale.toFixed(3)})`,
                 }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: edgeOffset,
-                    left: 8,
-                    right: 8,
-                    textAlign: 'center',
-                    fontFamily: REEL_FONTS.sans,
-                    fontSize: 32,
-                    fontWeight: 900,
-                    letterSpacing: '-0.035em',
-                    color: tileFixed ? tokens.ink : '#991B1B',
-                  }}
-                >
-                  {post.topWord}
-                </div>
+                {post.isHero ? (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: edgeOffset,
+                      left: 8,
+                      right: 8,
+                      textAlign: 'center',
+                      fontFamily: REEL_FONTS.sans,
+                      fontSize: 36,
+                      fontWeight: 900,
+                      letterSpacing: '-0.035em',
+                      color: tileFixed ? tokens.ink : '#991B1B',
+                    }}
+                  >
+                    {post.topWord}
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: edgeOffset + 10,
+                      width: '66%',
+                      height: 16,
+                      borderRadius: 999,
+                      backgroundColor: tileFixed ? tokens.accent : '#FCA5A5',
+                    }}
+                  />
+                )}
 
                 <div
                   style={{
-                    width: 50,
-                    height: 50,
-                    borderRadius: '50%',
-                    backgroundColor: tileFixed ? tokens.accent : 'rgba(220,38,38,0.12)',
+                    width: 112,
+                    height: 82,
+                    borderRadius: 16,
+                    backgroundColor: tileFixed
+                      ? 'rgba(37, 99, 235, 0.13)'
+                      : 'rgba(220, 38, 38, 0.10)',
+                    border: `2px solid ${tileFixed ? 'rgba(37, 99, 235, 0.28)' : 'rgba(220, 38, 38, 0.25)'}`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <ReelVectorIcon
-                    kind={tileFixed ? 'check' : 'reels'}
-                    size={24}
-                    color={tileFixed ? (tokens.isDark ? '#090A0E' : '#FFFFFF') : '#DC2626'}
-                  />
+                  <div
+                    style={{
+                      width: 46,
+                      height: 46,
+                      borderRadius: '50%',
+                      backgroundColor: tileFixed ? tokens.accent : '#DC2626',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <ReelVectorIcon
+                      kind={tileFixed ? 'check' : 'reels'}
+                      size={23}
+                      color={tokens.isDark && tileFixed ? '#090A0E' : '#FFFFFF'}
+                    />
+                  </div>
                 </div>
 
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: edgeOffset,
-                    left: 8,
-                    right: 8,
-                    textAlign: 'center',
-                    fontFamily: REEL_FONTS.sans,
-                    fontSize: 32,
-                    fontWeight: 900,
-                    letterSpacing: '-0.035em',
-                    color: tileFixed ? tokens.ink : '#991B1B',
-                  }}
-                >
-                  {post.bottomWord}
-                </div>
+                {post.isHero ? (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: edgeOffset,
+                      left: 8,
+                      right: 8,
+                      textAlign: 'center',
+                      fontFamily: REEL_FONTS.sans,
+                      fontSize: 36,
+                      fontWeight: 900,
+                      letterSpacing: '-0.035em',
+                      color: tileFixed ? tokens.ink : '#991B1B',
+                    }}
+                  >
+                    {post.bottomWord}
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: edgeOffset + 10,
+                      width: '54%',
+                      height: 16,
+                      borderRadius: 999,
+                      backgroundColor: tileFixed ? tokens.accent : '#FCA5A5',
+                    }}
+                  />
+                )}
 
                 {!tileFixed && (
                   <>

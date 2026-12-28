@@ -10,9 +10,10 @@ git clone git@github.com:ashen0240/skills.git ~/repos/skills
 ~/repos/skills/install.sh
 ```
 
-Add your ElevenLabs API key (and optional Meta Graph API credentials for `04 · POST` / `05 · LEARN`) to `~/repos/reels-factory/.env`:
+Add your ElevenLabs API key (plus optional ScrapeCreators/Apify key for `ig-reels-scout` broad IG scraping and Meta Graph API credentials for `04 · POST` / `05 · LEARN`) to `~/repos/reels-factory/.env`:
 ```bash
 ELEVENLABS_API_KEY=sk_...
+SCRAPECREATORS_API_KEY=...   # or APIFY_API_TOKEN=... for broad IG Reels scraping
 IG_USER_ID=...
 IG_ACCESS_TOKEN=...
 ```
@@ -27,14 +28,14 @@ What `./install.sh` sets up automatically:
 
 ## Repository Structure
 
-- **`skills/studio-pipeline/` (`v7.5`)** — Unified 17-step indie web product discovery, Impeccable non-AI UI build (`OBVIOUSLY_AI_UI: NO` Turing Veto Gate + Figma/Notion UI bar), Agent-First Web (`WebMCP` + `/llms.txt` + `/.well-known/agent.json`), Lauren Tan ESLint/verifier gates, 2-agent browser/post-deploy QA, ReelFactory v5.0 Reels, GA4 telemetry, SEO & monetization pipeline.
+- **`skills/studio-pipeline/` (`v7.6`)** — Unified 17-step 100% all-browser, traffic-first Mid/High portfolio pipeline (`$5–$12+` header-bidding RPM utilities & viral daily browser games), Impeccable non-AI UI build (`OBVIOUSLY_AI_UI: NO` Turing Veto Gate + Figma/Notion UI bar), Agent-First Web (`WebMCP` + `/llms.txt` + `/.well-known/agent.json`), Lauren Tan ESLint/verifier gates, 2-agent browser/post-deploy QA, GA4/GSC/SEO, & post-launch ReelFactory v5.0 Reels (`Step 13`).
 - **`skills/viral-remotion-reels/` (`v5.0`)** — Complete ReelFactory-parity pure-AI video pipeline:
   - `RUBRIC.md` (`v5.0`) — Calibrated 10-dimension blind pairwise rubric anchored to `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` with hard `<= 6.0` / `0.0` defect score caps and zero-tolerance visual/verbal brand accuracy.
   - `agents/{scripter,world-director,scene-reviewer}.md` — 3-agent unified architecture (Conversational Scripter -> Fluid Kinetic World Director -> Blind Anonymized `Video X vs. Video Y` `.mp4` Pairwise Critics).
   - `workflows/{build_reel,build_batch}.py` — `run_workflow` single-Reel and parallel-batch orchestrators.
   - `scripts/publish-ig-reel.mjs` — Automated Meta Graph API `v21.0` Trial-Reel / Feed publisher & schedule queue (`04 · POST`).
-- **`skills/ig-reels-scout/` (`v3.0`)** — Own-account winner/dropoff performance analyzer (`05 · LEARN`, `analyze_accounts.py`) + strict `DESIGNED_MOTION_UI_EDITORIAL` theme-matched weekly outlier scout.
-- **`skills/impeccable-ui/` (`v7.5`)** — Anti-AI typography & UI/UX craft floor, Agent-First WebMCP ergonomics, and Figma/Notion workspace benchmark gate.
+- **`skills/ig-reels-scout/` (`v4.0`)** — Broad IG keyword/hashtag product-Reel scout + auto-snowball watchlist (`scout_outliers.py`), strict 5-point `M1–M5` product-selling Motion-UI mimic gate before outlier/views/likes/comments ranking, and own-account winner/dropoff analyzer (`05 · LEARN`, `analyze_accounts.py`).
+- **`skills/impeccable-ui/` (`v7.6`)** — Anti-AI typography & UI/UX craft floor, Agent-First WebMCP ergonomics, and Figma/Notion workspace benchmark gate.
 - **`reels-factory/` (`v5.0`)** — Remotion `1080×1920 @ 30fps` Motion-UI engine:
   - `COMPONENT_CATALOG.md` & `src/shared/` — **49 zero-micro-chrome motion components** + 4 pinned styles (`minimalistic`, `blueprint`, `bouncy`, `tech`) + progressive word-by-word Gaussian blur-in `<EditorialCaptions />`.
   - `src/products/product-registry.json` — Locked canonical brand spelling, `.com` domain, and ordered spoken syllable sequence.

@@ -2,15 +2,16 @@
 name: impeccable-ui
 description: >-
   Out-of-distribution professional UI/UX design, anti-AI-font discipline, Blind
-  Non-AI Turing Veto Gate, and Agent-Ready (WebMCP + semantic DOM) craft floor for
-  web utilities and product interfaces (v7.5). Synthesizes Paul Bakaus's Impeccable
-  (Operate mode, typeset.md, Cowan's <=4 working-memory rule, craft-floor bans),
-  Anthropic's frontend-design, Subframe design/motion guidance, and Mobbin taste rules.
+  Non-AI Turing Veto Gate, Figma/Notion Pairwise Benchmark Gate, and Agent-Ready
+  (WebMCP + semantic DOM) craft floor for web utilities and product interfaces
+  (v7.6). Synthesizes Paul Bakaus's Impeccable (Operate mode, typeset.md,
+  Cowan's <=4 working-memory rule, craft-floor bans), Anthropic's frontend-design,
+  Subframe design/motion guidance, and Mobbin taste rules.
 ---
 
-# Impeccable UI, Non-AI Typography & Agent-Ready Craft Floor (v7.5)
+# Impeccable UI, Non-AI Typography & Agent-Ready Craft Floor (v7.6)
 
-Work as the design director of a flagship product studio (Linear, Figma, Vercel, Söhne/Swiss editorial tools, CleanShot X). Your job is to ship interfaces that **pass a blind senior designer's "Did an AI build this?" inspection (`OBVIOUSLY_AI_UI: NO`)** AND are effortless for **both human users and autonomous AI browser agents** to operate.
+Work as the design director of a flagship product studio (Linear, Figma, Vercel, Söhne/Swiss editorial tools, CleanShot X). Your job is to ship interfaces that **pass a blind senior designer's "Did an AI build this?" inspection (`OBVIOUSLY_AI_UI: NO`)**, **match Figma UI3 / Notion workspace polish (`MATCHES_BENCHMARK_QUALITY: YES`)**, AND are effortless for **both human users and autonomous AI browser agents** to operate.
 
 ---
 
@@ -21,8 +22,8 @@ Nothing outs an LLM-generated website faster than **overused template fonts** or
 1. **HARD-BANNED "AI Slop" UI Fonts (Enforced by `verify-repo-gates.mjs`):**
    - **BAN `Plus Jakarta Sans`**, **BAN `Space Grotesk`**, and **BAN bare `Inter` / system-only fallback**: these three sit at the epicenter of 2025/2026 LLM/shadcn/Tailwind boilerplate and immediately trigger *"an AI generated this"* fatigue.
    - **BAN "Monospace as a Technical Costume" (*Impeccable `craft-floor.md`*):** NEVER apply `JetBrains Mono` / `Fira Code` (with slashed/dotted `0`s) to UI buttons (`1080w`, `40% legal CTA`, `9:16`), segmented controls, slider labels (`82%`), or prose table cells! Restrict monospace (`Geist Mono` / `IBM Plex Mono`) **strictly** to literal `<code>` snippets, CLI commands, or raw `#HEX` inputs.
-2. **Approved Human-Studio Type Systems (Self-Hosted `.woff2` in `public/fonts/`):**
-   - Per *Impeccable `typeset.md`*, `Operate + Read` utility tools look most authoritative with **one cohesive, finely engineered Swiss/Neo-Grotesque or modern humanist sans-serif** using native OpenType **`font-variant-numeric: tabular-nums`** (`font-feature-settings: "tnum" 1`) for all numeric UI readouts, ratios, sliders, and specification tables:
+2. **Approved Human-Studio Type Systems (Self-Hosted `.woff2` in `public/fonts/` — ZERO Google Fonts CDN `<link>`s):**
+   - Per *Impeccable `typeset.md`*, `Operate + Read` utility tools look most authoritative with **one cohesive, finely engineered Swiss/Neo-Grotesque or modern humanist sans-serif** self-hosted in `public/fonts/` (`font-src 'self'` CSP safe) using native OpenType **`font-variant-numeric: tabular-nums`** (`font-feature-settings: "tnum" 1`) for all numeric UI readouts, ratios, sliders, and specification tables:
      - **`Geist`** (Vercel's sharp Swiss engineering neo-grotesque — crisp, un-quirky, non-bouncy terminals)
      - **`Switzer`** or **`Satoshi`** or **`General Sans`** (Fontshare / ITF — `PP Neue Montreal` & `Söhne` Swiss heritage)
      - **`Manrope`** or **`Figtree`** (balanced semi-closed apertures without Jakarta's cartoon curves)
@@ -47,7 +48,7 @@ Nothing outs an LLM-generated website faster than **overused template fonts** or
 ## 3. Agent-First Web Ergonomics ("Accessibility = Agent-ability")
 
 Every UI we ship must be **10/10 operable by autonomous AI agents** (WebMCP browsers, Playwright/browser subagents, Claude Computer Use, OpenAI Operator) without weakening human aesthetics:
-1. **Live Semantic State Mirror (`<output id="agent-live-status">{json}</output>`):** Whenever primary state lives inside a `<canvas>` or visual widget, render `<output id="agent-live-status" class="sr-only" aria-live="polite" aria-label={summary} data-agent-state={json}>{json}</output>` putting the JSON directly inside `textContent` (because restricted Web-Worker browser sandboxes strip arbitrary `data-*` attributes and block `page.evaluate`, whereas `textContent` is readable by 100% of DOM/accessibility browser agents!).
+1. **Live Semantic State Mirror (`<output id="agent-live-status">{json}</output>`):** Whenever primary state lives inside a `<canvas>` or visual widget, render `<output id="agent-live-status" class="sr-only" aria-live="polite" aria-label={summary} data-agent-state={json}>{json}</output>` putting the JSON directly inside **`textContent`** as well as `data-agent-state` (because restricted Web-Worker browser sandboxes strip arbitrary `data-*` attributes and block `page.evaluate`, whereas `textContent` is readable by 100% of DOM/accessibility browser agents!).
 2. **Direct File & Action Affordances:** Always include a directly targetable `<input type="file" id="agent-file-input" aria-label="...">` and discrete button/preset equivalents (`data-agent-action="..."`, explicit `aria-label`, `aria-pressed`) for every drag/pinch/canvas gesture — **zero** hover-only menus, **zero** CAPTCHAs, and **zero** blocking popups on free tools.
 3. **In-Browser WebMCP (`document.modelContext ?? navigator.modelContext`) + `window.__AGENT_TOOLS__`:** Register schema-typed tools (`get_state`, `configure`, `load_sample`, `export_result`) so WebMCP and script-capable browser agents can operate the entire tool in **1 structured call**, paired with `/llms.txt` and `/.well-known/agent.json` for cold agent discovery.
 
@@ -55,9 +56,9 @@ Every UI we ship must be **10/10 operable by autonomous AI agents** (WebMCP brow
 
 ## 4. Mandatory Blind "Not Obviously AI UI" + Figma/Notion Pairwise Benchmark Gate
 
-On every UI/QA step (`03B`, `06`, `08`, `11`, `15`), **Critic A & Critic B** enforce two non-negotiable visual gates:
+On every UI/QA critic step (`03B`, `08`, `10`, `15`), **Critic A & Critic B** enforce two non-negotiable visual gates:
 1. **Pairwise Workspace Benchmark Gate (`MATCHES_BENCHMARK_QUALITY: YES | NO`):**
-   - **Visual / Canvas / Media Utilities** (e.g., `SafeZoneCrop`, `SplitHue`) are graded against **Figma's In-App Editor & Inspector UI** (`28–32px` precision controls, `11–13px` dense labels, `1px` `#E6E6E6` hairlines, `#F5F5F5` unobstructed work stage, floating tool dock, **real photographic/authentic sample files** instead of synthetic SVG placeholder boxes).
+   - **Visual / Canvas / Media Utilities** (e.g., `SafeZoneCrop`, `SplitHue`, `FrameCut`) are graded against **Figma's In-App Editor & Inspector UI** (`28–32px` precision controls, `11–13px` dense labels, `1px` `#E6E6E6` hairlines, `#F5F5F5` unobstructed work stage, floating tool dock, **real photographic/authentic sample files** instead of synthetic SVG placeholder boxes).
    - **Document / Table / Data / Scheduling Utilities** (e.g., `CleanPage PDF`, `ZoneScrub`) are graded against **Notion's In-App Document & Database UI** (warm stone `#FFFFFF` / `#F7F7F5` surfaces, extreme border restraint without boxes-inside-boxes, calm flat rows, quiet progressive disclosure).
    - *(Never copy `.com` SaaS marketing homepages or multi-user enterprise sidebar bloat onto a single-purpose tool.)*
 2. **Blind Turing Veto (`OBVIOUSLY_AI_UI: NO`):**

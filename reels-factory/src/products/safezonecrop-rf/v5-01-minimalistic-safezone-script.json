@@ -1,0 +1,90 @@
+{
+  "product": "safezonecrop-rf",
+  "canonicalBrand": "SafeZoneCrop",
+  "canonicalDomain": "safezonecrop.com",
+  "spokenDomainPhrase": "safe zone crop dot com",
+  "styleId": "minimalistic",
+  "sellIntensity": "SOFT_SELL",
+  "storyArchetype": "MECHANISM_CURIOSITY",
+  "formatSourceId": "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity",
+  "modelId": "eleven_v3",
+  "voice": "eric",
+  "stability": 0.50,
+  "targetBreathGapSec": 0.165,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "none",
+  "storyboardBeats": [
+    "Act 1 (0–2.4s · Fourth-Wall Screen Paradox — v501-c1): Crisp white minimalistic studio grid; the 9:16 screen the viewer is watching fractures to expose almost half its surface as a hidden UI dead zone.",
+    "Act 2 (2.4–8.8s · Right-Edge 4-Button Rail & Bottom Third Swallow — v501-c2..c3): Camera snaps right as 4 chunky action buttons eat that whole edge, then drops as captions and a spinning audio disc swallow the bottom third.",
+    "Act 3 (8.8–14.2s · 'Think the Top Is Safe?' Pivot -> Instagram Grid Chop + ~1.5s Visual Cameo — v501-c4..c5): Mid-reel pivot question highlights the top margin before the Instagram profile grid chops it off too; safezonecrop.com flashes subtly on the spec reference bar for ONLY ~1.5s (45f).",
+    "Act 4 (14.2–18.0s · Surviving Center Postcard Punchline — Zero Ad End-Card — v501-c6): Every outer overlay dissolves away, leaving ONLY the tiny royal-blue postcard in the middle crisp on the white grid (zero spoken pitch, zero CTA, zero ad end-card)."
+  ],
+  "mustHearWords": [
+    "half",
+    "screen",
+    "lie",
+    "four",
+    "buttons",
+    "captions",
+    "bottom",
+    "safe",
+    "instagram",
+    "grid",
+    "postcard",
+    "middle",
+    "survives"
+  ],
+  "clips": [
+    {
+      "id": "v501-c1",
+      "text": "Almost half the screen you're watching is a lie.",
+      "highlightWords": [
+        "half",
+        "lie"
+      ]
+    },
+    {
+      "id": "v501-c2",
+      "text": "Look right. Four buttons eat that whole edge.",
+      "highlightWords": [
+        "right",
+        "buttons"
+      ]
+    },
+    {
+      "id": "v501-c3",
+      "text": "Captions and a spinning disc swallow the bottom third.",
+      "highlightWords": [
+        "Captions",
+        "bottom"
+      ]
+    },
+    {
+      "id": "v501-c4",
+      "text": "Think the top is safe?",
+      "highlightWords": [
+        "safe"
+      ]
+    },
+    {
+      "id": "v501-c5",
+      "text": "Not even. Your Instagram grid chops that off too.",
+      "highlightWords": [
+        "Instagram",
+        "chops"
+      ]
+    },
+    {
+      "id": "v501-c6",
+      "text": "Only this tiny postcard in the middle survives.",
+      "highlightWords": [
+        "postcard",
+        "survives"
+      ]
+    }
+  ]
+}

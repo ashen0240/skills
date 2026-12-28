@@ -1,0 +1,97 @@
+{
+  "product": "safezonecrop-rf",
+  "canonicalBrand": "SafeZoneCrop",
+  "canonicalDomain": "safezonecrop.com",
+  "spokenDomainPhrase": "safe zone crop dot com",
+  "styleId": "bouncy",
+  "sellIntensity": "MEDIUM_SELL",
+  "storyArchetype": "LIVE_TEARDOWN_REWRITE",
+  "formatSourceId": "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson",
+  "modelId": "eleven_v3",
+  "voice": "jessica",
+  "stability": 0.50,
+  "targetBreathGapSec": 0.185,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "none",
+  "storyboardBeats": [
+    "Act 1 (0–4.5s · Cut-In-Half Mystery & Magazine Full-Screen): Warm drafting-paper bouncy canvas with 4-handle Figma selection captions; a bold 9:16 Reel cover headline looks spotless like a magazine.",
+    "Act 2 (4.5–11.5s · The Profile Tap Twist & Square Guillotine): Cursor taps the creator's profile tab (~6s); the 1:1 square grid slices both ends off so six Reels read like typos.",
+    "Act 3 (11.5–15.5s · Center-Square Craft Rule): Tactile burnt-orange center square bounces across all 6 profile tiles in a staggered wave as every smart cover hugs the center square.",
+    "Act 4 (15.5–18.5s · End-Only Callout): Verified 6-tile profile grid whip-pans to reveal safezonecrop.com ONLY in the final 2.5 seconds."
+  ],
+  "mustHearWords": [
+    "safe",
+    "zone",
+    "crop",
+    "instagram",
+    "cover",
+    "half",
+    "magazine",
+    "profile",
+    "grid",
+    "square",
+    "six",
+    "center"
+  ],
+  "clips": [
+    {
+      "id": "v503-c1",
+      "text": "Instagram stole half your Reel cover.",
+      "highlightWords": [
+        "stole",
+        "half"
+      ]
+    },
+    {
+      "id": "v503-c2",
+      "text": "Full screen it looks like a magazine,",
+      "highlightWords": [
+        "Full",
+        "magazine"
+      ]
+    },
+    {
+      "id": "v503-c3",
+      "text": "until someone taps your profile.",
+      "highlightWords": [
+        "taps",
+        "profile"
+      ]
+    },
+    {
+      "id": "v503-c4",
+      "text": "The grid crops it square and slices both ends off,",
+      "highlightWords": [
+        "square",
+        "slices"
+      ]
+    },
+    {
+      "id": "v503-c5",
+      "text": "so six Reels read like typos.",
+      "highlightWords": [
+        "six",
+        "typos"
+      ]
+    },
+    {
+      "id": "v503-c6",
+      "text": "That's why smart covers hug the center square.",
+      "highlightWords": [
+        "hug",
+        "center"
+      ]
+    },
+    {
+      "id": "v503-c7",
+      "text": "Preview your grid on safe zone crop dot com.",
+      "highlightWords": [
+        "safezonecrop.com"
+      ]
+    }
+  ]
+}

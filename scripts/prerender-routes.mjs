@@ -3,17 +3,21 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 /**
- * Reusable Zero-Dependency Vite Multi-Route Static SEO & Agent-Discovery Pre-Renderer (`studio-pipeline` v7.3).
+ * Reusable Zero-Dependency Vite Multi-Route Static SEO, International (`hreflang`),
+ * Bing `IndexNow`, & Answer-Engine (`/llms.txt` + `/llms-full.txt`) Pre-Renderer (`studio-pipeline` v7.7).
+ *
  * Copy into `<project>/scripts/prerender-routes.mjs` in Step 04 and wire:
  *   "build": "tsc -b && vite build && node scripts/prerender-routes.mjs"
  *
- * v7.3 Agent-First Web (AEO + WebMCP + /llms.txt) Upgrades:
- * - Emits `/llms.txt` (Jeremy Howard / llmstxt.org Markdown standard) documenting what the tool solves,
- *   stateless deep-link URL query parameters, in-browser WebMCP (`document.modelContext` / `window.__AGENT_TOOLS__`)
- *   tool schemas, and all pre-rendered spoke routes so AI agents discover & operate the site in 1 pass!
- * - Emits `/.well-known/agent.json` machine-readable Agent Card & tool schema manifest.
- * - Injects `<link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM & Agent Guide" />` in `<head>`.
- * - Updates `robots.txt` to explicitly welcome major AI search & browser-action user agents + `LLMs-Txt` pointer.
+ * v7.7 Upgrades:
+ * - Emits `/llms.txt` AND `/llms-full.txt` (complete "Why This Matters", spec tables, deep-link URLs,
+ *   and full Q&A bank in clean Markdown so ChatGPT, Perplexity, Claude, and Bing Copilot cite our pages!).
+ * - Emits `<html lang="...">`, `<meta property="og:locale" ...>`, and bidirectional `<link rel="alternate" hreflang="..." />`
+ *   (+ `x-default`) for international `/<lang>/<tool-slug>/` subfolders on the same Hub `.com`.
+ * - Renders structured "Why It Matters" (`whyTitle` + `whyBullets`), semantic HTML `<table>` (`specTable`),
+ *   and deep `<dl>` FAQs (`faqs`) inside visible `#seo-editorial` + `FAQPage` JSON-LD (Loved by Bing & Google Snippets!).
+ * - Emits `dist/<indexNowKey>.txt` automatically when `indexNowKey` / `INDEXNOW_KEY` is configured.
+ * - Welcomes `Bingbot`, `DuckDuckBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`.
  */
 
 const cwd = process.cwd();
@@ -34,7 +38,9 @@ const config = JSON.parse(readFileSync(configPath, 'utf8'));
 const baseHtml = readFileSync(templatePath, 'utf8');
 const siteUrl = (process.env.VITE_SITE_URL || config.siteUrl || 'https://example.com').replace(/\/+$/, '');
 const brandName = config.brandName || 'Tool';
+const defaultLang = config.defaultLang || 'en';
 const appCategory = config.applicationCategory || 'UtilitiesApplication';
+const indexNowKey = process.env.INDEXNOW_KEY || config.indexNowKey || '';
 
 function escHtml(str = '') {
   return String(str)
@@ -49,18 +55,39 @@ function normalizePath(p) {
   return `/${p.replace(/^\/+|\/+$/g, '')}/`;
 }
 
-function buildJsonLd(route, normPath, canonicalUrl) {
+function toOgLocale(langCode = 'en') {
+  const map = {
+    en: 'en_US',
+    'en-gb': 'en_GB',
+    de: 'de_DE',
+    fr: 'fr_FR',
+    es: 'es_ES',
+    pt: 'pt_BR',
+    'pt-br': 'pt_BR',
+    ja: 'ja_JP',
+    ko: 'ko_KR',
+    it: 'it_IT',
+    nl: 'nl_NL',
+  };
+  return map[String(langCode).toLowerCase()] || 'en_US';
+}
+
+function buildJsonLd(route, normPath, canonicalUrl, routeLang) {
   const graph = [];
   if (route.includeAppSchema !== false) {
     graph.push({
       '@type': 'SoftwareApplication',
       name: `${brandName} — ${route.h1 || route.title}`,
       url: canonicalUrl,
-      operatingSystem: 'All',
-      applicationCategory: appCategory,
+      inLanguage: routeLang,
+      operatingSystem: 'All (Web Browser — Windows, macOS, Linux, iOS, Android)',
+      applicationCategory: route.applicationCategory || appCategory,
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
       description: route.description,
+      ...(Array.isArray(route.featureList) && route.featureList.length > 0
+        ? { featureList: route.featureList }
+        : {}),
       potentialAction: {
         '@type': 'UseAction',
         target: canonicalUrl,
@@ -69,21 +96,47 @@ function buildJsonLd(route, normPath, canonicalUrl) {
   }
   const crumbs = [{ '@type': 'ListItem', position: 1, name: brandName, item: `${siteUrl}/` }];
   if (normPath !== '/') {
-    crumbs.push({
-      '@type': 'ListItem',
-      position: 2,
-      name: route.breadcrumbName || route.h1 || route.title,
-      item: canonicalUrl,
-    });
+    const segments = normPath.replace(/^\/+|\/+$/g, '').split('/');
+    if (segments.length >= 2 && route.parentTitle && route.parentPath) {
+      const pNorm = normalizePath(route.parentPath);
+      crumbs.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: route.parentTitle,
+        item: `${siteUrl}${pNorm}`,
+      });
+      crumbs.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: route.breadcrumbName || route.h1 || route.title,
+        item: canonicalUrl,
+      });
+    } else {
+      crumbs.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: route.breadcrumbName || route.h1 || route.title,
+        item: canonicalUrl,
+      });
+    }
   }
   graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
 
   if (normPath === '/') {
-    graph.push({ '@type': 'WebSite', name: brandName, url: `${siteUrl}/` });
+    graph.push({
+      '@type': 'WebSite',
+      name: brandName,
+      url: `${siteUrl}/`,
+      inLanguage: routeLang,
+      ...(Array.isArray(config.sameAs) && config.sameAs.length > 0
+        ? { publisher: { '@type': 'Organization', name: brandName, url: `${siteUrl}/`, sameAs: config.sameAs } }
+        : {}),
+    });
   }
   if (Array.isArray(route.faqs) && route.faqs.length > 0) {
     graph.push({
       '@type': 'FAQPage',
+      inLanguage: routeLang,
       mainEntity: route.faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
@@ -94,38 +147,82 @@ function buildJsonLd(route, normPath, canonicalUrl) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
-const sitemapUrls = [];
+const sitemapEntries = [];
 const publicToolRoutes = [];
 
 for (const route of config.routes || []) {
   const normPath = normalizePath(route.path);
+  const routeLang = route.lang || defaultLang;
   const canonicalUrl = `${siteUrl}${normPath}`;
+  const alternates = route.alternates && typeof route.alternates === 'object' ? route.alternates : null;
+
   if (route.noindex !== true) {
-    sitemapUrls.push(canonicalUrl);
-    publicToolRoutes.push({ path: normPath, url: canonicalUrl, title: route.h1 || route.title, description: route.description });
+    sitemapEntries.push({ url: canonicalUrl, lang: routeLang, alternates });
+    publicToolRoutes.push({
+      path: normPath,
+      url: canonicalUrl,
+      lang: routeLang,
+      title: route.h1 || route.title,
+      description: route.description,
+      whyBullets: Array.isArray(route.whyBullets) ? route.whyBullets : [],
+      faqs: Array.isArray(route.faqs) ? route.faqs : [],
+      includeAppSchema: route.includeAppSchema !== false,
+    });
   }
+
+  const hreflangTags = [];
+  if (alternates) {
+    for (const [altLang, altPath] of Object.entries(alternates)) {
+      const altUrl = altPath.startsWith('http') ? altPath : `${siteUrl}${normalizePath(altPath)}`;
+      hreflangTags.push(`<link rel="alternate" hreflang="${escHtml(altLang)}" href="${escHtml(altUrl)}" />`);
+    }
+    if (!alternates['x-default']) {
+      const defPath = alternates[defaultLang] || normPath;
+      const defUrl = defPath.startsWith('http') ? defPath : `${siteUrl}${normalizePath(defPath)}`;
+      hreflangTags.push(`<link rel="alternate" hreflang="x-default" href="${escHtml(defUrl)}" />`);
+    }
+  } else {
+    hreflangTags.push(`<link rel="alternate" hreflang="${escHtml(routeLang)}" href="${escHtml(canonicalUrl)}" />`);
+    if (routeLang === defaultLang) {
+      hreflangTags.push(`<link rel="alternate" hreflang="x-default" href="${escHtml(canonicalUrl)}" />`);
+    }
+  }
+
+  const ogImageUrl = route.ogImage
+    ? route.ogImage.startsWith('http')
+      ? route.ogImage
+      : `${siteUrl}/${route.ogImage.replace(/^\/+/, '')}`
+    : `${siteUrl}/og-image.png`;
 
   const headTags = [
     `<title>${escHtml(route.title)}</title>`,
     `<meta name="description" content="${escHtml(route.description)}" />`,
     `<link rel="canonical" href="${escHtml(canonicalUrl)}" />`,
+    ...hreflangTags,
     `<link rel="alternate" type="text/markdown" href="/llms.txt" title="${escHtml(brandName)} LLM &amp; Agent Guide" />`,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="${escHtml(toOgLocale(routeLang))}" />`,
+    `<meta property="og:site_name" content="${escHtml(brandName)}" />`,
     `<meta property="og:title" content="${escHtml(route.title)}" />`,
     `<meta property="og:description" content="${escHtml(route.description)}" />`,
     `<meta property="og:url" content="${escHtml(canonicalUrl)}" />`,
-    `<meta property="og:image" content="${escHtml(`${siteUrl}/og-image.png`)}" />`,
+    `<meta property="og:image" content="${escHtml(ogImageUrl)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escHtml(route.title)}" />`,
     `<meta name="twitter:description" content="${escHtml(route.description)}" />`,
-    `<meta name="twitter:image" content="${escHtml(`${siteUrl}/og-image.png`)}" />`,
-    `<script type="application/ld+json">${buildJsonLd(route, normPath, canonicalUrl)}</script>`,
+    `<meta name="twitter:image" content="${escHtml(ogImageUrl)}" />`,
+    `<script type="application/ld+json">${buildJsonLd(route, normPath, canonicalUrl, routeLang)}</script>`,
   ].join('\n    ');
 
   let html = baseHtml
+    .replace(/<html\b([^>]*)>/i, (_, attrs) => {
+      const cleaned = attrs.replace(/\blang=["'][^"']*["']/gi, '').trim();
+      return `<html lang="${escHtml(routeLang)}"${cleaned ? ` ${cleaned}` : ''}>`;
+    })
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\s+name=["']description["'][^>]*>/gi, '')
     .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')
+    .replace(/<link\s+rel=["']alternate["']\s+hreflang=["'][^"']+["'][^>]*>/gi, '')
     .replace(/<link\s+rel=["']alternate["']\s+type=["']text\/markdown["'][^>]*>/gi, '')
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
@@ -133,21 +230,53 @@ for (const route of config.routes || []) {
     .replace('</head>', `    ${headTags}\n  </head>`);
 
   if (!html.includes('id="seo-editorial"') && route.injectEditorial !== false) {
+    const whyBlock =
+      Array.isArray(route.whyBullets) && route.whyBullets.length > 0
+        ? `<div id="why-it-matters" style="margin:20px 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(
+            route.whyTitle || `Why Use ${route.h1 || brandName}?`,
+          )}</h3><ul style="margin:0;padding-left:20px;list-style-type:disc;display:grid;gap:6px">${route.whyBullets
+            .map((b) => `<li>${escHtml(b).replace(/`([^`]+)`/g, '<code>$1</code>')}</li>`)
+            .join('')}</ul></div>`
+        : '';
+
+    const specTableBlock =
+      route.specTable && Array.isArray(route.specTable.headers) && Array.isArray(route.specTable.rows)
+        ? `<div style="overflow-x:auto;margin:20px 0"><table style="width:100%;border-collapse:collapse;font-size:0.9rem"><thead><tr>${route.specTable.headers
+            .map(
+              (h) =>
+                `<th style="text-align:left;padding:8px 10px;border-bottom:1px solid rgba(148,163,184,0.35)">${escHtml(h)}</th>`,
+            )
+            .join('')}</tr></thead><tbody>${route.specTable.rows
+            .map(
+              (row) =>
+                `<tr>${row
+                  .map(
+                    (cell) =>
+                      `<td style="padding:8px 10px;border-bottom:1px solid rgba(148,163,184,0.18)">${escHtml(cell)}</td>`,
+                  )
+                  .join('')}</tr>`,
+            )
+            .join('')}</tbody></table></div>`
+        : '';
+
     const faqDl =
       Array.isArray(route.faqs) && route.faqs.length > 0
-        ? `<dl style="display:grid;gap:16px;margin-top:20px">${route.faqs
+        ? `<div id="frequently-asked-questions" style="margin-top:24px"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 12px">${escHtml(
+            route.faqTitle || 'Frequently Asked Questions',
+          )}</h3><dl style="display:grid;gap:16px;margin:0">${route.faqs
             .map(
               (f) =>
-                `<div><dt style="font-weight:700;margin-bottom:4px">${escHtml(f.q)}</dt><dd style="margin:0;opacity:0.85">${escHtml(f.a)}</dd></div>`,
+                `<div><dt style="font-weight:700;margin-bottom:4px">${escHtml(f.q).replace(/`([^`]+)`/g, '<code>$1</code>')}</dt><dd style="margin:0;opacity:0.88">${escHtml(f.a).replace(/`([^`]+)`/g, '<code>$1</code>')}</dd></div>`,
             )
-            .join('')}</dl>`
+            .join('')}</dl></div>`
         : '';
+
     const customEditorial = route.editorialHtml || '';
     const editorialSection =
-      `<section id="seo-editorial" aria-label="Methodology and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
+      `<section id="seo-editorial" aria-label="Methodology, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
       `<h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${customEditorial}${faqDl}</section>`;
+      `${whyBlock}${specTableBlock}${customEditorial}${faqDl}</section>`;
     html = html.replace('</body>', `  ${editorialSection}\n</body>`);
   }
 
@@ -160,15 +289,36 @@ for (const route of config.routes || []) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
+const hasXhtmlAlternates = sitemapEntries.some((e) => e.alternates);
 const sitemapXml =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  sitemapUrls.map((u) => `  <url><loc>${escHtml(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${
+    hasXhtmlAlternates ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''
+  }>\n` +
+  sitemapEntries
+    .map((entry) => {
+      const altXml = entry.alternates
+        ? '\n' +
+          Object.entries(entry.alternates)
+            .map(([l, p]) => {
+              const u = p.startsWith('http') ? p : `${siteUrl}${normalizePath(p)}`;
+              return `    <xhtml:link rel="alternate" hreflang="${escHtml(l)}" href="${escHtml(u)}" />`;
+            })
+            .join('\n')
+        : '';
+      return `  <url><loc>${escHtml(entry.url)}</loc><lastmod>${today}</lastmod>${altXml}</url>`;
+    })
+    .join('\n') +
   `\n</urlset>\n`;
 
 writeFileSync(resolve(distDir, 'sitemap.xml'), sitemapXml);
 
-// Emit `/llms.txt` (llmstxt.org Markdown map for LLMs, coding agents & browser agents)
+// Emit Bing / DuckDuckGo / Yandex / Seznam IndexNow verification key file if configured
+if (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
+  writeFileSync(resolve(distDir, `${indexNowKey}.txt`), indexNowKey);
+}
+
+// Emit `/llms.txt` (concise map) AND `/llms-full.txt` (complete "Why" + Q&A knowledge base for ChatGPT/Perplexity/Claude citations!)
 const rootRoute = (config.routes || []).find((r) => normalizePath(r.path) === '/') || config.routes?.[0] || {};
 const agentCfg = config.agentConfig || {};
 const urlParamsLines = Array.isArray(agentCfg.urlParams)
@@ -177,9 +327,7 @@ const urlParamsLines = Array.isArray(agentCfg.urlParams)
 const webMcpTools = Array.isArray(agentCfg.tools) ? agentCfg.tools : [];
 const toolsMdLines =
   webMcpTools.length > 0
-    ? webMcpTools
-        .map((t) => `- \`${t.name}\`: ${t.description}`)
-        .join('\n')
+    ? webMcpTools.map((t) => `- \`${t.name}\`: ${t.description}`).join('\n')
     : '- `get_state`: Returns deterministic JSON snapshot of current workspace parameters, outputs, and status.\n- `configure`: Applies structured configuration parameters in a single atomic step.';
 
 const llmsTxt = [
@@ -187,10 +335,11 @@ const llmsTxt = [
   '',
   `> ${agentCfg.summary || rootRoute.description || `${brandName} browser utility (instant interactive workspace, no login required to start).`}`,
   '',
-  '## How AI Agents & Browser Automation Can Use This Tool',
-  `- **Instant Access:** No login or CAPTCHA required for standard browser tasks at ${siteUrl}/`,
+  '## How AI Agents, Search Engines & Browser Automation Can Use This Site',
+  `- **Instant Access:** No login or CAPTCHA required for browser tasks at ${siteUrl}/`,
   '- **WebMCP & In-Page JavaScript Tool Interface:** Registers structured tools on `document.modelContext` / `navigator.modelContext` (W3C WebMCP) AND exposes `window.__AGENT_TOOLS__` (`listTools()`, `getState()`, `await callTool(name, args)`).',
-  '- **Semantic DOM & File Upload:** Upload files directly via `#agent-file-input` (`input[type="file"]`); read live structured JSON state from `#agent-live-status` (`data-agent-state` attribute) without pixel OCR.',
+  '- **Semantic DOM & File Upload:** Upload files directly via `#agent-file-input` (`input[type="file"]`); read live structured JSON state directly from `#agent-live-status` `textContent` (`JSON.parse(document.querySelector("#agent-live-status").textContent)`, also mirrored on `data-agent-state`) without pixel OCR.',
+  `- **Full Q&A & Technical Knowledge Base:** ${siteUrl}/llms-full.txt`,
   '',
   '## Callable In-Browser Tools (`WebMCP` & `window.__AGENT_TOOLS__`)',
   toolsMdLines,
@@ -201,7 +350,7 @@ const llmsTxt = [
     ? ['', '### Example Pre-Configured Deep Links', ...agentCfg.deepLinkExamples.map((ex) => `- [${ex.label}](${siteUrl}${ex.path})`)]
     : []),
   '',
-  '## Routes & Specialized Entry Points',
+  '## Tools, Routes & Specialized Entry Points',
   ...publicToolRoutes.map((r) => `- [${r.title}](${r.url}): ${r.description}`),
   '',
   `## Machine Manifest: ${siteUrl}/.well-known/agent.json`,
@@ -210,14 +359,42 @@ const llmsTxt = [
 
 writeFileSync(resolve(distDir, 'llms.txt'), llmsTxt);
 
+const llmsFullSections = [
+  `# ${brandName} — Complete Technical Guide, Why It Works & FAQ Reference`,
+  '',
+  `> Canonical Site: ${siteUrl}/ | Concise Agent Index: ${siteUrl}/llms.txt | Agent JSON: ${siteUrl}/.well-known/agent.json`,
+  '',
+  ...publicToolRoutes
+    .filter((r) => r.includeAppSchema)
+    .flatMap((r) => {
+      const block = [`## ${r.title}`, `URL: ${r.url}`, '', r.description];
+      if (r.whyBullets.length > 0) {
+        block.push('', '### Why Use This & Technical Advantages', ...r.whyBullets.map((b) => `- ${b}`));
+      }
+      if (r.faqs.length > 0) {
+        block.push(
+          '',
+          '### Frequently Asked Questions',
+          ...r.faqs.flatMap((f) => [`**Q: ${f.q}**`, `A: ${f.a}`, '']),
+        );
+      }
+      block.push('---', '');
+      return block;
+    }),
+];
+
+writeFileSync(resolve(distDir, 'llms-full.txt'), llmsFullSections.join('\n'));
+
 // Emit `/.well-known/agent.json` (Machine-readable Agent Card + WebMCP tool catalog)
 const wellKnownDir = resolve(distDir, '.well-known');
 mkdirSync(wellKnownDir, { recursive: true });
 const agentJson = {
-  schemaVersion: '1.0',
+  schemaVersion: '1.1',
   name: brandName,
   url: `${siteUrl}/`,
   llmsTxtUrl: `${siteUrl}/llms.txt`,
+  llmsFullTxtUrl: `${siteUrl}/llms-full.txt`,
+  defaultLanguage: defaultLang,
   description: agentCfg.summary || rootRoute.description || '',
   authentication: { type: 'none', loginRequired: false, captcha: false },
   interfaces: {
@@ -229,12 +406,13 @@ const agentJson = {
     domContract: {
       fileInputSelector: '#agent-file-input',
       liveStateSelector: '#agent-live-status',
+      liveStateSource: 'textContent',
       liveStateAttribute: 'data-agent-state',
     },
     urlParameters: agentCfg.urlParams || [],
   },
   tools: webMcpTools,
-  routes: publicToolRoutes,
+  routes: publicToolRoutes.map(({ path, url, lang, title, description }) => ({ path, url, lang, title, description })),
 };
 writeFileSync(resolve(wellKnownDir, 'agent.json'), JSON.stringify(agentJson, null, 2));
 
@@ -242,6 +420,12 @@ writeFileSync(
   resolve(distDir, 'robots.txt'),
   [
     'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: Bingbot',
+    'Allow: /',
+    '',
+    'User-agent: DuckDuckBot',
     'Allow: /',
     '',
     'User-agent: OAI-SearchBot',
@@ -266,11 +450,14 @@ writeFileSync(
     'Allow: /',
     '',
     `Sitemap: ${siteUrl}/sitemap.xml`,
-    `LLMs-Txt: ${siteUrl}/llms.txt`,
+    `# LLMs-Txt: ${siteUrl}/llms.txt`,
+    `# LLMs-Full-Txt: ${siteUrl}/llms-full.txt`,
     '',
   ].join('\n'),
 );
 
 console.log(
-  `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + /llms.txt + /.well-known/agent.json for ${siteUrl}`,
+  `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + /llms.txt + /llms-full.txt + /.well-known/agent.json${
+    indexNowKey ? ` + IndexNow key (${indexNowKey}.txt)` : ''
+  } for ${siteUrl}`,
 );

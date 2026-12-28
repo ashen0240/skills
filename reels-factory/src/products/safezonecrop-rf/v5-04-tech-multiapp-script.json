@@ -1,0 +1,111 @@
+{
+  "product": "safezonecrop-rf",
+  "canonicalBrand": "SafeZoneCrop",
+  "canonicalDomain": "safezonecrop.com",
+  "spokenDomainPhrase": "safe zone crop dot com",
+  "styleId": "tech",
+  "sellIntensity": "HARD_SELL",
+  "storyArchetype": "PAIN_TO_PRODUCT_DEMO",
+  "formatSourceId": "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature",
+  "modelId": "eleven_v3",
+  "voice": "will",
+  "stability": 0.50,
+  "targetBreathGapSec": 0.145,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "none",
+  "storyboardBeats": [
+    "Act 1 (0–3.5s · 3-App Conflict Hook & Drop-In — v504-c1..c2): Dark carbon obsidian tech grid with #BEF264 lime accents; one 9:16 clip gets pulled three ways by TikTok, Reels, and Shorts overlays, then drops into SafeZoneCrop.",
+    "Act 2 (3.5–9.0s · 3-App Tug-of-War & Open-Loop Twist — v504-c3..c5): Fixing TikTok makes Shorts slice the forehead; fixing Shorts makes Reels bury the captions; screen freezes on the open-loop question 'Wait, is any pixel safe?'.",
+    "Act 3 (9.0–13.5s · Green Zone Payoff — v504-c6): SafeZoneCrop lights up one neon-lime green zone; cursor drags the edit cleanly inside.",
+    "Act 4 (13.5–16.5s · Clean 3-App Export & Direct CTA Close — v504-c7): All three platform previews export clean as the lime portal locks onto safezonecrop.com."
+  ],
+  "mustHearWords": [
+    "clip",
+    "three",
+    "apps",
+    "fighting",
+    "safe",
+    "zone",
+    "crop",
+    "tiktok",
+    "shorts",
+    "forehead",
+    "reels",
+    "captions",
+    "pixel",
+    "green",
+    "drag",
+    "edit",
+    "clean"
+  ],
+  "clips": [
+    {
+      "id": "v504-c1",
+      "text": "One clip, three apps fighting over it.",
+      "highlightWords": [
+        "One",
+        "three",
+        "fighting"
+      ]
+    },
+    {
+      "id": "v504-c2",
+      "text": "Drop it in SafeZoneCrop and watch,",
+      "highlightWords": [
+        "Drop",
+        "SafeZoneCrop",
+        "watch"
+      ]
+    },
+    {
+      "id": "v504-c3",
+      "text": "fix TikTok, and Shorts slices your forehead,",
+      "highlightWords": [
+        "TikTok",
+        "Shorts",
+        "forehead"
+      ]
+    },
+    {
+      "id": "v504-c4",
+      "text": "fix Shorts, and Reels buries your captions.",
+      "highlightWords": [
+        "Shorts",
+        "Reels",
+        "captions"
+      ]
+    },
+    {
+      "id": "v504-c5",
+      "text": "Wait, is any pixel safe?",
+      "highlightWords": [
+        "Wait",
+        "pixel",
+        "safe"
+      ]
+    },
+    {
+      "id": "v504-c6",
+      "text": "SafeZoneCrop lights up one green zone, so drag your edit in,",
+      "highlightWords": [
+        "SafeZoneCrop",
+        "green",
+        "zone",
+        "Drag"
+      ]
+    },
+    {
+      "id": "v504-c7",
+      "text": "and all three export clean at safe zone crop dot com.",
+      "highlightWords": [
+        "three",
+        "clean",
+        "safezonecrop.com"
+      ]
+    }
+  ]
+}

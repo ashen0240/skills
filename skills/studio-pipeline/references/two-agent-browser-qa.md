@@ -1,6 +1,6 @@
-# Internal Reference: 2-Agent Exhaustive Browser QA, Agent-Operability & Non-AI Veto Squad (`v7.3`)
+# Internal Reference: 2-Agent Exhaustive Browser QA, Agent-Operability & Non-AI Veto Squad (`v7.6`)
 
-Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Staging QA)**, **`Step 11` (Live `.com` Post-Deploy QA)**, **`Step 15` (Monetization & Scale QA)**, or standalone post-deploy QA requests.
+Loaded ONLY by **`Step 08` (`*.pages.dev` Staging QA)**, **`Step 10` (Live `.com` Post-Deploy QA)**, **`Step 15` (Monetization & Scale QA)**, or standalone post-deploy QA requests.
 
 ---
 
@@ -9,7 +9,7 @@ Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Stagin
 ### Test Agent A — Desktop Exhaustive BDD, Agent-Operability (`WebMCP` + `/llms.txt`), SEO & GA4 Tester (`1440×900`, Light + Dark)
 1. **Infrastructure, Headers, Brand Assets, GA4 & Agent-Discovery Manifest Checks:**
    - Verify HTTP `200` on `/`, every pre-rendered SEO spoke route in `seo-routes.json`, `/privacy/`, `/terms/`, `/about/`, `/contact/`, `/robots.txt`, `/sitemap.xml`, **`/llms.txt`**, **`/.well-known/agent.json`**, `/favicon.svg`, `/apple-touch-icon.png`, `/manifest.webmanifest`, and `/og-image.png` (`1200×630`).
-   - Verify `<link rel="alternate" type="text/markdown" href="/llms.txt">` in `<head>`, `LLMs-Txt:` in `/robots.txt`, `Content-Security-Policy` + `Strict-Transport-Security` headers, valid JSON-LD (`SoftwareApplication` + `FAQPage`, zero fake `aggregateRating`), and confirm **GA4 (`googletagmanager.com/gtag/js` + `/g/collect`)** is NOT blocked by CSP.
+   - Verify `<link rel="alternate" type="text/markdown" href="/llms.txt">` in `<head>`, `LLMs-Txt:` in `/robots.txt`, `Content-Security-Policy` (`font-src 'self'`, zero blocked Google Fonts CDN calls) + `Strict-Transport-Security` headers, valid JSON-LD (`SoftwareApplication` + `FAQPage`, zero fake `aggregateRating`), and confirm **GA4 (`googletagmanager.com/gtag/js` + `/g/collect`)** is NOT blocked by CSP.
 2. **Cold AI-Agent Discovery & `WebMCP` / `__AGENT_TOOLS__` Operability Test (`AGENT_USABILITY_PASS: YES | NO`):**
    - Act as a cold autonomous AI agent landing on the domain:
      1. Fetch `/llms.txt` and `/.well-known/agent.json` and confirm a visiting agent can understand every capability, URL deep-link parameter, and callable browser tool without reading source code.
@@ -30,15 +30,16 @@ Loaded ONLY by **`Step 06` (Local UI Build)**, **`Step 08` (`*.pages.dev` Stagin
 
 ---
 
-## 2. Blind Adversarial Critics, Mandatory `OBVIOUSLY_AI_UI: NO` Veto Gate & Per-Turn Bot PDFs
+## 2. Blind Adversarial Critics, Mandatory `OBVIOUSLY_AI_UI: NO` + `MATCHES_BENCHMARK_QUALITY: YES` Veto Gate & Per-Turn Bot PDFs
 
 1. **Blind Adversarial Critic A (Rubric, BDD, WCAG & Agent-Readiness Auditor):**
    - Prompted blind (never reveal `85%`!); verifies 100% BDD traceability, `AGENT_USABILITY_PASS: YES`, `0` console/CSP errors, and WCAG AA ergonomics.
-2. **Blind Adversarial Critic B (Hard "Human-Studio vs. AI-Generated" Turing Veto Judge):**
+2. **Blind Adversarial Critic B (Hard "Human-Studio vs. AI-Generated" & Figma/Notion Benchmark Veto Judge):**
    - Prompted blind (never reveal `85%`!) with mandatory first-line verdict fields:
      - **`OBVIOUSLY_AI_UI: YES | NO`**
+     - **`MATCHES_BENCHMARK_QUALITY: YES | NO`**
      - **`AGENT_FRIENDLY_UX: YES | NO`**
-   - **Mandatory Prompt Clause for Critic B:** *"Inspect these Desktop and Mobile screenshots cold as a senior product designer scrolling Product Hunt or X. Be ruthlessly honest: does ANYTHING—the font family (e.g., overused Inter/Jakarta/Space Grotesk or monospace-on-buttons costume), color palette, card layout, button borders, badge clutter, or copy rhythm—make you think 'an AI generated this UI'? You MUST genuinely believe a human design studio crafted this to mark `OBVIOUSLY_AI_UI: NO`. If you detect ANY obvious AI-UI tell, you MUST output `OBVIOUSLY_AI_UI: YES`, cap your score at `<=65%`, and name the exact visual tell(s)."*
-3. **Hard Veto & Rate-Limit-Safe Per-Turn Bot Uploads (`upload-drive-safe.mjs`):**
-   - Upload all **4 verbatim bot report PDFs** (`Turn-<N>-Browser-QA-Desktop.pdf`, `Turn-<N>-Browser-QA-Mobile.pdf`, `Turn-<N>-Critic-A-Rubric.pdf`, `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/<Step-Folder>/` on every turn.
-   - **Progression requires ALL FOUR:** Critic A `>=85%`, Critic B `>=85%`, **`OBVIOUSLY_AI_UI: NO`**, and **`AGENT_USABILITY_PASS: YES`**.
+   - **Mandatory Prompt Clause for Critic B:** *"Inspect these Desktop and Mobile screenshots cold as a senior product designer comparing against Figma UI3's precision canvas/inspector (for visual/media utilities) or Notion's calm border-restrained workspace (for document/data/table utilities). Be ruthlessly honest: (1) does ANYTHING—the font family (overused Inter/Jakarta/Space Grotesk or monospace-on-buttons costume), color palette, card layout, button borders, badge clutter, or copy rhythm—make you think 'an AI generated this UI'? and (2) does it genuinely match Figma UI3 / Notion workspace craft quality? If you detect ANY obvious AI-UI tell or sub-benchmark polish, you MUST output `OBVIOUSLY_AI_UI: YES` or `MATCHES_BENCHMARK_QUALITY: NO`, cap your score at `<=65%`, and name the exact visual tell(s)."*
+3. **Hard Veto & Rate-Limit-Safe Per-Turn Bot Uploads (`upload-drive-safe.mjs upload-many`):**
+   - Upload all **4 verbatim bot report PDFs** (`Turn-<N>-Browser-QA-Desktop.pdf`, `Turn-<N>-Browser-QA-Mobile.pdf`, `Turn-<N>-Critic-A-Rubric.pdf`, `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/<Step-Folder>/` via `upload-many` on every turn.
+   - **Progression requires ALL FIVE:** Critic A `>=85%`, Critic B `>=85%`, **`OBVIOUSLY_AI_UI: NO`**, **`MATCHES_BENCHMARK_QUALITY: YES`**, and **`AGENT_USABILITY_PASS: YES`**.

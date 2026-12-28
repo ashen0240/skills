@@ -1,0 +1,369 @@
+{
+  "product": "safezonecrop-rf",
+  "canonicalBrand": "SafeZoneCrop",
+  "canonicalDomain": "safezonecrop.com",
+  "styleId": "blueprint",
+  "sellIntensity": "MEDIUM_SELL",
+  "storyArchetype": "BLIND_AB_MYSTERY",
+  "formatSourceId": "golden-02-reelfactory-blueprint-schematic",
+  "ttsProvider": "elevenlabs",
+  "modelId": "eleven_v3",
+  "outputFormat": "mp3_44100_128",
+  "voice": "charlie",
+  "voiceId": "IKne3meq5aSn9XLyUdCD",
+  "musicBed": "none",
+  "fps": 30,
+  "playbackRate": 1,
+  "gapFrames": 0,
+  "outroTailFrames": 36,
+  "totalFrames": 628,
+  "fullVoAudioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+  "fullVoStartFrame": 2,
+  "asrTranscript": "I paid 200 bucks and nobody tapped. 10,000 people saw my sneaker ad. So what broke? In my editor, it looked spotless, but Instagram's caption box swallowed \"Shop Now\" whole. I paid to advertise a button nobody saw. Check yours on safezonecrop.com.",
+  "asrVerified": true,
+  "clips": [
+    {
+      "id": "v502-c1",
+      "text": "I paid two hundred bucks and nobody tapped.",
+      "highlightWords": [
+        "$200",
+        "nobody"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 2.933,
+      "playbackRate": 1,
+      "startFrame": 2,
+      "durationInFrames": 88,
+      "words": [
+        {
+          "word": "I",
+          "startFrame": 2,
+          "endFrame": 4
+        },
+        {
+          "word": "paid",
+          "startFrame": 6,
+          "endFrame": 14
+        },
+        {
+          "word": "two",
+          "startFrame": 15,
+          "endFrame": 19
+        },
+        {
+          "word": "hundred",
+          "startFrame": 20,
+          "endFrame": 28
+        },
+        {
+          "word": "bucks",
+          "startFrame": 30,
+          "endFrame": 40
+        },
+        {
+          "word": "and",
+          "startFrame": 43,
+          "endFrame": 52
+        },
+        {
+          "word": "nobody",
+          "startFrame": 55,
+          "endFrame": 69
+        },
+        {
+          "word": "tapped.",
+          "startFrame": 72,
+          "endFrame": 87
+        }
+      ]
+    },
+    {
+      "id": "v502-c2",
+      "text": "Ten thousand people saw my sneaker ad.",
+      "highlightWords": [
+        "thousand",
+        "sneaker"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 3,
+      "playbackRate": 1,
+      "startFrame": 90,
+      "durationInFrames": 90,
+      "words": [
+        {
+          "word": "Ten",
+          "startFrame": 90,
+          "endFrame": 116
+        },
+        {
+          "word": "thousand",
+          "startFrame": 117,
+          "endFrame": 130
+        },
+        {
+          "word": "people",
+          "startFrame": 132,
+          "endFrame": 142
+        },
+        {
+          "word": "saw",
+          "startFrame": 144,
+          "endFrame": 149
+        },
+        {
+          "word": "my",
+          "startFrame": 151,
+          "endFrame": 154
+        },
+        {
+          "word": "sneaker",
+          "startFrame": 156,
+          "endFrame": 166
+        },
+        {
+          "word": "ad.",
+          "startFrame": 169,
+          "endFrame": 176
+        }
+      ]
+    },
+    {
+      "id": "v502-c3",
+      "text": "So what broke?",
+      "highlightWords": [
+        "broke"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 1.433,
+      "playbackRate": 1,
+      "startFrame": 180,
+      "durationInFrames": 43,
+      "words": [
+        {
+          "word": "So",
+          "startFrame": 180,
+          "endFrame": 198
+        },
+        {
+          "word": "what",
+          "startFrame": 199,
+          "endFrame": 205
+        },
+        {
+          "word": "broke?",
+          "startFrame": 207,
+          "endFrame": 220
+        }
+      ]
+    },
+    {
+      "id": "v502-c4",
+      "text": "In my editor it looked spotless,",
+      "highlightWords": [
+        "editor",
+        "spotless"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 2.333,
+      "playbackRate": 1,
+      "startFrame": 223,
+      "durationInFrames": 70,
+      "words": [
+        {
+          "word": "In",
+          "startFrame": 223,
+          "endFrame": 234
+        },
+        {
+          "word": "my",
+          "startFrame": 235,
+          "endFrame": 239
+        },
+        {
+          "word": "editor",
+          "startFrame": 240,
+          "endFrame": 251
+        },
+        {
+          "word": "it",
+          "startFrame": 254,
+          "endFrame": 260
+        },
+        {
+          "word": "looked",
+          "startFrame": 261,
+          "endFrame": 267
+        },
+        {
+          "word": "spotless,",
+          "startFrame": 270,
+          "endFrame": 290
+        }
+      ]
+    },
+    {
+      "id": "v502-c5",
+      "text": "but Instagram's caption box swallowed Shop Now whole.",
+      "highlightWords": [
+        "caption",
+        "swallowed"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 3.633,
+      "playbackRate": 1,
+      "startFrame": 293,
+      "durationInFrames": 109,
+      "words": [
+        {
+          "word": "but",
+          "startFrame": 293,
+          "endFrame": 297
+        },
+        {
+          "word": "Instagram's",
+          "startFrame": 299,
+          "endFrame": 316
+        },
+        {
+          "word": "caption",
+          "startFrame": 318,
+          "endFrame": 328
+        },
+        {
+          "word": "box",
+          "startFrame": 331,
+          "endFrame": 340
+        },
+        {
+          "word": "swallowed",
+          "startFrame": 342,
+          "endFrame": 359
+        },
+        {
+          "word": "Shop",
+          "startFrame": 361,
+          "endFrame": 369
+        },
+        {
+          "word": "Now",
+          "startFrame": 372,
+          "endFrame": 381
+        },
+        {
+          "word": "whole.",
+          "startFrame": 384,
+          "endFrame": 399
+        }
+      ]
+    },
+    {
+      "id": "v502-c6",
+      "text": "I paid to advertise a button nobody saw.",
+      "highlightWords": [
+        "button",
+        "nobody"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 3.2,
+      "playbackRate": 1,
+      "startFrame": 402,
+      "durationInFrames": 96,
+      "words": [
+        {
+          "word": "I",
+          "startFrame": 402,
+          "endFrame": 412
+        },
+        {
+          "word": "paid",
+          "startFrame": 414,
+          "endFrame": 421
+        },
+        {
+          "word": "to",
+          "startFrame": 423,
+          "endFrame": 426
+        },
+        {
+          "word": "advertise",
+          "startFrame": 428,
+          "endFrame": 441
+        },
+        {
+          "word": "a",
+          "startFrame": 443,
+          "endFrame": 445
+        },
+        {
+          "word": "button",
+          "startFrame": 447,
+          "endFrame": 457
+        },
+        {
+          "word": "nobody",
+          "startFrame": 460,
+          "endFrame": 479
+        },
+        {
+          "word": "saw.",
+          "startFrame": 483,
+          "endFrame": 494
+        }
+      ]
+    },
+    {
+      "id": "v502-c7",
+      "text": "Check yours on Safe Zone Crop dot com.",
+      "highlightWords": [
+        "safezonecrop.com"
+      ],
+      "audioFile": "audio/safezonecrop-rf/v5-02-blueprint-adcompare-full-vo.mp3",
+      "rawDurationSec": 3.133,
+      "playbackRate": 1,
+      "startFrame": 498,
+      "durationInFrames": 94,
+      "words": [
+        {
+          "word": "Check",
+          "startFrame": 498,
+          "endFrame": 516
+        },
+        {
+          "word": "yours",
+          "startFrame": 518,
+          "endFrame": 528
+        },
+        {
+          "word": "on",
+          "startFrame": 530,
+          "endFrame": 535
+        },
+        {
+          "word": "Safe",
+          "startFrame": 537,
+          "endFrame": 545
+        },
+        {
+          "word": "Zone",
+          "startFrame": 546,
+          "endFrame": 554
+        },
+        {
+          "word": "Crop",
+          "startFrame": 556,
+          "endFrame": 564
+        },
+        {
+          "word": "dot",
+          "startFrame": 565,
+          "endFrame": 569
+        },
+        {
+          "word": "com.",
+          "startFrame": 572,
+          "endFrame": 590
+        }
+      ]
+    }
+  ]
+}

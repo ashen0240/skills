@@ -1,6 +1,6 @@
 {
-  "version": "5.0",
-  "updatedAt": "2026-12-24T21:00:00Z",
+  "version": "5.1",
+  "updatedAt": "2026-12-27T14:05:00Z",
   "activeWeek": "2026-W52",
   "benchmarkPolicy": "100% AI_CODE_NATIVE ONLY — Zero human talking heads, webcam overlays, or physical camera recordings allowed in Golden or Weekly Rotating visual benchmarks.",
   "driveHub": {
@@ -35,6 +35,15 @@
       "slot": "Golden-Anchor",
       "id": "golden-01-reelfactory-minimalistic-flagship",
       "styleId": "minimalistic",
+      "sellIntensity": "HARD_SELL",
+      "storyArchetype": "VALUE_STACK_BLUEPRINT",
+      "forbidsFounderBuiltPitch": false,
+      "narrativeSkeleton": {
+        "openingMove": "Everyone is doing X, but nobody actually shows you how",
+        "escalationMove": "Break down the system into numbered single-job steps",
+        "pivotMove": "Dark-spotlight contrast twist ('But here's the craziest part')",
+        "payoffMove": "1-click setup / domain action"
+      },
       "sourceUrl": "https://www.instagram.com/reel/DhSXCN0uq96/",
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
@@ -48,6 +57,15 @@
       "slot": "Golden-Style-02",
       "id": "golden-02-reelfactory-blueprint-schematic",
       "styleId": "blueprint",
+      "sellIntensity": "MEDIUM_SELL",
+      "storyArchetype": "BLIND_AB_MYSTERY",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "Twin side-by-side experiment ('Same X, same Y, opposite outcome')",
+        "escalationMove": "Hold every obvious variable identical so viewer tries to spot the difference",
+        "pivotMove": "Expose the single hidden structural variable that caused the gap",
+        "payoffMove": "Light REV B architectural spec sheet + domain verification"
+      },
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Blueprint Technical Navy Schematic + Wireframe Comparison & Spec-Sheet Flip",
@@ -59,6 +77,15 @@
       "slot": "Golden-Style-03",
       "id": "golden-03-reelfactory-bouncy-figma-box",
       "styleId": "bouncy",
+      "sellIntensity": "SOFT_SELL",
+      "storyArchetype": "MECHANISM_CURIOSITY",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "Counter-intuitive hidden math / rule of how the platform secretly works",
+        "escalationMove": "Count the concrete numbers on a live grid/diagram",
+        "pivotMove": "Show the exact moment the hidden rule breaks normal layouts",
+        "payoffMove": "Subtle instrument proof at <domain>.com (zero 'So I built' pitch)"
+      },
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Bouncy Warm Paper + 4-Handle Figma Selection Captions & Tactile UI Cards",
@@ -70,6 +97,15 @@
       "slot": "Golden-Style-04",
       "id": "golden-04-reelfactory-tech-depth-camera",
       "styleId": "tech",
+      "sellIntensity": "MEDIUM_SELL",
+      "storyArchetype": "LIVE_TEARDOWN_REWRITE",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "X-ray under-the-hood diagnostic ('Look at what actually happens when...')",
+        "escalationMove": "Zoom camera across multi-surface dark canvas exposing the red-flag failure",
+        "pivotMove": "Live rewrite / alignment wave that fixes all surfaces simultaneously",
+        "payoffMove": "Clean diagnostic rule + <domain>.com check"
+      },
       "sourceAccount": "@reelfactory.dev",
       "aiNative": true,
       "name": "Tech Carbon Grid + Lime Underline Captions & Multi-Window Depth-Blur Camera",
@@ -79,34 +115,98 @@
   ],
   "weeklyRotatingFormats": [
     {
-      "slot": "Rotating-01",
-      "id": "rf-voiced-guide-what-is-reelfactory",
+      "slot": "Rotating-01-Hard-Sell",
+      "sellIntensity": "HARD_SELL",
+      "storyArchetype": "PAIN_TO_PRODUCT_DEMO",
+      "forbidsFounderBuiltPitch": false,
+      "narrativeSkeleton": {
+        "openingMove": "Visceral workflow bottleneck in 1 crisp sentence",
+        "escalationMove": "Show why the manual 3-export workaround wastes time",
+        "pivotMove": "Drop into live product UI that solves all 3 in one move",
+        "payoffMove": "Direct try-it-now <domain>.com CTA (max 1 HARD_SELL per batch)"
+      },
+      "id": "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature",
       "styleId": "minimalistic",
-      "sourceAccount": "@reelfactory.dev",
+      "sourceUrl": "https://www.instagram.com/reel/DYSC48Xo9Dy/",
+      "sourceAccount": "@noahmgfx",
+      "outlierMultiple": 36.25,
+      "views": 125924,
+      "rubricScore": 88.0,
       "aiNative": true,
-      "name": "Voiced Explainer — Single Problem -> Visual Machine Breakdown",
-      "contactSheetPng": "references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/golden/Golden-03-RF-Guide-WhatIsReelFactory.mp4"
+      "name": "HARD SELL (36.25x, 126k views) — Missed-Call Pain Hook -> Dark UI Feature Reveal -> Crisp White Payoff",
+      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/Cand-05-noahmgfx-dysc48xo9dy-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/Cand-05-noahmgfx-dysc48xo9dy.mp4"
     },
     {
-      "slot": "Rotating-02",
-      "id": "rf-voiced-guide-script-hook-stack",
-      "styleId": "bouncy",
-      "sourceAccount": "@reelfactory.dev",
+      "slot": "Rotating-02-Medium-Sell-A",
+      "sellIntensity": "MEDIUM_SELL",
+      "storyArchetype": "INTERACTIVE_EYE_TEST",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "3-second viewer eye-test / perception challenge right on screen",
+        "escalationMove": "Reveal the surprising human-vision or platform-crop stat",
+        "pivotMove": "Slide live diagnostic lens across the UI to heal the failure on camera",
+        "payoffMove": "85% insight -> 15% natural <domain>.com instrument reveal"
+      },
+      "id": "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas",
+      "styleId": "minimalistic",
+      "sourceUrl": "https://www.instagram.com/reel/DfrvfEtHP8j/",
+      "sourceAccount": "@_post2all",
+      "outlierMultiple": 2502.9,
+      "views": 805933,
+      "rubricScore": 94.0,
       "aiNative": true,
-      "name": "Voiced Hook-Stack Breakdown — Step Pill Progression + Annotated Cards",
-      "contactSheetPng": "references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/golden/Golden-04-RF-Guide-HowIWriteScripts.mp4"
+      "name": "MEDIUM SELL #1 (2,503x, 806k views, 10.8k comments) — 85% Free Open-Source Stack Value -> 15% Natural SaaS Tie-In",
+      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/Pure-10-post2all-dfrvfethp8j-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/Pure-10-post2all-dfrvfethp8j.mp4"
     },
     {
-      "slot": "Rotating-03",
-      "id": "rf-library-solved-workflow-fast-cuts",
-      "styleId": "minimalistic",
-      "sourceAccount": "@reelfactory.dev",
+      "slot": "Rotating-03-Medium-Sell-B",
+      "sellIntensity": "MEDIUM_SELL",
+      "storyArchetype": "LIVE_TEARDOWN_REWRITE",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "Challenge viewer to open their own profile/page and check 1 red flag",
+        "escalationMove": "Tear down the broken before-state live on screen",
+        "pivotMove": "Rewrite/re-center the layout live while teaching the underlying rule",
+        "payoffMove": "Natural <domain>.com check (zero founder 'I wasted / So I built' monologue)"
+      },
+      "id": "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson",
+      "styleId": "tech",
+      "sourceUrl": "https://www.instagram.com/reel/DhVXhMmqV9E/",
+      "secondarySourceUrl": "https://www.instagram.com/reel/Da0DayIpsie/",
+      "sourceAccount": "@_post2all",
+      "outlierMultiple": 4.18,
+      "views": 622359,
+      "rubricScore": 92.0,
       "aiNative": true,
-      "name": "Fast-Cut Workflow Transformation (1.73s/cut State Mutations)",
-      "contactSheetPng": "references/benchmarks/reels/golden/RF-Library-solved-workflow-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/golden/RF-Library-solved-workflow.mp4"
+      "name": "MEDIUM SELL #2 (4.18x Live-Rewrite Teardown + 622k-view @divyansh.fx_ Clarity Lesson) — Teach the Craft While Using Your Product as the Example",
+      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/F-05-post2all-DhVXhMmqV9E-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/F-05-post2all-DhVXhMmqV9E.mp4"
+    },
+    {
+      "slot": "Rotating-04-Soft-Sell",
+      "sellIntensity": "SOFT_SELL",
+      "storyArchetype": "MECHANISM_CURIOSITY",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "Surprising hidden platform mechanism ('Every vertical video gets cropped 3 secret ways...')",
+        "escalationMove": "Visual anatomy of the 3 conflicting overlays eating 38% of the screen",
+        "pivotMove": "Reveal the exact safe-intersection geometry that survives every app",
+        "payoffMove": "Quiet authority close showing <domain>.com as the live reference map"
+      },
+      "id": "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity",
+      "styleId": "tech",
+      "sourceUrl": "https://www.instagram.com/reel/DegBX3qB-FP/",
+      "secondarySourceUrl": "https://www.instagram.com/reel/DedyscIB4qp/",
+      "sourceAccount": "@app.engineering",
+      "outlierMultiple": 119.26,
+      "views": 4566786,
+      "rubricScore": 93.0,
+      "aiNative": true,
+      "name": "SOFT SELL (119.3x, 4.57M views, 334k likes) — 100% Pure Domain Mechanism Curiosity + Friend-Share Loop (Zero Pitch)",
+      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/F-02-app_engineering-DegBX3qB-FP-Contact-Sheet.png",
+      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/F-02-app_engineering-DegBX3qB-FP.mp4"
     }
   ]
 }

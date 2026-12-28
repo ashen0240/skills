@@ -57,13 +57,13 @@ def tc(seconds):
     return f"{int(m)}:{s:04.1f}"
 
 
-def split_beats(raw, wps):
+def split_beats(raw, wps, max_beat=MAX_BEAT):
     """One line is one beat, unless a line is too long to be one."""
     beats = []
     for line in [l.strip() for l in raw.splitlines()]:
         if not line:
             continue
-        if len(words(line)) / wps <= MAX_BEAT * 1.5:
+        if len(words(line)) / wps <= max_beat * 1.5:
             beats.append(line)
             continue
         # Long paragraph: break it at sentence ends so the timings mean
@@ -72,7 +72,7 @@ def split_beats(raw, wps):
         buf = ""
         for part in parts:
             candidate = (buf + " " + part).strip()
-            if buf and len(words(candidate)) / wps > MAX_BEAT:
+            if buf and len(words(candidate)) / wps > max_beat:
                 beats.append(buf)
                 buf = part
             else:
@@ -82,9 +82,11 @@ def split_beats(raw, wps):
     return beats
 
 
-def analyse(raw, wpm=165, target=None):
+def analyse(raw, wpm=165, target=None, reel_mode=False):
     wps = wpm / 60.0
-    beats = split_beats(raw, wps)
+    hook_limit = 3.8 if reel_mode else HOOK_WINDOW
+    beat_limit = 6.5 if reel_mode else MAX_BEAT
+    beats = split_beats(raw, wps, max_beat=beat_limit)
     if not beats:
         return None
 
@@ -107,7 +109,7 @@ def analyse(raw, wpm=165, target=None):
 
     # Label the structural positions a Reel is actually built around.
     for r in rows:
-        if r["n"] == 1 or r["start"] + r["dur"] <= HOOK_WINDOW:
+        if r["n"] == 1 or r["start"] + r["dur"] <= hook_limit:
             r["label"] = "HOOK"
     rows[-1]["label"] = "CTA" if rows[-1]["label"] != "HOOK" else "HOOK/CTA"
     half = total / 2
@@ -116,23 +118,30 @@ def analyse(raw, wpm=165, target=None):
             r["label"] = "MID"
 
     notes = []
-    if rows[0]["dur"] > HOOK_WINDOW:
-        rows[0]["flags"].append(f"hook runs {rows[0]['dur']:.1f}s, past the {HOOK_WINDOW:.0f}s mark")
+    hard_failures = []
+    if rows[0]["dur"] > hook_limit:
+        rows[0]["flags"].append(f"hook runs {rows[0]['dur']:.1f}s, past the {hook_limit:.1f}s mark")
         notes.append(f"Beat 1 takes {rows[0]['dur']:.1f}s to say. Cut it to "
-                     f"{int(HOOK_WINDOW * wps)} words or fewer, or the hook lands after "
+                     f"{int(hook_limit * wps)} words or fewer, or the hook lands after "
                      "the decision has been made.")
+        hard_failures.append("hook_too_long")
     if rows[0]["concrete"] == 0:
         notes.append("Beat 1 has no number and no name in it. Hooks without something "
                      "checkable are the ones that get scrolled.")
 
     for r in rows:
-        if r["dur"] > MAX_BEAT:
+        if r["dur"] > beat_limit:
             r["flags"].append(f"{r['dur']:.1f}s on one beat")
-    long_beats = [r["n"] for r in rows if r["dur"] > MAX_BEAT]
+        clauses = [c.strip() for c in re.split(r"[.?!;—–]+|,\s+", r["text"]) if c.strip()]
+        for cl in clauses:
+            cw = len(words(cl))
+            if cw > 18:
+                r["flags"].append(f"breathless {cw}-word clause (>18w cap)")
+                hard_failures.append(f"beat_{r['n']}_clause_{cw}w")
+    long_beats = [r["n"] for r in rows if r["dur"] > beat_limit]
     if long_beats:
-        notes.append(f"Beat(s) {', '.join(map(str, long_beats))} run past {MAX_BEAT:.0f}s. "
-                     "Either split the line or change what is on screen inside it. "
-                     "A static frame is where people leave.")
+        notes.append(f"Beat(s) {', '.join(map(str, long_beats))} run past {beat_limit:.1f}s. "
+                     "Either split the line or trigger a mid-sentence visual mutation.")
 
     run, start = 0, None
     for r in rows:
@@ -166,12 +175,16 @@ def analyse(raw, wpm=165, target=None):
             notes.append(f"{-delta:.1f}s under target. Either add {int(-delta * wps)} words "
                          "or shoot it short. Short is usually right.")
 
+    if sum(r["concrete"] for r in rows) == 0:
+        hard_failures.append("zero_concrete_markers")
+
     return {
         "wpm": wpm, "target": target,
         "total_seconds": round(total, 2),
         "total_words": sum(r["words"] for r in rows),
         "beats": rows,
         "notes": notes,
+        "hard_failures": hard_failures,
     }
 
 
@@ -196,11 +209,12 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="script file, or - for stdin")
     ap.add_argument("--wpm", type=float, default=165, help="speaking rate (default 165)")
     ap.add_argument("--target", type=float, help="target length in seconds")
+    ap.add_argument("--reel", action="store_true", help="flowing v5.0 spoken Reel mode (<=3.8s hook, <=6.5s beat, <=18w breath clauses)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
-    a = analyse(raw, wpm=args.wpm, target=args.target)
+    a = analyse(raw, wpm=args.wpm, target=args.target, reel_mode=args.reel)
     if not a:
         print("empty script", file=sys.stderr)
         sys.exit(2)
@@ -208,7 +222,7 @@ def main():
         print(json.dumps(a, indent=2, ensure_ascii=False))
     else:
         render(a)
-    sys.exit(0)
+    sys.exit(1 if (args.reel and a.get("hard_failures")) else 0)
 
 
 if __name__ == "__main__":

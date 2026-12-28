@@ -11,19 +11,26 @@ Every Reel produced by `viral-remotion-reels` — and every external candidate e
 
 ## The 10 Calibrated Dimensions (`0.0–10.0` Points Each)
 
-### `D1` — Voice Quality, Human Warmth & Breath Rhythm (`0–10`)
-- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Authentic, warm, expressive **ElevenLabs** creator voice at native `1.0x` (`playbackRate: 1.0`) with natural human micro-inflections, conversational chest resonance, crisp **`7–15` word breath beats**, seamless cross-scene sentence flow, `-14 ± 1 LUFS` dry studio mix, and ultra-subtle (`<= 0.14`) foley.
+### `D1` — Voice Quality, Smooth Scene-to-Scene Flow & Breath Rhythm (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Authentic, silky-smooth, expressive **ElevenLabs `eleven_v3`** creator voice at native `1.0x` (`playbackRate: 1.0`) with natural human micro-inflections, conversational chest resonance, crisp **`7–15` word breath beats**, tight **`140–220ms` inter-sentence breaths** that glide seamlessly across scene transitions (zero cue-card full stops!), `-14 ± 1 LUFS` dry studio mix, and ultra-subtle (`<= 0.14`) foley.
 - **HARD CAP `<= 6.0`:**
-  - Flat, robotic, or broadcast-newscaster synthetic TTS timbre (any non-ElevenLabs or lifeless delivery).
-  - Any breathless run-on sentence/clause **`> 18` words** without a natural punctuation breath pause.
-  - Choppy start-stop audio splices, time-stretch warble, or loud SFX stepping on speech.
+  - Flat, robotic, or theatrical ad-announcer TTS timbre (any non-ElevenLabs or stiff delivery).
+  - Awkward **`> 400ms` dead-air pauses** between sentences that make lines sound like disconnected cue cards instead of one continuous human thought.
+  - Any breathless run-on sentence/clause **`> 18` words** without a natural punctuation breath pause, time-stretch warble, or loud SFX stepping on speech.
 
-### `D2` — Script Clarity, Story Character & Conciseness (`0–10`)
-- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Sounds like a sharp human builder sharing a concrete observation or story in crisp 7–15 word plain-English clauses (*"But nobody's actually showing you how. So I automated mine."*). Instant 7th-grade comprehension on first listen; zero pixel/spec jargon; zero banned `"100% free / unlimited / 100% local / 0 bytes uploaded"` locks.
+### `D2` — Entertainment-First Hook Power & Strict `SOFT / MEDIUM / HARD` Sell Contract (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` / `overbooking-bouncy` / `passwords-tech` Bar):**
+  - **Entertaining Reel First, Ad Second:** Opens in `0–2.5s` (`5–11` punchy words) with genuine scroll-stopping entertainment — a fourth-wall surprise (*"Almost forty percent of your phone screen is fake."*), a painful/funny self-own bet (*"I paid two hundred dollars for zero clicks. Spot why."*), an interactive viewer game (*"One button saves your work. The other deletes everything. Pick."*), or a high-energy live rescue challenge. Instant 7th-grade clarity; zero pixel jargon; zero `"100% free / unlimited / 100% local / 0 bytes uploaded"`.
+  - **Strict 3-Tier Product Callout Obedience:**
+    1. **`SOFT_SELL`:** `100%` entertaining story/experiment from first word to final human punchline. **ZERO verbal mention of the product name, `.com` domain, or any CTA in the voiceover!** The product/domain is **only shown visually on screen for `~1–2.5 seconds`** as a brief cameo/instrument before or during the closing punchline.
+    2. **`MEDIUM_SELL`:** `85–90%` pure entertaining story, game, mystery, or roast first (**ZERO** product name, `.com`, or `"I built"` anywhere before the final sentence!). **Calls out `<domain>.com` ONLY in the very final sentence (`<= 3s`)**.
+    3. **`HARD_SELL`:** Hooky, high-energy product showcase that **calls out the product name early (`0–3s`) & throughout (`>= 2` verbal callouts + final `<domain>.com`) AND walks through a live step-by-step visual demo across the Reel**.
 - **HARD CAP `<= 6.0`:**
-  - Reads like generic compressed SaaS ad copy ("sell, sell, sell") with zero human voice or curiosity hook.
-  - Any cryptic developer/spec jargon (*"420px HUD"*, *"720px safe box"*, *"palette token"*).
-  - Choppy 2-word LinkedIn-bro fragments (*"Feed looks fine. Here's why."*).
+  - **Un-hooky / Ad-First Opener:** Dry tutorial, lecture, or corporate SaaS ad openings (*"Every vertical video gets..."*, *"Posting one vertical video..."*, *"Tap your profile..."*, *"Two identical ads ran..."*, *"You waste hours..."*) that feel like an ad instead of entertainment.
+  - **`SOFT_SELL` Breach:** Voiceover speaks the product name, `.com` domain, `"I built"`, or ANY CTA out loud, OR parks a full sales end-card for `> 3s` instead of a brief `1–2.5s` visual flash.
+  - **`MEDIUM_SELL` Breach:** Mentions the product name, `.com` domain, or `"I built"` anywhere before the final closing sentence.
+  - **`HARD_SELL` Breach:** Hides the product name until the end instead of calling it out throughout alongside a live product demo.
+  - Any cryptic developer/spec jargon (*"420px HUD"*, *"720px safe box"*) or choppy 2-word LinkedIn-bro fragments.
 
 ### `D3` — Literal Visual Comprehension (`Sound-Off Mute Test`) (`0–10`)
 - **`9.0–10.0` (`DhSXCN0uq96` Bar):** Muting audio and covering upper-third captions, a first-time viewer watching ONLY the center stage understands within **2 seconds** what real-world thing is on screen, what is breaking, and physically sees it transform into the fixed state.
@@ -69,10 +76,14 @@ Every Reel produced by `viral-remotion-reels` — and every external candidate e
 - **HARD CAP `<= 6.0`:**
   - Rainbow pastel wireframe boxes (6 different pink/yellow/green/purple tile fills breaking the `60/30/10` palette), dark karaoke boxes, neon glows, or raw emojis.
 
-### `D10` — Exact Visual & Verbal Brand/Domain Gate + Earned Payoff (`0–10` · ZERO-TOLERANCE VETO)
-- **`9.0–10.0` (`DhSXCN0uq96` Bar):**
-  - **100% Exact Visual Brand & Domain Spelling:** Every caption, browser bar, cover, and end-card matches the product's canonical brand & domain in `product-registry.json` character-for-character (e.g. `SafeZoneCrop` / `safezonecrop.com`; `SplitHue` / `splithue.com`).
-  - **100% Exact Verbal Pronunciation & Word Order:** In the `.mp4` audio, every syllable of the product/domain name is spoken clearly in the **exact canonical word order** (e.g. `"safe zone crop dot com"` — zero slurred syllables, zero transposed words like `"safe crop zone"`, zero spoken `"dash"` or `"hyphen"`).
-  - Natural earned `<domain>.com` end-card with `>= 30` frames of clean hold and unclipped `3:4` & `1:1` Cover PNG.
+### `D10` — Tier-Aware Visual & Verbal Brand/Domain Gate + Payoff Discipline (`0–10` · ZERO-TOLERANCE VETO)
+- **`9.0–10.0` (`DhSXCN0uq96` / `passwords-tech` Bar):**
+  - **100% Exact Visual Brand & Domain Spelling:** Every on-screen brand/domain appearance matches `product-registry.json` character-for-character (`SafeZoneCrop` / `safezonecrop.com`; `SplitHue` / `splithue.com`) with an unclipped `3:4` & `1:1` Cover PNG.
+  - **Tier-Exact Verbal & Visual Timing:**
+    - **`SOFT_SELL`:** Voiceover speaks **ZERO** product/domain words (`spokenBrandHeard` = `"none"`), while `<domain>.com` flashes **visually on screen for `~1–2.5s` (`30–75` frames)** as the subtle instrument cameo before ending on the story punchline.
+    - **`MEDIUM_SELL`:** Product/domain is **invisible and unspoken for the first `85%`**, then spoken clearly in exact canonical word order (`"safe zone crop dot com"`) **ONLY in the final sentence** with a crisp `30–45f` end hold.
+    - **`HARD_SELL`:** Brand is spoken clearly **early & throughout (`>= 2` callouts)** during the live demo and closes on exact canonical spoken & visual `<domain>.com`.
+- **HARD CAP `<= 6.0`:**
+  - `SOFT_SELL` speaks the product/domain out loud, `MEDIUM_SELL` pitches the product before the final sentence, or `HARD_SELL` fails to call out & demo the product throughout.
 - **HARD ZERO-TOLERANCE VETO (`0.0 / 10` AUTOMATIC FAIL):**
-  - **ANY** misspelled, transposed, or wrong product/domain name on screen OR **ANY** slurred, transposed, hyphen-spoken (`"dash"`), or wrong product name in the voiceover audio!
+  - **ANY** misspelled, transposed, or wrong product/domain name on screen OR **ANY** slurred, transposed (`"safe crop zone"`), hyphen-spoken (`"dash"`), or wrong product name in the voiceover audio!

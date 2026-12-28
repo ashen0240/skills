@@ -1,7 +1,7 @@
 # Step 03B: Impeccable Non-AI UI Design, Swiss Typography & Brand System (3 Distinct Worlds)
 
 ## Context to Load
-- **MANDATORY FIRST READ:** `~/repos/skills/skills/impeccable-ui/SKILL.md` (`v7.3` Non-AI Typography Discipline, `Operate`-mode rules, Cowan's `<=4` rule, and Blind `OBVIOUSLY_AI_UI: NO` Turing Veto Gate).
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/impeccable-ui/SKILL.md` (`v7.6` Non-AI Typography Discipline, `Operate`-mode rules, Cowan's `<=4` rule, Figma/Notion Pairwise Benchmark, and Blind `OBVIOUSLY_AI_UI: NO` Turing Veto Gate).
 - ONLY Step 02's `SPEC.md` + Step 03A's SEO Route Map + `.studio/drive-manifest.json`.
 
 ## Mandatory Craft Standards (*Impeccable*, *Anthropic `frontend-design`*, *Subframe*, *Mobbin*)
@@ -16,7 +16,7 @@
 
 ## Mandatory Landscape Screenshot PDF & Blind `OBVIOUSLY_AI_UI: NO` Veto Gate
 1. Capture **6 unclipped `2x` PNG screenshots** via CDP (`1280×800@2x` Desktop + `390×780@2x` Mobile).
-2. Spawn Blind Critic A & **Blind Critic B (Turing Veto Judge)**: Critic B MUST score each option AND output **`OBVIOUSLY_AI_UI_OPT1: NO`, `OBVIOUSLY_AI_UI_OPT2: NO`, `OBVIOUSLY_AI_UI_OPT3: NO`**. Any `YES` caps that option at `<=65%` and forces a redesign until **ALL 3 options achieve `OBVIOUSLY_AI_UI: NO` and `>=85%` from BOTH critics**!
+2. Spawn Blind Critic A & **Blind Critic B (Turing & Benchmark Veto Judge)**: Critic B MUST score each option AND output **`OBVIOUSLY_AI_UI_OPT1: NO`, `OBVIOUSLY_AI_UI_OPT2: NO`, `OBVIOUSLY_AI_UI_OPT3: NO`** plus **`MATCHES_BENCHMARK_QUALITY_OPT1: YES`, `MATCHES_BENCHMARK_QUALITY_OPT2: YES`, `MATCHES_BENCHMARK_QUALITY_OPT3: YES`**. Any `OBVIOUSLY_AI_UI: YES` or `MATCHES_BENCHMARK_QUALITY: NO` caps that option at `<=65%` and forces a redesign until **ALL 3 options pass both vetoes and score `>=85%` from BOTH critics**!
 3. Upload `Turn-<N>-Critic-*.pdf` to `QA/Step-03B-UI-Design/` and Landscape `03B-Design-System.pdf` (`--landscape`) to `<productFolderId>`.
 
 ## Human Gate (REQUIRED — 60 sec)

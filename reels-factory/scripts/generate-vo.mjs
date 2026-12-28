@@ -9,14 +9,16 @@ const rootDir = resolve(__dirname, '..');
 const registryPath = resolve(rootDir, 'src', 'products', 'product-registry.json');
 
 const VOICE_PRESETS = {
-  chris: 'iP95p4xoKVk53GoZ742B',   // Warm, natural conversational creator storyteller (Flagship)
-  liam: 'TX3LPaxmHKxFdv7VOQHJ',    // Punchy, expressive social creator (ReelFactory launch vibe)
-  will: 'bIHbv24MWmeRgasZH58o',    // Relaxed, dry indie builder
-  jessica: 'cgSgspJ2msm6clMCkdW9', // Warm conversational creator
+  liam: 'TX3LPaxmHKxFdv7VOQHJ',    // Punchy, natural social creator — closest match to DhSXCN0uq96 (Flagship)
+  eric: 'cjVigY5qzO86Huf0OWal',    // Silky-smooth, warm, classy conversational storyteller
+  chris: 'iP95p4xoKVk53GoZ742B',   // Warm, down-to-earth conversational builder
+  will: 'bIHbv24MWmeRgasZH58o',    // Relaxed, chill indie optimist
+  bella: 'hpp4J3VqNfWAUOO0d1Us',   // Bright, warm, clear creator
+  jessica: 'cgSgspJ2msm6clMCkdW9', // Playful, warm conversational creator
   charlie: 'IKne3meq5aSn9XLyUdCD', // Brisk, energetic Australian creator
   laura: 'FGY2WhTYpPnrIDTdsKH5',   // Expressive, sharp creator
-  roger: 'CwhRBWXzGAHq8TQ4Fs17',   // Calm, authoritative editorial commentator
-  river: 'SAz9YHcvj6GT2YYXdXww',   // Clean documentary observer
+  roger: 'CwhRBWXzGAHq8TQ4Fs17',   // Laid-back, resonant editorial commentator
+  river: 'SAz9YHcvj6GT2YYXdXww',   // Calm documentary observer
   brian: 'iP95p4xoKVk53GoZ742B',   // Legacy alias -> Chris
 };
 
@@ -25,14 +27,15 @@ const VOICE_PRESETS = {
  * `<EditorialCaptions />` merges `["safe", "zone", "crop", "dot", "com"]` back into `"safezonecrop.com"`.
  */
 const COMPOUND_PHONETIC_FIXES = [
-  [/\bsafe[-,\s]*zone[-,\s]*crop\.com\b/gi, 'safe zone crop dot com'],
-  [/\bsafezonecrop\.com\b/gi, 'safe zone crop dot com'],
-  [/\bsafe[-,\s]*zone[-,\s]*crop\b/gi, 'safe zone crop'],
-  [/\bsafezonecrop\b/gi, 'safe zone crop'],
-  [/\bsplit[-,\s]*hue\.com\b/gi, 'split hue dot com'],
-  [/\bsplithue\.com\b/gi, 'split hue dot com'],
-  [/\bsplit[-,\s]*hue\b/gi, 'split hue'],
-  [/\bsplithue\b/gi, 'split hue'],
+  [/\$200\b/g, 'two hundred dollars'],
+  [/\bsafe[-,\s]*zone[-,\s]*crop\.com\b/gi, 'Safe Zone Crop dot com'],
+  [/\bsafezonecrop\.com\b/gi, 'Safe Zone Crop dot com'],
+  [/\bsafe[-,\s]*zone[-,\s]*crop\b/gi, 'Safe Zone Crop'],
+  [/\bsafezonecrop\b/gi, 'Safe Zone Crop'],
+  [/\bsplit[-,\s]*hue\.com\b/gi, 'Split Hue dot com'],
+  [/\bsplithue\.com\b/gi, 'Split Hue dot com'],
+  [/\bsplit[-,\s]*hue\b/gi, 'Split Hue'],
+  [/\bsplithue\b/gi, 'Split Hue'],
   [/\bclean[-,\s]*page\.com\b/gi, 'clean page dot com'],
   [/\bcleanpage\.com\b/gi, 'clean page dot com'],
   [/\bclean[-,\s]*page\b/gi, 'clean page'],
@@ -72,13 +75,17 @@ function loadOrUpsertProductRegistry(productKey, spec) {
       .trim()
       .toLowerCase();
     const seq = spoken.split(/\s+/).filter(Boolean);
+    const dotIdx = seq.indexOf('dot');
+    const brandWords = dotIdx > 0 ? seq.slice(0, dotIdx) : seq.filter((w) => w !== 'dot' && w !== tld);
+    const rev = brandWords.length >= 2 ? [...brandWords].reverse().join('') : '';
+    const autoForbidden = rev && rev !== brandWords.join('') ? [rev, `${rev}.${tld}`] : [];
     reg[productKey] = {
       canonicalBrand: spec.canonicalBrand || productKey,
       canonicalDomain: dom,
       spokenDomainPhrase: spoken,
       spokenWordSequence: seq.includes('dot') ? seq : [...seq, 'dot', tld],
       compactDomainToken: dom,
-      forbiddenTokens: [],
+      forbiddenTokens: autoForbidden,
     };
     writeFileSync(registryPath, JSON.stringify(reg, null, 2) + '\n');
   }
@@ -108,7 +115,7 @@ function probeDurationSec(filePath) {
   return parseFloat(match[1]);
 }
 
-function validateScriptBreathAndBrand(fullText, clips, productSpec) {
+function validateScriptBreathAndBrand(fullText, clips, productSpec, sellIntensity = 'MEDIUM_SELL') {
   const lower = fullText.toLowerCase();
   if (productSpec) {
     for (const bad of productSpec.forbiddenTokens ?? []) {
@@ -120,10 +127,56 @@ function validateScriptBreathAndBrand(fullText, clips, productSpec) {
       }
     }
     const expectedSpoken = productSpec.spokenDomainPhrase.toLowerCase();
-    if (!lower.includes(expectedSpoken)) {
-      throw new Error(
-        `[Canonical Brand Gate FAIL] Script must speak exact canonical domain "${productSpec.spokenDomainPhrase}" (for ${productSpec.canonicalDomain}). Got: "${fullText}"`,
-      );
+    const domLower = productSpec.canonicalDomain.toLowerCase();
+    const brandWords = expectedSpoken.replace(/\s+dot\s+[a-z]+$/i, '').trim();
+
+    if (sellIntensity === 'SOFT_SELL') {
+      if (
+        lower.includes(expectedSpoken) ||
+        lower.includes(domLower) ||
+        (brandWords && lower.includes(brandWords)) ||
+        /\bdot\s+com\b/i.test(lower) ||
+        /\b(?:so\s+i\s+built|i\s+built|check\s+out|try\s+yours|open\s+[a-z]+\s+dot)\b/i.test(lower)
+      ) {
+        throw new Error(
+          `[SOFT_SELL Contract FAIL] SOFT_SELL voiceover must NOT call out the product/domain or pitch ("${productSpec.spokenDomainPhrase}") out loud! Tell a 100% entertaining story and only show "${productSpec.canonicalDomain}" visually for ~1-2s.`,
+        );
+      }
+    } else if (sellIntensity === 'MEDIUM_SELL') {
+      const earlyText = clips.slice(0, -1).map((c) => c.spokenText).join(' ').toLowerCase();
+      const lastText = (clips[clips.length - 1]?.spokenText || '').toLowerCase();
+      if (
+        earlyText.includes(expectedSpoken) ||
+        earlyText.includes(domLower) ||
+        (brandWords && earlyText.includes(brandWords)) ||
+        /\bdot\s+com\b/i.test(earlyText) ||
+        /\b(?:so\s+i\s+built|i\s+built\s+(?:a|one|this))\b/i.test(earlyText)
+      ) {
+        throw new Error(
+          `[MEDIUM_SELL Contract FAIL] MEDIUM_SELL must be an entertaining Reel FIRST and only call out "${productSpec.spokenDomainPhrase}" in the VERY FINAL sentence (found early product/pitch mention in clips 1..N-1)!`,
+        );
+      }
+      if (!lastText.includes(expectedSpoken)) {
+        throw new Error(
+          `[MEDIUM_SELL Contract FAIL] Final sentence of MEDIUM_SELL must call out "${productSpec.spokenDomainPhrase}". Got: "${clips[clips.length - 1]?.spokenText}"`,
+        );
+      }
+    } else if (sellIntensity === 'HARD_SELL') {
+      const earlyHook = clips.slice(0, Math.min(2, clips.length)).map((c) => c.spokenText).join(' ').toLowerCase();
+      const clipsWithBrand = clips.filter((c) => {
+        const t = c.spokenText.toLowerCase();
+        return t.includes(expectedSpoken) || t.includes(domLower) || (brandWords && t.includes(brandWords));
+      }).length;
+      if ((!brandWords || !earlyHook.includes(brandWords)) && !earlyHook.includes(expectedSpoken)) {
+        throw new Error(
+          `[HARD_SELL Contract FAIL] HARD_SELL must call out "${productSpec.canonicalBrand}" early (within the first 1-2 clips) and demo it throughout!`,
+        );
+      }
+      if (clipsWithBrand < 2 || !lower.includes(expectedSpoken)) {
+        throw new Error(
+          `[HARD_SELL Contract FAIL] HARD_SELL must call out "${productSpec.canonicalBrand}" throughout (>= 2 clips) and include exact "${productSpec.spokenDomainPhrase}"!`,
+        );
+      }
     }
   }
 
@@ -211,46 +264,49 @@ async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, tex
     );
   }
 
+  const snappedV3Stability = stability <= 0.25 ? 0.0 : stability >= 0.75 ? 1.0 : 0.5;
+  const cleanText = modelId === 'eleven_v3' ? text : stripPerformanceTags(text);
+  const voiceSettings =
+    modelId === 'eleven_v3'
+      ? { stability: snappedV3Stability, similarity_boost: 0.80 }
+      : { stability: Math.max(0.48, stability), similarity_boost: 0.80, style: 0.04, speed: 1.06, use_speaker_boost: true };
+
   const candidateAttempts = [
     {
       model: modelId,
       format: 'mp3_44100_192',
       body: {
-        text,
+        text: cleanText,
         model_id: modelId,
-        voice_settings:
-          modelId === 'eleven_v3'
-            ? { stability, similarity_boost: 0.82 }
-            : { stability: 0.36, similarity_boost: 0.82, style: 0.22, use_speaker_boost: true },
+        voice_settings: voiceSettings,
       },
     },
     {
       model: modelId,
       format: 'mp3_44100_128',
       body: {
-        text,
+        text: cleanText,
         model_id: modelId,
-        voice_settings:
-          modelId === 'eleven_v3'
-            ? { stability, similarity_boost: 0.82 }
-            : { stability: 0.36, similarity_boost: 0.82, style: 0.22, use_speaker_boost: true },
+        voice_settings: voiceSettings,
       },
     },
-    {
+  ];
+  if (modelId !== 'eleven_multilingual_v2') {
+    candidateAttempts.push({
       model: 'eleven_multilingual_v2',
       format: 'mp3_44100_128',
       body: {
         text: stripPerformanceTags(text),
         model_id: 'eleven_multilingual_v2',
         voice_settings: {
-          stability: 0.36,
+          stability: 0.44,
           similarity_boost: 0.82,
-          style: 0.22,
+          style: 0.15,
           use_speaker_boost: true,
         },
       },
-    },
-  ];
+    });
+  }
 
   let lastStatus = 0;
   let lastErrText = '';
@@ -305,7 +361,7 @@ async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, tex
  * 2. Zero forbidden/transposed names (e.g. "safecropzone", "safe dash zone")
  * 3. Zero unwanted spoken "dash" / "hyphen"
  */
-async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, productSpec, mustHearWords = []) {
+async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, productSpec, mustHearWords = [], sellIntensity = 'MEDIUM_SELL') {
   const mp3Bytes = readFileSync(mp3Path);
   const form = new FormData();
   form.append('model_id', 'scribe_v1');
@@ -369,16 +425,34 @@ async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, 
       heardLower.includes(expectedDotCompact) ||
       compactHeard.includes(expectedNoDotCompact);
 
-    if (!exactOrderHeard) {
+    const brandCompact = seq.filter((w) => w !== 'dot' && w !== 'com').join('');
+    if (sellIntensity === 'SOFT_SELL') {
+      if (exactOrderHeard || (brandCompact.length >= 6 && compactHeard.includes(brandCompact))) {
+        issues.push(
+          `SOFT_SELL_SPOKE_PRODUCT_ALOUD(heard="${transcript}" — SOFT_SELL must have ZERO verbal product/domain callout!)`,
+        );
+      }
+    } else if (!exactOrderHeard) {
       issues.push(
         `CANONICAL_VERBAL_DOMAIN_ORDER_MISMATCH(expected="${productSpec.spokenDomainPhrase}" / "${productSpec.canonicalDomain}", heard="${transcript}")`,
       );
     }
   }
 
+  const NUM_SYNONYMS = {
+    one: '1', two: '2', three: '3', four: '4', five: '5', six: '6',
+    seven: '7', eight: '8', nine: '9', ten: '10', twelve: '12',
+    forty: '40', hundred: '100', 'two hundred': '200',
+  };
   for (const rawWord of mustHearWords) {
     const tok = rawWord.toLowerCase().trim();
-    if (tok && !heardNorm.includes(tok) && !compactHeard.includes(tok.replace(/[\s.-]+/g, ''))) {
+    const numAlt = NUM_SYNONYMS[tok] || Object.entries(NUM_SYNONYMS).find(([, v]) => v === tok)?.[0] || '';
+    if (
+      tok &&
+      !heardNorm.includes(tok) &&
+      !compactHeard.includes(tok.replace(/[\s.-]+/g, '')) &&
+      !(numAlt && heardNorm.includes(numAlt))
+    ) {
       issues.push(`MISSING_TOKEN:${tok}`);
     }
   }
@@ -387,6 +461,183 @@ async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, 
     transcript,
     verified: issues.length === 0,
     missingTokens: issues,
+  };
+}
+
+function resolveFfmpegBin() {
+  const bundled = resolve(rootDir, 'node_modules', '@remotion', 'compositor-darwin-arm64', 'ffmpeg');
+  return existsSync(bundled) ? bundled : 'ffmpeg';
+}
+
+/**
+ * Smooth Cross-Sentence Breath Tightener (`tightenInterSentencePauses`):
+ * Compresses awkward >255ms TTS full-stop dead-air holes down to a natural 165ms human breath
+ * via 16ms cosine crossfades purely inside silence margins (75ms away from speech edges, ZERO `atempo` warble)
+ * while shifting character alignment timestamps to sub-millisecond accuracy.
+ */
+function tightenInterSentencePauses(mp3Path, alignment, targetGapSec = 0.165, maxAllowedGapSec = 0.255) {
+  const chars = alignment?.characters ?? [];
+  const starts = [...(alignment?.character_start_times_seconds ?? [])];
+  const ends = [...(alignment?.character_end_times_seconds ?? [])];
+  if (chars.length < 4 || starts.length !== chars.length || ends.length !== chars.length) {
+    return { alignment, tightenedCount: 0, savedSec: 0, maxGapMs: 0 };
+  }
+
+  const totalDur = probeDurationSec(mp3Path);
+  const xfade = 0.016;
+  const marginAfter = 0.090;
+  const marginBefore = targetGapSec + xfade - marginAfter;
+  const isSpokenChar = (ch) => /[a-z0-9']/i.test(ch || '');
+  const cuts = [];
+
+  let i = 0;
+  while (i < chars.length) {
+    if (isSpokenChar(chars[i])) {
+      i++;
+      continue;
+    }
+    const pauseStart = i;
+    while (i < chars.length && !isSpokenChar(chars[i])) i++;
+    const pauseEnd = i - 1;
+    if (pauseStart > 0 && pauseEnd + 1 < chars.length) {
+      const prevEnd = ends[pauseStart - 1];
+      const nextStart = starts[pauseEnd + 1];
+      const gap = nextStart - prevEnd;
+      if (Number.isFinite(gap) && gap > maxAllowedGapSec) {
+        const cutStart = prevEnd + marginAfter;
+        const cutEnd = nextStart - marginBefore;
+        if (cutEnd - cutStart >= 0.055 && cutEnd < totalDur - 0.05) {
+          cuts.push({
+            pauseStartIdx: pauseStart,
+            charIdxAfter: pauseEnd + 1,
+            prevSpokenEndOrig: prevEnd,
+            cutStart,
+            cutEnd,
+            removedSec: (cutEnd - cutStart) + xfade,
+          });
+        }
+      }
+    }
+  }
+
+  if (cuts.length === 0) {
+    let maxGap = 0;
+    for (let k = 1; k < chars.length; k++) {
+      if (/\s/.test(chars[k - 1]) && !/\s/.test(chars[k])) {
+        let p = k - 1;
+        while (p > 0 && /\s/.test(chars[p])) p--;
+        maxGap = Math.max(maxGap, (starts[k] - ends[p]) * 1000);
+      }
+    }
+    return { alignment, tightenedCount: 0, savedSec: 0, maxGapMs: Math.round(maxGap) };
+  }
+
+  const segments = [];
+  let cursor = 0;
+  for (const c of cuts) {
+    segments.push({ start: cursor, end: c.cutStart });
+    cursor = c.cutEnd;
+  }
+  segments.push({ start: cursor, end: totalDur });
+
+  const ffBin = resolveFfmpegBin();
+  const ffEnv = { ...process.env };
+  if (ffBin.includes('compositor-darwin-arm64')) {
+    ffEnv.DYLD_LIBRARY_PATH = dirname(ffBin);
+  }
+
+  const SR = 44100;
+  const wavInPath = `${mp3Path}.in.wav`;
+  const wavOutPath = `${mp3Path}.out.wav`;
+  const tmpOut = `${mp3Path}.tight.mp3`;
+  execFileSync(ffBin, ['-y', '-i', mp3Path, '-f', 'wav', '-c:a', 'pcm_s16le', '-ac', '1', '-ar', String(SR), wavInPath], { env: ffEnv, stdio: 'pipe' });
+  const wavBuf = readFileSync(wavInPath);
+  let dataOffset = 44;
+  for (let p = 12; p < Math.min(wavBuf.length - 8, 512); p++) {
+    if (wavBuf[p] === 0x64 && wavBuf[p + 1] === 0x61 && wavBuf[p + 2] === 0x74 && wavBuf[p + 3] === 0x61) {
+      dataOffset = p + 8;
+      break;
+    }
+  }
+  const pcmSlice = wavBuf.subarray(dataOffset);
+  const alignedBuf = Buffer.from(pcmSlice);
+  const inSamples = new Int16Array(alignedBuf.buffer, alignedBuf.byteOffset, Math.floor(alignedBuf.byteLength / 2));
+  const xfadeSamples = Math.round(xfade * SR);
+
+  const segArrays = segments.map((seg) => {
+    const s0 = Math.max(0, Math.min(inSamples.length, Math.round(seg.start * SR)));
+    const s1 = Math.max(s0, Math.min(inSamples.length, Math.round(seg.end * SR)));
+    return inSamples.subarray(s0, s1);
+  });
+
+  let outLen = segArrays[0].length;
+  for (let idx = 1; idx < segArrays.length; idx++) {
+    outLen += Math.max(0, segArrays[idx].length - xfadeSamples);
+  }
+  const outSamples = new Int16Array(outLen);
+  outSamples.set(segArrays[0], 0);
+  let writePos = segArrays[0].length;
+
+  for (let idx = 1; idx < segArrays.length; idx++) {
+    const nextSeg = segArrays[idx];
+    const ov = Math.min(xfadeSamples, writePos, nextSeg.length);
+    const ovStart = writePos - ov;
+    for (let k = 0; k < ov; k++) {
+      const w = 0.5 * (1 - Math.cos((Math.PI * k) / Math.max(1, ov)));
+      outSamples[ovStart + k] = Math.round(outSamples[ovStart + k] * (1 - w) + nextSeg[k] * w);
+    }
+    if (nextSeg.length > ov) {
+      outSamples.set(nextSeg.subarray(ov), writePos);
+      writePos += nextSeg.length - ov;
+    }
+  }
+
+  const pcmByteLen = writePos * 2;
+  const hdr = Buffer.alloc(44);
+  hdr.write('RIFF', 0);
+  hdr.writeUInt32LE(36 + pcmByteLen, 4);
+  hdr.write('WAVEfmt ', 8);
+  hdr.writeUInt32LE(16, 16);
+  hdr.writeUInt16LE(1, 20);
+  hdr.writeUInt16LE(1, 22);
+  hdr.writeUInt32LE(SR, 24);
+  hdr.writeUInt32LE(SR * 2, 28);
+  hdr.writeUInt16LE(2, 32);
+  hdr.writeUInt16LE(16, 34);
+  hdr.write('data', 36);
+  hdr.writeUInt32LE(pcmByteLen, 40);
+  writeFileSync(wavOutPath, Buffer.concat([hdr, Buffer.from(outSamples.buffer, outSamples.byteOffset, pcmByteLen)]));
+  execFileSync(
+    ffBin,
+    ['-y', '-i', wavOutPath, '-c:a', 'libmp3lame', '-b:a', '192k', tmpOut],
+    { env: ffEnv, stdio: 'pipe' },
+  );
+  writeFileSync(mp3Path, readFileSync(tmpOut));
+  execFileSync('/bin/rm', ['-f', wavInPath, wavOutPath, tmpOut]);
+
+  let cumulativeShift = 0;
+  let cutPtr = 0;
+  for (let idx = 0; idx < chars.length; idx++) {
+    while (cutPtr < cuts.length && idx >= cuts[cutPtr].charIdxAfter) {
+      cumulativeShift += cuts[cutPtr].removedSec;
+      cutPtr++;
+    }
+    const activeCut = cutPtr < cuts.length && idx >= cuts[cutPtr].pauseStartIdx && idx < cuts[cutPtr].charIdxAfter ? cuts[cutPtr] : null;
+    if (activeCut) {
+      const pStart = Math.max(0, activeCut.prevSpokenEndOrig - cumulativeShift);
+      starts[idx] = Number(pStart.toFixed(4));
+      ends[idx] = Number((pStart + 0.03).toFixed(4));
+    } else {
+      starts[idx] = Number(Math.max(0, starts[idx] - cumulativeShift).toFixed(4));
+      ends[idx] = Number(Math.max(starts[idx], ends[idx] - cumulativeShift).toFixed(4));
+    }
+  }
+
+  return {
+    alignment: { characters: chars, character_start_times_seconds: starts, character_end_times_seconds: ends },
+    tightenedCount: cuts.length,
+    savedSec: Number(cumulativeShift.toFixed(3)),
+    maxGapMs: Math.round(targetGapSec * 1000),
   };
 }
 
@@ -408,10 +659,11 @@ async function main() {
   const scriptPath = resolve(rootDir, scriptRelPath);
   const spec = JSON.parse(readFileSync(scriptPath, 'utf8'));
   const productSpec = loadOrUpsertProductRegistry(spec.product, spec);
-  const voiceKey = (spec.voice || 'chris').toLowerCase();
-  const voiceId = VOICE_PRESETS[voiceKey] || spec.voiceId || VOICE_PRESETS.chris;
+  const voiceKey = (spec.voice || 'liam').toLowerCase();
+  const voiceId = VOICE_PRESETS[voiceKey] || spec.voiceId || VOICE_PRESETS.liam;
   const modelId = spec.modelId || 'eleven_v3';
-  const stability = spec.stability ?? 0.42;
+  const stability = spec.stability ?? 0.50;
+  const targetBreathGapSec = spec.targetBreathGapSec ?? 0.165;
   const fps = spec.fps || 30;
   const playbackRate = spec.playbackRate ?? 1.0;
   if (Math.abs(playbackRate - 1.0) > 0.001) {
@@ -440,16 +692,19 @@ async function main() {
     clipSpans.push({ charStart, charEnd });
   }
 
-  validateScriptBreathAndBrand(fullText, normalizedClips, productSpec);
+  const sellIntensity = spec.sellIntensity || 'MEDIUM_SELL';
+  validateScriptBreathAndBrand(fullText, normalizedClips, productSpec, sellIntensity);
 
   const fullMp3Name = `${slugBase}-full-vo.mp3`;
   const fullMp3Path = resolve(outDir, fullMp3Name);
   const fullCachePath = resolve(outDir, `${slugBase}-full-vo.cache.json`);
   const expectedHash = computeHash({
-    v: 'v5.0-elevenlabs-only',
+    v: 'v5.2-elevenlabs-v3-tier-contract',
     modelId,
     voiceId,
     stability,
+    targetBreathGapSec,
+    sellIntensity,
     fullText,
   });
 
@@ -482,19 +737,31 @@ async function main() {
 
   if (!cacheHit) {
     const apiKey = process.env.ELEVENLABS_API_KEY || '';
-    console.log(`[${voiceKey}:${modelId}] Synthesizing ElevenLabs single-take studio VO -> ${fullMp3Name} ...`);
-    console.log(`  Spoken script: "${fullText}"`);
-    const synth = await synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, fullText, fullMp3Path);
-    alignment = synth.alignment;
-    resolvedModelId = synth.resolvedModelId;
-    outputFormat = synth.outputFormat;
-    asrResult = await verifyPronunciationWithScribe(
-      apiKey,
-      fullMp3Path,
-      fullText,
-      productSpec,
-      spec.mustHearWords ?? [],
-    );
+    const maxAsrAttempts = 3;
+    for (let attemptIdx = 1; attemptIdx <= maxAsrAttempts; attemptIdx++) {
+      console.log(`[${voiceKey}:${modelId}] Synthesizing ElevenLabs single-take studio VO (take ${attemptIdx}/${maxAsrAttempts}) -> ${fullMp3Name} ...`);
+      if (attemptIdx === 1) console.log(`  Spoken script: "${fullText}"`);
+      const synth = await synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, fullText, fullMp3Path);
+      const tightened = tightenInterSentencePauses(fullMp3Path, synth.alignment, targetBreathGapSec);
+      if (tightened.tightenedCount > 0) {
+        console.log(
+          `  [Smooth Breath Tightener] Trimmed ${tightened.tightenedCount} dead-air sentence gap(s) -> ~${Math.round(targetBreathGapSec * 1000)}ms natural breaths (saved ${tightened.savedSec}s).`,
+        );
+      }
+      alignment = tightened.alignment;
+      resolvedModelId = synth.resolvedModelId;
+      outputFormat = synth.outputFormat;
+      asrResult = await verifyPronunciationWithScribe(
+        apiKey,
+        fullMp3Path,
+        fullText,
+        productSpec,
+        spec.mustHearWords ?? [],
+        sellIntensity,
+      );
+      if (asrResult.verified) break;
+      console.warn(`  [scribe_v1 re-roll ${attemptIdx}/${maxAsrAttempts}] Heard "${asrResult.transcript}" (${asrResult.missingTokens.join(', ')})`);
+    }
     writeFileSync(
       fullCachePath,
       JSON.stringify(
@@ -573,6 +840,9 @@ async function main() {
     canonicalBrand: productSpec?.canonicalBrand ?? null,
     canonicalDomain: productSpec?.canonicalDomain ?? null,
     styleId: spec.styleId || slugBase,
+    sellIntensity: spec.sellIntensity || null,
+    storyArchetype: spec.storyArchetype || null,
+    formatSourceId: spec.formatSourceId || null,
     ttsProvider: 'elevenlabs',
     modelId: resolvedModelId,
     outputFormat,

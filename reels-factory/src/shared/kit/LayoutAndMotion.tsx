@@ -103,21 +103,22 @@ export const SceneFrame: React.FC<{
     <div
       style={{
         position: 'absolute',
-        top: 508,
+        top: 496,
         left: 0,
         width: REEL_V2_LAYOUT.width,
-        height: 1020,
-        overflow: 'hidden',
+        height: 1034,
+        overflow: 'visible',
         pointerEvents: 'none',
       }}
     >
       <div
         style={{
           position: 'absolute',
-          top: REEL_V2_LAYOUT.stageTop - 508,
+          top: REEL_V2_LAYOUT.stageTop - 496,
           left: REEL_V2_LAYOUT.stageLeft,
           width: REEL_V2_LAYOUT.stageWidth,
           height: REEL_V2_LAYOUT.stageHeight,
+          overflow: 'visible',
           paddingRight,
           boxSizing: 'border-box',
           display: 'flex',

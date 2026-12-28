@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 /**
- * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.3).
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.6).
  * Enforces mechanically BEFORE LLM Critics run:
  *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
  *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
@@ -58,6 +58,7 @@ let uiUnicodeIconLeaks = 0;
 let uiNumberedEyebrowLeaks = 0;
 let hasWebMcpRegistration = false;
 let hasAgentLiveStatusDom = false;
+let hasSelfClosingAgentLiveStatus = false;
 
 const FAUX_ICON_GLYPH_RE = /[✦⏳★↺⌖]|['"`]✓\s+|[>}][\s]*✓\s+[A-Za-z0-9]/;
 const NUMBERED_EYEBROW_RE = /[>}][\s]*[1-9]\s*·\s*[A-Z]{3,}/;
@@ -72,6 +73,12 @@ for (const file of srcFiles) {
   }
   if (text.includes('agent-live-status')) {
     hasAgentLiveStatusDom = true;
+    if (/<output\b[^>]*id=["']agent-live-status["'][^>]*\/>/s.test(text)) {
+      hasSelfClosingAgentLiveStatus = true;
+      fail(
+        `Self-closing <output id="agent-live-status" ... /> in ${file} leaves textContent empty! Render JSON inside children (<output id="agent-live-status" ...>{stateJson}</output>) so sandboxed browser agents can read textContent.`,
+      );
+    }
   }
   if (!file.endsWith('.test.ts') && /\b(TODO|FIXME|HACK)\b/.test(text)) {
     todoMarkers++;
@@ -190,8 +197,8 @@ if (!hasAgentLiveStatusDom) {
   fail(
     'Missing `#agent-live-status` semantic state mirror in src/ — required so DOM-reading AI agents can read live state without pixel OCR.',
   );
-} else {
-  pass('Semantic `#agent-live-status` (`data-agent-state`) live state mirror wired in src/');
+} else if (!hasSelfClosingAgentLiveStatus) {
+  pass('Semantic `#agent-live-status` (`textContent` + `data-agent-state`) live state mirror wired in src/');
 }
 
 // 2. Brand, PWA & Open Graph Exact Dimension Checks (`Step 06+`)
@@ -243,13 +250,26 @@ if (!existsSync(headersFile)) {
   } else {
     pass('dist/_headers enforces CSP + HSTS with 100% GA4-only hygiene');
   }
+  const locksSelfFontsOnly = /font-src\s+[^;\n]*'self'/i.test(h) && !/font-src\s+[^;\n]*fonts\.gstatic\.com/i.test(h);
+  if (locksSelfFontsOnly && existsSync(indexHtmlPath)) {
+    const rawHtml = readFileSync(indexHtmlPath, 'utf8');
+    const rawCss = existsSync(indexCssPath) ? readFileSync(indexCssPath, 'utf8') : '';
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(`${rawHtml}\n${rawCss}`)) {
+      fail(
+        "CSP Clash: dist/_headers locks `font-src 'self'` while index.html or src/index.css still loads Google Fonts CDN (`fonts.googleapis.com` / `fonts.gstatic.com`). Self-host `.woff2` files in `public/fonts/` and remove external Google Fonts links!",
+      );
+    } else {
+      pass("Self-hosted webfonts compatible with `font-src 'self'` CSP (zero external Google Fonts CDN leaks)");
+    }
+  }
 }
 
-// Agent Discovery Files (`/llms.txt` & `/.well-known/agent.json`)
+// Agent Discovery Files (`/llms.txt`, `/llms-full.txt` & `/.well-known/agent.json`)
 const llmsTxtPath = join(distDir, 'llms.txt');
+const llmsFullTxtPath = join(distDir, 'llms-full.txt');
 const agentJsonPath = join(distDir, '.well-known', 'agent.json');
 if (!existsSync(llmsTxtPath)) {
-  fail('Missing dist/llms.txt (Agent Discovery Markdown manifest — emitted by prerender-routes.mjs v7.3)');
+  fail('Missing dist/llms.txt (Agent Discovery Markdown manifest — emitted by prerender-routes.mjs v7.7)');
 } else {
   const llms = readFileSync(llmsTxtPath, 'utf8');
   if (!llms.includes('__AGENT_TOOLS__') || !llms.includes('modelContext')) {
@@ -257,6 +277,11 @@ if (!existsSync(llmsTxtPath)) {
   } else {
     pass('dist/llms.txt verified with WebMCP & URL deep-link agent documentation');
   }
+}
+if (!existsSync(llmsFullTxtPath)) {
+  fail('Missing dist/llms-full.txt (Full "Why" + FAQ citation knowledge base for ChatGPT/Perplexity/Bing Copilot — upgrade scripts/prerender-routes.mjs to v7.7)');
+} else {
+  pass('dist/llms-full.txt verified with full AEO "Why" & FAQ knowledge base');
 }
 
 if (!existsSync(agentJsonPath)) {
@@ -307,6 +332,17 @@ if (!existsSync(seoConfigPath)) {
     if (r.injectEditorial !== false && !html.includes('id="seo-editorial"')) {
       fail(`Route "${r.path}" missing visible #seo-editorial landmark outside <noscript>`);
     }
+    const isLegalPage = /^\/(privacy|terms|about|contact)\/?$/i.test(r.path || '') || r.includeAppSchema === false;
+    if (!isLegalPage) {
+      const faqCount = Array.isArray(r.faqs) ? r.faqs.length : 0;
+      const isPrimaryRoute = !r.path || r.path === '/' || r.isToolRoot === true;
+      const minFaqs = isPrimaryRoute ? 6 : 4;
+      if (faqCount < minFaqs) {
+        fail(
+          `AEO/SEO FAQ Depth Gate: Route "${r.path}" only has ${faqCount} FAQ(s) in seo-routes.json (require >=${minFaqs} concrete "Why / How / Format / Edge-Case" Q&As so Google, Bing, and ChatGPT/Perplexity cite the page!).`,
+        );
+      }
+    }
     const liveStatusCount = (html.match(/id=["']agent-live-status["']/g) || []).length;
     if (liveStatusCount > 1) {
       fail(`Route "${r.path}" contains ${liveStatusCount} duplicate #agent-live-status elements (strict-mode violation for Playwright/browser agents)`);
@@ -331,7 +367,13 @@ if (!existsSync(seoConfigPath)) {
       }
     }
   }
-  pass(`Verified ${routes.length} pre-rendered static HTML routes + /llms.txt head links + JSON-LD hygiene`);
+  if (existsSync(llmsFullTxtPath)) {
+    const llmsFullLock = readFileSync(llmsFullTxtPath, 'utf8').match(FUTURE_LOCKING_CLAIM_RE);
+    if (llmsFullLock) {
+      fail(`dist/llms-full.txt contains banned future-locking marketing claim "${llmsFullLock[0]}" (Monetization Optionality Rule).`);
+    }
+  }
+  pass(`Verified ${routes.length} pre-rendered static HTML routes + AEO FAQ depth + /llms.txt & /llms-full.txt + JSON-LD hygiene`);
 }
 
 if (!existsSync(join(distDir, 'sitemap.xml'))) fail('Missing dist/sitemap.xml');
@@ -350,7 +392,7 @@ if (!existsSync(robotsPath)) {
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.3 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.6 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);

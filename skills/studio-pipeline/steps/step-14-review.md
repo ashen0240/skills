@@ -1,26 +1,27 @@
 # Step 14: Day-7 Funnel & Reel-Hook Triage -> Day-30 Real GA4/GSC Portfolio Pull Review
 
 ## Context to Load
-- ONLY **real date-stamped Google Analytics 4 (`GA4`)** metrics + **Google Search Console (`GSC`)** indexing/query data + TikTok/IG/Shorts Reel retention analytics + `feedback@<domain>.com` emails + `.studio/drive-manifest.json`.
+- ONLY **real date-stamped Google Analytics 4 (`GA4`)** metrics + **Google Search Console (`GSC`)** indexing/query data + Instagram/TikTok/Shorts Reel retention analytics (`ig-reels-scout` `analyze_accounts.py own`) + `feedback@<domain>.com` emails + `.studio/drive-manifest.json`.
 - **Two-Stage Post-Launch Rhythm (Eliminates the 29-Day Blind Gap!):**
-  - **Stage A — Day-7 Quick Triage (15 min):** Catch broken mobile funnels/crashes early and render 2–3 follow-up Reels in the winning hook archetype so TikTok/IG accounts never go cold.
+  - **Stage A — Day-7 Quick Triage (15 min):** Catch broken mobile funnels/crashes early and render 3–4 follow-up Reels in the winning pinned style & hook formula so social accounts never go cold.
   - **Stage B — Day-30 Portfolio Capital-Allocation Gate:** Make the ruthless **Double Down (`Step 15`) / `$0` Autopilot / Sunset** call on real 30-day data (**zero fabricated stats**).
 
 ## Actions
-1. **Stage A — Day-7 Funnel, Crash & Reel-Retention Triage:**
+1. **Stage A — Day-7 Funnel, Crash & `05 · LEARN` Reel-Retention Triage:**
    - **GA4 Funnel & Crash Check:** Inspect `app_open -> input_loaded -> core_action_completed -> export_completed` + `exception` events. Fix any mobile/WebView crash or `>50%` single-step UX drop-off immediately rather than losing 3 weeks of launch traffic.
-   - **Reel Hook Iteration (Keep Social Algorithms Warm):** Compare `3-second hold rate`, `average watch %`, and `saves/shares` across the 5 starter Reels posted in Week 1 -> identify the `#1` winning archetype (e.g. `Speedrun-POV` or `8:58 AM Panic Story`) and batch-render **3–4 fresh variations** of that winning archetype in `~/repos/reels-factory` (`[CACHE HIT]` + new hooks) for Weeks 2–4 posting (`2–3 Reels/week`).
+   - **Reel Winner-Loop Iteration (`ig-reels-scout` `05 · LEARN`):** Run `python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py own --limit 25` (plus TikTok/Shorts `3s` hold & watch-time checks) across Step 13's starter Reels -> identify the `#1` winning pinned style (`minimalistic`, `blueprint`, `bouncy`, or `tech`) & Hook Stack formula, and batch-render **3–4 fresh variations** via `workflows/build_batch.py` (`>=90/100` rubric gate) for Weeks 2–4 posting (`2–3 Reels/week`).
 2. **Stage B — Day-30 Real GA4 + GSC Portfolio Pull Audit:**
    - **GA4 Acquisition & Retention:** Unique users, engaged sessions (`>=30s`), channel split (Google SEO vs. Reels vs. `AlternativeTo`/Communities vs. Share Loop `share_link_opened`), 7-day return %, and Crash-Free Session Rate.
    - **Google Search Console Velocity:** Spoke URL indexing ratio (`indexed / submitted` — checking the **`>=70%` indexing gate**), impressions slope, clicks, and breakout long-tail queries.
-3. **Ruthless `$1M/yr` Portfolio Verdict ("Ship Wide, Double Down Narrow"):**
-   - **DOUBLE DOWN (`Advance to Step 15`):** GSC impressions climbing, `>=70%` spoke indexing, strong Reel saves/clicks, or repeat/Pro workflow pull.
-   - **`$0/mo` AUTOPILOT:** Steady modest utility traffic, `0` crashes, `$0/mo` Cloudflare Pages cost (guarded by Step 11's 12h uptime cron) -> spend `0` ongoing hours and launch the next `Step 00 / 01` product.
-   - **CLEAN SUNSET:** Flat demand -> turn off domain auto-renew, archive repo, log lessons.
+3. **Ruthless Mid/High Traffic Portfolio Verdict ("Kill `<3k PV` Renewal Drag; Double Down on `30k–1M+ PV` All-Browser Hits"):**
+   - Benchmark trajectory directly against our **All-Browser Traffic Portfolio Tiers**:
+     - **DOUBLE DOWN (`Advance to Step 15` — Mid `30k–60k+` PVs/mo or Breakout `200k–1M+` PVs/mo Trajectory):** GSC impressions climbing steeply, `>=70%` spoke indexing, strong repeat visits / PVs per session (`>=1.8–3+`), or breakout Reel/share velocity -> scale pSEO spokes, Reels, and **header-bidding ad networks (`$5–$12+` RPM)**.
+     - **`$0/mo` AUTOPILOT (`5k–25k` PVs/mo Steady Climb, `$0` Infra):** Organic impressions still compounding at `$0/mo` Cloudflare Pages cost (`0` backend maintenance, guarded by Step 10's 12h uptime cron) -> spend `0` ongoing hours, re-check at Day 90 for `30k+ PV` header-bidding graduation, and launch the next `Step 00 / 01` all-browser site.
+     - **CLEAN SUNSET (Avoid the "100-Dud `$1.50` AdSense Portfolio" Trap!):** Stuck `<3k PVs/mo` with flat GSC impressions and weak repeat retention -> **turn off `.com` auto-renew immediately** (never bleed `$10.44/yr × N` domain renewals on dead micro-sites!), archive repo, and log lessons.
 
-## Mandatory Step PDF & Blind Adversarial `QA/Step-14-Review/Turn-N` Bot Reports
+## Mandatory Step PDF, Milestone Executive Summary & Blind Adversarial `QA/Step-14-Review/Turn-N` Bot Reports
 1. Upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (blind critics) to `QA/Step-14-Review/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`.
-2. Render `14-Day7-and-Day30-Review.pdf` (real date-stamped GA4 + GSC + Reel retention tables, funnel fixes/follow-up Reels, capital-allocation verdict), upload to `<productFolderId>`, and refresh `00-Executive-Summary.pdf`.
+2. Render `14-Day7-and-Day30-Review.pdf` (real date-stamped GA4 + GSC + Reel retention tables, funnel fixes/follow-up Reels, capital-allocation verdict), upload to `<productFolderId>`, and **refresh milestone `00-Executive-Summary.pdf`**.
 
 ## Automated Gate & Dual-Critic Gate (Required: >=80% from BOTH Blind Critics)
 - Cites real date-stamped **GA4** + **GSC** metrics (zero fabricated numbers, zero Cloudflare Web Analytics); `upload-drive-safe.mjs ls` confirms PDFs; both blind critics `>=80%`.

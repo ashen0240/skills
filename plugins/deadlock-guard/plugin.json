@@ -1,0 +1,6 @@
+{
+  "name": "deadlock-guard",
+  "displayName": "Deadlock Guard",
+  "version": "1.0.0",
+  "description": "Prevents agent and subagent deadlocks with latency-aware timeout rules, subagent watchdogs, and an automatic PreToolUse command-timeout safety net."
+}

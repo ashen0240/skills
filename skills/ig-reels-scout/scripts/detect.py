@@ -59,13 +59,27 @@ def words(text):
     return WORD_RE.findall(text)
 
 
-def check_burstiness(text):
-    """Humans vary sentence length hard. Models write even."""
-    lens = [len(s.split()) for s in sentences(text)]
-    if len(lens) < 4:
+def check_burstiness(text, reel_mode=False):
+    """Humans vary sentence length hard in essays; spoken 18-24s Reels use 4-6 flowing 5-18 word breaths."""
+    sents = sentences(text)
+    lens = [len(s.split()) for s in sents]
+    if len(lens) < 3:
         return 50.0, "too short to judge"
     mean = statistics.mean(lens)
     cv = statistics.pstdev(lens) / mean if mean else 0
+    if reel_mode:
+        clauses = [c.strip() for c in re.split(r"[.?!;—–]+|,\s+", text) if len(c.split()) >= 2]
+        max_clause = max((len(c.split()) for c in clauses), default=0)
+        clause_lens = [len(c.split()) for c in clauses]
+        clause_cv = (statistics.pstdev(clause_lens) / statistics.mean(clause_lens)) if len(clause_lens) >= 3 else cv
+        eff_cv = max(cv, clause_cv)
+        score = scale(eff_cv, human=0.34, machine=0.08)
+        if max_clause > 18:
+            score = clamp(score - (max_clause - 18) * 10)
+            return score, f"breathless {max_clause}-word clause (>18w cap); variation {eff_cv:.2f}"
+        return score, f"spoken Reel cadence variation {eff_cv:.2f}, max clause {max_clause}w (<=18w)"
+    if len(lens) < 4:
+        return 50.0, "too short to judge"
     score = scale(cv, human=0.70, machine=0.22)
     return score, f"variation {cv:.2f} across {len(lens)} sentences (want 0.55+)"
 
@@ -154,9 +168,10 @@ def check_voice(text, lex):
 CHECKS = ["BURSTINESS", "SPECIFICITY", "SLOP DENSITY", "FINGERPRINT", "VOICE"]
 
 
-def run(text, lex):
+def run(text, lex, reel_mode=False):
+    auto_reel = reel_mode or (len(words(text)) <= 105 and len(sentences(text)) <= 8)
     results = {}
-    results["BURSTINESS"] = check_burstiness(text)
+    results["BURSTINESS"] = check_burstiness(text, reel_mode=auto_reel)
     results["SPECIFICITY"] = check_specificity(text)
     results["SLOP DENSITY"] = check_slop(text, lex)
     results["FINGERPRINT"] = check_fingerprint(text)
@@ -195,6 +210,7 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
     ap.add_argument("compare", nargs="?", help="second file, to show before/after")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--reel", action="store_true", help="calibrate burstiness & breath clauses for 15-40s spoken Reels")
     ap.add_argument("--lexicon", default=LEX)
     args = ap.parse_args()
 
@@ -207,7 +223,7 @@ def main():
 
     payload = []
     for name, text in targets:
-        results, overall, verdict = run(text, lex)
+        results, overall, verdict = run(text, lex, reel_mode=args.reel)
         payload.append({
             "source": name,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
@@ -220,7 +236,7 @@ def main():
         return
 
     for (name, text), p in zip(targets, payload):
-        results, overall, verdict = run(text, lex)
+        results, overall, verdict = run(text, lex, reel_mode=args.reel)
         render(results, overall, verdict, label=os.path.basename(name) if args.compare else None)
     if args.compare:
         a, b = payload

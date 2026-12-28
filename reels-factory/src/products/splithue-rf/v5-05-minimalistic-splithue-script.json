@@ -1,0 +1,96 @@
+{
+  "product": "splithue-rf",
+  "canonicalBrand": "SplitHue",
+  "canonicalDomain": "splithue.com",
+  "spokenDomainPhrase": "split hue dot com",
+  "styleId": "minimalistic",
+  "sellIntensity": "MEDIUM_SELL",
+  "storyArchetype": "INTERACTIVE_EYE_TEST",
+  "formatSourceId": "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas",
+  "modelId": "eleven_v3",
+  "voice": "chris",
+  "stability": 0.50,
+  "targetBreathGapSec": 0.165,
+  "fps": 30,
+  "playbackRate": 1.0,
+  "gapFrames": 0,
+  "startOffsetFrames": 2,
+  "outroTailFrames": 36,
+  "musicBed": "none",
+  "storyboardBeats": [
+    "Act 1 (0–3.5s · 2-Second Reflex Challenge): Crisp white minimalistic studio grid; two chunky buttons sit under a 2.0s timer daring the viewer to pick Save without deleting everything.",
+    "Act 2 (3.5–8s · Normal Vision vs. Mid-Reel Colorblind Twist): Green Save and red Delete look unmistakable—until the colorblind lens sweeps across the stage.",
+    "Act 3 (8–14.5s · 1-in-12 Olive Coin-Flip -> Blue + Border Fix): Both buttons melt into identical olive under a hesitating cursor, then snap apart as green swaps to royal blue with a bold dark border.",
+    "Act 4 (14.5–18s · End-Only Callout): Verified high-contrast button pair locks cleanly and reveals splithue.com ONLY in the final 2.5 seconds."
+  ],
+  "mustHearWords": [
+    "split",
+    "hue",
+    "two",
+    "buttons",
+    "save",
+    "delete",
+    "colorblind",
+    "twelve",
+    "olive",
+    "coin",
+    "blue",
+    "border"
+  ],
+  "clips": [
+    {
+      "id": "v505-c1",
+      "text": "Two buttons: pick Save, or you delete everything.",
+      "highlightWords": [
+        "Save",
+        "delete"
+      ]
+    },
+    {
+      "id": "v505-c2",
+      "text": "Green means Save, red means Delete.",
+      "highlightWords": [
+        "Save",
+        "Delete"
+      ]
+    },
+    {
+      "id": "v505-c3",
+      "text": "How could you miss? Now look through colorblind eyes.",
+      "highlightWords": [
+        "miss",
+        "colorblind"
+      ]
+    },
+    {
+      "id": "v505-c4",
+      "text": "For one in twelve men, both turn olive.",
+      "highlightWords": [
+        "twelve",
+        "olive"
+      ]
+    },
+    {
+      "id": "v505-c5",
+      "text": "It's a coin flip.",
+      "highlightWords": [
+        "coin"
+      ]
+    },
+    {
+      "id": "v505-c6",
+      "text": "Swap green for blue, add a border. Now nobody guesses.",
+      "highlightWords": [
+        "blue",
+        "nobody"
+      ]
+    },
+    {
+      "id": "v505-c7",
+      "text": "Test your buttons on split hue dot com.",
+      "highlightWords": [
+        "splithue.com"
+      ]
+    }
+  ]
+}

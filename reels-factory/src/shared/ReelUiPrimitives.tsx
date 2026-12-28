@@ -727,7 +727,7 @@ export const CurvedVectorCursor: React.FC<{
  */
 export const CleanPromptEndCard: React.FC<{
   domain: string;
-  tagline: string;
+  tagline?: string;
   chips: Array<{ icon: VectorIconKind; label: string }>;
   leadingIcon?: VectorIconKind;
   styleId: ReelStyleId;
@@ -811,27 +811,29 @@ export const CleanPromptEndCard: React.FC<{
           />
         </div>
 
-        <div
-          style={{
-            fontFamily: REEL_FONTS.sans,
-            fontSize: 30,
-            fontWeight: 620,
-            color: tokens.mutedInk,
-            letterSpacing: '-0.018em',
-            textAlign: 'center',
-          }}
-        >
-          {tagline}
-        </div>
+        {tagline ? (
+          <div
+            style={{
+              fontFamily: REEL_FONTS.sans,
+              fontSize: 30,
+              fontWeight: 650,
+              color: tokens.mutedInk,
+              letterSpacing: '-0.018em',
+              textAlign: 'center',
+            }}
+          >
+            {tagline}
+          </div>
+        ) : null}
       </div>
 
-      {/* Crisp surrounding vector capability chips */}
+      {/* Crisp surrounding vector capability chips (>=27px zero micro-text) */}
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          gap: 14,
+          gap: 16,
         }}
       >
         {chips.map((chip, idx) => {
@@ -844,26 +846,26 @@ export const CleanPromptEndCard: React.FC<{
             <div
               key={chip.label}
               style={{
-                height: 54,
-                padding: '0 22px',
+                height: 62,
+                padding: '0 26px',
                 borderRadius: 999,
                 backgroundColor: tokens.surfaceBg,
-                border: `2px solid ${tokens.surfaceBorder}`,
+                border: `2.5px solid ${tokens.surfaceBorder}`,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 11,
+                gap: 12,
                 opacity: chipPop,
                 transform: `scale(${0.88 + 0.12 * chipPop})`,
               }}
             >
-              <ReelVectorIcon kind={chip.icon} size={22} color={tokens.accent} />
+              <ReelVectorIcon kind={chip.icon} size={26} color={tokens.accent} />
               <span
                 style={{
                   fontFamily: REEL_FONTS.sans,
-                  fontSize: 23,
-                  fontWeight: 680,
+                  fontSize: 27,
+                  fontWeight: 750,
                   color: tokens.ink,
-                  letterSpacing: '-0.015em',
+                  letterSpacing: '-0.02em',
                 }}
               >
                 {chip.label}
