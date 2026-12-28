@@ -106,7 +106,6 @@ function setupStudioObservabilityHub() {
         'TRUE',
       ];
     });
-    // Also append any other discovered GA4 properties not in STUDIO_KNOWN_SITES
     var knownIds = {};
     rows.forEach(function (r) { if (r[2]) knownIds[r[2]] = true; });
     discovered.forEach(function (p) {
@@ -117,6 +116,21 @@ function setupStudioObservabilityHub() {
     if (rows.length > 0) {
       sitesSheet.getRange(2, 1, rows.length, 6).setValues(rows);
     }
+  } else {
+    // Fill any blank GA4_Property_ID cells on existing rows
+    var existingRange = sitesSheet.getRange(2, 1, sitesSheet.getLastRow() - 1, 6);
+    var existingValues = existingRange.getValues();
+    var updated = false;
+    for (var i = 0; i < existingValues.length; i++) {
+      if (!String(existingValues[i][2]).trim()) {
+        var m = findMatchingProperty_(discovered, String(existingValues[i][0]), String(existingValues[i][1]));
+        if (m) {
+          existingValues[i][2] = m.propertyId;
+          updated = true;
+        }
+      }
+    }
+    if (updated) existingRange.setValues(existingValues);
   }
 
   // Install daily 7am trigger (idempotent)
