@@ -1,0 +1,66 @@
+{
+  "github": {
+    "owner": "ashen0240",
+    "skillsRepo": "ashen0240/skills",
+    "skillsSsh": "git@github.com:ashen0240/skills.git",
+    "skillsHttps": "https://github.com/ashen0240/skills.git"
+  },
+  "googleDrive": {
+    "workFolderId": "1UHggwEoeSabeelrrbpa9vckS_aEAcDh9",
+    "productsFolderId": "1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A",
+    "reelsFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
+    "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",
+    "goldenBenchmarksFolderId": "1ZS4TGyb6KyQJBZj6dLn29x8l_8l-yttX",
+    "secretsFolderId": "1ZPdE18VeMJE4efr2O5agDVXg7iI_YAIQ",
+    "reelsEnvFileId": "1lujdrckX1R2ACdTLsbcH3wAMlWAoXydG",
+    "processesDocId": "1Aq354OG02pAtDycmugNkXdXoP6rTLHl3teSgciKX2F4",
+    "accountsSheetId": "1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE"
+  },
+  "goldenBenchmarkMp4s": [
+    {
+      "name": "Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4",
+      "fileId": "1EO0nxg-Rg_Jexxy20-4vucq_jbTx1i34",
+      "required": true
+    },
+    {
+      "name": "Golden-03-RF-Guide-WhatIsReelFactory.mp4",
+      "fileId": "18CoWxDbA70EmqIlv4rAvXjAao2kN7w_l",
+      "required": false
+    },
+    {
+      "name": "Golden-04-RF-Guide-HowIWriteScripts.mp4",
+      "fileId": "1ZybeluiVLndnnaqw4UDTQ4j1x-yleIMd",
+      "required": false
+    },
+    {
+      "name": "Golden-05-RF-Opus56-Showcase.mp4",
+      "fileId": "1cMMH65KdvKKPJ4h_MgJ6GCuzm80NGgyb",
+      "required": false
+    },
+    {
+      "name": "RF-Library-five-agents-blueprint.mp4",
+      "fileId": "1lp_imH68vgdQp6owESpu8tc-5CSlaWMo",
+      "required": false
+    },
+    {
+      "name": "RF-Library-made-twice-navy.mp4",
+      "fileId": "1zCV6td5uRi0bHg3iVNPDcQmj75Ove1dp",
+      "required": false
+    },
+    {
+      "name": "RF-Library-motion-graphics.mp4",
+      "fileId": "1anv7H5pCP4CdQQ2cjUvxOf41tK08yik3",
+      "required": false
+    },
+    {
+      "name": "RF-Library-overbooking-bouncy.mp4",
+      "fileId": "1t-srVsbRFx5CPBHoP9rdPxmkpG5oHnFQ",
+      "required": false
+    },
+    {
+      "name": "RF-Library-passwords-tech.mp4",
+      "fileId": "1hQl01QGUa7bshqoTWfoWo9qhn05MNeGJ",
+      "required": false
+    }
+  ]
+}
