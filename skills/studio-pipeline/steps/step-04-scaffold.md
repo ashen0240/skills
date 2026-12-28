@@ -15,7 +15,7 @@
      1. `src/core/**`: 100% pure ECMAScript (`es2021`), zero React/DOM/browser globals.
      2. `src/components/**` & `src/App.tsx`: **Bans raw `useEffect`** (derive state in render/`useMemo`, run side effects in event handlers, isolate browser subscriptions in `src/lib/hooks/use*.ts`) and bans direct `localStorage`/`sessionStorage`/`indexedDB`/`fetch`.
      3. Repo-wide: Bans `any`, `@ts-ignore`/`@ts-expect-error`, and `dangerouslySetInnerHTML`.
-   - Add `.gitignore`, `.env.example`, hardened `.github/workflows/ci.yml` (`tsc` + `lint` + `test` + `build` + `npm audit --omit=dev --audit-level=high`), and `README.md`.
+   - Add `.gitignore`, `.env.example`, hardened `.github/workflows/ci.yml` (`tsc` + `lint` + `test` + `build` + `npm audit --omit=dev --audit-level=high`), `README.md`, and copy `~/repos/skills/templates/AGENTS.md` to `<project>/AGENTS.md` (so any Antigravity Remote Agent opening this repo auto-bootstraps `~/repos/skills/install.sh` + Google Drive secrets).
 
 ## Mandatory Step PDF & `QA/Step-04-Scaffold/` Machine Receipt (`upload-drive-safe.mjs`)
 - Write `docs/steps/04-Scaffold-and-CI.md` (repo tree + raw stdout of `npx tsc --noEmit`, `npm run lint`, `npm test`, `npm run build` showing pre-rendered routes + `dist/sitemap.xml`, and `npm audit --omit=dev --audit-level=high`).
