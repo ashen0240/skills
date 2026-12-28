@@ -133,7 +133,7 @@ function main() {
   if (action === 'download') {
     if (!arg2) throw new Error('download requires <fileId> and <destPath>');
     mkdirSync(dirname(arg2), { recursive: true });
-    const out = runGdriveWithRetry(['readonly', 'download', arg1, '--output', arg2]);
+    const out = runGdriveWithRetry(['readonly', 'download', arg1, '--out', arg2]);
     if (out) console.log(out);
     console.log(`DOWNLOADED=${arg2}`);
     return;
