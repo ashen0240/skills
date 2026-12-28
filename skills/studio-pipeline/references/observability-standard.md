@@ -76,7 +76,9 @@ In GA4 **Reports → Library → Create New Collection** named **"Studio Health"
    - Table C: `exception` by `error_source` + `error_code`
 5. **Speed & Flywheel:** `web_vital` by `metric_name` + `metric_rating` + `viewport_class`, plus `sibling_link_clicked` by `target_domain`.
 
-### Option 2: Cross-Portfolio Rollup (All 5+ Sites + Cloudflare Edge in 1 Page)
-Use **Google Looker Studio** (`$0/mo`, lookerstudio.google.com):
-- Add each site's **GA4** + **GSC** data sources natively (all share the exact same 10 event & dimension names, so one template works for every site!).
-- To include **Cloudflare Edge Traffic** (ad-blocker-proof visitors & HTTP 4xx/5xx) on the same page, sync Cloudflare's GraphQL Analytics API (`zone.httpRequests1dGroups`) into a single Google Sheet tab and attach that Sheet as a Looker Studio data source.
+### Option 2: Zero-Per-Product-UI Centralized Hub (All 5+ Sites + GSC + Cloudflare in 1 Place!)
+Use [`scripts/templates/StudioObservabilityHub.gs`](../../../scripts/templates/StudioObservabilityHub.gs) + [`scripts/generate-postop-dashboard.mjs`](../../../scripts/generate-postop-dashboard.mjs):
+1. Create one Google Sheet named **"Studio Observability Hub"** in Drive (`ashen0246@gmail.com`) and paste `StudioObservabilityHub.gs` into **Extensions → Apps Script** (enable **Google Analytics Admin API** + **Google Analytics Data API** in Services).
+2. Run `setupStudioObservabilityHub()` once — auto-discovers all your GA4 Property IDs, creates all 6 normalized tabs (`Portfolio_Overview`, `Feature_Adoption`, `Friction_And_Errors`, `Web_Vitals`, `SEO_Opportunities`, `Sites`), and sets a daily 7am sync trigger.
+3. Run `provisionAllGa4CustomDimensions()` once — auto-registers all **10 canonical Studio Custom Dimensions + `output_exported` Key Event** across **every** site in 1 click (zero manual GA4 Admin clicking!).
+4. Connect that **one Master Sheet** to **Google Looker Studio** (`$0/mo`) for a live 1-URL dashboard across all products — OR run `node ~/repos/skills/scripts/generate-postop-dashboard.mjs <sheetId>` (even on a weekly `/schedule`) to generate an interactive HTML portfolio dashboard + automated 1-week Post-Op Action Plan!
