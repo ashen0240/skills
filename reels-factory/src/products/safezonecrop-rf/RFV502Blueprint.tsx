@@ -1,33 +1,27 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
-  AudienceCrowdMatrix,
-  BigStatCounter,
-  BlueprintEquivalence,
   ChapterPillBar,
-  CleanPromptEndCard,
-  CollisionCalloutModal,
   EditorialCaptions,
-  GridCoverFrame,
-  ReceiptSpendCard,
   ReelFontLoader,
   ReelSoundtrack,
   ReelVectorIcon,
-  SpecSheetMarquee,
-  SplitCompareStage,
   StudioGridCanvas,
   TactileStampBadge,
 } from '../../shared';
 import manifest from './v5-02-blueprint-adcompare-audio-manifest.json';
 
+const TOTAL = manifest.totalFrames; // 628
 const DOMAIN = 'safezonecrop.com';
-const NAVY_CARD = '#10213A';
-const NAVY_BORDER = 'rgba(148, 163, 184, 0.34)';
+
+const BG_NAVY = '#081E3F';
+const PHONE_BG = '#0D254A';
 const COBALT = '#2563EB';
-const COBALT_LIGHT = '#60A5FA';
+const SKY = '#38BDF8';
+const SKY_SOFT = '#93C5FD';
 const CORAL = '#F97316';
-const CORAL_DARK = '#EA580C';
-const PAPER = '#F8FAFC';
+const CORAL_DARK = '#C2410C';
+const PAPER = '#FFFFFF';
 
 const wordFrame = (clipIdx: number, token: string, fallback: number): number => {
   const clip = manifest.clips[clipIdx];
@@ -36,38 +30,41 @@ const wordFrame = (clipIdx: number, token: string, fallback: number): number => 
   return hit ? hit.startFrame : fallback;
 };
 
-// Dynamic manifest-anchored beat boundaries (every outer framing 44..60f, NEVER >68f)
-const C1_START = manifest.clips[0]?.startFrame ?? 2;
-const B1_START = 0;
-const B2_START = wordFrame(0, 'nobody', 52); // 52f
-const B3_START = wordFrame(1, 'thousand', 102); // 50f
-const B4_START = wordFrame(1, 'ad', 156); // 54f
-const B5_START = wordFrame(3, 'editor', 216); // 60f
-const B6_START = manifest.clips[4]?.startFrame ?? 271; // 55f
-const B7_START = wordFrame(4, 'swallowed', 319); // 48f
-const B8_START = wordFrame(4, 'whole', 367); // 48f
-const B9_START = wordFrame(5, 'advertise', 413); // 46f
-const B10_START = wordFrame(5, 'saw', 466); // 53f
-const B11_START = wordFrame(6, 'safe', 521); // 55f
-const B12_START = Math.min(manifest.totalFrames - 44, B11_START + 48); // 48f -> 44f
-const BROKE_FRAME = wordFrame(2, 'broke', 183);
-const CHECK_FRAME = manifest.clips[6]?.startFrame ?? 482;
+// Manifest-anchored choreography beats (every framing shift 43..64f)
+const F_PAID = wordFrame(0, 'paid', 6);
+const F_NOBODY = wordFrame(0, 'nobody', 55);
+const F_THOUSAND = wordFrame(1, 'thousand', 117);
+const F_SO_BROKE = manifest.clips[2]?.startFrame ?? 180;
+const F_BROKE_WORD = wordFrame(2, 'broke', 207);
+const F_EDITOR = wordFrame(3, 'editor', 240);
+const F_LIVE_IG = manifest.clips[4]?.startFrame ?? 293;
+const F_SWALLOW = wordFrame(4, 'swallowed', 342);
+const F_PULLBACK = manifest.clips[5]?.startFrame ?? 402;
+const F_HEAL_START = wordFrame(5, 'nobody', 460) + 14; // 474: live on-camera CTA glide
+const F_CHECK = manifest.clips[6]?.startFrame ?? 498;
+const F_DOMAIN_START = wordFrame(6, 'safe', 537); // MEDIUM_SELL: domain revealed ONLY in final sentence
+
+// Act 1 outer-framing beat anchors (breaks 00:00-00:07 into 3 distinct framing shifts)
+const F_BEAT_1B = 68;
+const F_BEAT_1C = 148;
+const F_WHIP_START = F_EDITOR - 16;
+const F_CLEAR_LOCK = F_HEAL_START + 12;
 
 const CHAPTERS = [
-  {num: '01', label: '$200 · 0 TAPS'},
+  {num: '01', label: '$200 AD'},
   {num: '02', label: 'WHAT BROKE'},
-  {num: '03', label: 'SWALLOWED CTA'},
-  {num: '04', label: 'REV B FIX'},
+  {num: '03', label: 'SWALLOWED'},
+  {num: '04', label: 'FIXED'},
 ];
 
 const SneakerVector: React.FC<{size?: number; stroke?: string}> = ({
-  size = 180,
+  size = 200,
   stroke = PAPER,
 }) => (
-  <svg width={size} height={size * 0.62} viewBox="0 0 220 136" fill="none">
+  <svg width={size} height={Math.round(size * 0.62)} viewBox="0 0 220 136" fill="none">
     <path
       d="M24 94 C26 68 46 56 68 42 L84 26 C94 46 118 54 146 58 L186 70 C198 74 204 84 202 96 L24 96 Z"
-      fill="rgba(37,99,235,0.22)"
+      fill="rgba(56,189,248,0.22)"
       stroke={stroke}
       strokeWidth={4.5}
       strokeLinejoin="round"
@@ -78,153 +75,135 @@ const SneakerVector: React.FC<{size?: number; stroke?: string}> = ({
       stroke={stroke}
       strokeWidth={4}
     />
-    <path d="M96 44 L118 56 M106 34 L128 46" stroke={COBALT_LIGHT} strokeWidth={4} strokeLinecap="round" />
-    <circle cx={60} cy={78} r={7} fill={COBALT_LIGHT} />
+    <path d="M96 44 L118 56 M106 34 L128 46" stroke={SKY} strokeWidth={4.5} strokeLinecap="round" />
+    <circle cx={60} cy={78} r={7.5} fill={SKY} />
   </svg>
 );
 
-const WhipBeat: React.FC<{
-  start: number;
-  end: number;
-  dir?: 'left' | 'right' | 'up';
-  children: React.ReactNode;
-}> = ({start, end, dir = 'left', children}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  if (frame < start || frame > end + 8) return null;
+const HATCH_BG =
+  'repeating-linear-gradient(-45deg, rgba(249,115,22,0.92), rgba(249,115,22,0.92) 14px, rgba(194,65,12,0.95) 14px, rgba(194,65,12,0.95) 28px)';
 
-  const enter = start === 0 ? 1 : spring({frame: frame - start, fps, config: {damping: 18, stiffness: 260, mass: 0.7}});
-  const exit = end >= manifest.totalFrames ? 0 : spring({frame: frame - end, fps, config: {damping: 18, stiffness: 260, mass: 0.7}});
-
-  const dist = 1100;
-  let tx = 0;
-  let ty = 0;
-  if (dir === 'left') tx = (1 - enter) * dist - exit * dist;
-  if (dir === 'right') tx = -(1 - enter) * dist + exit * dist;
-  if (dir === 'up') ty = (1 - enter) * dist - exit * dist;
-
-  const whipPulse = Math.max(4 * enter * (1 - enter), 4 * exit * (1 - exit));
-  const blurPx = Number((whipPulse * 8).toFixed(2));
-
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 84,
-        top: 44,
-        width: 912,
-        height: 984,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        transform: `translate3d(${tx}px, ${ty}px, 0)`,
-        filter: blurPx > 0.2 ? `blur(${blurPx}px)` : undefined,
-      }}
-    >
-      {children}
-    </div>
-  );
-};
-
-const CadAdPhone: React.FC<{
-  headerTag: string;
+const HeroAdPhone: React.FC<{
+  label?: string;
   width?: number;
   height?: number;
-  captionCoverProgress: number;
-  fixProgress?: number;
-  accentBorder?: string;
-  statusStamp?: string;
-  statusDanger?: boolean;
+  captionProgress: number;
+  fixProgress: number;
+  clearPulse?: number;
+  borderColor?: string;
+  badgeText?: string;
+  badgeColor?: string;
 }> = ({
-  headerTag,
-  width = 416,
+  label,
+  width = 430,
   height = 760,
-  captionCoverProgress,
-  fixProgress = 0,
-  accentBorder = COBALT,
-  statusStamp,
-  statusDanger = false,
+  captionProgress,
+  fixProgress,
+  clearPulse = 0,
+  borderColor = SKY,
+  badgeText,
+  badgeColor = COBALT,
 }) => {
-  const buttonBottom = interpolate(fixProgress, [0, 1], [68, 290]);
-  const sneakerLift = interpolate(fixProgress, [0, 1], [0, -56]);
-  const captionHeight = interpolate(captionCoverProgress, [0, 1], [0, 210]);
-  const recoil = captionCoverProgress > 0.55 && fixProgress < 0.2
-    ? Math.sin((captionCoverProgress - 0.55) * Math.PI * 3) * 8
-    : 0;
-  const ctaOpacity = interpolate(captionCoverProgress * (1 - fixProgress), [0.35, 0.9], [1, 0.22], {
+  // Staggered secondary physics: sneaker lifts slightly ahead of CTA
+  const sneakerLift = interpolate(fixProgress, [0, 1], [0, -54]);
+  const ctaBottom = interpolate(fixProgress, [0, 1], [62, 268]);
+  const captionH = interpolate(captionProgress, [0, 1], [0, 204]);
+  const swallowedAmt = captionProgress * (1 - fixProgress);
+  const ctaOpacity = interpolate(swallowedAmt, [0.35, 0.92], [1, 0.2], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const recoil =
+    swallowedAmt > 0.5 ? Math.sin((swallowedAmt - 0.5) * Math.PI * 3) * 7 : 0;
+
+  // Snappy dashed-border & CLEAR badge pulse when CLEAR locks in
+  const pulseWave = Math.sin(Math.min(1, Math.max(0, clearPulse)) * Math.PI);
+  const safeZoneScale = 1 + pulseWave * 0.045;
+  const safeZoneGlow = pulseWave * 28;
+  const safeZoneFlashAlpha = pulseWave * 0.16;
+  const badgeLockScale = badgeText === 'CLEAR' ? 1 + pulseWave * 0.14 : 1;
 
   return (
     <div
       style={{
         width,
         height,
-        borderRadius: 42,
-        backgroundColor: NAVY_CARD,
-        border: `3.5px solid ${accentBorder}`,
+        borderRadius: 44,
+        backgroundColor: PHONE_BG,
+        border: `4px solid ${borderColor}`,
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        boxShadow: '0 24px 60px rgba(3, 9, 20, 0.55)',
+        boxShadow: '0 26px 64px rgba(2, 8, 23, 0.6)',
       }}
     >
-      {/* Blueprint CAD corner ticks */}
-      <div
-        style={{
-          marginTop: 28,
-          padding: '8px 22px',
-          borderRadius: 999,
-          border: `2px solid ${accentBorder}`,
-          backgroundColor: 'rgba(12, 24, 41, 0.9)',
-          fontFamily: 'Geist Mono, monospace',
-          fontSize: 28,
-          fontWeight: 700,
-          letterSpacing: '0.06em',
-          color: PAPER,
-        }}
-      >
-        {headerTag}
-      </div>
+      {/* Top label or clean single status badge (never duplicate pills) */}
+      {(label || badgeText) && (
+        <div
+          style={{
+            marginTop: 28,
+            padding: '8px 26px',
+            borderRadius: 999,
+            backgroundColor: badgeText ? badgeColor : 'rgba(8, 30, 63, 0.9)',
+            border: `2.5px solid ${badgeText ? PAPER : borderColor}`,
+            fontFamily: 'Geist Mono, monospace',
+            fontSize: 28,
+            fontWeight: 800,
+            letterSpacing: '0.06em',
+            color: PAPER,
+            transform: `scale(${badgeLockScale.toFixed(3)})`,
+            boxShadow:
+              badgeText === 'CLEAR' && pulseWave > 0.01
+                ? `0 0 ${Math.round(pulseWave * 24)}px rgba(56, 189, 248, 0.85)`
+                : undefined,
+          }}
+        >
+          {badgeText ?? label}
+        </div>
+      )}
 
-      {/* Safe Zone dotted clearance guide when fixing */}
-      {fixProgress > 0.05 && (
+      {/* Dotted Safe-Zone clearance frame illuminating live with snappy pulse on CLEAR lock */}
+      {fixProgress > 0.04 && (
         <div
           style={{
             position: 'absolute',
             left: 24,
             right: 24,
-            top: 112,
-            bottom: 246,
-            border: `3px dashed ${COBALT_LIGHT}`,
+            top: 108,
+            bottom: 228,
+            border: `${(3.5 + pulseWave * 2.5).toFixed(1)}px dashed ${pulseWave > 0.25 ? PAPER : SKY}`,
             borderRadius: 24,
             opacity: fixProgress,
+            transform: `scale(${safeZoneScale.toFixed(3)})`,
+            backgroundColor: `rgba(56, 189, 248, ${safeZoneFlashAlpha.toFixed(3)})`,
+            boxShadow:
+              safeZoneGlow > 0.5
+                ? `0 0 ${Math.round(safeZoneGlow)}px rgba(56, 189, 248, 0.72), inset 0 0 ${Math.round(safeZoneGlow * 0.7)}px rgba(56, 189, 248, 0.4)`
+                : undefined,
             pointerEvents: 'none',
           }}
         />
       )}
 
-      {/* Chunky Sneaker Visual */}
+      {/* Hero Sneaker Visual */}
       <div
         style={{
-          marginTop: 84,
+          marginTop: 88,
           transform: `translateY(${sneakerLift}px)`,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 14,
+          gap: 16,
         }}
       >
         <SneakerVector size={Math.round(width * 0.58)} />
         <div
           style={{
             fontFamily: 'Geist, sans-serif',
-            fontSize: 34,
-            fontWeight: 800,
+            fontSize: 38,
+            fontWeight: 900,
             color: PAPER,
             letterSpacing: '-0.02em',
           }}
@@ -237,17 +216,17 @@ const CadAdPhone: React.FC<{
       <div
         style={{
           position: 'absolute',
-          bottom: buttonBottom + recoil,
-          left: 34,
-          right: 34,
-          height: 82,
+          bottom: ctaBottom + recoil,
+          left: 32,
+          right: 32,
+          height: 84,
           borderRadius: 22,
           backgroundColor: COBALT,
-          border: '3px solid #93C5FD',
+          border: `3px solid ${SKY_SOFT}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 12,
+          gap: 14,
           opacity: ctaOpacity,
         }}
       >
@@ -255,32 +234,31 @@ const CadAdPhone: React.FC<{
           style={{
             fontFamily: 'Geist, sans-serif',
             fontSize: 32,
-            fontWeight: 800,
+            fontWeight: 900,
             color: PAPER,
-            letterSpacing: '0.03em',
+            letterSpacing: '0.02em',
           }}
         >
           SHOP NOW
         </span>
-        <ReelVectorIcon kind="arrow-right" size={28} color={PAPER} strokeWidth={2.6} />
+        <ReelVectorIcon kind="arrow-right" size={28} color={PAPER} strokeWidth={2.8} />
       </div>
 
-      {/* Coral-Hatched Instagram Caption Box Overlay */}
-      {captionHeight > 2 && (
+      {/* Coral-Hatched Instagram Caption Overlay */}
+      {captionH > 2 && (
         <div
           style={{
             position: 'absolute',
             left: 0,
             right: 0,
             bottom: 0,
-            height: captionHeight,
-            backgroundImage:
-              'repeating-linear-gradient(-45deg, rgba(249,115,22,0.88), rgba(249,115,22,0.88) 14px, rgba(194,65,12,0.94) 14px, rgba(194,65,12,0.94) 28px)',
+            height: captionH,
+            backgroundImage: HATCH_BG,
             borderTop: `4px solid ${PAPER}`,
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            padding: '0 28px',
+            padding: '0 30px',
             gap: 14,
           }}
         >
@@ -288,36 +266,15 @@ const CadAdPhone: React.FC<{
             style={{
               fontFamily: 'Geist Mono, monospace',
               fontSize: 28,
-              fontWeight: 800,
+              fontWeight: 900,
               color: PAPER,
               textShadow: '0 2px 8px rgba(0,0,0,0.45)',
             }}
           >
-            IG CAPTION BOX
+            IG CAPTION
           </div>
-          <div style={{width: '84%', height: 14, borderRadius: 7, backgroundColor: 'rgba(248,250,252,0.88)'}} />
-          <div style={{width: '56%', height: 14, borderRadius: 7, backgroundColor: 'rgba(248,250,252,0.62)'}} />
-        </div>
-      )}
-
-      {/* Optional Bold Status Tag */}
-      {statusStamp && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 96,
-            right: 22,
-            padding: '8px 18px',
-            borderRadius: 12,
-            backgroundColor: statusDanger ? CORAL_DARK : COBALT,
-            border: `2.5px solid ${PAPER}`,
-            fontFamily: 'Geist Mono, monospace',
-            fontSize: 28,
-            fontWeight: 800,
-            color: PAPER,
-          }}
-        >
-          {statusStamp}
+          <div style={{width: '84%', height: 14, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.9)'}} />
+          <div style={{width: '56%', height: 14, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.62)'}} />
         </div>
       )}
     </div>
@@ -328,429 +285,728 @@ export const RFV502Blueprint: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  const isRevBLight = frame >= B11_START;
-  const activeStyle = isRevBLight ? 'blueprint-light-sheet' : 'blueprint';
   const activeChapter =
-    frame < B4_START ? 0 : frame < B5_START ? 1 : frame < B10_START ? 2 : 3;
+    frame < F_SO_BROKE ? 0 : frame < F_LIVE_IG ? 1 : frame < F_CHECK ? 2 : 3;
 
-  // Live on-camera physics springs
+  // Act 1 three-beat choreography springs (Beat 1A f0..68 -> Beat 1B f68..148 -> Beat 1C f148..210 -> whip-pan)
+  const beat1AIn = spring({
+    frame,
+    fps,
+    config: {damping: 14, stiffness: 190, mass: 0.8},
+  });
+  const beat1BIn = spring({
+    frame: Math.max(0, frame - F_BEAT_1B),
+    fps,
+    config: {damping: 15, stiffness: 175, mass: 0.85},
+  });
+  const beat1CIn = spring({
+    frame: Math.max(0, frame - F_BEAT_1C),
+    fps,
+    config: {damping: 14, stiffness: 195, mass: 0.8},
+  });
+  const whipOut = spring({
+    frame: Math.max(0, frame - F_WHIP_START),
+    fps,
+    config: {damping: 18, stiffness: 260, mass: 0.7},
+  });
+
+  // Act transitions (smooth springs, zero abrupt teleports)
+  const splitProgress = spring({
+    frame: Math.max(0, frame - (F_EDITOR - 10)),
+    fps,
+    config: {damping: 16, stiffness: 190, mass: 0.8},
+  });
+  const liveFocus = spring({
+    frame: Math.max(0, frame - F_LIVE_IG),
+    fps,
+    config: {damping: 16, stiffness: 185, mass: 0.8},
+  });
+  const loupeIn = spring({
+    frame: Math.max(0, frame - (F_SWALLOW - 4)),
+    fps,
+    config: {damping: 16, stiffness: 190, mass: 0.8},
+  });
+  const loupeOut = spring({
+    frame: Math.max(0, frame - F_PULLBACK),
+    fps,
+    config: {damping: 16, stiffness: 190, mass: 0.8},
+  });
+  const loupeActive = Math.max(0, Math.min(1, loupeIn - loupeOut));
+
+  // Physical caption swallowing inside macro loupe + tactile spring card recoil (~f340)
   const swallowSpring = spring({
-    frame: Math.max(0, frame - B7_START),
+    frame: Math.max(0, frame - (F_SWALLOW + 4)),
     fps,
-    config: {damping: 12, stiffness: 220, mass: 0.75},
+    config: {damping: 12, stiffness: 210, mass: 0.75},
   });
-  const twinSwallowPreview = spring({
-    frame: Math.max(0, frame - (B6_START + 18)),
+  const impactStart = F_SWALLOW + 6;
+  const impactSpring = spring({
+    frame: Math.max(0, frame - impactStart),
     fps,
-    config: {damping: 15, stiffness: 180},
+    config: {damping: 9, stiffness: 320, mass: 0.65},
   });
+  const impactDecay = Math.exp(-Math.max(0, frame - impactStart) * 0.13);
+  const loupeCardRecoilY =
+    frame >= impactStart
+      ? -Math.sin(impactSpring * Math.PI * 2.2) * 18 * impactDecay
+      : 0;
+  const loupeCardRecoilScale =
+    frame >= impactStart
+      ? 1 + Math.sin(impactSpring * Math.PI * 1.5) * 0.032 * impactDecay
+      : 1;
+  const loupeCardRecoilRot =
+    frame >= impactStart
+      ? Math.sin(impactSpring * Math.PI * 2) * -1.4 * impactDecay
+      : 0;
+
+  // Live on-camera CTA healing (glides out of coral caption into clear safe zone)
   const fixProgress = spring({
-    frame: Math.max(0, frame - CHECK_FRAME),
+    frame: Math.max(0, frame - F_HEAL_START),
     fps,
-    config: {damping: 14, stiffness: 165, mass: 0.85},
+    config: {damping: 14, stiffness: 155, mass: 0.88},
   });
-  const pivotPush = interpolate(frame, [B4_START, BROKE_FRAME + 16], [1, 1.18], {
+
+  // Snappy dashed-border & badge pulse when CLEAR locks in
+  const clearLockPulse = spring({
+    frame: Math.max(0, frame - F_CLEAR_LOCK),
+    fps,
+    config: {damping: 10, stiffness: 280, mass: 0.6},
+  });
+
+  // Final blueprint payoff (MEDIUM_SELL: domain revealed ONLY in final sentence)
+  const payoffProgress = spring({
+    frame: Math.max(0, frame - F_DOMAIN_START),
+    fps,
+    config: {damping: 16, stiffness: 175, mass: 0.85},
+  });
+
+  // Counters for Act 1
+  const spendVal = Math.round(
+    interpolate(frame, [F_PAID, F_PAID + 30], [0, 200], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    })
+  );
+  // Live ticking view counter active throughout Beat 1B (f68..148) hitting 10,000 on "thousand"
+  const viewsVal = Math.round(
+    interpolate(frame, [F_BEAT_1B + 2, Math.max(F_BEAT_1C - 10, F_THOUSAND + 18)], [0, 10000], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    })
+  );
+  const zeroTapSlam = spring({
+    frame: Math.max(0, frame - F_NOBODY),
+    fps,
+    config: {damping: 11, stiffness: 260, mass: 0.7},
+  });
+
+  // Beat 1A Macro Hero Card transforms (f0..68, scale 1.18, tilted -1.8deg)
+  const beat1AVisible = frame < F_BEAT_1B + 14;
+  const beat1AOpacity =
+    frame < F_BEAT_1B
+      ? 1
+      : interpolate(beat1BIn, [0, 0.65], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+  const beat1ASlamBump =
+    frame >= F_NOBODY ? Math.sin(Math.min(1, zeroTapSlam) * Math.PI) * 0.045 : 0;
+  const beat1AScale =
+    interpolate(beat1AIn, [0, 1], [1.06, 1.18]) *
+      interpolate(beat1BIn, [0, 1], [1, 0.84]) +
+    beat1ASlamBump;
+  const beat1ARotate = interpolate(beat1BIn, [0, 1], [-1.8, -5.2]);
+
+  // Continuous camera choreography for Hero Phone (Beat 1B -> Beat 1C -> Whip-Pan -> Post-Loupe Heal 1.15x -> Payoff)
+  let heroScale = 0.96;
+  let heroY = 0;
+  let heroRotate = 0;
+  let heroX = 0;
+  let heroSkewX = 0;
+  let heroBlur = 0;
+
+  if (frame < F_BEAT_1C) {
+    // Beat 1B (f68..148): Pull back (scale 0.96 -> 1.04) into full live sneaker ad phone
+    const b1bDrift = interpolate(frame, [F_BEAT_1B, F_BEAT_1C], [0.96, 1.04], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    heroScale = interpolate(beat1BIn, [0, 1], [0.84, b1bDrift]);
+    heroY = 32;
+    heroRotate = 0;
+  } else if (frame < F_EDITOR - 6) {
+    // Beat 1C (f148..210+): Assertive punch-in (scale 1.24, +2deg tilt) -> directional motion-blurred whip-pan
+    heroScale = interpolate(beat1CIn, [0, 1], [1.04, 1.24]) * interpolate(whipOut, [0, 1], [1, 1.08]);
+    heroY = interpolate(beat1CIn, [0, 1], [32, -18]);
+    heroRotate = interpolate(beat1CIn, [0, 1], [0, 2.0]);
+    if (frame >= F_WHIP_START) {
+      heroX = interpolate(whipOut, [0, 1], [0, -780]);
+      heroSkewX = interpolate(whipOut, [0, 0.5, 1], [0, -8, -11]);
+      heroBlur = Math.sin(Math.min(1, whipOut) * Math.PI) * 14;
+    }
+  } else if (frame >= F_PULLBACK && frame < F_HEAL_START - 4) {
+    const p = spring({frame: frame - F_PULLBACK, fps, config: {damping: 16, stiffness: 180}});
+    heroScale = interpolate(p, [0, 1], [1.14, 0.96]);
+    heroY = interpolate(p, [0, 1], [-10, 24]);
+  } else if (frame >= F_HEAL_START - 4 && frame < F_DOMAIN_START) {
+    // Crisp 1.15x camera punch-in during f474 live on-camera CTA glide heal
+    const healPunch = spring({
+      frame: frame - (F_HEAL_START - 4),
+      fps,
+      config: {damping: 13, stiffness: 220, mass: 0.75},
+    });
+    heroScale = interpolate(healPunch, [0, 1], [0.96, 1.15]);
+    heroY = interpolate(healPunch, [0, 1], [24, -20]);
+  } else if (frame >= F_DOMAIN_START) {
+    heroScale = interpolate(payoffProgress, [0, 1], [1.15, 0.72]);
+    heroY = interpolate(payoffProgress, [0, 1], [-20, -98]);
+  }
+
+  // Directional whip-pan motion blur on incoming twin EDITOR vs LIVE IG split
+  const splitWhipBlur = Math.max(0, 1 - splitProgress) * 12;
+  const splitWhipSkew = interpolate(splitProgress, [0, 1], [7, 0]);
+  const splitWhipX = interpolate(splitProgress, [0, 1], [520, 0]);
+
+  // Subtle tactile recoil on LIVE IG right phone as caption hits SHOP NOW (~f332..342)
+  const splitImpactStart = F_SWALLOW - 8;
+  const splitImpactSpring = spring({
+    frame: Math.max(0, frame - splitImpactStart),
+    fps,
+    config: {damping: 10, stiffness: 300, mass: 0.65},
+  });
+  const splitImpactDecay = Math.exp(-Math.max(0, frame - splitImpactStart) * 0.16);
+  const livePhoneRecoilY =
+    frame >= splitImpactStart && frame < F_PULLBACK
+      ? -Math.sin(splitImpactSpring * Math.PI * 2) * 11 * splitImpactDecay
+      : 0;
+
+  // Domain typing: completes at f = F_DOMAIN_START + 36 (573), holding 100% complete for 55 frames (573..628 >= 35f!)
+  const typedChars = Math.min(
+    DOMAIN.length,
+    Math.max(0, Math.floor(interpolate(frame, [F_DOMAIN_START + 4, F_DOMAIN_START + 36], [0, DOMAIN.length], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    })))
+  );
+  const typedDomain = DOMAIN.slice(0, typedChars);
+  const caretOn = frame >= F_DOMAIN_START + 4 && (typedChars < DOMAIN.length || Math.floor(frame / 14) % 2 === 0);
+
+  const isSplitScene = frame >= F_EDITOR - 10 && frame < F_PULLBACK && loupeActive < 0.98;
+  const isPostLoupe = frame >= F_PULLBACK;
+  const showHeroPhone =
+    ((frame >= F_BEAT_1B && frame < F_EDITOR - 6) || isPostLoupe) && loupeActive < 0.96;
+  const heroPhoneOpacity = isPostLoupe
+    ? 1 - loupeActive
+    : interpolate(beat1BIn, [0, 0.45], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      }) *
+      (frame >= F_WHIP_START
+        ? interpolate(whipOut, [0.45, 0.95], [1, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          })
+        : 1);
+
+  // Macro loupe internal button/caption physics (zoomed into actual sneaker ad bottom)
+  const loupeBtnOpacity = interpolate(swallowSpring, [0.25, 0.95], [1, 0.2], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const revBPush = interpolate(frame, [B11_START, B12_START - 4], [0.96, 1.03], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const loupeBtnRecoil = Math.sin(swallowSpring * Math.PI * 2.5) * 10 * (1 - swallowSpring * 0.5);
+  const loupeCaptionH = interpolate(swallowSpring, [0, 1], [34, 344]);
+
+  const showBeat1BBadges = frame >= F_BEAT_1B && frame < F_BEAT_1C + 12;
+  const beat1BBadgesOpacity =
+    interpolate(beat1BIn, [0, 0.5], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }) *
+    (frame >= F_BEAT_1C
+      ? interpolate(beat1CIn, [0, 0.55], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 1);
 
   return (
     <ReelFontLoader>
       <StudioGridCanvas
-        styleId={activeStyle}
-        blueprintFigLabel={isRevBLight ? 'FIG. 04 · REV B' : 'FIG. 02 · AD AUTOPSY'}
-        blueprintRevLabel={isRevBLight ? 'REV B · CLEAR' : 'SCALE 9:16'}
+        styleId="blueprint"
+        blueprintFigLabel="FIG. 02"
+        blueprintRevLabel="9:16 AD"
         subtleGridDrift
       >
-        <ChapterPillBar steps={CHAPTERS} activeIndex={activeChapter} styleId={activeStyle} />
+        <ChapterPillBar steps={CHAPTERS} activeIndex={activeChapter} styleId="blueprint" />
 
-        {/* Safe-zone clipped stage: keeps top 480px (IG HUD + captions) and bottom 380px (IG HUD) 100% clear */}
+        {/* Unclipped Center Stage (y = 510..1510, never slices rounded phone bezels!) */}
         <div
           style={{
             position: 'absolute',
-            left: 0,
-            top: 480,
-            width: 1080,
-            height: 1060,
-            overflow: 'hidden',
+            left: 84,
+            top: 510,
+            width: 912,
+            height: 1000,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-        {/* BEAT 1 (0..52f): $200 Spend Meter -> 0 TAPS */}
-        <WhipBeat start={B1_START} end={B2_START} dir="left">
-          <div style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28}}>
-            <div
-              style={{
-                width: 820,
-                padding: '32px 40px',
-                borderRadius: 32,
-                backgroundColor: '#163561',
-                border: `3.5px solid ${COBALT_LIGHT}`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
-                <SneakerVector size={160} stroke={PAPER} />
-                <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
-                  <div style={{fontFamily: 'Geist Mono, monospace', fontSize: 24, fontWeight: 700, color: COBALT_LIGHT, letterSpacing: '0.08em'}}>
-                    CAMPAIGN · 04
-                  </div>
-                  <div style={{fontFamily: 'Geist, sans-serif', fontSize: 42, fontWeight: 900, color: PAPER}}>
-                    SNEAKER REEL
-                  </div>
-                </div>
-              </div>
-              <div
-                style={{
-                  padding: '14px 28px',
-                  borderRadius: 16,
-                  backgroundColor: CORAL_DARK,
-                  border: `2.5px solid ${PAPER}`,
-                  fontFamily: 'Geist Mono, monospace',
-                  fontSize: 32,
-                  fontWeight: 900,
-                  color: PAPER,
-                }}
-              >
-                0 TAPS
-              </div>
-            </div>
-            <ReceiptSpendCard
-              overline="AD SPEND RECEIPT"
-              metricLabel="PAID PROMO"
-              maxAmount={200}
-              prefix="$"
-              statusRowLabel="CLICKS"
-              statusBefore="RUNNING"
-              statusAfter="0 TAPS"
-              flipFrame={Math.max(C1_START + 26, B2_START - 12)}
-              footnoteTitle="SNEAKER AD · 9:16"
-              footnoteDetail="ZERO TAPS RECORDED"
-              styleId="blueprint"
-            />
-          </div>
-        </WhipBeat>
-
-        {/* BEAT 2 (52..102f): 10,000 Views Counter + Crowd Matrix */}
-        <WhipBeat start={B2_START} end={B3_START} dir="left">
-          <div style={{width: '100%', display: 'flex', flexDirection: 'column', gap: 36}}>
-            <BigStatCounter
-              label="IMPRESSIONS"
-              fromValue={0}
-              toValue={10000}
-              countStartFrame={B2_START}
-              countDurationFrames={34}
-              useAccent
-              styleId="blueprint"
-            />
-            <AudienceCrowdMatrix
-              badgeLabel="AD REACH"
-              totalCount={20}
-              activeCount={20}
-              counterLabel="TAPS"
-              counterValue="0"
-              styleId="blueprint"
-              startFrame={B2_START + 4}
-            />
-          </div>
-        </WhipBeat>
-
-        {/* BEAT 3 (102..156f): Unclipped Sneaker Ad 9:16 CAD Blueprint */}
-        <WhipBeat start={B3_START} end={B4_START} dir="up">
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24}}>
-            <CadAdPhone
-              headerTag="SNEAKER AD · 9:16"
-              width={470}
-              height={790}
-              captionCoverProgress={0}
-              accentBorder={COBALT_LIGHT}
-              statusStamp="10K VIEWS"
-            />
-            <div
-              style={{
-                fontFamily: 'Geist Mono, monospace',
-                fontSize: 32,
-                fontWeight: 700,
-                color: CORAL,
-                letterSpacing: '0.06em',
-              }}
-            >
-              $200 SPENT · 0 TAPS
-            </div>
-          </div>
-        </WhipBeat>
-
-        {/* BEAT 4 (156..216f): Open-Loop Pivot "So what broke?" */}
-        <WhipBeat start={B4_START} end={B5_START} dir="left">
-          <div
-            style={{
-              width: 840,
-              padding: '52px 48px',
-              borderRadius: 40,
-              backgroundColor: '#163561',
-              border: `4px solid ${COBALT_LIGHT}`,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 32,
-              transform: `scale(${pivotPush})`,
-            }}
-          >
-            <div style={{width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20}}>
-              <div style={{flex: 1, padding: '18px 24px', borderRadius: 20, backgroundColor: COBALT, textAlign: 'center', fontFamily: 'Geist Mono, monospace', fontSize: 30, fontWeight: 800, color: PAPER}}>
-                $200 SPENT
-              </div>
-              <div style={{flex: 1, padding: '18px 24px', borderRadius: 20, backgroundColor: '#1E40AF', border: `2px solid ${COBALT_LIGHT}`, textAlign: 'center', fontFamily: 'Geist Mono, monospace', fontSize: 30, fontWeight: 800, color: PAPER}}>
-                10K VIEWS
-              </div>
-            </div>
-            <div
-              style={{
-                fontFamily: 'Geist, sans-serif',
-                fontSize: 108,
-                fontWeight: 900,
-                color: PAPER,
-                lineHeight: 1,
-                letterSpacing: '-0.03em',
-              }}
-            >
-              0 TAPS
-            </div>
-            <TactileStampBadge
-              text="WHAT BROKE?"
-              variant="danger"
-              angleDeg={-4}
-              slamFrame={BROKE_FRAME}
-              styleId="blueprint"
-            />
-          </div>
-        </WhipBeat>
-
-        {/* BEAT 5 & 6 (216..319f): Twin 9:16 Frames — Focus Shifts Left (Editor) -> Right (Live IG) */}
-        <WhipBeat start={B5_START} end={B7_START} dir="left">
-          <SplitCompareStage
-            initialFocus="left"
-            switchFocusFrame={B6_START}
-            gap={36}
-            left={
-              <CadAdPhone
-                headerTag="EDITOR"
-                width={420}
-                height={770}
-                captionCoverProgress={0}
-                accentBorder={COBALT_LIGHT}
-                statusStamp="SPOTLESS"
-              />
-            }
-            right={
-              <CadAdPhone
-                headerTag="LIVE IG"
-                width={420}
-                height={770}
-                captionCoverProgress={twinSwallowPreview}
-                accentBorder={CORAL}
-                statusStamp={twinSwallowPreview > 0.5 ? 'HIDDEN' : undefined}
-                statusDanger
-              />
-            }
-          />
-        </WhipBeat>
-
-        {/* BEAT 7 (319..367f): Macro CAD Loupe — Live On-Camera Swallowing of SHOP NOW */}
-        <WhipBeat start={B7_START} end={B8_START} dir="up">
-          <div
-            style={{
-              width: 860,
-              height: 760,
-              borderRadius: 36,
-              border: `4px solid ${CORAL}`,
-              backgroundColor: NAVY_CARD,
-              overflow: 'hidden',
-              position: 'relative',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'flex-start',
-              paddingTop: 48,
-            }}
-          >
-            <div
-              style={{
-                fontFamily: 'Geist Mono, monospace',
-                fontSize: 32,
-                fontWeight: 800,
-                color: CORAL,
-                letterSpacing: '0.08em',
-              }}
-            >
-              MACRO LOUPE · 1.6× BOTTOM ZONE
-            </div>
-
-            {/* Enlarged SHOP NOW pill being physically swallowed on-camera */}
+          {/* ACT 1A (f0..68): Tight Bold Macro Hero Card ($200 spend -> 0 TAPS slam, scale 1.18, tilted -1.8deg) */}
+          {beat1AVisible && (
             <div
               style={{
                 position: 'absolute',
-                bottom: 136 + Math.sin(swallowSpring * Math.PI * 2) * 10,
-                width: 680,
-                height: 128,
-                borderRadius: 28,
-                backgroundColor: COBALT,
-                border: `4px solid ${PAPER}`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 20,
-                opacity: interpolate(swallowSpring, [0.3, 1], [1, 0.25]),
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'Geist, sans-serif',
-                  fontSize: 48,
-                  fontWeight: 900,
-                  color: PAPER,
-                }}
-              >
-                SHOP NOW
-              </span>
-              <ReelVectorIcon kind="arrow-right" size={40} color={PAPER} strokeWidth={3} />
-            </div>
-
-            {/* Rising Coral-Hatched Caption Box Slamming Over CTA */}
-            <div
-              style={{
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: interpolate(swallowSpring, [0, 1], [32, 340]),
-                backgroundImage:
-                  'repeating-linear-gradient(-45deg, rgba(249,115,22,0.92), rgba(249,115,22,0.92) 20px, rgba(194,65,12,0.96) 20px, rgba(194,65,12,0.96) 40px)',
-                borderTop: `5px solid ${PAPER}`,
+                width: 720,
+                padding: '44px 48px',
+                borderRadius: 36,
+                backgroundColor: PHONE_BG,
+                border: `4.5px solid ${frame >= F_NOBODY ? CORAL : SKY}`,
+                boxShadow: '0 30px 72px rgba(2, 8, 23, 0.72)',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center',
-                padding: '0 56px',
-                gap: 22,
+                alignItems: 'center',
+                gap: 28,
+                opacity: beat1AOpacity,
+                transform: `scale(${beat1AScale.toFixed(3)}) rotate(${beat1ARotate.toFixed(2)}deg)`,
               }}
             >
               <div
                 style={{
-                  fontFamily: 'Geist Mono, monospace',
-                  fontSize: 40,
-                  fontWeight: 900,
-                  color: PAPER,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 20,
                 }}
               >
-                CAPTION BOX · 390px
+                <SneakerVector size={112} />
+                <div
+                  style={{
+                    padding: '8px 22px',
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(8, 30, 63, 0.9)',
+                    border: `2.5px solid ${SKY}`,
+                    fontFamily: 'Geist Mono, monospace',
+                    fontSize: 26,
+                    fontWeight: 800,
+                    letterSpacing: '0.07em',
+                    color: SKY_SOFT,
+                  }}
+                >
+                  DROP 04 · AD SPEND
+                </div>
               </div>
-              <div style={{width: '86%', height: 22, borderRadius: 11, backgroundColor: 'rgba(248,250,252,0.9)'}} />
-              <div style={{width: '60%', height: 22, borderRadius: 11, backgroundColor: 'rgba(248,250,252,0.62)'}} />
+
+              <div
+                style={{
+                  fontFamily: 'Geist Mono, monospace',
+                  fontSize: 132,
+                  fontWeight: 900,
+                  lineHeight: 0.96,
+                  color: PAPER,
+                  letterSpacing: '-0.03em',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                ${spendVal}
+              </div>
+
+              <div
+                style={{
+                  height: 92,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                {frame >= F_NOBODY ? (
+                  <div
+                    style={{
+                      padding: '14px 42px',
+                      borderRadius: 22,
+                      backgroundColor: CORAL_DARK,
+                      border: `4px solid ${PAPER}`,
+                      fontFamily: 'Geist Mono, monospace',
+                      fontSize: 54,
+                      fontWeight: 900,
+                      color: PAPER,
+                      letterSpacing: '0.03em',
+                      boxShadow: '0 14px 34px rgba(194, 65, 12, 0.55)',
+                      transform: `scale(${interpolate(zeroTapSlam, [0, 1], [1.34, 1]).toFixed(3)})`,
+                    }}
+                  >
+                    0 TAPS
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      fontFamily: 'Geist Mono, monospace',
+                      fontSize: 28,
+                      fontWeight: 700,
+                      letterSpacing: '0.12em',
+                      color: SKY_SOFT,
+                      opacity: 0.78,
+                    }}
+                  >
+                    BOOSTED REEL · LIVE
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </WhipBeat>
+          )}
 
-        {/* BEAT 8 (367..413f): Collision Callout — Paid to Advertise a Hidden Button */}
-        <WhipBeat start={B8_START} end={B9_START} dir="right">
-          <CollisionCalloutModal
-            headerTag="AD COLLISION"
-            targetBadgeText="SHOP NOW"
-            obstructionIcon="alert"
-            obstructionLabel="IG CAPTION MASK"
-            footerLabel="WASTED SPEND"
-            footerStat="$200"
-            enterFrame={B8_START}
-          />
-        </WhipBeat>
-
-        {/* BEAT 9 (413..466f): Blueprint Equivalence — Editor vs Live IG */}
-        <WhipBeat start={B9_START} end={B10_START} dir="left">
-          <BlueprintEquivalence
-            leftCaption="EDITOR"
-            leftMetric="100%"
-            leftSub="VISIBLE"
-            rightCaption="LIVE IG"
-            rightMetric="0"
-            rightBadge="SWALLOWED"
-            styleId="blueprint"
-          />
-        </WhipBeat>
-
-        {/* BEAT 10 (466..521f): Live On-Camera Safe Zone Nudge (Healing!) */}
-        <WhipBeat start={B10_START} end={B11_START} dir="up">
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24}}>
-            <CadAdPhone
-              headerTag={fixProgress > 0.5 ? 'SAFE ZONE · CLEAR' : 'LIVE IG · BLOCKED'}
-              width={480}
-              height={790}
-              captionCoverProgress={1}
-              fixProgress={fixProgress}
-              accentBorder={fixProgress > 0.5 ? COBALT_LIGHT : CORAL}
-              statusStamp={fixProgress > 0.55 ? 'CLEAR' : 'BLOCKED'}
-              statusDanger={fixProgress <= 0.55}
-            />
+          {/* ACT 1B/1C (f68..F_EDITOR-6) + ACT 3B/3C/4 (F_PULLBACK..TOTAL): Single Hero Sneaker Phone */}
+          {showHeroPhone && (
             <div
               style={{
-                fontFamily: 'Geist Mono, monospace',
-                fontSize: 32,
-                fontWeight: 700,
-                color: COBALT_LIGHT,
-                letterSpacing: '0.06em',
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: heroPhoneOpacity,
               }}
             >
-              CLEARANCE: +390px ABOVE CAPTION
+              {/* Beat 1B Stat Badges Row: Guaranteed 49px..79px vertical gap above top border of phone card, zero unmount shift */}
+              {showBeat1BBadges && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '100%',
+                    marginBottom: 32,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 24,
+                    zIndex: 5,
+                    whiteSpace: 'nowrap',
+                    opacity: beat1BBadgesOpacity,
+                    transform: `translateY(${frame >= F_BEAT_1C ? interpolate(beat1CIn, [0, 1], [0, -28]) : 0}px)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      padding: '12px 28px',
+                      borderRadius: 20,
+                      backgroundColor: PHONE_BG,
+                      border: `3.5px solid ${SKY}`,
+                      fontFamily: 'Geist Mono, monospace',
+                      fontSize: 40,
+                      fontWeight: 900,
+                      color: PAPER,
+                      fontVariantNumeric: 'tabular-nums',
+                    }}
+                  >
+                    {frame < 90 ? `$${spendVal}` : `${viewsVal.toLocaleString()} VIEWS`}
+                  </div>
+                  <div
+                    style={{
+                      padding: '12px 28px',
+                      borderRadius: 20,
+                      backgroundColor: CORAL_DARK,
+                      border: `3.5px solid ${PAPER}`,
+                      fontFamily: 'Geist Mono, monospace',
+                      fontSize: 40,
+                      fontWeight: 900,
+                      color: PAPER,
+                    }}
+                  >
+                    0 TAPS
+                  </div>
+                </div>
+              )}
+
+              {/* Single Continuous Hero Sneaker Phone */}
+              <div
+                style={{
+                  transformOrigin: 'center center',
+                  transform: `translate(${heroX.toFixed(1)}px, ${heroY.toFixed(1)}px) scale(${heroScale.toFixed(3)}) rotate(${heroRotate.toFixed(2)}deg) skewX(${heroSkewX.toFixed(2)}deg)`,
+                  filter: heroBlur > 0.4 ? `blur(${heroBlur.toFixed(1)}px)` : undefined,
+                }}
+              >
+                <HeroAdPhone
+                  label={
+                    isPostLoupe
+                      ? undefined
+                      : frame < 90
+                        ? 'SNEAKER AD'
+                        : 'LIVE AD'
+                  }
+                  badgeText={
+                    isPostLoupe
+                      ? fixProgress > 0.55
+                        ? 'CLEAR'
+                        : 'SWALLOWED'
+                      : undefined
+                  }
+                  badgeColor={fixProgress > 0.55 ? COBALT : CORAL_DARK}
+                  captionProgress={isPostLoupe ? 1 : 0}
+                  fixProgress={isPostLoupe ? fixProgress : 0}
+                  clearPulse={isPostLoupe && frame >= F_CLEAR_LOCK ? clearLockPulse : 0}
+                  borderColor={
+                    isPostLoupe ? (fixProgress > 0.55 ? SKY : CORAL) : SKY
+                  }
+                />
+              </div>
+
+              {/* Act 1C / 2A Slam Stamp: "WHAT BROKE?" */}
+              {frame >= F_SO_BROKE && frame < F_EDITOR - 6 && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 130,
+                    zIndex: 10,
+                    transform: `translateX(${heroX.toFixed(1)}px)`,
+                    filter: heroBlur > 0.4 ? `blur(${heroBlur.toFixed(1)}px)` : undefined,
+                  }}
+                >
+                  <TactileStampBadge
+                    text="WHAT BROKE?"
+                    variant="danger"
+                    angleDeg={-4}
+                    slamFrame={F_BROKE_WORD}
+                    styleId="blueprint"
+                  />
+                </div>
+              )}
+
+              {/* Act 3B Wasted Spend Callout ($200 -> 0 TAPS) before healing */}
+              {isPostLoupe && frame < F_HEAL_START && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 24,
+                    padding: '12px 34px',
+                    borderRadius: 18,
+                    backgroundColor: CORAL_DARK,
+                    border: `3px solid ${PAPER}`,
+                    fontFamily: 'Geist Mono, monospace',
+                    fontSize: 34,
+                    fontWeight: 900,
+                    color: PAPER,
+                  }}
+                >
+                  $200 · 0 TAPS
+                </div>
+              )}
+
+              {/* Act 4 Clean Closing Blueprint Hero: safezonecrop.com (MEDIUM_SELL payoff) */}
+              {frame >= F_DOMAIN_START && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 28,
+                    width: 820,
+                    padding: '28px 40px',
+                    borderRadius: 28,
+                    backgroundColor: PHONE_BG,
+                    border: `4px solid ${SKY}`,
+                    boxShadow: '0 22px 54px rgba(2, 8, 23, 0.65)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 18,
+                    opacity: payoffProgress,
+                    transform: `translateY(${interpolate(payoffProgress, [0, 1], [48, 0])}px)`,
+                  }}
+                >
+                  <ReelVectorIcon kind="crop" size={40} color={SKY} strokeWidth={2.6} />
+                  <div
+                    style={{
+                      fontFamily: 'Geist Mono, monospace',
+                      fontSize: 52,
+                      fontWeight: 900,
+                      color: PAPER,
+                      letterSpacing: '-0.01em',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <span>{typedDomain}</span>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        width: 6,
+                        height: 48,
+                        marginLeft: 6,
+                        borderRadius: 3,
+                        backgroundColor: SKY,
+                        opacity: caretOn ? 1 : 0,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-        </WhipBeat>
+          )}
 
-        {/* BEAT 11 (521..569f): Light REV B Spec Card — Domain Revealed ONLY Here */}
-        <WhipBeat start={B11_START} end={B12_START} dir="up">
-          <div style={{width: '100%', transform: `scale(${revBPush})`}}>
-            <SpecSheetMarquee
-              specs={[
-                {key: 'AD SPEND', value: '$200', note: 'PROTECTED'},
-                {key: 'CAPTION MASK', value: '390px', note: 'MAPPED LIVE'},
-                {key: 'CTA PLACEMENT', value: 'SAFE', note: '100% VISIBLE', highlight: true},
-                {key: 'CHECK TOOL', value: DOMAIN, note: 'FREE PREVIEW', highlight: true},
-              ]}
-              stripItems={[
-                {icon: 'reels', label: '9:16 REELS', status: 'LOCKED'},
-                {icon: 'crop', label: 'CAPTION SAFE', status: '+390px'},
-                {icon: 'check', label: 'REV B', status: 'READY'},
-              ]}
-              footerOverline="CHECK BEFORE YOU SPEND"
-              footerTitle={DOMAIN}
-              styleId="blueprint-light-sheet"
-              marqueeStartFrame={B11_START + 4}
-            />
-          </div>
-        </WhipBeat>
+          {/* ACT 2B & 2C (F_EDITOR-10..F_SWALLOW): Twin 9:16 Split — EDITOR vs LIVE IG (whip-pan entry) */}
+          {isSplitScene && (
+            <div
+              style={{
+                position: 'absolute',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 36,
+                opacity: (1 - loupeActive) * interpolate(splitProgress, [0, 0.25], [0, 1], {extrapolateRight: 'clamp'}),
+                transform: `translateX(${splitWhipX.toFixed(1)}px) skewX(${splitWhipSkew.toFixed(2)}deg) scale(${interpolate(loupeActive, [0, 1], [1, 1.18]).toFixed(3)})`,
+                filter: splitWhipBlur > 0.4 ? `blur(${splitWhipBlur.toFixed(1)}px)` : undefined,
+              }}
+            >
+              {/* Left Phone: EDITOR (Spotless) */}
+              <div
+                style={{
+                  transform: `scale(${interpolate(liveFocus, [0, 1], [1.02, 0.9]).toFixed(3)})`,
+                  opacity: interpolate(liveFocus, [0, 1], [1, 0.45]),
+                  filter: liveFocus > 0.25 ? `blur(${(liveFocus * 3.5).toFixed(1)}px)` : undefined,
+                }}
+              >
+                <HeroAdPhone
+                  label="EDITOR"
+                  width={420}
+                  height={760}
+                  captionProgress={0}
+                  fixProgress={0}
+                  borderColor={SKY}
+                />
+              </div>
 
-        {/* BEAT 12 (569..613f): Clean Final URL Prompt Card */}
-        <WhipBeat start={B12_START} end={manifest.totalFrames} dir="up">
-          <CleanPromptEndCard
-            domain={DOMAIN}
-            tagline="Check safe zones before you spend."
-            chips={[
-              {icon: 'crop', label: '9:16 MASK'},
-              {icon: 'eye', label: 'LIVE IG VIEW'},
-              {icon: 'shield', label: 'ZERO BLIND SPOTS'},
-            ]}
-            styleId="blueprint-light-sheet"
-            enterFrame={B12_START}
-          />
-        </WhipBeat>
+              {/* Right Phone: LIVE IG (Caption Box Rising + Tactile Recoil) */}
+              <div
+                style={{
+                  transform: `translateY(${livePhoneRecoilY.toFixed(1)}px) scale(${interpolate(liveFocus, [0, 1], [0.9, 1.04]).toFixed(3)})`,
+                  opacity: interpolate(liveFocus, [0, 1], [0.55, 1]),
+                }}
+              >
+                <HeroAdPhone
+                  label="LIVE IG"
+                  width={420}
+                  height={760}
+                  captionProgress={interpolate(frame, [F_LIVE_IG + 8, F_SWALLOW + 6], [0, 0.85], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp',
+                  })}
+                  fixProgress={0}
+                  borderColor={liveFocus > 0.35 ? CORAL : SKY}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* ACT 3A (F_SWALLOW..F_PULLBACK): Macro Loupe Zoom into ACTUAL Sneaker Ad SHOP NOW Button with Spring Card Recoil */}
+          {loupeActive > 0.02 && (
+            <div
+              style={{
+                position: 'absolute',
+                width: 840,
+                height: 780,
+                borderRadius: 38,
+                border: `4.5px solid ${CORAL}`,
+                backgroundColor: PHONE_BG,
+                overflow: 'hidden',
+                boxShadow: '0 30px 80px rgba(2, 8, 23, 0.78)',
+                opacity: loupeActive,
+                transform: `translateY(${loupeCardRecoilY.toFixed(1)}px) scale(${(interpolate(loupeActive, [0, 1], [0.84, 1]) * loupeCardRecoilScale).toFixed(3)}) rotate(${loupeCardRecoilRot.toFixed(2)}deg)`,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+              }}
+            >
+              {/* Actual Sneaker Ad Bottom Context (1.65x scale — sole + DROP 04 peeking at top) */}
+              <div
+                style={{
+                  marginTop: -62,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 14,
+                  opacity: 0.9,
+                }}
+              >
+                <SneakerVector size={380} />
+                <div
+                  style={{
+                    fontFamily: 'Geist, sans-serif',
+                    fontSize: 58,
+                    fontWeight: 900,
+                    color: PAPER,
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  DROP 04
+                </div>
+              </div>
+
+              {/* Enlarged Actual SHOP NOW Button Physically Swallowed On-Camera */}
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: 126 + loupeBtnRecoil,
+                  width: 680,
+                  height: 132,
+                  borderRadius: 28,
+                  backgroundColor: COBALT,
+                  border: `4px solid ${SKY_SOFT}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 20,
+                  opacity: loupeBtnOpacity,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: 'Geist, sans-serif',
+                    fontSize: 52,
+                    fontWeight: 900,
+                    color: PAPER,
+                    letterSpacing: '0.02em',
+                  }}
+                >
+                  SHOP NOW
+                </span>
+                <ReelVectorIcon kind="arrow-right" size={44} color={PAPER} strokeWidth={3} />
+              </div>
+
+              {/* Coral-Hatched IG Caption Sliding Up Over SHOP NOW */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: loupeCaptionH,
+                  backgroundImage: HATCH_BG,
+                  borderTop: `5px solid ${PAPER}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  padding: '0 56px',
+                  gap: 22,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: 'Geist Mono, monospace',
+                    fontSize: 42,
+                    fontWeight: 900,
+                    color: PAPER,
+                    textShadow: '0 2px 10px rgba(0,0,0,0.45)',
+                  }}
+                >
+                  IG CAPTION
+                </div>
+                <div style={{width: '86%', height: 22, borderRadius: 11, backgroundColor: 'rgba(255,255,255,0.92)'}} />
+                <div style={{width: '58%', height: 22, borderRadius: 11, backgroundColor: 'rgba(255,255,255,0.64)'}} />
+              </div>
+            </div>
+          )}
         </div>
 
         <EditorialCaptions
           clips={manifest.clips}
-          styleId={activeStyle}
-          maxWordsPerPhrase={4}
+          styleId="blueprint"
+          maxWordsPerPhrase={3}
           hasChapterPill
         />
         <ReelSoundtrack
@@ -765,62 +1021,167 @@ export const RFV502Blueprint: React.FC = () => {
   );
 };
 
+// High-contrast dark blueprint navy (#081E3F) cover strictly inside 1:1 & 3:4 IG grid crops
 export const RFV502BlueprintCover: React.FC = () => (
   <ReelFontLoader>
-    <GridCoverFrame
-      styleId="blueprint"
-      kicker="FIG. 02 · $200 AD AUTOPSY"
-      headline="10,000 VIEWS. 0 TAPS."
-      accentWord="0 TAPS."
-      visualNode={
+    <div
+      style={{
+        width: 1080,
+        height: 1920,
+        backgroundColor: BG_NAVY,
+        backgroundImage:
+          'linear-gradient(rgba(147,197,253,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(147,197,253,0.12) 1px, transparent 1px)',
+        backgroundSize: '48px 48px',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      {/* Strictly inside 1:1 (1080x1080, y=420..1500) Instagram profile grid crop */}
+      <div
+        style={{
+          width: 920,
+          height: 980,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 36,
+        }}
+      >
         <div
           style={{
-            width: 780,
-            padding: 36,
-            borderRadius: 34,
-            backgroundColor: NAVY_CARD,
-            border: `3.5px solid ${NAVY_BORDER}`,
+            padding: '10px 28px',
+            borderRadius: 999,
+            border: `2.5px solid ${SKY}`,
+            backgroundColor: PHONE_BG,
+            fontFamily: 'Geist Mono, monospace',
+            fontSize: 28,
+            fontWeight: 800,
+            letterSpacing: '0.08em',
+            color: SKY_SOFT,
+          }}
+        >
+          $200 AD AUTOPSY
+        </div>
+
+        <div
+          style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 24,
+            lineHeight: 1.02,
+            letterSpacing: '-0.03em',
           }}
         >
-          <SneakerVector size={220} />
-          <div
+          <span
             style={{
-              width: '100%',
-              height: 112,
-              borderRadius: 24,
-              backgroundImage:
-                'repeating-linear-gradient(-45deg, rgba(249,115,22,0.92), rgba(249,115,22,0.92) 16px, rgba(194,65,12,0.96) 16px, rgba(194,65,12,0.96) 32px)',
-              border: `3.5px solid ${PAPER}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontFamily: 'Geist Mono, monospace',
-              fontSize: 38,
+              fontFamily: 'Geist, sans-serif',
+              fontSize: 96,
               fontWeight: 900,
               color: PAPER,
             }}
           >
-            CAPTION SWALLOWED CTA
+            10,000 VIEWS.
+          </span>
+          <span
+            style={{
+              fontFamily: 'Geist, sans-serif',
+              fontSize: 104,
+              fontWeight: 900,
+              color: SKY,
+            }}
+          >
+            0 TAPS.
+          </span>
+        </div>
+
+        {/* Visual Hero: Sneaker Ad with Coral Caption Swallowing SHOP NOW */}
+        <div
+          style={{
+            width: 780,
+            height: 410,
+            borderRadius: 36,
+            backgroundColor: PHONE_BG,
+            border: `4px solid ${SKY}`,
+            position: 'relative',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            paddingTop: 34,
+            boxShadow: '0 24px 64px rgba(2, 8, 23, 0.65)',
+          }}
+        >
+          <SneakerVector size={230} />
+          <div
+            style={{
+              position: 'absolute',
+              bottom: 118,
+              width: 540,
+              height: 88,
+              borderRadius: 22,
+              backgroundColor: COBALT,
+              border: `3.5px solid ${SKY_SOFT}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 14,
+              opacity: 0.36,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: 'Geist, sans-serif',
+                fontSize: 38,
+                fontWeight: 900,
+                color: PAPER,
+              }}
+            >
+              SHOP NOW
+            </span>
+            <ReelVectorIcon kind="arrow-right" size={32} color={PAPER} strokeWidth={3} />
           </div>
           <div
             style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 164,
+              backgroundImage: HATCH_BG,
+              borderTop: `4.5px solid ${PAPER}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               fontFamily: 'Geist Mono, monospace',
-              fontSize: 32,
-              fontWeight: 800,
-              color: COBALT_LIGHT,
-              letterSpacing: '0.04em',
+              fontSize: 40,
+              fontWeight: 900,
+              color: PAPER,
+              textShadow: '0 2px 10px rgba(0,0,0,0.45)',
             }}
           >
-            {DOMAIN}
+            IG CAPTION
           </div>
         </div>
-      }
-    />
+
+        <div
+          style={{
+            fontFamily: 'Geist Mono, monospace',
+            fontSize: 38,
+            fontWeight: 800,
+            color: SKY,
+            letterSpacing: '0.02em',
+          }}
+        >
+          {DOMAIN}
+        </div>
+      </div>
+    </div>
   </ReelFontLoader>
 );
 
+export const RFV502_TOTAL_FRAMES = TOTAL;
 export default RFV502Blueprint;

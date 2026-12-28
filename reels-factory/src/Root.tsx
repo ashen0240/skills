@@ -52,7 +52,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV504Tech"
         component={RFV504Tech}
-        durationInFrames={704}
+        durationInFrames={670}
         fps={30}
         width={1080}
         height={1920}
@@ -68,7 +68,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV503Bouncy"
         component={RFV503Bouncy}
-        durationInFrames={651}
+        durationInFrames={649}
         fps={30}
         width={1080}
         height={1920}
@@ -84,7 +84,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV502Blueprint"
         component={RFV502Blueprint}
-        durationInFrames={613}
+        durationInFrames={628}
         fps={30}
         width={1080}
         height={1920}

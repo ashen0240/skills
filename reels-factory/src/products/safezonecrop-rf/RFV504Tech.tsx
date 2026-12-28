@@ -2,45 +2,37 @@ import React from 'react';
 import { AbsoluteFill, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import manifest from './v5-04-tech-multiapp-audio-manifest.json';
 import {
-  BlueprintPhoneFrame, ChapterPillBar, CleanPromptEndCard, CrispBrowserCard, CurvedVectorCursor,
-  EditorialCaptions, GridCoverFrame, LiteralSocialPhoneStage, ReelFontLoader, ReelSoundtrack,
-  ReelVectorIcon, SceneFrame, SegmentedPlatformPills, SpotlightOverlay, StudioGridCanvas,
-  TactileStampBadge, TactileTogglePill,
+  ChapterPillBar,
+  CleanPromptEndCard,
+  CurvedVectorCursor,
+  EditorialCaptions,
+  ReelFontLoader,
+  ReelSoundtrack,
+  ReelVectorIcon,
+  SceneFrame,
+  StudioGridCanvas,
+  TactileTogglePill,
 } from '../../shared';
 
 const STYLE = 'tech' as const;
-const LIME = '#BEF264';
-const DANGER = '#EF4444';
+const BG_OBSIDIAN = '#090A0E';
 const SURFACE = '#12161D';
+const SURFACE_INNER = '#0D1117';
 const BORDER = '#272E38';
 const INK = '#F8FAFC';
+const MUTED = '#94A3B8';
+const LIME = '#BEF264';
+const DANGER = '#EF4444';
+const AMBER = '#F59E0B';
 
-type WordEntry = { word: string; startFrame: number; endFrame: number };
-type ClipEntry = { startFrame: number; durationInFrames: number; words?: WordEntry[] };
+const TOTAL = manifest.totalFrames; // 670
 
-const wordAt = (clip: ClipEntry, needle: string, fallback = 0): number => {
-  const clean = needle.toLowerCase();
-  const hit = clip.words?.find((w) => w.word.toLowerCase().replace(/[^a-z0-9]/g, '').includes(clean));
-  return hit ? hit.startFrame : clip.startFrame + fallback;
-};
-
-const [c0, c1, c2, c3, c4, c5, c6] = manifest.clips as ClipEntry[];
-
-// 13 manifest-anchored kinetic beats — every outer camera framing strictly 47..62 frames
-const T0 = 0;
-const T1 = wordAt(c0, 'over', 50) + 6; // 58 (58f)
-const T2 = wordAt(c1, 'crop', 40); // 110 (52f)
-const T3 = c2.startFrame + 15; // 166 (56f)
-const T4 = wordAt(c2, 'shorts', 63); // 214 (48f)
-const T5 = c3.startFrame; // 265 (51f)
-const T6 = wordAt(c3, 'reels', 48); // 313 (48f)
-const T7 = c4.startFrame; // 363 (50f)
-const T8 = c5.startFrame; // 422 (59f)
-const T9 = wordAt(c5, 'one', 57); // 479 (57f)
-const T10 = wordAt(c5, 'drag', 93) + 11; // 526 (47f)
-const T11 = wordAt(c6, 'export', 32) - 2; // 580 (54f)
-const T12 = wordAt(c6, 'dot', 90) + 2; // 642 (62f)
-const TOTAL = manifest.totalFrames; // 704 (final beat 62f)
+// Continuous 4-Act boundaries aligned to v5-04-tech-multiapp-audio-manifest.json
+const ACT1_START = 0;
+const ACT2_START = 150;
+const ACT3_START = 380;
+const ACT4_START = 540;
+const ACT4_CTA_START = 594;
 
 const CHAPTER_STEPS = [
   { num: '01', label: 'CONFLICT' },
@@ -49,8 +41,8 @@ const CHAPTER_STEPS = [
   { num: '04', label: 'EXPORT' },
 ];
 
-/** Full-opacity 1100px directional velocity whip-pan wrapper (zero ghost dissolves) */
-const WhipStage: React.FC<{ dir?: 'left' | 'right' | 'up'; dur: number; children: React.ReactNode }> = ({
+/** Full-opacity 1080px horizontal whip-pan wrapper (zero ghost crossfades, 8px motion blur) */
+const WhipPan: React.FC<{ dir?: 'left' | 'right'; dur: number; children: React.ReactNode }> = ({
   dir = 'left',
   dur,
   children,
@@ -58,11 +50,13 @@ const WhipStage: React.FC<{ dir?: 'left' | 'right' | 'up'; dur: number; children
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enterP = spring({ frame, fps, config: { damping: 18, stiffness: 220, mass: 0.7 } });
-  const exitP = frame > dur - 8 ? interpolate(frame, [dur - 8, dur], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0;
-  const shift = (1 - enterP) * 1100 - exitP * 1100;
-  const tx = dir === 'left' ? shift : dir === 'right' ? -shift : 0;
-  const ty = dir === 'up' ? shift : 0;
-  const whipPulse = Math.max(Math.abs(1 - enterP), exitP);
+  const exitP =
+    frame > dur - 8
+      ? interpolate(frame, [dur - 8, dur], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : 0;
+  const shift = (1 - enterP) * 1080 - exitP * 1080;
+  const tx = dir === 'left' ? shift : -shift;
+  const blur = Math.max(Math.abs(1 - enterP), exitP) * 8;
   return (
     <div
       style={{
@@ -71,8 +65,8 @@ const WhipStage: React.FC<{ dir?: 'left' | 'right' | 'up'; dur: number; children
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        transform: `translate3d(${tx}px, ${ty}px, 0)`,
-        filter: whipPulse > 0.04 ? `blur(${(whipPulse * 8).toFixed(1)}px)` : 'none',
+        transform: `translate3d(${tx}px, 0, 0)`,
+        filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none',
       }}
     >
       {children}
@@ -80,494 +74,1167 @@ const WhipStage: React.FC<{ dir?: 'left' | 'right' | 'up'; dur: number; children
   );
 };
 
-/** Beat 1 (0..58): One 9:16 clip pulled 3 ways by TikTok, Shorts, Reels */
-const Beat01TugHook: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const tug = spring({ frame: Math.max(0, frame - wordAt(c0, 'three', 24)), fps, config: { damping: 11, stiffness: 180 } });
-  const fightStart = wordAt(c0, 'fighting', 42);
-  const shake = frame >= fightStart ? Math.sin((frame - fightStart) * 1.9) * 10 : 0;
-  const apps: Array<{ kind: 'tiktok' | 'shorts' | 'reels'; label: string; x: number; y: number; color: string }> = [
-    { kind: 'tiktok', label: 'TIKTOK', x: -310 * tug, y: -150 * tug, color: LIME },
-    { kind: 'shorts', label: 'SHORTS', x: 310 * tug, y: -150 * tug, color: DANGER },
-    { kind: 'reels', label: 'REELS', x: 0, y: 315 * tug, color: '#F59E0B' },
-  ];
+/** Persistent cohesive Dark-Tech Vector Phone (zero stock photos, zero <26px micro-chrome, zero red glow) */
+const DarkTechPhone: React.FC<{
+  width?: number;
+  height?: number;
+  borderColor?: string;
+  contentShiftY?: number;
+  contentShiftX?: number;
+  contentScale?: number;
+  tiktokDanger?: number; // 0..1
+  shortsDanger?: number; // 0..1
+  reelsDanger?: number; // 0..1
+  dangerDim?: number; // 0..1 (dims red overlays when green zone lights up)
+  greenZoneP?: number; // 0..1
+  showEditLocked?: boolean;
+  showCenterQuestion?: boolean;
+  showClipTag?: boolean;
+}> = ({
+  width = 376,
+  height = 650,
+  borderColor = BORDER,
+  contentShiftY = 0,
+  contentShiftX = 0,
+  contentScale = 1,
+  tiktokDanger = 0,
+  shortsDanger = 0,
+  reelsDanger = 0,
+  dangerDim = 0,
+  greenZoneP = 0,
+  showEditLocked = false,
+  showCenterQuestion = false,
+  showClipTag = false,
+}) => {
+  const redAlpha = interpolate(dangerDim, [0, 1], [0.9, 0.24]);
+  const shortsH = shortsDanger * 144;
+  const reelsH = reelsDanger * 168;
+  const tiktokW = tiktokDanger * 96;
+
   return (
-    <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={T1 - T0}>
-      <div style={{ position: 'relative', width: 880, height: 860, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {apps.map((app) => (
-          <div
-            key={app.label}
-            style={{
-              position: 'absolute',
-              transform: `translate(${app.x}px, ${app.y}px)`,
-              background: SURFACE,
-              border: `3px solid ${app.color}`,
-              borderRadius: 24,
-              padding: '18px 28px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 14,
-              zIndex: 4,
-            }}
-          >
-            <ReelVectorIcon kind={app.kind} size={36} color={app.color} />
-            <span style={{ fontSize: 32, fontWeight: 800, color: INK }}>{app.label}</span>
-          </div>
-        ))}
+    <div
+      style={{
+        position: 'relative',
+        width,
+        height,
+        borderRadius: 44,
+        background: SURFACE,
+        border: `5px solid ${borderColor}`,
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        boxShadow: '0 24px 56px rgba(0,0,0,0.55)',
+      }}
+    >
+      {/* Subtle dark-tech screen grid */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
+      />
+
+      {/* Dynamic Island notch */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 18,
+          width: 108,
+          height: 22,
+          borderRadius: 11,
+          background: BG_OBSIDIAN,
+          border: `2px solid ${BORDER}`,
+          zIndex: 8,
+        }}
+      />
+
+      {/* Live movable & scalable vector edit subject + caption block */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: `translate3d(${contentShiftX.toFixed(1)}px, ${contentShiftY.toFixed(1)}px, 0) scale(${contentScale.toFixed(3)})`,
+          zIndex: 4,
+        }}
+      >
+        {/* Vector portrait silhouette (head + shoulders) */}
         <div
           style={{
-            width: 340,
-            height: 540,
-            borderRadius: 36,
-            background: '#161C26',
-            border: `4px solid ${frame >= fightStart ? DANGER : LIME}`,
-            transform: `translateX(${shake}px) scale(${interpolate(tug, [0, 1], [1, 0.92])})`,
+            width: 118,
+            height: 118,
+            borderRadius: 59,
+            background: '#273244',
+            border: `4px solid ${showEditLocked ? LIME : INK}`,
+            marginBottom: 14,
+          }}
+        />
+        <div
+          style={{
+            width: 214,
+            height: 132,
+            borderRadius: '108px 108px 28px 28px',
+            background: '#1C2432',
+            border: `3.5px solid ${showEditLocked ? LIME : '#475569'}`,
+            marginBottom: 28,
+          }}
+        />
+        {/* Chunky vector captions bar */}
+        <div
+          style={{
+            padding: '14px 28px',
+            borderRadius: 16,
+            background: showEditLocked ? LIME : SURFACE_INNER,
+            border: `3.5px solid ${showEditLocked ? LIME : INK}`,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 28,
+              fontWeight: 900,
+              letterSpacing: '0.03em',
+              color: showEditLocked ? BG_OBSIDIAN : INK,
+            }}
+          >
+            {showClipTag ? '9:16 CLIP' : 'CAPTIONS'}
+          </span>
+        </div>
+      </div>
+
+      {/* SHORTS top red collision bar */}
+      {shortsDanger > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: shortsH,
+            background: `rgba(239,68,68,${redAlpha.toFixed(2)})`,
+            borderBottom: `4px solid ${DANGER}`,
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+            paddingBottom: 18,
+            gap: 12,
+            zIndex: 5,
+          }}
+        >
+          <ReelVectorIcon kind="shorts" size={30} color={INK} />
+          <span style={{ fontSize: 28, fontWeight: 900, color: INK }}>SHORTS</span>
+        </div>
+      )}
+
+      {/* TIKTOK right-rail red collision bar */}
+      {tiktokDanger > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: shortsH,
+            bottom: reelsH,
+            right: 0,
+            width: tiktokW,
+            background: `rgba(239,68,68,${redAlpha.toFixed(2)})`,
+            borderLeft: `4px solid ${DANGER}`,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: 36,
-            boxShadow: '0 24px 60px rgba(0,0,0,0.55)',
+            justifyContent: 'center',
+            gap: 18,
+            zIndex: 5,
           }}
         >
-          <div style={{ width: '100%', height: 22, borderRadius: 11, background: '#2A3342' }} />
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-            <div style={{ width: 108, height: 108, borderRadius: 54, background: LIME, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <ReelVectorIcon kind="crop" size={56} color="#0A0C0F" />
-            </div>
-            <span style={{ fontSize: 38, fontWeight: 900, color: INK }}>1 CLIP</span>
-          </div>
-          <div style={{ width: '78%', height: 26, borderRadius: 13, background: frame >= fightStart ? DANGER : '#2A3342' }} />
+          <ReelVectorIcon kind="tiktok" size={30} color={INK} />
+          <div style={{ width: 32, height: 32, borderRadius: 16, background: 'rgba(248,250,252,0.85)' }} />
+          <div style={{ width: 32, height: 32, borderRadius: 16, background: 'rgba(248,250,252,0.85)' }} />
         </div>
-      </div>
-    </SceneFrame>
-  );
-};
+      )}
 
-/** Beat 2 (58..110): Drop clip live into branded SafeZoneCrop workspace (HARD_SELL early) */
-const Beat02DropIntoApp: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const dropLocal = Math.max(0, wordAt(c1, 'drop', 0) - T1);
-  const dropP = spring({ frame: Math.max(0, frame - dropLocal), fps, config: { damping: 14, stiffness: 170 } });
-  return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T2 - T1}>
-      <WhipStage dir="left" dur={T2 - T1}>
-        <div style={{ position: 'relative', width: 880 }}>
-          <CrispBrowserCard url="safezonecrop.com" title="SafeZoneCrop" styleId={STYLE} darkChrome width={880}>
-            <div style={{ height: 640, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 36 }}>
-              <div
-                style={{
-                  width: 360,
-                  height: 440,
-                  borderRadius: 32,
-                  border: `3.5px dashed ${dropP > 0.7 ? LIME : BORDER}`,
-                  background: '#0D1117',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 20,
-                  transform: `translateY(${interpolate(dropP, [0, 1], [-180, 0])}px) scale(${interpolate(dropP, [0, 1], [1.14, 1])})`,
-                }}
-              >
-                <ReelVectorIcon kind="crop" size={64} color={LIME} />
-                <span style={{ fontSize: 36, fontWeight: 800, color: INK }}>9:16 CLIP</span>
-                <div style={{ padding: '10px 24px', borderRadius: 999, background: LIME, color: '#0A0C0F', fontSize: 28, fontWeight: 900 }}>
-                  DROPPED
-                </div>
-              </div>
-            </div>
-          </CrispBrowserCard>
-          <CurvedVectorCursor fromX={680} fromY={110} toX={440} toY={390} moveStartFrame={4} moveDurationFrames={22} clickFrame={26} accentColor={LIME} />
+      {/* REELS bottom red collision bar */}
+      {reelsDanger > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: reelsH,
+            background: `rgba(239,68,68,${redAlpha.toFixed(2)})`,
+            borderTop: `4px solid ${DANGER}`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 12,
+            zIndex: 5,
+          }}
+        >
+          <ReelVectorIcon kind="reels" size={30} color={INK} />
+          <span style={{ fontSize: 28, fontWeight: 900, color: INK }}>REELS HUD</span>
         </div>
-      </WhipStage>
-    </SceneFrame>
-  );
-};
+      )}
 
-/** Beat 3 (110..166): Branded SafeZoneCrop 3-app preset switcher locks onto TikTok */
-const Beat03WorkspaceLock: React.FC = () => {
-  const frame = useCurrentFrame();
-  const activeIdx = frame < 20 ? 0 : frame < 36 ? 1 : 0;
-  return (
-    <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={T3 - T2}>
-      <CrispBrowserCard url="safezonecrop.com" title="SafeZoneCrop" styleId={STYLE} darkChrome width={880}>
-        <div style={{ padding: 36, display: 'flex', flexDirection: 'column', gap: 28 }}>
-          <SegmentedPlatformPills
-            styleId={STYLE}
-            activeIndex={activeIdx}
-            items={[
-              { label: 'TikTok 9:16', status: 'CHECK', isHealthy: false },
-              { label: 'YT Shorts', status: 'CLASH', isHealthy: false },
-              { label: 'IG Reels', status: 'CLASH', isHealthy: false },
-            ]}
-          />
+      {/* Center question indicator on "Wait, is any pixel safe?" */}
+      {showCenterQuestion && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 166,
+            bottom: 188,
+            left: 22,
+            right: 112,
+            borderRadius: 20,
+            border: `3.5px dashed ${DANGER}`,
+            background: 'rgba(9,10,14,0.68)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 6,
+          }}
+        >
+          <span style={{ fontSize: 36, fontWeight: 900, color: INK }}>SAFE?</span>
+        </div>
+      )}
+
+      {/* Unmistakable #BEF264 neon-lime 1 GREEN ZONE overlay — label sits cleanly ABOVE top border */}
+      {greenZoneP > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 154,
+            bottom: 178,
+            left: 18,
+            right: 106,
+            borderRadius: 22,
+            border: `4.5px ${showEditLocked ? 'solid' : 'dashed'} ${LIME}`,
+            background: `rgba(190,242,100,${(greenZoneP * (showEditLocked ? 0.2 : 0.14)).toFixed(2)})`,
+            transform: `scale(${interpolate(greenZoneP, [0, 1], [0.84, 1])})`,
+            zIndex: 7,
+            pointerEvents: 'none',
+          }}
+        >
+          {/* Positioned cleanly ABOVE the top border (top: -36px) so it NEVER touches the silhouette head */}
           <div
             style={{
-              height: 220,
-              borderRadius: 28,
-              background: '#0D1117',
-              border: `3px solid ${LIME}`,
+              position: 'absolute',
+              top: -36,
+              left: '50%',
+              transform: 'translateX(-50%)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '0 44px',
+              gap: 8,
+              padding: '3px 14px',
+              borderRadius: 999,
+              background: BG_OBSIDIAN,
+              border: `2.5px solid ${LIME}`,
+              whiteSpace: 'nowrap',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-              <ReelVectorIcon kind="tiktok" size={52} color={LIME} />
-              <span style={{ fontSize: 42, fontWeight: 900, color: INK }}>FIX TIKTOK</span>
+            <ReelVectorIcon kind="shield" size={26} color={LIME} />
+            <span style={{ fontSize: 26, fontWeight: 900, lineHeight: 1.05, color: LIME }}>SAFE ZONE</span>
+          </div>
+
+          {showEditLocked && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 10,
+                right: 10,
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                background: LIME,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <ReelVectorIcon kind="check" size={26} color={BG_OBSIDIAN} />
             </div>
-            <ReelVectorIcon kind="arrow-right" size={44} color={LIME} />
-          </div>
+          )}
+
+          {/* Bottom-right corner drag handle for Act 3 cursor */}
+          <div
+            style={{
+              position: 'absolute',
+              bottom: -8,
+              right: -8,
+              width: 16,
+              height: 16,
+              borderRadius: 4,
+              background: LIME,
+              border: `2.5px solid ${BG_OBSIDIAN}`,
+            }}
+          />
         </div>
-      </CrispBrowserCard>
-    </SceneFrame>
+      )}
+    </div>
   );
 };
 
-/** Beat 4 (166..214): Fix TikTok live on-camera */
-const Beat04FixTikTok: React.FC = () => {
+/** ACT 1 (0..150): Dark-tech phone pulled by 3 platform badges -> zoom-drop (1.0 -> 1.24) into open SafeZoneCrop workspace */
+const Act01ConflictToDrop: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const fixProgress = spring({ frame: Math.max(0, frame - Math.max(4, wordAt(c2, 'tiktok', 27) - T3)), fps, config: { damping: 15, stiffness: 150 } });
-  return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T4 - T3}>
-      <WhipStage dir="left" dur={T4 - T3}>
-        <LiteralSocialPhoneStage appMode="TikTok" postHeadline="HOOK SAFE" postCtaText="WATCH" fixProgress={fixProgress} statusLabelBroken="TIKTOK COVERED" statusLabelFixed="TIKTOK FIXED" styleId={STYLE} />
-      </WhipStage>
-    </SceneFrame>
-  );
-};
 
-/** Beat 5 (214..265): Shorts slices forehead live on-camera inside rounded macro loupe */
-const Beat05ShortsSlices: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const sliceTrigger = Math.max(6, wordAt(c2, 'slices', 77) - T4);
-  const sliceP = spring({ frame: Math.max(0, frame - sliceTrigger), fps, config: { damping: 14, stiffness: 210 } });
-  return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T5 - T4}>
-      <WhipStage dir="left" dur={T5 - T4}>
-        <div style={{ position: 'relative', width: 820, height: 820, borderRadius: 36, border: `4px solid ${DANGER}`, background: SURFACE, overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 40 }}>
-            <div style={{ width: 220, height: 220, borderRadius: 110, background: '#334155', border: `4px solid ${INK}` }} />
-            <div style={{ width: 380, height: 240, borderRadius: '180px 180px 40px 40px', background: '#1E293B', marginTop: 22 }} />
-          </div>
-          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: interpolate(sliceP, [0, 1], [60, 225]), background: 'rgba(239,68,68,0.88)', borderBottom: '5px solid #FCA5A5', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 24, gap: 16 }}>
-            <ReelVectorIcon kind="shorts" size={42} color={INK} />
-            <span style={{ fontSize: 40, fontWeight: 900, color: INK }}>SHORTS TOP BAR</span>
-          </div>
-          <div style={{ position: 'absolute', bottom: 48 }}>
-            <TactileStampBadge text="FOREHEAD SLICED" variant="danger" angleDeg={-4} slamFrame={sliceTrigger + 6} styleId={STYLE} />
-          </div>
-        </div>
-      </WhipStage>
-    </SceneFrame>
-  );
-};
+  // Phase 1A (0..66): 3 platform pills tug-of-war
+  // Phase 1B (66..100): Zoom-drop into SafeZoneCrop workspace
+  // Phase 1C (100..150): Assertive scale push to 1.24x on click lock (breaks 2.8s hold!)
+  const tug = spring({ frame: Math.max(0, frame - 20), fps, config: { damping: 11, stiffness: 185 } });
+  const fightShake = frame >= 42 && frame < 66 ? Math.sin((frame - 42) * 1.9) * 11 : 0;
 
-/** Beat 6 (265..313): Fix Shorts live on-camera */
-const Beat06FixShorts: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const fixProgress = spring({ frame: Math.max(0, frame - Math.max(6, wordAt(c3, 'shorts', 22) - T5 - 8)), fps, config: { damping: 15, stiffness: 150 } });
-  return (
-    <SceneFrame enterTransition="zoom-out" sceneDurationInFrames={T6 - T5}>
-      <LiteralSocialPhoneStage appMode="Shorts" postHeadline="HEAD CLEAR" postCtaText="NEXT" fixProgress={fixProgress} statusLabelBroken="SHORTS SLICED" statusLabelFixed="SHORTS FIXED" styleId={STYLE} />
-    </SceneFrame>
-  );
-};
+  const dropMode = spring({ frame: Math.max(0, frame - 66), fps, config: { damping: 13, stiffness: 165 } });
+  const lockMode = spring({ frame: Math.max(0, frame - 100), fps, config: { damping: 13, stiffness: 175 } });
 
-/** Beat 7 (313..363): Reels buries captions live on-camera inside rounded macro loupe */
-const Beat07ReelsBuries: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const buryTrigger = Math.max(6, wordAt(c3, 'buries', 61) - T6);
-  const buryP = spring({ frame: Math.max(0, frame - buryTrigger), fps, config: { damping: 14, stiffness: 200 } });
-  return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T7 - T6}>
-      <WhipStage dir="right" dur={T7 - T6}>
-        <div style={{ position: 'relative', width: 820, height: 820, borderRadius: 36, border: `4px solid ${DANGER}`, background: SURFACE, overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 155 }}>
-          <div style={{ padding: '22px 44px', borderRadius: 20, background: '#1E293B', border: `3px solid ${LIME}` }}>
-            <span style={{ fontSize: 46, fontWeight: 900, color: INK }}>YOUR CAPTIONS</span>
-          </div>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: interpolate(buryP, [0, 1], [70, 310]), background: 'rgba(239,68,68,0.9)', borderTop: '5px solid #FCA5A5', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
-            <ReelVectorIcon kind="reels" size={44} color={INK} />
-            <span style={{ fontSize: 40, fontWeight: 900, color: INK }}>REELS HUD</span>
-          </div>
-          <div style={{ position: 'absolute', top: 56 }}>
-            <TactileStampBadge text="CAPTIONS BURIED" variant="danger" angleDeg={4} slamFrame={buryTrigger + 6} styleId={STYLE} />
-          </div>
-        </div>
-      </WhipStage>
-    </SceneFrame>
-  );
-};
+  // Dynamic camera scale: 1.0 -> 1.04 (tug) -> 1.12 (zoom-drop at f66) -> 1.24 (assertive push at f100)
+  const stageScale =
+    1.0 +
+    0.04 * tug +
+    0.08 * dropMode +
+    0.12 * lockMode;
+  const stageTilt = interpolate(lockMode, [0, 1], [0, -1.2]);
 
-/** Beat 8 (363..422): Open-loop freeze — "Wait, is any pixel safe?" */
-const Beat08AnyPixelSafe: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const pulse = spring({ frame: Math.max(0, frame - 26), fps, config: { damping: 12, stiffness: 160 } });
-  return (
-    <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={T8 - T7}>
-      <SpotlightOverlay accentColor={DANGER} diameter={760}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 }}>
-          <BlueprintPhoneFrame topObstructionLabel="SHORTS" bottomObstructionLabel="REELS" rightRailLabel="TIKTOK" centerLabel="SAFE?" topShutterFrame={4} bottomShutterFrame={12} rightRailFrame={20} showExteriorDimensions showLaserScanline width={430} height={740} styleId={STYLE} />
-          <div style={{ transform: `scale(${interpolate(pulse, [0, 1], [0.85, 1.04])})`, padding: '14px 36px', borderRadius: 999, background: DANGER, color: INK, fontSize: 34, fontWeight: 900 }}>
-            3 APPS COLLIDING
-          </div>
-        </div>
-      </SpotlightOverlay>
-    </SceneFrame>
-  );
-};
-
-/** Beat 9 (422..479): SafeZoneCrop toggles ON unified neon-lime green zone */
-const Beat09ToggleGreenZone: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const flipLocal = Math.max(8, wordAt(c5, 'lights', 43) - T8 - 10);
-  const lit = spring({ frame: Math.max(0, frame - flipLocal), fps, config: { damping: 14, stiffness: 170 } });
-  return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T9 - T8}>
-      <WhipStage dir="up" dur={T9 - T8}>
-        <CrispBrowserCard url="safezonecrop.com" title="SafeZoneCrop" styleId={STYLE} darkChrome width={880}>
-          <div style={{ padding: 36, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 32 }}>
-            <TactileTogglePill label="ALL-3 SAFE MASK" subBadge="LIVE" flipFrame={flipLocal} leadingIcon="shield" width={760} styleId={STYLE} />
-            <div style={{ width: 760, height: 440, borderRadius: 30, background: '#0D1117', border: `3.5px solid ${lit > 0.4 ? LIME : BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ width: 520, height: 290, borderRadius: 24, border: `4px solid ${LIME}`, background: `rgba(190,242,100,${(lit * 0.18).toFixed(2)})`, transform: `scale(${interpolate(lit, [0, 1], [0.82, 1])})`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
-                <ReelVectorIcon kind="shield" size={48} color={LIME} />
-                <span style={{ fontSize: 40, fontWeight: 900, color: LIME }}>1 GREEN ZONE</span>
-              </div>
-            </div>
-          </div>
-        </CrispBrowserCard>
-      </WhipStage>
-    </SceneFrame>
-  );
-};
-
-/** Beat 10 (479..526): Macro loupe zooms onto neon-lime zone as cursor grabs edit */
-const Beat10MacroGreenZone: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const grabLocal = Math.max(12, wordAt(c5, 'drag', 93) - T9 - 8);
-  const grabP = spring({ frame: Math.max(0, frame - grabLocal), fps, config: { damping: 15, stiffness: 190 } });
-  return (
-    <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={T10 - T9}>
-      <div style={{ position: 'relative', width: 840, height: 820, borderRadius: 36, border: `4px solid ${LIME}`, background: '#0D1117', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: 560, height: 560, borderRadius: 32, border: `5px dashed ${LIME}`, background: 'rgba(190,242,100,0.12)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 32 }}>
-          <span style={{ fontSize: 38, fontWeight: 900, color: LIME }}>SAFE ZONE</span>
-        </div>
-        <div style={{ position: 'absolute', transform: `translate(${interpolate(grabP, [0, 1], [150, 95])}px, ${interpolate(grabP, [0, 1], [190, 120])}px) scale(${interpolate(grabP, [0, 1], [1, 1.06])})`, width: 340, height: 160, borderRadius: 24, background: SURFACE, border: `4px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
-          <ReelVectorIcon kind="crop" size={40} color={LIME} />
-          <span style={{ fontSize: 36, fontWeight: 900, color: INK }}>YOUR EDIT</span>
-        </div>
-        <CurvedVectorCursor fromX={700} fromY={660} toX={540} toY={530} moveStartFrame={4} moveDurationFrames={20} clickFrame={grabLocal} accentColor={LIME} />
-      </div>
-    </SceneFrame>
-  );
-};
-
-/** Beat 11 (526..580): Cursor drags edit cleanly inside green zone live on-camera */
-const Beat11DragEditIn: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const snapLocal = Math.max(8, wordAt(c5, 'in', 119) - T10);
-  const dragP = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 14, stiffness: 140 } });
-  const lockP = spring({ frame: Math.max(0, frame - snapLocal), fps, config: { damping: 13, stiffness: 200 } });
-  return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T11 - T10}>
-      <div style={{ position: 'relative', width: 840, height: 820, borderRadius: 36, border: `4px solid ${LIME}`, background: '#0D1117', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: 580, height: 580, borderRadius: 32, border: `5px solid ${LIME}`, background: `rgba(190,242,100,${interpolate(lockP, [0, 1], [0.12, 0.24]).toFixed(2)})`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ transform: `translate(${interpolate(dragP, [0, 1], [130, 0])}px, ${interpolate(dragP, [0, 1], [150, 0])}px) scale(${interpolate(lockP, [0, 1], [1.04, 1])})`, width: 390, height: 180, borderRadius: 24, background: lockP > 0.5 ? LIME : SURFACE, border: `4px solid ${LIME}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
-            <ReelVectorIcon kind={lockP > 0.5 ? 'check' : 'crop'} size={44} color={lockP > 0.5 ? '#0A0C0F' : LIME} />
-            <span style={{ fontSize: 38, fontWeight: 900, color: lockP > 0.5 ? '#0A0C0F' : INK }}>{lockP > 0.5 ? 'LOCKED IN' : 'YOUR EDIT'}</span>
-          </div>
-        </div>
-        <CurvedVectorCursor fromX={550} fromY={550} toX={430} toY={415} moveStartFrame={2} moveDurationFrames={18} clickFrame={snapLocal} accentColor={LIME} />
-      </div>
-    </SceneFrame>
-  );
-};
-
-/** Beat 12 (580..642): All 3 apps export clean (zero <26px micro-chrome, chunky vector bars only) */
-const Beat12ExportClean: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const apps: Array<{ kind: 'tiktok' | 'shorts' | 'reels'; delay: number }> = [
-    { kind: 'tiktok', delay: 2 },
-    { kind: 'shorts', delay: 9 },
-    { kind: 'reels', delay: 16 },
+  // Platform badges start cleanly OUTSIDE the phone perimeter even at f0 (zero overlap!)
+  const badges: Array<{
+    kind: 'tiktok' | 'shorts' | 'reels';
+    label: string;
+    baseX: number;
+    baseY: number;
+    pullX: number;
+    pullY: number;
+    color: string;
+  }> = [
+    { kind: 'tiktok', label: 'TIKTOK', baseX: -285, baseY: -220, pullX: -328, pullY: -252, color: LIME },
+    { kind: 'shorts', label: 'SHORTS', baseX: 285, baseY: -220, pullX: 328, pullY: -252, color: DANGER },
+    { kind: 'reels', label: 'REELS', baseX: 0, baseY: 385, pullX: 0, pullY: 414, color: AMBER },
   ];
+
+  const badgeExit = interpolate(dropMode, [0, 0.65], [1, 0], { extrapolateRight: 'clamp' });
+  const workspaceOpacity = interpolate(dropMode, [0.15, 0.8], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const phoneDropY = interpolate(dropMode, [0, 0.45, 1], [0, -52, 30]);
+
   return (
-    <SceneFrame enterTransition="none" sceneDurationInFrames={T12 - T11}>
-      <WhipStage dir="left" dur={T12 - T11}>
+    <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={ACT2_START - ACT1_START}>
+      <div
+        style={{
+          position: 'relative',
+          width: 880,
+          height: 880,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: `scale(${stageScale.toFixed(3)}) rotate(${stageTilt.toFixed(2)}deg)`,
+        }}
+      >
+        {/* Sleek open-canvas floating SafeZoneCrop header pill (NO parked 820x820 square box!) */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 46,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 14,
+            padding: '12px 32px',
+            borderRadius: 999,
+            background: SURFACE,
+            border: `3.5px solid ${lockMode > 0.4 ? LIME : BORDER}`,
+            opacity: workspaceOpacity,
+            transform: `translate3d(0, ${interpolate(dropMode, [0, 1], [-28, 0]).toFixed(1)}px, 0) scale(${interpolate(lockMode, [0, 1], [1, 1.04]).toFixed(3)})`,
+            boxShadow: '0 16px 36px rgba(0,0,0,0.45)',
+            zIndex: 8,
+          }}
+        >
+          <ReelVectorIcon kind="shield" size={30} color={LIME} />
+          <span style={{ fontSize: 28, fontWeight: 900, color: INK }}>safezonecrop.com</span>
+        </div>
+
+        {/* Subtle wide horizontal studio deck accent bar behind phone (breaks square silhouette) */}
+        <div
+          style={{
+            position: 'absolute',
+            width: 780,
+            height: 168,
+            borderRadius: 32,
+            background: 'rgba(18,22,29,0.72)',
+            border: `2.5px solid ${lockMode > 0.4 ? LIME : BORDER}`,
+            opacity: workspaceOpacity,
+            transform: `translate3d(0, 32px, 0) scaleX(${interpolate(dropMode, [0, 1], [0.65, 1]).toFixed(3)})`,
+            zIndex: 1,
+          }}
+        />
+
+        {/* 3 Platform Badges — cleanly outside phone at f0, pull outward, then clear for drop */}
+        {badgeExit > 0.02 &&
+          badges.map((b) => {
+            const x = interpolate(tug, [0, 1], [b.baseX, b.pullX]);
+            const y = interpolate(tug, [0, 1], [b.baseY, b.pullY]);
+            return (
+              <div
+                key={b.label}
+                style={{
+                  position: 'absolute',
+                  transform: `translate3d(${x}px, ${y}px, 0) scale(${badgeExit.toFixed(3)})`,
+                  opacity: badgeExit,
+                  background: SURFACE,
+                  border: `3.5px solid ${b.color}`,
+                  borderRadius: 22,
+                  padding: '14px 26px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 12,
+                  zIndex: 6,
+                }}
+              >
+                <ReelVectorIcon kind={b.kind} size={32} color={b.color} />
+                <span style={{ fontSize: 30, fontWeight: 900, color: INK }}>{b.label}</span>
+              </div>
+            );
+          })}
+
+        {/* Persistent Hero Dark-Tech Phone */}
+        <div
+          style={{
+            transform: `translate3d(${fightShake}px, ${phoneDropY}px, 0) scale(${interpolate(dropMode, [0, 1], [1, 0.94])})`,
+            zIndex: 4,
+          }}
+        >
+          <DarkTechPhone
+            width={360}
+            height={610}
+            borderColor={lockMode > 0.4 ? LIME : frame >= 42 && frame < 66 ? DANGER : BORDER}
+            showClipTag
+          />
+        </div>
+
+        {/* Cursor clicks bottom-right edge of dropped phone (well clear of any text!) */}
+        {frame >= 72 && (
+          <CurvedVectorCursor
+            fromX={770}
+            fromY={230}
+            toX={612}
+            toY={690}
+            moveStartFrame={74}
+            moveDurationFrames={24}
+            clickFrame={100}
+            accentColor={LIME}
+          />
+        )}
+      </div>
+    </SceneFrame>
+  );
+};
+
+/** ACT 2 (150..380): Open-canvas 3-app tug-of-war with clamped <=1.18x zoom-ins & ±2deg camera tilt */
+const Act02ThreeAppTugOfWar: React.FC = () => {
+  const frame = useCurrentFrame(); // local 0..230 (global 150..380)
+  const { fps } = useVideoConfig();
+
+  // Exact word-synced triggers (local = global - 150)
+  // c2: "fix"(3) "TikTok"(12) "Shorts"(42) "slices"(54) "forehead"(68)
+  // c3: "fix"(88) "Shorts"(97) "Reels"(114) "buries"(128) "captions"(143)
+  // c4: "Wait"(164) "any"(200) "pixel"(207) "safe"(218)
+  const fixTikTokP = spring({ frame: Math.max(0, frame - 10), fps, config: { damping: 14, stiffness: 155 } });
+  const shortsSliceP = spring({ frame: Math.max(0, frame - 50), fps, config: { damping: 13, stiffness: 195 } });
+  const fixShortsP = spring({ frame: Math.max(0, frame - 94), fps, config: { damping: 14, stiffness: 155 } });
+  const reelsBuryP = spring({ frame: Math.max(0, frame - 126), fps, config: { damping: 13, stiffness: 195 } });
+  const allThreeP = spring({ frame: Math.max(0, frame - 166), fps, config: { damping: 14, stiffness: 150 } });
+
+  // Dynamic camera choreography (5 distinct framings, scale strictly <= 1.18, pushed downward so top bezel stays strictly below y=520px)
+  const zoomShortsIn = spring({ frame: Math.max(0, frame - 42), fps, config: { damping: 14, stiffness: 145 } });
+  const zoomShortsOut = spring({ frame: Math.max(0, frame - 90), fps, config: { damping: 14, stiffness: 145 } });
+  const zoomReelsIn = spring({ frame: Math.max(0, frame - 120), fps, config: { damping: 14, stiffness: 145 } });
+  const zoomAllOut = spring({ frame: Math.max(0, frame - 164), fps, config: { damping: 14, stiffness: 145 } });
+
+  const rawCamScale =
+    1.0 +
+    0.16 * zoomShortsIn -
+    0.14 * zoomShortsOut +
+    0.14 * zoomReelsIn -
+    0.22 * zoomAllOut;
+  const camScale = Math.min(1.18, rawCamScale);
+
+  const camTilt =
+    -2.0 * zoomShortsIn +
+    2.0 * zoomShortsOut +
+    2.0 * zoomReelsIn -
+    2.0 * zoomAllOut;
+
+  const camPanY =
+    36 +
+    28 * zoomShortsIn -
+    28 * zoomShortsOut +
+    8 * zoomReelsIn -
+    20 * zoomAllOut;
+
+  // Live on-camera content motion: starts low-right (hit by TikTok) -> slides UP-LEFT -> hits Shorts top -> slides DOWN -> hits Reels bottom -> returns center
+  const contentShiftX = interpolate(fixTikTokP, [0, 1], [34, -22]) + interpolate(allThreeP, [0, 1], [0, 12]);
+  const contentShiftY =
+    interpolate(fixTikTokP, [0, 1], [52, -124]) +
+    interpolate(fixShortsP, [0, 1], [0, 238]) +
+    interpolate(allThreeP, [0, 1], [0, -114]);
+
+  // Danger overlays: TikTok on at start, dims when Shorts slices, returns on All-3
+  const tiktokDanger = Math.max(
+    interpolate(shortsSliceP, [0, 1], [1, 0]),
+    allThreeP
+  );
+  const shortsDanger = Math.max(
+    shortsSliceP * interpolate(reelsBuryP, [0, 1], [1, 0]),
+    allThreeP
+  );
+  const reelsDanger = Math.max(reelsBuryP, allThreeP);
+
+  // Clean status pill above the phone (changes live per beat, >= 28px)
+  const pillText =
+    frame < 44
+      ? fixTikTokP > 0.55
+        ? 'TIKTOK CLEAR'
+        : 'FIX TIKTOK'
+      : frame < 92
+      ? 'FOREHEAD SLICED'
+      : frame < 122
+      ? 'SHORTS CLEAR'
+      : frame < 166
+      ? 'CAPTIONS BURIED'
+      : '3 APPS COLLIDING';
+  const pillIsDanger = (frame >= 44 && frame < 92) || frame >= 122;
+
+  return (
+    <SceneFrame enterTransition="none" sceneDurationInFrames={ACT3_START - ACT2_START}>
+      {/* Open obsidian grid stage — NO parked centered square box! */}
+      <div
+        style={{
+          position: 'relative',
+          width: 880,
+          height: 880,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {/* Moving Camera World with clamped <=1.18x Zoom-Ins & ±2deg Tilt */}
+        <div
+          style={{
+            transform: `translate3d(0, ${camPanY.toFixed(1)}px, 0) scale(${camScale.toFixed(3)}) rotate(${camTilt.toFixed(2)}deg)`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <DarkTechPhone
+            width={388}
+            height={668}
+            borderColor={pillIsDanger ? DANGER : LIME}
+            contentShiftX={contentShiftX}
+            contentShiftY={contentShiftY}
+            tiktokDanger={tiktokDanger}
+            shortsDanger={shortsDanger}
+            reelsDanger={reelsDanger}
+            showCenterQuestion={allThreeP > 0.55}
+          />
+        </div>
+
+        {/* Crisp Live Status Pill pinned cleanly at top */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 12,
+            padding: '12px 34px',
+            borderRadius: 999,
+            background: pillIsDanger ? DANGER : LIME,
+            color: pillIsDanger ? INK : BG_OBSIDIAN,
+            fontSize: 30,
+            fontWeight: 900,
+            letterSpacing: '0.03em',
+            boxShadow: '0 14px 30px rgba(0,0,0,0.5)',
+            zIndex: 10,
+          }}
+        >
+          {pillText}
+        </div>
+      </div>
+    </SceneFrame>
+  );
+};
+
+/** ACT 3 (380..540): Pull wide (0.96x) for ALL-3 SAFE MASK flip -> punch in 1.32x as REAL silhouette + CAPTIONS heal live -> blur(8px) whip-pan exit */
+const Act03GreenZoneSnap: React.FC = () => {
+  const frame = useCurrentFrame(); // local 0..160 (global 380..540)
+  const { fps } = useVideoConfig();
+
+  // Exact word-synced triggers (local = global - 380)
+  // c5: "lights"(45) "one"(58) "green"(65) "drag"(91) "edit"(105) "in"(113)
+  const toggleFlipFrame = 42;
+  const greenLitP = spring({ frame: Math.max(0, frame - toggleFlipFrame), fps, config: { damping: 14, stiffness: 175 } });
+  const punchInP = spring({ frame: Math.max(0, frame - 68), fps, config: { damping: 14, stiffness: 150 } });
+  const healP = spring({ frame: Math.max(0, frame - 84), fps, config: { damping: 10, stiffness: 145 } });
+  const snapLockP = spring({ frame: Math.max(0, frame - 112), fps, config: { damping: 9, stiffness: 220 } });
+
+  // Beat 3A (0..68): Pull wide 0.96x for toggle + full phone
+  // Beat 3B (68..150): Punch in 1.14x centered on illuminated green safe zone with bouncy tactile recoil on lock
+  // (keeps bottom phone bezel at localY ~785px so '✓ LOCKED IN' sits cleanly BELOW the phone bezel at top: 814px)
+  const recoilPulse = interpolate(snapLockP, [0, 0.45, 1], [1.0, 1.045, 1.0]);
+  const camScale = interpolate(punchInP, [0, 1], [0.96, 1.14]) * recoilPulse;
+  const camPanX = interpolate(punchInP, [0, 1], [0, 48]);
+  const camPanY = interpolate(punchInP, [0, 1], [54, -36]);
+  const camTilt = interpolate(punchInP, [0, 0.65, 1], [0, -1.4, 0]);
+
+  // Live on-camera healing: REAL person silhouette + CAPTIONS physically scale (1.0 -> 0.72) & glide into the green safe zone!
+  const contentShiftX = interpolate(healP, [0, 1], [28, -44]);
+  const contentShiftY = interpolate(healP, [0, 1], [42, -12]);
+  const contentRecoil = interpolate(snapLockP, [0, 0.45, 1], [1.0, 1.08, 1.0]);
+  const contentScale = interpolate(healP, [0, 1], [1.0, 0.72]) * contentRecoil;
+
+  // Toggle pill slides gracefully up & out as camera punches in onto the phone
+  const toggleOpacity = interpolate(punchInP, [0, 0.55], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const toggleShiftY = interpolate(punchInP, [0, 1], [0, -84]);
+
+  // Motion-blurred horizontal whip-pan exit (f530..540, local 150..160) launching into Act 4A
+  const exitWhipP =
+    frame > 150
+      ? interpolate(frame, [150, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : 0;
+  const exitTx = -exitWhipP * 1080;
+  const exitBlur = exitWhipP * 8;
+
+  // Clean neon-lime LOCKED IN stamp slamming cleanly below the phone bezel at local 114
+  const stampPop = spring({ frame: Math.max(0, frame - 114), fps, config: { damping: 10, stiffness: 230 } });
+
+  return (
+    <SceneFrame enterTransition="none" sceneDurationInFrames={ACT4_START - ACT3_START}>
+      <div
+        style={{
+          position: 'relative',
+          width: 880,
+          height: 880,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: `translate3d(${exitTx.toFixed(1)}px, 0, 0)`,
+          filter: exitBlur > 0.3 ? `blur(${exitBlur.toFixed(1)}px)` : 'none',
+        }}
+      >
+        {/* Beat 3A Floating ALL-3 SAFE MASK Toggle Pill (no parked square outer box!) */}
+        {toggleOpacity > 0.02 && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 24,
+              opacity: toggleOpacity,
+              transform: `translate3d(0, ${toggleShiftY.toFixed(1)}px, 0) scale(0.96)`,
+              zIndex: 10,
+            }}
+          >
+            <TactileTogglePill
+              label="ALL-3 SAFE MASK"
+              subBadge="LIVE"
+              flipFrame={toggleFlipFrame}
+              leadingIcon="shield"
+              width={740}
+              styleId={STYLE}
+            />
+          </div>
+        )}
+
+        {/* Persistent Dark-Tech Phone — NEVER swapped out; REAL silhouette + CAPTIONS heal live on-camera */}
+        <div
+          style={{
+            transform: `translate3d(${camPanX.toFixed(1)}px, ${camPanY.toFixed(1)}px, 0) scale(${camScale.toFixed(3)}) rotate(${camTilt.toFixed(2)}deg)`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 4,
+          }}
+        >
+          <DarkTechPhone
+            width={388}
+            height={668}
+            borderColor={greenLitP > 0.35 ? LIME : BORDER}
+            contentShiftX={contentShiftX}
+            contentShiftY={contentShiftY}
+            contentScale={contentScale}
+            tiktokDanger={1}
+            shortsDanger={1}
+            reelsDanger={1}
+            dangerDim={greenLitP}
+            greenZoneP={greenLitP}
+            showEditLocked={snapLockP > 0.45}
+          />
+        </div>
+
+        {/* Clean '✓ LOCKED IN' badge positioned strictly BELOW the phone bezel (never overlaps REELS HUD!) */}
+        {frame >= 114 && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 814,
+              left: '50%',
+              transform: `translateX(-50%) scale(${interpolate(stampPop, [0, 1], [1.5, 1]).toFixed(3)}) rotate(-2deg)`,
+              opacity: Math.min(1, stampPop * 1.4),
+              padding: '12px 32px',
+              borderRadius: 18,
+              background: LIME,
+              border: `4px solid ${BG_OBSIDIAN}`,
+              boxShadow: '0 16px 36px rgba(0,0,0,0.6)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              whiteSpace: 'nowrap',
+              zIndex: 12,
+            }}
+          >
+            <ReelVectorIcon kind="check" size={32} color={BG_OBSIDIAN} />
+            <span style={{ fontSize: 32, fontWeight: 900, letterSpacing: '0.03em', color: BG_OBSIDIAN }}>
+              LOCKED IN
+            </span>
+          </div>
+        )}
+
+        {/* Cursor 1: Clicks right edge of ALL-3 SAFE MASK toggle switch (never over label text!) */}
+        {frame < 70 && (
+          <CurvedVectorCursor
+            fromX={810}
+            fromY={230}
+            toX={770}
+            toY={72}
+            moveStartFrame={14}
+            moveDurationFrames={24}
+            clickFrame={toggleFlipFrame}
+            accentColor={LIME}
+            hideAfterFrame={68}
+          />
+        )}
+
+        {/* Cursor 2: Anchored to bottom-right corner handle of the green safe box (well clear of CAPTIONS!) */}
+        {frame >= 74 && (
+          <CurvedVectorCursor
+            fromX={710}
+            fromY={668}
+            toX={592}
+            toY={584}
+            moveStartFrame={84}
+            moveDurationFrames={28}
+            clickFrame={112}
+            accentColor={LIME}
+            hideAfterFrame={138}
+          />
+        )}
+      </div>
+    </SceneFrame>
+  );
+};
+
+/** ACT 4A (540..594): blur(8px) horizontal whip-pan splitting the healed phone into 3 staggered exporting phones */
+const Act04ExportTrio: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dur = ACT4_CTA_START - ACT4_START;
+
+  const phones: Array<{ kind: 'tiktok' | 'shorts' | 'reels'; label: string; delay: number; startSpreadX: number }> = [
+    { kind: 'tiktok', label: 'TIKTOK', delay: 2, startSpreadX: 160 },
+    { kind: 'shorts', label: 'SHORTS', delay: 7, startSpreadX: 0 },
+    { kind: 'reels', label: 'REELS', delay: 12, startSpreadX: -160 },
+  ];
+
+  const badgePop = spring({ frame: Math.max(0, frame - 18), fps, config: { damping: 13, stiffness: 185 } });
+
+  return (
+    <SceneFrame enterTransition="none" sceneDurationInFrames={dur}>
+      <WhipPan dir="left" dur={dur}>
         <div style={{ width: 880, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34 }}>
-          <div style={{ display: 'flex', gap: 26, width: '100%', justifyContent: 'center' }}>
-            {apps.map((app) => {
-              const p = spring({ frame: Math.max(0, frame - app.delay), fps, config: { damping: 14, stiffness: 180 } });
+          <div style={{ display: 'flex', gap: 24, width: '100%', justifyContent: 'center' }}>
+            {phones.map((p) => {
+              const split = spring({ frame: Math.max(0, frame - p.delay), fps, config: { damping: 12, stiffness: 195 } });
+              const checkPop = spring({
+                frame: Math.max(0, frame - (p.delay + 10)),
+                fps,
+                config: { damping: 10, stiffness: 220 },
+              });
+              const tx = interpolate(split, [0, 1], [p.startSpreadX, 0]);
+              const ty = interpolate(split, [0, 1], [54, 0]);
               return (
-                <div key={app.kind} style={{ width: 268, height: 500, borderRadius: 34, background: SURFACE, border: `4px solid ${LIME}`, transform: `translateY(${interpolate(p, [0, 1], [70, 0])}px) scale(${interpolate(p, [0, 1], [0.9, 1])})`, padding: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <ReelVectorIcon kind={app.kind} size={44} color={INK} />
-                  <div style={{ width: '100%', height: 220, borderRadius: 20, border: `3.5px solid ${LIME}`, background: 'rgba(190,242,100,0.16)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14 }}>
-                    <div style={{ width: '68%', height: 18, borderRadius: 9, background: LIME }} />
-                    <div style={{ width: '48%', height: 18, borderRadius: 9, background: INK }} />
+                <div
+                  key={p.kind}
+                  style={{
+                    width: 272,
+                    height: 520,
+                    borderRadius: 36,
+                    background: SURFACE,
+                    border: `4px solid ${LIME}`,
+                    transform: `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${interpolate(split, [0, 1], [0.86, 1]).toFixed(3)})`,
+                    padding: '26px 22px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    boxShadow: '0 20px 44px rgba(0,0,0,0.5)',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <ReelVectorIcon kind={p.kind} size={34} color={INK} />
+                    <span style={{ fontSize: 26, fontWeight: 900, color: INK }}>{p.label}</span>
                   </div>
-                  <div style={{ width: 64, height: 64, borderRadius: 32, background: LIME, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <ReelVectorIcon kind="check" size={38} color="#0A0C0F" />
+
+                  {/* Healed Neon-Lime Safe Zone echoing the real silhouette + CAPTIONS from Act 3 */}
+                  <div
+                    style={{
+                      width: '100%',
+                      height: 236,
+                      borderRadius: 22,
+                      border: `3.5px solid ${LIME}`,
+                      background: 'rgba(190,242,100,0.16)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: 58,
+                        height: 58,
+                        borderRadius: 29,
+                        background: '#273244',
+                        border: `3px solid ${LIME}`,
+                      }}
+                    />
+                    <div
+                      style={{
+                        width: 104,
+                        height: 54,
+                        borderRadius: '52px 52px 14px 14px',
+                        background: '#1C2432',
+                        border: `2.5px solid ${LIME}`,
+                      }}
+                    />
+                    <div
+                      style={{
+                        padding: '6px 18px',
+                        borderRadius: 10,
+                        background: LIME,
+                      }}
+                    >
+                      <span style={{ fontSize: 20, fontWeight: 900, color: BG_OBSIDIAN }}>CAPTIONS</span>
+                    </div>
+                  </div>
+
+                  {/* Wave Checkmark */}
+                  <div
+                    style={{
+                      width: 66,
+                      height: 66,
+                      borderRadius: 33,
+                      background: LIME,
+                      transform: `scale(${interpolate(checkPop, [0, 1], [0.2, 1])})`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <ReelVectorIcon kind="check" size={38} color={BG_OBSIDIAN} />
                   </div>
                 </div>
               );
             })}
           </div>
-          <div style={{ padding: '16px 44px', borderRadius: 999, background: LIME, color: '#0A0C0F', fontSize: 38, fontWeight: 900 }}>
+
+          <div
+            style={{
+              padding: '16px 46px',
+              borderRadius: 999,
+              background: LIME,
+              color: BG_OBSIDIAN,
+              fontSize: 38,
+              fontWeight: 900,
+              transform: `scale(${interpolate(badgePop, [0, 1], [0.85, 1])})`,
+            }}
+          >
             3 / 3 EXPORT CLEAN
           </div>
         </div>
-      </WhipStage>
+      </WhipPan>
     </SceneFrame>
   );
 };
 
-/** Beat 13 (642..704): Direct HARD_SELL CTA close on safezonecrop.com */
-const Beat13EndCard: React.FC = () => {
+/** ACT 4B (594..670): Horizontal whip-pan into crisp HARD_SELL safezonecrop.com CTA close */
+const Act04EndCard: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const dur = TOTAL - T12;
-  const pushScale = interpolate(frame, [0, dur], [0.97, 1.055], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const driftY = interpolate(frame, [0, dur], [18, -18], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const barPct = interpolate(frame, [8, dur - 6], [12, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const ctaPop = spring({ frame: Math.max(0, frame - 36), fps, config: { damping: 13, stiffness: 190 } });
+  const dur = TOTAL - ACT4_CTA_START;
+
+  const pushScale = interpolate(frame, [0, dur], [0.98, 1.045], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const barPct = interpolate(frame, [6, dur - 10], [10, 100], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const ctaClickFrame = 30;
+  const ctaPop = spring({ frame: Math.max(0, frame - ctaClickFrame), fps, config: { damping: 12, stiffness: 190 } });
+
   return (
-    <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={dur}>
-      <div
-        style={{
-          position: 'relative',
-          width: 880,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 28,
-          transform: `translateY(${driftY}px) scale(${pushScale})`,
-        }}
-      >
-        <CleanPromptEndCard
-          domain="safezonecrop.com"
-          tagline="One green zone. All three apps."
-          chips={[
-            { icon: 'tiktok', label: 'TikTok' },
-            { icon: 'shorts', label: 'Shorts' },
-            { icon: 'reels', label: 'Reels' },
-          ]}
-          styleId={STYLE}
-          enterFrame={0}
-        />
+    <SceneFrame enterTransition="none" sceneDurationInFrames={dur}>
+      <WhipPan dir="left" dur={dur + 12}>
         <div
           style={{
-            width: '100%',
-            height: 12,
-            borderRadius: 999,
-            background: BORDER,
-            overflow: 'hidden',
+            position: 'relative',
+            width: 880,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 28,
+            transform: `scale(${pushScale.toFixed(3)})`,
           }}
         >
+          <CleanPromptEndCard
+            domain="safezonecrop.com"
+            tagline="One green zone. All three apps."
+            chips={[
+              { icon: 'tiktok', label: 'TikTok' },
+              { icon: 'shorts', label: 'Shorts' },
+              { icon: 'reels', label: 'Reels' },
+            ]}
+            styleId={STYLE}
+            enterFrame={2}
+          />
+
           <div
             style={{
-              width: `${barPct.toFixed(1)}%`,
-              height: '100%',
+              width: '100%',
+              height: 12,
               borderRadius: 999,
-              background: LIME,
+              background: BORDER,
+              overflow: 'hidden',
             }}
+          >
+            <div
+              style={{
+                width: `${barPct.toFixed(1)}%`,
+                height: '100%',
+                borderRadius: 999,
+                background: LIME,
+              }}
+            />
+          </div>
+
+          <div
+            style={{
+              padding: '16px 44px',
+              borderRadius: 999,
+              background: ctaPop > 0.4 ? LIME : SURFACE,
+              border: `3.5px solid ${LIME}`,
+              color: ctaPop > 0.4 ? BG_OBSIDIAN : LIME,
+              fontSize: 34,
+              fontWeight: 900,
+              transform: `scale(${interpolate(ctaPop, [0, 1], [0.94, 1.04])})`,
+            }}
+          >
+            TRY SAFEZONECROP.COM
+          </div>
+
+          {/* Cursor clicks bottom-right edge of TRY SAFEZONECROP.COM pill — NEVER covering domain text! */}
+          <CurvedVectorCursor
+            fromX={810}
+            fromY={600}
+            toX={696}
+            toY={518}
+            moveStartFrame={12}
+            moveDurationFrames={18}
+            clickFrame={ctaClickFrame}
+            accentColor={LIME}
           />
         </div>
-        <div
-          style={{
-            padding: '14px 40px',
-            borderRadius: 999,
-            background: ctaPop > 0.45 ? LIME : SURFACE,
-            border: `3px solid ${LIME}`,
-            color: ctaPop > 0.45 ? '#0A0C0F' : LIME,
-            fontSize: 34,
-            fontWeight: 900,
-            transform: `scale(${interpolate(ctaPop, [0, 1], [0.92, 1.04])})`,
-          }}
-        >
-          TRY SAFEZONECROP.COM
-        </div>
-        <CurvedVectorCursor
-          fromX={760}
-          fromY={410}
-          toX={440}
-          toY={110}
-          moveStartFrame={16}
-          moveDurationFrames={20}
-          clickFrame={36}
-          accentColor={LIME}
-        />
-      </div>
+      </WhipPan>
     </SceneFrame>
   );
 };
 
 export const RFV504Tech: React.FC = () => {
   const frame = useCurrentFrame();
-  const activeChapter = frame < T2 ? 0 : frame < T8 ? 1 : frame < T11 ? 2 : 3;
+  const activeChapter = frame < ACT2_START ? 0 : frame < ACT3_START ? 1 : frame < ACT4_START ? 2 : 3;
+
   const sfxEvents = [
-    { frame: T1, sfx: 'whoosh' as const, volume: 0.12 },
-    { frame: T4, sfx: 'pop' as const, volume: 0.13 },
-    { frame: T6, sfx: 'pop' as const, volume: 0.13 },
-    { frame: T8 + 20, sfx: 'click' as const, volume: 0.12 },
-    { frame: T11, sfx: 'pop' as const, volume: 0.13 },
+    { frame: 68, sfx: 'whoosh' as const, volume: 0.12 },
+    { frame: 202, sfx: 'pop' as const, volume: 0.13 },
+    { frame: 276, sfx: 'pop' as const, volume: 0.13 },
+    { frame: 422, sfx: 'click' as const, volume: 0.13 },
+    { frame: 540, sfx: 'pop' as const, volume: 0.13 },
   ];
+
   return (
     <ReelFontLoader>
       <StudioGridCanvas styleId={STYLE} subtleGridDrift>
-        <ReelSoundtrack clips={manifest.clips} fullVoAudioFile={manifest.fullVoAudioFile} fullVoStartFrame={manifest.fullVoStartFrame} fullVoPlaybackRate={1.0} musicBed="none" sfxEvents={sfxEvents} />
+        <ReelSoundtrack
+          clips={manifest.clips}
+          fullVoAudioFile={manifest.fullVoAudioFile}
+          fullVoStartFrame={manifest.fullVoStartFrame}
+          fullVoPlaybackRate={1.0}
+          musicBed="none"
+          sfxEvents={sfxEvents}
+        />
         <ChapterPillBar steps={CHAPTER_STEPS} activeIndex={activeChapter} styleId={STYLE} />
-        <EditorialCaptions clips={manifest.clips} styleId={STYLE} maxWordsPerPhrase={4} hasChapterPill />
-        <Sequence from={T0} durationInFrames={T1 - T0}><Beat01TugHook /></Sequence>
-        <Sequence from={T1} durationInFrames={T2 - T1}><Beat02DropIntoApp /></Sequence>
-        <Sequence from={T2} durationInFrames={T3 - T2}><Beat03WorkspaceLock /></Sequence>
-        <Sequence from={T3} durationInFrames={T4 - T3}><Beat04FixTikTok /></Sequence>
-        <Sequence from={T4} durationInFrames={T5 - T4}><Beat05ShortsSlices /></Sequence>
-        <Sequence from={T5} durationInFrames={T6 - T5}><Beat06FixShorts /></Sequence>
-        <Sequence from={T6} durationInFrames={T7 - T6}><Beat07ReelsBuries /></Sequence>
-        <Sequence from={T7} durationInFrames={T8 - T7}><Beat08AnyPixelSafe /></Sequence>
-        <Sequence from={T8} durationInFrames={T9 - T8}><Beat09ToggleGreenZone /></Sequence>
-        <Sequence from={T9} durationInFrames={T10 - T9}><Beat10MacroGreenZone /></Sequence>
-        <Sequence from={T10} durationInFrames={T11 - T10}><Beat11DragEditIn /></Sequence>
-        <Sequence from={T11} durationInFrames={T12 - T11}><Beat12ExportClean /></Sequence>
-        <Sequence from={T12} durationInFrames={TOTAL - T12}><Beat13EndCard /></Sequence>
+        <EditorialCaptions clips={manifest.clips} styleId={STYLE} maxWordsPerPhrase={3} hasChapterPill />
+
+        <Sequence from={ACT1_START} durationInFrames={ACT2_START - ACT1_START}>
+          <Act01ConflictToDrop />
+        </Sequence>
+        <Sequence from={ACT2_START} durationInFrames={ACT3_START - ACT2_START}>
+          <Act02ThreeAppTugOfWar />
+        </Sequence>
+        <Sequence from={ACT3_START} durationInFrames={ACT4_START - ACT3_START}>
+          <Act03GreenZoneSnap />
+        </Sequence>
+        <Sequence from={ACT4_START} durationInFrames={ACT4_CTA_START - ACT4_START}>
+          <Act04ExportTrio />
+        </Sequence>
+        <Sequence from={ACT4_CTA_START} durationInFrames={TOTAL - ACT4_CTA_START}>
+          <Act04EndCard />
+        </Sequence>
       </StudioGridCanvas>
     </ReelFontLoader>
   );
 };
 
+/** Explicit opaque #090A0E carbon obsidian grid cover (strictly inside 1:1 & 3:4 IG profile crops) */
 export const RFV504TechCover: React.FC = () => (
   <ReelFontLoader>
-    <AbsoluteFill>
-      <GridCoverFrame
-        kicker="safezonecrop.com"
-        headline="One Green Zone."
-        accentWord="Green"
-        styleId={STYLE}
-        visualNode={
-          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-            {(['tiktok', 'shorts', 'reels'] as const).map((kind) => (
-              <div key={kind} style={{ width: 170, height: 250, borderRadius: 28, background: SURFACE, border: `4px solid ${LIME}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: 24 }}>
-                <ReelVectorIcon kind={kind} size={40} color={INK} />
-                <div style={{ width: '100%', height: 84, borderRadius: 14, background: 'rgba(190,242,100,0.2)', border: `3px solid ${LIME}` }} />
-                <ReelVectorIcon kind="check" size={32} color={LIME} />
+    <AbsoluteFill
+      style={{
+        backgroundColor: BG_OBSIDIAN,
+        backgroundImage:
+          'linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px)',
+        backgroundSize: '64px 64px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontFamily: 'Geist, system-ui, sans-serif',
+      }}
+    >
+      <div
+        style={{
+          width: 920,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 44,
+        }}
+      >
+        {/* Domain Kicker Pill */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 14,
+            padding: '14px 34px',
+            borderRadius: 999,
+            backgroundColor: SURFACE,
+            border: `3px solid ${BORDER}`,
+          }}
+        >
+          <ReelVectorIcon kind="shield" size={32} color={LIME} />
+          <span style={{ fontSize: 32, fontWeight: 800, color: LIME, letterSpacing: '0.02em' }}>
+            safezonecrop.com
+          </span>
+        </div>
+
+        {/* High-Contrast Headline on Opaque Obsidian Canvas */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'baseline',
+            justifyContent: 'center',
+            gap: '0 22px',
+            lineHeight: 1.04,
+            textAlign: 'center',
+          }}
+        >
+          <span style={{ fontSize: 108, fontWeight: 900, color: INK, letterSpacing: '-0.03em' }}>One</span>
+          <span style={{ fontSize: 108, fontWeight: 900, color: LIME, letterSpacing: '-0.03em' }}>Green</span>
+          <span style={{ fontSize: 108, fontWeight: 900, color: INK, letterSpacing: '-0.03em' }}>Zone.</span>
+        </div>
+
+        {/* 3 Dark-Tech Platform Phones (TikTok, Shorts, Reels) */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28 }}>
+          {(
+            [
+              { kind: 'tiktok', label: 'TIKTOK' },
+              { kind: 'shorts', label: 'SHORTS' },
+              { kind: 'reels', label: 'REELS' },
+            ] as const
+          ).map((item) => (
+            <div
+              key={item.kind}
+              style={{
+                width: 248,
+                height: 360,
+                borderRadius: 34,
+                backgroundColor: SURFACE,
+                border: `4px solid ${LIME}`,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '26px 22px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <ReelVectorIcon kind={item.kind} size={32} color={INK} />
+                <span style={{ fontSize: 26, fontWeight: 900, color: INK }}>{item.label}</span>
               </div>
-            ))}
-          </div>
-        }
-      />
+              <div
+                style={{
+                  width: '100%',
+                  height: 146,
+                  borderRadius: 20,
+                  backgroundColor: 'rgba(190,242,100,0.18)',
+                  border: `3.5px solid ${LIME}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 12,
+                }}
+              >
+                <div style={{ width: '68%', height: 14, borderRadius: 7, backgroundColor: LIME }} />
+                <div style={{ width: '48%', height: 14, borderRadius: 7, backgroundColor: MUTED }} />
+              </div>
+              <div
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 26,
+                  backgroundColor: LIME,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <ReelVectorIcon kind="check" size={32} color={BG_OBSIDIAN} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </AbsoluteFill>
   </ReelFontLoader>
 );
