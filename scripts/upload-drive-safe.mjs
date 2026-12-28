@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { findGdriveBinary } from './lib/runtime-bins.mjs';
+
+const GDRIVE_BIN = findGdriveBinary();
 
 /**
  * Rate-limit-safe Google Drive CLI wrapper for `studio-pipeline` (v7.1).
@@ -30,7 +34,7 @@ function isRateLimitError(combinedOutput) {
 function runGdriveWithRetry(args) {
   sleep(PACING_MS);
   for (let attempt = 0; attempt <= BACKOFF_SECONDS.length; attempt++) {
-    const res = spawnSync('gdrive', args, { encoding: 'utf8' });
+    const res = spawnSync(GDRIVE_BIN, args, { encoding: 'utf8' });
     const stdout = res.stdout || '';
     const stderr = res.stderr || '';
     const combined = `${stdout}\n${stderr}`;
@@ -121,7 +125,17 @@ function main() {
   }
 
   if (action === 'ls') {
-    console.log(runGdriveWithRetry(['readonly', 'ls', arg1]));
+    const extra = rest.slice(1);
+    console.log(runGdriveWithRetry(['readonly', 'ls', arg1, ...extra]));
+    return;
+  }
+
+  if (action === 'download') {
+    if (!arg2) throw new Error('download requires <fileId> and <destPath>');
+    mkdirSync(dirname(arg2), { recursive: true });
+    const out = runGdriveWithRetry(['readonly', 'download', arg1, '--output', arg2]);
+    if (out) console.log(out);
+    console.log(`DOWNLOADED=${arg2}`);
     return;
   }
 
@@ -130,7 +144,7 @@ function main() {
     return;
   }
 
-  throw new Error(`Unknown action "${action}". Expected mkdir | upload | upload-many | update | ls | trash.`);
+  throw new Error(`Unknown action "${action}". Expected mkdir | upload | upload-many | update | ls | download | trash.`);
 }
 
 main();

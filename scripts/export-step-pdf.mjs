@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { findChromeBinary } from './lib/runtime-bins.mjs';
 
 const args = process.argv.slice(2);
 const landscape = args.includes('--landscape');
@@ -18,12 +19,12 @@ if (!inputPath || !outputPath) {
   process.exit(1);
 }
 
-const chromeBin =
-  process.env.CHROME_BIN ||
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromeBin = findChromeBinary();
 
-if (!fs.existsSync(chromeBin)) {
-  console.error(`Chrome binary not found at ${chromeBin}. Set CHROME_BIN env var.`);
+if (!chromeBin) {
+  console.error(
+    'Chrome/Chromium binary not found (checked CHROME_BIN, macOS Chrome, Linux google-chrome/chromium, Remotion & Playwright caches). Install Chromium or set CHROME_BIN.',
+  );
   process.exit(1);
 }
 

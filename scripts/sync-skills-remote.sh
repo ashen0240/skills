@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="/Users/andy/repos/skills"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 LOCK_DIR="/tmp/skills-auto-sync.lock"
 LOG_DIR="${HOME}/.gemini/antigravity/logs"
 LOG_FILE="${LOG_DIR}/skills-auto-sync.log"
