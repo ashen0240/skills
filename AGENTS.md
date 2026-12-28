@@ -10,6 +10,8 @@ Before starting any Website or Reels task on a fresh machine or Antigravity Remo
 `./install.sh` automatically symlinks all 4 skills, registers `plugins/` (`deadlock-guard`, `skills-auto-sync`), installs dependencies, synthesizes SFX/music beds, ensures headless Chromium, **auto-hydrates `reels-factory/.env` from private owner-only Google Drive `_Secrets`**, downloads the flagship golden benchmark `.mp4` from Google Drive, and runs `node scripts/doctor-remote.mjs`.
 
 ## 2. Non-Negotiable Sync, Secrets & Artifact Rules
+- **Product Monorepo (`ashen0240/web-apps`):** All web apps live in `~/repos/web-apps/apps/<slug>/` (see `web-apps/AGENTS.md` for the full product roster and Drive folder IDs). Always `git pull --rebase origin main` before pushing.
+- **Cloudflare Pages:** Account ID is `da317bf0f09554a6e1d17b319533608f` (if `GET /client/v4/accounts` returns `[]`, use this ID or resolve via `GET /client/v4/zones`). `pack-pages-deploy.mjs` blocks deploys unless git is clean and pushed to `origin/main`.
 - **Always keep GitHub up to date:** After any edit inside this repo, run `./scripts/sync-skills-remote.sh "<concise commit message>"` before finishing (skip direct `main` pushes only on `chore/skills-hygiene-*` PR branches).
 - **Always store artifacts in Google Drive:**
   - Website PDFs & QA bot reports -> `My Drive > work > Products/<ProductName>/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`
