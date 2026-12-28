@@ -1,9 +1,16 @@
 # Skills Monorepo, GitHub Sync & Google Drive Artifact Rules
 
-1. **Always keep remote GitHub up to date (`ashen0240/skills` & product repos):**
-   - Whenever you create, edit, rename, or delete any file inside `~/repos/skills` (including via `~/.gemini/config/skills/*` or `~/repos/reels-factory`), run `~/repos/skills/scripts/sync-skills-remote.sh "<concise commit message>"` before concluding your task so local and remote/cloud agents (such as Remo) always share the latest skills, rubrics, scripts, and compositions.
+0. **GitHub Is the Single Source of Truth (Always Pull First):**
+   - At the start of every session, whenever resuming a paused conversation, and before reading any workflow/skill or editing product code, run:
+     ```bash
+     ~/repos/skills/scripts/sync-from-github.sh
+     ```
+   - Never rely on stale local copies — `ashen0240/skills` (`origin/main`) is the canonical source for all website & Reels workflows, scripts, rubrics, and `reels-factory`, and `ashen0240/web-apps` (`origin/main`) is the canonical source for all web apps (`apps/<slug>/`).
+
+1. **Always keep remote GitHub up to date (`ashen0240/skills` & `ashen0240/web-apps`):**
+   - Whenever you create, edit, rename, or delete any file inside `~/repos/skills` (including via `~/.gemini/config/skills/*` or `~/repos/reels-factory`), run `~/repos/skills/scripts/sync-skills-remote.sh "<concise commit message>"` before concluding your task so local and remote/cloud agents always share the latest skills, rubrics, scripts, and compositions.
    - Skip direct `main` pushes only when explicitly working on a PR branch (e.g., `chore/skills-hygiene-*` per `references/HYGIENE.md`).
-   - Whenever you complete code or content changes in an active product repo under `~/repos/<product>`, commit and push to its GitHub remote (`origin/main`) before finishing so remote agents and deployments never fall behind.
+   - Whenever you complete code or content changes in any app under `~/repos/web-apps/apps/<slug>/`, run `git pull --rebase origin main` and push to `origin/main` before finishing (and before any Cloudflare Pages deploy, which `pack-pages-deploy.mjs` mechanically enforces).
 
 2. **Always store generated artifacts in Google Drive:**
    - **Website workflow (`studio-pipeline`):** Upload every step PDF, Turn-N Critic/Browser QA bot report, and milestone `00-Executive-Summary.pdf` to `My Drive > work > Products/<ProductName>/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`.

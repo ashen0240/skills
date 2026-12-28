@@ -2,8 +2,12 @@
 
 This repository is the canonical studio hub for both the **Website workflow (`studio-pipeline`, `impeccable-ui`)** and the **Reels workflow (`viral-remotion-reels`, `ig-reels-scout`, `reels-factory`)**.
 
-## 1. Automatic First-Turn Remote Cloud Agent Bootstrap
-Before starting any Website or Reels task on a fresh machine or Antigravity Remote Agent, check if `~/.gemini/config/skills/viral-remotion-reels/SKILL.md` and `reels-factory/.env` exist. If either is missing (or if this repo was just cloned):
+## 1. Automatic First-Turn GitHub Sync & Remote Cloud Agent Bootstrap
+GitHub (`ashen0240/skills` and `ashen0240/web-apps`) is the **only source of truth**. At the start of every session (and whenever resuming a paused session), pull the latest workflows and code from GitHub first:
+```bash
+./scripts/sync-from-github.sh
+```
+Then, if `~/.gemini/config/skills/viral-remotion-reels/SKILL.md` or `reels-factory/.env` is missing (fresh machine or Antigravity Remote Agent):
 ```bash
 ./install.sh
 ```

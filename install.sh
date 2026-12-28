@@ -57,6 +57,7 @@ fi
 
 echo "==> [4/5] Making portable bin & sync/hydrate scripts executable ..."
 chmod +x "${REPO_ROOT}/bin/ffmpeg" "${REPO_ROOT}/bin/ffprobe" \
+  "${REPO_ROOT}/scripts/sync-from-github.sh" \
   "${REPO_ROOT}/scripts/sync-skills-remote.sh" \
   "${REPO_ROOT}/scripts/hydrate-remote.mjs" \
   "${REPO_ROOT}/scripts/sync-artifacts-drive.mjs" \
