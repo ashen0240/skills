@@ -20,7 +20,7 @@
 8. **60-Day Pre-Mortem (*Shreyas Doshi*):** Top 3 failure modes + fastest falsifiable risk test.
 
 ## Mandatory Drive Bootstrap, Step PDF & `QA/Step-01-Brief/Turn-N` Bot Reports
-1. Save `BRIEF.md` inside `~/repos/studio/apps/<slug>/`.
+1. Save `BRIEF.md` inside `~/repos/web-apps/apps/<slug>/`.
 2. If `.studio/drive-manifest.json` does not exist yet, create the product folder + `Reels/` + `QA/` inside `My Drive > work > Products` (`1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`) and save `{ "productName", "productFolderId", "reelsReviewFolderId", "qaFolderId", "execSummaryFileId" }` to `.studio/drive-manifest.json`:
    ```bash
    node ~/repos/skills/scripts/upload-drive-safe.mjs mkdir "<ProductName>" 1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A

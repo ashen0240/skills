@@ -4,7 +4,7 @@
 - ONLY Step 03A's `ARCHITECTURE.md` (Stack/DB choice + Static SEO Route Map) + Step 03B's winning CSS tokens & human-studio typeface choice + `.studio/drive-manifest.json`.
 
 ## Actions
-1. Create the app directory inside the unified private product monorepo `~/repos/studio/apps/<slug>/` (`ashen0240/studio` — no new GitHub repository needed!) and register the app in `~/repos/studio/README.md` + `.github/workflows/ci.yml`.
+1. Create the app directory inside the unified private product monorepo `~/repos/web-apps/apps/<slug>/` (`ashen0240/web-apps` — no new GitHub repository needed!) and register the app in `~/repos/web-apps/README.md` + `.github/workflows/ci.yml`.
 2. Scaffold Vite + React + TypeScript + Tailwind v4 + Vitest + `fast-check` with strict `tsconfig.json` (`strict: true`, `noUncheckedIndexedAccess: true`, `noUnusedLocals: true`, `noUnusedParameters: true`), `src/vite-env.d.ts`, **self-hosted `.woff2` font files in `public/fonts/` + `@font-face` in `src/index.css`** (matching Step 03B's chosen Swiss/human-studio sans-serif — **ZERO** `fonts.googleapis.com` CDN `<link>` tags so Step 07's `font-src 'self'` CSP works cleanly with zero edits!), and pinned Cloudflare Pages Node version (`.nvmrc`).
 3. **Standardized Static Multi-Route SEO Pre-Renderer (`ZERO` Ad-Hoc Scripts):**
    - Copy `~/repos/skills/scripts/prerender-routes.mjs` into `<project>/scripts/prerender-routes.mjs`.
