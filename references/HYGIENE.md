@@ -55,10 +55,11 @@ Edit this file anytime to tighten naming conventions, protect folders/repos, or 
 5. **Agent Retrospective & Workflow Audit (Last 7 Days)**:
    - **Critic & QA Loop Audit:** Inspect `Products/*/QA/Step-XX/Turn-N-*.pdf` files modified in the last 7 days inside `My Drive > work > Products` (`1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`). Flag any step that required `Turn 2+` loops or hit vetoes (`OBVIOUSLY_AI_UI: YES`, `MATCHES_BENCHMARK_QUALITY: NO`, `AGENT_USABILITY_PASS: NO`), and group the recurring defect categories (e.g., copy-law leaks, mobile overflow, WebMCP/DOM bugs, font/CSP issues).
    - **Pipeline & CI Bottlenecks:** Check recent failed GitHub Actions runs across active `ashen0240/*` repos and list any products stalled mid-pipeline (e.g., missing Step 08 QA or unpushed local repos).
-   - **Shift-Left & Streamlining Upgrades:** Propose (and where safe/mechanical, implement in the same `chore/skills-hygiene-YYYY-MM-DD` PR) up to 2–3 high-leverage preventative fixes:
-     - Move recurring critic/QA defects into `<1s` deterministic checks in `scripts/verify-repo-gates.mjs`.
-     - Clarify ambiguous instructions or prune redundant steps/tool calls in `studio-pipeline`, `impeccable-ui`, or `viral-remotion-reels`.
-   - Include a dedicated **`## Agent Retrospective & Streamlining`** section in the weekly digest (`YYYY-MM-DD-skills-hygiene.md`).
+   - **Shift-Left, Speed & Parallelization Upgrades:** Propose (and where safe/mechanical, implement in the same `chore/skills-hygiene-YYYY-MM-DD` PR) up to 2–3 high-leverage upgrades **without sacrificing quality, rubric thresholds, or dual-critic rigor**:
+     - **Shift-Left Deterministic Gates:** Move recurring critic/QA defects into `<1s` deterministic checks in `scripts/verify-repo-gates.mjs`.
+     - **Optimize & Parallelize Skills:** Audit `studio-pipeline`, `impeccable-ui`, `viral-remotion-reels`, `ig-reels-scout`, and helper scripts for unnecessary serial steps, sequential subagent calls, redundant tool/build/render loops, or slow I/O that can be parallelized (e.g., concurrent subagents, parallel QA/verification, batched Drive/CLI calls) or streamlined while keeping output quality and critic standards 100% intact.
+     - **Instruction Clarity:** Clarify ambiguous instructions or prune redundant steps/tool calls across active skills.
+   - Include a dedicated **`## Agent Retrospective, Speed & Streamlining`** section in the weekly digest (`YYYY-MM-DD-skills-hygiene.md`).
 6. **Mechanical Verification**:
    - Run `npx tsc --noEmit` in `/Users/andy/repos/skills/reels-factory` and `node --check scripts/verify-repo-gates.mjs` before committing any changes.
    - Check open PRs (`gh pr list -R ashen0240/skills --state open`) to avoid opening duplicate hygiene PRs; update or supersede any unmerged `chore/skills-hygiene-*` branch cleanly.
