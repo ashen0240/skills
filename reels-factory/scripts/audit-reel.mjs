@@ -93,18 +93,22 @@ function percentChangedPixels(pngA, pngB) {
  */
 function analyzeFrameAnatomy(pngPath) {
   const img = decodePngRgba(pngPath);
+  const padX = Math.max(4, Math.round(img.width * (28 / 1080)));
+  const padY = Math.max(4, Math.round(img.height * (36 / 1920)));
+  const topHudY = Math.round(img.height * (175 / 1920));
+  const botHudY = Math.round(img.height * (1605 / 1920));
   const cornerCoords = [
-    [28, 36],
-    [1050, 36],
-    [28, 1880],
-    [1050, 1880],
+    [padX, padY],
+    [img.width - 1 - padX, padY],
+    [padX, img.height - 1 - padY],
+    [img.width - 1 - padX, img.height - 1 - padY],
   ];
   let sumR = 0;
   let sumG = 0;
   let sumB = 0;
   for (const [cx, cy] of cornerCoords) {
-    const x = Math.min(img.width - 1, cx);
-    const y = Math.min(img.height - 1, cy);
+    const x = Math.max(0, Math.min(img.width - 1, cx));
+    const y = Math.max(0, Math.min(img.height - 1, cy));
     const idx = (y * img.width + x) * img.bpp;
     sumR += img.data[idx];
     sumG += img.data[idx + 1];
@@ -121,7 +125,7 @@ function analyzeFrameAnatomy(pngPath) {
   let botIncursion = 0;
   let botTotal = 0;
 
-  const step = 6;
+  const step = Math.max(4, Math.round(img.width / 180));
   for (let y = 0; y < img.height; y += step) {
     for (let x = 0; x < img.width; x += step) {
       const i = (y * img.width + x) * img.bpp;
@@ -132,10 +136,10 @@ function analyzeFrameAnatomy(pngPath) {
       if (dist > 34) fgCount++;
       totalCount++;
 
-      if (y < 175) {
+      if (y < topHudY) {
         if (dist > 85) topIncursion++;
         topTotal++;
-      } else if (y > 1605) {
+      } else if (y > botHudY) {
         if (dist > 85) botIncursion++;
         botTotal++;
       }
