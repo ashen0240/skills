@@ -173,9 +173,16 @@ function main() {
       );
     };
 
+    // Universal Rule: NEVER mention the product name, website, or pitch in the opening Hook (clips[0]) — even for HARD_SELL or MEDIUM_SELL!
+    if (mentionsBrand(e.firstClip) || FOUNDER_PITCH_RE.test(e.firstClip)) {
+      errors.push(
+        `[${e.file} Hook Brand/Website FAIL] Opening hook (clips[0]) must NEVER mention the product, website, or "I built" pitch — even in ${e.sellIntensity}! Open with pure problem/curiosity/pain, then introduce "${e.canonicalBrand}" from clips[1]+.`,
+      );
+    }
+
     if (e.sellIntensity === 'SOFT_SELL') {
       if (mentionsBrand(fullLow) || FOUNDER_PITCH_RE.test(fullLow)) {
-        errors.push(`[${e.file} SOFT_SELL Breach] SOFT_SELL must have ZERO verbal product/domain mentions or "I built" pitch in audio (only show "${e.canonicalDomain}" visually for ~1-2s)!`);
+        errors.push(`[${e.file} SOFT_SELL Breach] SOFT_SELL must have ZERO verbal product/domain mentions or "I built" pitch in audio (only place "${e.canonicalBrand}" / "${e.canonicalDomain}" subtly on screen)!`);
       }
     } else if (e.sellIntensity === 'MEDIUM_SELL') {
       const earlyClips = e.clipTexts.slice(0, -1).join(' ');
@@ -187,10 +194,10 @@ function main() {
         errors.push(`[${e.file} MEDIUM_SELL Breach] MEDIUM_SELL must call out "${e.spokenDomainPhrase}" in the very final sentence!`);
       }
     } else if (e.sellIntensity === 'HARD_SELL') {
-      const earlyTwo = e.clipTexts.slice(0, Math.min(2, e.clipTexts.length)).join(' ');
+      const postHookEarly = e.clipTexts.slice(1, Math.min(3, e.clipTexts.length)).join(' ');
       const totalBrandClips = e.clipTexts.filter((c) => mentionsBrand(c)).length;
-      if (!mentionsBrand(earlyTwo) || totalBrandClips < 2) {
-        errors.push(`[${e.file} HARD_SELL Breach] HARD_SELL must call out "${e.canonicalBrand}" early (within clips 1-2) AND throughout (>= 2 clips) alongside a live demo!`);
+      if (!mentionsBrand(postHookEarly) || totalBrandClips < 2) {
+        errors.push(`[${e.file} HARD_SELL Breach] HARD_SELL must keep clips[0] brand-free, then call out "${e.canonicalBrand}" right after the hook (clips 2-3) AND throughout (>= 2 clips) alongside a live demo!`);
       }
     }
 

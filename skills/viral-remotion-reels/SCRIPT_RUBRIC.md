@@ -36,8 +36,9 @@ Never grade in a vacuum. Compare every candidate script word-for-word and rhythm
 ## 3. The 10 Script & Voice Dimensions (`0.0–10.0` Each · `100` Total)
 
 ### `S1` — First-2-Second Curiosity Gap & Thumb-Stop Intrigue (`0–10`)
-- **`9.0–10.0`:** Lands in `4–10` everyday words (`< 2.4s`) with an **irresistible open curiosity loop**: a counter-intuitive paradox (*"Almost half the screen you're looking at is fake."*), a funny/painful specific micro-confession (*"I paid \$200 for an ad nobody could tap."*), a live 2-second viewer game (*"One button saves. One deletes everything. Pick."*), or a relatable *"wait, why DOES that happen?"* mystery.
+- **`9.0–10.0`:** Lands in `4–10` everyday words (`< 2.4s`) with an **irresistible open curiosity loop** and **ZERO mention of the product name or website being sold (even in `HARD_SELL` or `MEDIUM_SELL`!)**: a counter-intuitive paradox (*"Almost half the screen you're looking at is fake."*), a funny/painful specific micro-confession (*"I paid \$200 for an ad nobody could tap."*), a live 2-second viewer game (*"One button saves. One deletes everything. Pick."*), or a relatable *"wait, why DOES that happen?"* mystery.
 - **HARD CAP `<= 6.0`:**
+  - Mentions the product name, website/domain, or `"I built"` pitch inside the opening Hook (`clips[0]`) — banned across ALL tiers (`SOFT_SELL`, `MEDIUM_SELL`, `HARD_SELL`).
   - Formulaic scolding copywriter commands (*"Stop trusting..."*, *"Don't export..."*, *"Never trust..."*) that preach at the viewer like an ad instead of opening a mystery, bet, or story.
   - Giving away the whole lesson in sentence 1 so there is no open question left to watch for.
   - Dry tutorial/explainer preambles (*"Every vertical video gets..."*, *"When cross-posting vertical video..."*).
@@ -72,17 +73,18 @@ Never grade in a vacuum. Compare every candidate script word-for-word and rhythm
 
 ### `S7` — Strict `SOFT / MEDIUM / HARD` Product Placement Contract (`0–10` · ZERO-TOLERANCE VETO)
 - **`9.0–10.0`:**
-  1. **`SOFT_SELL`:** **`0` verbal mentions** of the product name, `.com` domain, `"I built"`, or ANY CTA anywhere in the audio! Closes on a pure entertaining/curiosity punchline while `storyboardBeats` specifies a subtle `~1–2s` (`30–60f`) visual domain cameo only.
+  0. **Universal Hook Rule (ALL Tiers):** `clips[0]` (the opening Hook) MUST have **ZERO** mention of the product name, `.com` domain, or `"I built"` pitch — even in `HARD_SELL` or `MEDIUM_SELL`!
+  1. **`SOFT_SELL`:** **`0` verbal mentions** of the product name, `.com` domain, `"I built"`, or ANY CTA anywhere in the audio! Closes on a pure entertaining/curiosity punchline while `storyboardBeats` specifies a **subtle visible product name/domain placement** somewhere on screen.
   2. **`MEDIUM_SELL`:** **`0` product, `.com`, or `"I built"` hints anywhere in `clips[0 .. N-2]`!** Calls out `<spokenDomainPhrase>` **ONLY in the very final sentence (`clips[N-1]`, `<= 8` breezy words)** so it lands like a casual tip from a friend, not a sales pitch.
-  3. **`HARD_SELL`:** Calls out `<canonicalBrand>` **early (`clips[0..1]`) AND throughout (`>= 2` clips + final `<spokenDomainPhrase>`)** while walking step-by-step through a **concrete live product demo** (`drop clip -> see red collision zones -> drag safe mask`).
+  3. **`HARD_SELL`:** Keeps `clips[0]` brand-free, then calls out `<canonicalBrand>` **right after the hook (`clips[1..2]`) AND throughout (`>= 2` clips + final `<spokenDomainPhrase>`)** while walking step-by-step through a **concrete live product demo** (`drop clip -> see red collision zones -> drag safe mask`).
   4. **Zero Monetization Lock-In Claims:** Zero `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, or `"0 bytes uploaded"`.
-- **HARD CAP `<= 6.0` (`tierContractFollowed = false`):** Any tier timing violation, spoken pitch in `SOFT_SELL`, early brand leak in `MEDIUM_SELL`, or missing multi-callout live demo in `HARD_SELL`.
+- **HARD CAP `<= 6.0` (`tierContractFollowed = false`):** Any product/website mention in `clips[0]`, tier timing violation, spoken pitch in `SOFT_SELL`, early brand leak in `MEDIUM_SELL`, or missing post-hook multi-callout live demo in `HARD_SELL`.
 - **ZERO-TOLERANCE VETO (`0.0 / 10`):** Any misspelled, transposed (`"safe crop zone"`), or hyphen-spoken (`"dash"`) brand/domain!
 
-### `S8` — `eleven_v3` Vocal Prosody, Warmth & Breath Flow (`.mp3` Audio Audit) (`0–10`)
-- **`9.0–10.0`:** Listening directly to `<slug>-full-vo.mp3`, the `eleven_v3` voice sounds genuinely human, expressive, and conversational — punchy on short pivot lines, smooth across `~165ms` inter-sentence breaths, with crystal-clear pronunciation of every number and domain syllable.
+### `S8` — `eleven_v3` Vocal Prosody, Warmth & Brisk Breath Flow (`.mp3` Audio Audit) (`0–10`)
+- **`9.0–10.0`:** Listening directly to `<slug>-full-vo.mp3`, the `eleven_v3` voice sounds genuinely human, expressive, and briskly conversational (`voiceSpeed ~1.07`) — punchy on short pivot lines, gliding smoothly across `~135ms` inter-sentence breaths matching `@reelfactory.dev` momentum, with crystal-clear pronunciation of every number and domain syllable.
 - **HARD CAP `<= 6.0`:**
-  - Monotone, rushed, or theatrical infomercial announcer read; awkward `>350ms` dead-air cue-card pauses; slurred or clipped words in the `.mp3`.
+  - Monotone, sluggish, or theatrical infomercial announcer read; awkward `> 300ms` dead-air cue-card pauses; slurred or clipped words in the `.mp3`.
 
 ### `S9` — Ruthless Word Economy & Rhythm Variety (`0–10`)
 - **`9.0–10.0`:** `38–55` words total (`15–21s`), zero filler padding (*"right now"*, *"basically"*, *"actually"*, *"straight over"* used twice), and dynamic cadence mixing medium setups (`8–11w`) with short 2–5 word punches (*"Zero clicks."*, *"Both turn olive."*, *"Watch why."*).

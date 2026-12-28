@@ -11,25 +11,26 @@ Every Reel produced by `viral-remotion-reels` — and every external candidate e
 
 ## The 10 Calibrated Dimensions (`0.0–10.0` Points Each)
 
-### `D1` — Voice Quality, Smooth Scene-to-Scene Flow & Breath Rhythm (`0–10`)
-- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Authentic, silky-smooth, expressive **ElevenLabs `eleven_v3`** creator voice at native `1.0x` (`playbackRate: 1.0`) with natural human micro-inflections, conversational chest resonance, crisp **`7–15` word breath beats**, tight **`140–220ms` inter-sentence breaths** that glide seamlessly across scene transitions (zero cue-card full stops!), `-14 ± 1 LUFS` dry studio mix, and ultra-subtle (`<= 0.14`) foley.
+### `D1` — Voice Quality, Smooth Scene-to-Scene Flow & Brisk Breath Rhythm (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Authentic, silky-smooth, expressive **ElevenLabs `eleven_v3`** creator voice at brisk native pacing (`voiceSpeed ~1.06–1.08`, `playbackRate: 1.0`) with natural human micro-inflections, conversational chest resonance, crisp **`7–15` word breath beats**, tight **`125–180ms` inter-sentence breaths** that glide seamlessly across scene transitions (zero cue-card full stops, matching `@reelfactory.dev` tempo!), `-14 ± 1 LUFS` dry studio mix, and ultra-subtle (`<= 0.14`) foley.
 - **HARD CAP `<= 6.0`:**
   - Flat, robotic, or theatrical ad-announcer TTS timbre (any non-ElevenLabs or stiff delivery).
-  - Awkward **`> 400ms` dead-air pauses** between sentences that make lines sound like disconnected cue cards instead of one continuous human thought.
+  - Sluggish delivery or awkward **`> 320ms` dead-air pauses** between sentences that make lines sound like disconnected cue cards instead of one continuous brisk human thought.
   - Any breathless run-on sentence/clause **`> 18` words** without a natural punctuation breath pause, time-stretch warble, or loud SFX stepping on speech.
 
 ### `D2` — Entertainment-First Hook Power & Strict `SOFT / MEDIUM / HARD` Sell Contract (`0–10`)
 - **`9.0–10.0` (`DhSXCN0uq96` / `overbooking-bouncy` / `passwords-tech` Bar):**
-  - **Entertaining Reel First, Ad Second:** Opens in `0–2.5s` (`5–11` punchy words) with genuine scroll-stopping entertainment — a fourth-wall surprise (*"Almost forty percent of your phone screen is fake."*), a painful/funny self-own bet (*"I paid two hundred dollars for zero clicks. Spot why."*), an interactive viewer game (*"One button saves your work. The other deletes everything. Pick."*), or a high-energy live rescue challenge. Instant 7th-grade clarity; zero pixel jargon; zero `"100% free / unlimited / 100% local / 0 bytes uploaded"`.
+  - **Entertaining Reel First, Ad Second (Universal Zero-Brand Hook):** Opens in `0–2.5s` (`5–11` punchy words) with genuine scroll-stopping entertainment — **NEVER mentioning or showing the website or product being sold in the opening Hook (`clips[0]` / `0–3s`), even for `HARD_SELL` or `MEDIUM_SELL`!** Use a fourth-wall surprise (*"Almost forty percent of your phone screen is fake."*), a painful/funny self-own bet (*"I paid two hundred dollars for zero clicks. Spot why."*), an interactive viewer game (*"One button saves your work. The other deletes everything. Pick."*), or a high-energy live rescue challenge. Instant 7th-grade clarity; zero pixel jargon; zero `"100% free / unlimited / 100% local / 0 bytes uploaded"`.
   - **Strict 3-Tier Product Callout Obedience:**
-    1. **`SOFT_SELL`:** `100%` entertaining story/experiment from first word to final human punchline. **ZERO verbal mention of the product name, `.com` domain, or any CTA in the voiceover!** The product/domain is **only shown visually on screen for `~1–2.5 seconds`** as a brief cameo/instrument before or during the closing punchline.
+    1. **`SOFT_SELL`:** `100%` entertaining story/experiment from first word to final human punchline. **ZERO verbal mention of the product name, `.com` domain, or any CTA in the voiceover!** However, the product name (`canonicalBrand` / `<domain>.com`) **MUST appear subtly somewhere on screen** (tasteful watermark/instrument mark or clean cameo, never a loud CTA end-card).
     2. **`MEDIUM_SELL`:** `85–90%` pure entertaining story, game, mystery, or roast first (**ZERO** product name, `.com`, or `"I built"` anywhere before the final sentence!). **Calls out `<domain>.com` ONLY in the very final sentence (`<= 3s`)**.
-    3. **`HARD_SELL`:** Hooky, high-energy product showcase that **calls out the product name early (`0–3s`) & throughout (`>= 2` verbal callouts + final `<domain>.com`) AND walks through a live step-by-step visual demo across the Reel**.
+    3. **`HARD_SELL`:** Opens with a **brand-free Hook (`clips[0]` / `0–3s`)**, then **calls out the product name right after the hook (`clips[1..2]` / `>= 3s`) & throughout (`>= 2` verbal callouts + final `<domain>.com`) AND walks through a live step-by-step visual demo across the Reel**.
 - **HARD CAP `<= 6.0`:**
+  - **Product/Website in Hook Breach (ALL Tiers):** Mentions or displays the product name or website being sold inside the opening Hook (`clips[0]` / `0–3s`) — even in `HARD_SELL` or `MEDIUM_SELL`.
   - **Un-hooky / Ad-First Opener:** Dry tutorial, lecture, or corporate SaaS ad openings (*"Every vertical video gets..."*, *"Posting one vertical video..."*, *"Tap your profile..."*, *"Two identical ads ran..."*, *"You waste hours..."*) that feel like an ad instead of entertainment.
-  - **`SOFT_SELL` Breach:** Voiceover speaks the product name, `.com` domain, `"I built"`, or ANY CTA out loud, OR parks a full sales end-card for `> 3s` instead of a brief `1–2.5s` visual flash.
+  - **`SOFT_SELL` Breach:** Voiceover speaks the product name, `.com` domain, `"I built"`, or ANY CTA out loud, OR completely omits the product name visually on screen, OR parks a full sales end-card for `> 3s`.
   - **`MEDIUM_SELL` Breach:** Mentions the product name, `.com` domain, or `"I built"` anywhere before the final closing sentence.
-  - **`HARD_SELL` Breach:** Hides the product name until the end instead of calling it out throughout alongside a live product demo.
+  - **`HARD_SELL` Breach:** Puts the product/website in `clips[0]`, or hides the product name until the end instead of calling it out from `clips[1]+` alongside a live product demo.
   - Any cryptic developer/spec jargon (*"420px HUD"*, *"720px safe box"*) or choppy 2-word LinkedIn-bro fragments.
 
 ### `D3` — Literal Visual Comprehension (`Sound-Off Mute Test`) (`0–10`)
@@ -50,11 +51,11 @@ Every Reel produced by `viral-remotion-reels` — and every external candidate e
   - Stiff **"park-and-pan"** framing (parking one card for 8s, panning flatly sideways to a box grid, panning back to the exact same card, and hard-cutting to an end card).
   - Disconnected 8–9 widget PowerPoint swaps.
 
-### `D6` — Pacing, Scale Cadence & Zero Static Outer Holds (`0–10`)
-- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Visual composition, camera scale, or primary state shifts every **`1.5s–2.5s`** with crisp spring settle (`0.6–0.9s`) so the eye never gets bored and never feels rushed.
+### `D6` — Brisk `@reelfactory.dev` Pacing, Scale Cadence & Zero Static Outer Holds (`0–10`)
+- **`9.0–10.0` (`DhSXCN0uq96` Bar):** Visual composition, camera scale, or primary state shifts briskly every **`1.3s–2.0s`** (`39–60` frames) with crisp spring settle (`0.5–0.8s`) so the Reel feels energetic and matches `@reelfactory.dev`'s snappy momentum without feeling frantic.
 - **HARD CAP `<= 6.0`:**
-  - Holding the **same outer silhouette/camera framing for `> 2.5s` (`75` frames)** while only a tiny cursor or tint moves inside.
-  - Frantic `< 1.2s` cuts with zero readable settle.
+  - Holding the **same outer silhouette/camera framing for `> 2.2s` (`66` frames)** while only a tiny cursor or tint moves inside.
+  - Frantic `< 1.0s` cuts with zero readable settle.
 
 ### `D7` — Playful Secondary Physics & Live On-Camera Healing (`0–10`)
 - **`9.0–10.0` (`DhSXCN0uq96` Bar):** Rich overlapping follow-through physics: staggered wave cascades across grid tiles, live ticking counters, full-canvas color floods on toggle switches, tactile plug-ins, and **watching the broken UI physically glide/heal live on-camera**.
@@ -78,12 +79,12 @@ Every Reel produced by `viral-remotion-reels` — and every external candidate e
 
 ### `D10` — Tier-Aware Visual & Verbal Brand/Domain Gate + Payoff Discipline (`0–10` · ZERO-TOLERANCE VETO)
 - **`9.0–10.0` (`DhSXCN0uq96` / `passwords-tech` Bar):**
-  - **100% Exact Visual Brand & Domain Spelling:** Every on-screen brand/domain appearance matches `product-registry.json` character-for-character (`SafeZoneCrop` / `safezonecrop.com`; `SplitHue` / `splithue.com`) with an unclipped `3:4` & `1:1` Cover PNG.
+  - **100% Exact Visual Brand & Domain Spelling + Universal Presence:** Every on-screen brand/domain appearance matches `product-registry.json` character-for-character (`SafeZoneCrop` / `safezonecrop.com`; `SplitHue` / `splithue.com`) with an unclipped `3:4` & `1:1` Cover PNG, AND **every Reel (including `SOFT_SELL`) visibly places the product name subtly somewhere on screen** (never in `clips[0]` Hook!).
   - **Tier-Exact Verbal & Visual Timing:**
-    - **`SOFT_SELL`:** Voiceover speaks **ZERO** product/domain words (`spokenBrandHeard` = `"none"`), while `<domain>.com` flashes **visually on screen for `~1–2.5s` (`30–75` frames)** as the subtle instrument cameo before ending on the story punchline.
-    - **`MEDIUM_SELL`:** Product/domain is **invisible and unspoken for the first `85%`**, then spoken clearly in exact canonical word order (`"safe zone crop dot com"`) **ONLY in the final sentence** with a crisp `30–45f` end hold.
-    - **`HARD_SELL`:** Brand is spoken clearly **early & throughout (`>= 2` callouts)** during the live demo and closes on exact canonical spoken & visual `<domain>.com`.
+    - **`SOFT_SELL`:** Voiceover speaks **ZERO** product/domain words (`spokenBrandHeard` = `"none"`), while `canonicalBrand` / `<domain>.com` appears **subtly placed on screen** (e.g. tasteful corner watermark, instrument mark, or clean subtle cameo — zero loud sales end-card).
+    - **`MEDIUM_SELL`:** Product/domain is **invisible and unspoken for the first `85%`** (and never in Hook), then spoken clearly in exact canonical word order (`"safe zone crop dot com"`) **ONLY in the final sentence** with a crisp `26–36f` end hold.
+    - **`HARD_SELL`:** Opening Hook (`clips[0]`) is **brand-free**, then brand is spoken clearly **right after the hook (`clips[1..2]`) & throughout (`>= 2` callouts)** during the live demo and closes on exact canonical spoken & visual `<domain>.com`.
 - **HARD CAP `<= 6.0`:**
-  - `SOFT_SELL` speaks the product/domain out loud, `MEDIUM_SELL` pitches the product before the final sentence, or `HARD_SELL` fails to call out & demo the product throughout.
+  - Product/website appears in `clips[0]` Hook (any tier), `SOFT_SELL` omits the product name visually or speaks it out loud, `MEDIUM_SELL` pitches the product before the final sentence, or `HARD_SELL` fails to call out & demo the product from `clips[1]+` onward.
 - **HARD ZERO-TOLERANCE VETO (`0.0 / 10` AUTOMATIC FAIL):**
   - **ANY** misspelled, transposed, or wrong product/domain name on screen OR **ANY** slurred, transposed (`"safe crop zone"`), hyphen-spoken (`"dash"`), or wrong product name in the voiceover audio!

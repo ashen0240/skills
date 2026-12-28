@@ -131,6 +131,20 @@ function validateScriptBreathAndBrand(fullText, clips, productSpec, sellIntensit
     const domLower = productSpec.canonicalDomain.toLowerCase();
     const brandWords = expectedSpoken.replace(/\s+dot\s+[a-z]+$/i, '').trim();
 
+    // Universal Rule: NEVER mention product name, domain, or website in the opening Hook (clips[0]) — even in HARD_SELL or MEDIUM_SELL!
+    const hookText = (clips[0]?.spokenText || '').toLowerCase();
+    if (
+      hookText.includes(expectedSpoken) ||
+      hookText.includes(domLower) ||
+      (brandWords && hookText.includes(brandWords)) ||
+      /\bdot\s+com\b/i.test(hookText) ||
+      /\b(?:so\s+i\s+built|i\s+built\s+(?:a|one|this))\b/i.test(hookText)
+    ) {
+      throw new Error(
+        `[Hook Brand/Website FAIL] Opening hook (clips[0]) must NEVER mention the product, website, or "I built" pitch — even in ${sellIntensity}! Open with pure problem/curiosity/pain, then introduce "${productSpec.canonicalBrand}" from clips[1]+.`,
+      );
+    }
+
     if (sellIntensity === 'SOFT_SELL') {
       if (
         lower.includes(expectedSpoken) ||
@@ -140,7 +154,7 @@ function validateScriptBreathAndBrand(fullText, clips, productSpec, sellIntensit
         /\b(?:so\s+i\s+built|i\s+built|check\s+out|try\s+yours|open\s+[a-z]+\s+dot)\b/i.test(lower)
       ) {
         throw new Error(
-          `[SOFT_SELL Contract FAIL] SOFT_SELL voiceover must NOT call out the product/domain or pitch ("${productSpec.spokenDomainPhrase}") out loud! Tell a 100% entertaining story and only show "${productSpec.canonicalDomain}" visually for ~1-2s.`,
+          `[SOFT_SELL Contract FAIL] SOFT_SELL voiceover must NOT call out the product/domain or pitch ("${productSpec.spokenDomainPhrase}") out loud! Tell a 100% entertaining story and only place "${productSpec.canonicalBrand}" / "${productSpec.canonicalDomain}" subtly on screen.`,
         );
       }
     } else if (sellIntensity === 'MEDIUM_SELL') {
@@ -163,14 +177,14 @@ function validateScriptBreathAndBrand(fullText, clips, productSpec, sellIntensit
         );
       }
     } else if (sellIntensity === 'HARD_SELL') {
-      const earlyHook = clips.slice(0, Math.min(2, clips.length)).map((c) => c.spokenText).join(' ').toLowerCase();
+      const postHookEarly = clips.slice(1, Math.min(3, clips.length)).map((c) => c.spokenText).join(' ').toLowerCase();
       const clipsWithBrand = clips.filter((c) => {
         const t = c.spokenText.toLowerCase();
         return t.includes(expectedSpoken) || t.includes(domLower) || (brandWords && t.includes(brandWords));
       }).length;
-      if ((!brandWords || !earlyHook.includes(brandWords)) && !earlyHook.includes(expectedSpoken)) {
+      if ((!brandWords || !postHookEarly.includes(brandWords)) && !postHookEarly.includes(expectedSpoken)) {
         throw new Error(
-          `[HARD_SELL Contract FAIL] HARD_SELL must call out "${productSpec.canonicalBrand}" early (within the first 1-2 clips) and demo it throughout!`,
+          `[HARD_SELL Contract FAIL] HARD_SELL must keep clips[0] brand-free, then call out "${productSpec.canonicalBrand}" right after the hook (clips 2-3) and demo it throughout!`,
         );
       }
       if (clipsWithBrand < 2 || !lower.includes(expectedSpoken)) {
@@ -258,7 +272,7 @@ function extractWordsInRange(alignment, charStart, charEnd, startOffsetFrames, f
  * Automatically negotiates `mp3_44100_192` on Creator+ tiers and `mp3_44100_128` on Starter tiers.
  * Fails loudly if ELEVENLABS_API_KEY is missing or out of credits so flat synthetic TTS never enters a Reel.
  */
-async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, text, outPath) {
+async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, text, outPath, voiceSpeed = 1.07) {
   if (!apiKey) {
     throw new Error(
       '[ELEVENLABS_REQUIRED] ELEVENLABS_API_KEY is missing in ~/repos/reels-factory/.env! Non-ElevenLabs TTS fallbacks are permanently disabled.',
@@ -266,11 +280,12 @@ async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, tex
   }
 
   const snappedV3Stability = stability <= 0.25 ? 0.0 : stability >= 0.75 ? 1.0 : 0.5;
+  const clampedSpeed = Math.min(1.15, Math.max(0.95, Number(voiceSpeed) || 1.07));
   const cleanText = modelId === 'eleven_v3' ? text : stripPerformanceTags(text);
   const voiceSettings =
     modelId === 'eleven_v3'
-      ? { stability: snappedV3Stability, similarity_boost: 0.80 }
-      : { stability: Math.max(0.48, stability), similarity_boost: 0.80, style: 0.04, speed: 1.06, use_speaker_boost: true };
+      ? { stability: snappedV3Stability, similarity_boost: 0.80, speed: clampedSpeed }
+      : { stability: Math.max(0.48, stability), similarity_boost: 0.80, style: 0.04, speed: clampedSpeed, use_speaker_boost: true };
 
   const candidateAttempts = [
     {
@@ -292,6 +307,18 @@ async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, tex
       },
     },
   ];
+  // Graceful fallback if eleven_v3 endpoint rejects `speed` in voice_settings
+  if (modelId === 'eleven_v3') {
+    candidateAttempts.push({
+      model: modelId,
+      format: 'mp3_44100_128',
+      body: {
+        text: cleanText,
+        model_id: modelId,
+        voice_settings: { stability: snappedV3Stability, similarity_boost: 0.80 },
+      },
+    });
+  }
   if (modelId !== 'eleven_multilingual_v2') {
     candidateAttempts.push({
       model: 'eleven_multilingual_v2',
@@ -303,6 +330,7 @@ async function synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, tex
           stability: 0.44,
           similarity_boost: 0.82,
           style: 0.15,
+          speed: clampedSpeed,
           use_speaker_boost: true,
         },
       },
@@ -659,14 +687,15 @@ async function main() {
   const voiceId = VOICE_PRESETS[voiceKey] || spec.voiceId || VOICE_PRESETS.liam;
   const modelId = spec.modelId || 'eleven_v3';
   const stability = spec.stability ?? 0.50;
-  const targetBreathGapSec = spec.targetBreathGapSec ?? 0.165;
+  const voiceSpeed = spec.voiceSpeed ?? 1.07;
+  const targetBreathGapSec = spec.targetBreathGapSec ?? 0.135;
   const fps = spec.fps || 30;
   const playbackRate = spec.playbackRate ?? 1.0;
   if (Math.abs(playbackRate - 1.0) > 0.001) {
     throw new Error(`[PlaybackRate Gate FAIL] playbackRate must be native 1.0 (got ${playbackRate}).`);
   }
   const startOffsetFrames = spec.startOffsetFrames ?? 2;
-  const outroTailFrames = spec.outroTailFrames ?? 38;
+  const outroTailFrames = spec.outroTailFrames ?? 28;
   const musicBed = spec.musicBed ?? 'none';
 
   const slugBase = basename(scriptPath).replace(/(-script)?\.json$/, '');
@@ -695,10 +724,11 @@ async function main() {
   const fullMp3Path = resolve(outDir, fullMp3Name);
   const fullCachePath = resolve(outDir, `${slugBase}-full-vo.cache.json`);
   const expectedHash = computeHash({
-    v: 'v5.2-elevenlabs-v3-tier-contract',
+    v: 'v5.3-elevenlabs-v3-pacing-hook',
     modelId,
     voiceId,
     stability,
+    voiceSpeed,
     targetBreathGapSec,
     sellIntensity,
     fullText,
@@ -735,9 +765,9 @@ async function main() {
     const apiKey = process.env.ELEVENLABS_API_KEY || '';
     const maxAsrAttempts = 3;
     for (let attemptIdx = 1; attemptIdx <= maxAsrAttempts; attemptIdx++) {
-      console.log(`[${voiceKey}:${modelId}] Synthesizing ElevenLabs single-take studio VO (take ${attemptIdx}/${maxAsrAttempts}) -> ${fullMp3Name} ...`);
+      console.log(`[${voiceKey}:${modelId}] Synthesizing ElevenLabs single-take studio VO (take ${attemptIdx}/${maxAsrAttempts}, speed=${voiceSpeed}) -> ${fullMp3Name} ...`);
       if (attemptIdx === 1) console.log(`  Spoken script: "${fullText}"`);
-      const synth = await synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, fullText, fullMp3Path);
+      const synth = await synthesizeElevenLabsOnly(apiKey, modelId, voiceId, stability, fullText, fullMp3Path, voiceSpeed);
       const tightened = tightenInterSentencePauses(fullMp3Path, synth.alignment, targetBreathGapSec);
       if (tightened.tightenedCount > 0) {
         console.log(

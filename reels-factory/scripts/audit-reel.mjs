@@ -218,9 +218,12 @@ function main() {
             process.exit(1);
           }
         }
-        if (!compLower.includes(productSpec.canonicalDomain.toLowerCase())) {
+        if (
+          !compLower.includes(productSpec.canonicalDomain.toLowerCase()) &&
+          !compLower.includes(productSpec.canonicalBrand.toLowerCase())
+        ) {
           console.error(
-            `FAIL [Canonical Visual Brand Gate]: ${compId}.tsx never displays canonical domain "${productSpec.canonicalDomain}"!`,
+            `FAIL [Canonical Visual Brand Gate]: ${compId}.tsx never visibly displays product name "${productSpec.canonicalBrand}" or domain "${productSpec.canonicalDomain}"! EVERY Reel (including SOFT_SELL) must subtly place the product name/domain on screen.`,
           );
           process.exit(1);
         }
