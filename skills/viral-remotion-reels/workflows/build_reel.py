@@ -223,32 +223,82 @@ def ensure_registered_in_root(prod, cid, total_frames):
     open(ROOT_TSX_PATH, "w", encoding="utf-8").write(txt)
 
 
-def run_deterministic_render_and_qa(prod, cid, slg, sty, total_frames):
+def run_deterministic_render_and_qa(prod, cid, slg, sty, total_frames, *, render_cover=True):
+    from concurrent.futures import ThreadPoolExecutor
+
     ensure_registered_in_root(prod, cid, total_frames)
     os.makedirs(os.path.join(REELS_ROOT, "out", prod), exist_ok=True)
     mp4_rel = f"out/{prod}/{slg}.mp4"
     cover_rel = f"out/{prod}/{slg}-Cover.png"
-    cmds = [
-        ["npx", "tsc", "--noEmit"],
-        ["npx", "remotion", "render", "src/index.ts", cid, mp4_rel, "--codec=h264"],
-        ["npx", "remotion", "still", "src/index.ts", f"{cid}Cover", cover_rel, "--frame=0"],
-        ["node", "scripts/master-audio.mjs", mp4_rel],
-        ["node", "scripts/audit-reel.mjs", cid, mp4_rel, str(total_frames), f"--style={sty}"],
+    cover_abs = os.path.join(REELS_ROOT, cover_rel)
+    bundle_rel = f"out/.bundle-{cid}"
+    bundle_abs = os.path.join(REELS_ROOT, bundle_rel)
+
+    p_tsc = subprocess.run(["npx", "tsc", "--noEmit"], cwd=REELS_ROOT, capture_output=True, text=True)
+    if p_tsc.returncode != 0:
+        return False, f"Command `npx tsc --noEmit` failed:\n{p_tsc.stdout}\n{p_tsc.stderr}"
+
+    if os.path.exists(bundle_abs):
+        shutil.rmtree(bundle_abs, ignore_errors=True)
+    p_bnd = subprocess.run(
+        ["npx", "remotion", "bundle", "src/index.ts", f"--out-dir={bundle_rel}"],
+        cwd=REELS_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if p_bnd.returncode != 0:
+        return False, f"Command `npx remotion bundle` failed:\n{p_bnd.stdout}\n{p_bnd.stderr}"
+
+    render_cmd = [
+        "npx", "remotion", "render", bundle_rel, cid, mp4_rel,
+        "--codec=h264", "--crf=18", "--pixel-format=yuv420p", "--concurrency=4",
     ]
-    last_stdout = ""
-    for cmd in cmds:
-        p = subprocess.run(cmd, cwd=REELS_ROOT, capture_output=True, text=True)
-        if p.returncode != 0:
-            return False, f"Command `{' '.join(cmd)}` failed:\n{p.stdout}\n{p.stderr}"
-        last_stdout = p.stdout
+    p_ren = subprocess.run(render_cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+    if p_ren.returncode != 0:
+        return False, f"Command `{' '.join(render_cmd)}` failed:\n{p_ren.stdout}\n{p_ren.stderr}"
+
+    def _master_and_audit():
+        p_m = subprocess.run(["node", "scripts/master-audio.mjs", mp4_rel], cwd=REELS_ROOT, capture_output=True, text=True)
+        if p_m.returncode != 0:
+            return False, f"Command `node scripts/master-audio.mjs {mp4_rel}` failed:\n{p_m.stdout}\n{p_m.stderr}"
+        p_a = subprocess.run(
+            ["node", "scripts/audit-reel.mjs", cid, mp4_rel, str(total_frames), f"--style={sty}"],
+            cwd=REELS_ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if p_a.returncode != 0:
+            return False, f"Command `node scripts/audit-reel.mjs {cid}` failed:\n{p_a.stdout}\n{p_a.stderr}"
+        return True, p_a.stdout
+
+    def _render_cover():
+        if not render_cover and os.path.exists(cover_abs):
+            return True, ""
+        still_cmd = ["npx", "remotion", "still", bundle_rel, f"{cid}Cover", cover_rel, "--frame=0"]
+        p_s = subprocess.run(still_cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+        if p_s.returncode != 0:
+            return False, f"Command `{' '.join(still_cmd)}` failed:\n{p_s.stdout}\n{p_s.stderr}"
+        return True, p_s.stdout
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_qa = pool.submit(_master_and_audit)
+        f_cov = pool.submit(_render_cover)
+        ok_qa, qa_out = f_qa.result()
+        ok_cov, cov_out = f_cov.result()
+
+    if not ok_cov:
+        return False, cov_out
+    if not ok_qa:
+        return False, qa_out
+
     lufs = -14.0
-    m = re.search(r'"integratedLufs":\s*(-?[0-9.]+)', last_stdout)
+    m = re.search(r'"integratedLufs":\s*(-?[0-9.]+)', qa_out)
     if m:
         lufs = float(m.group(1))
     return True, {
         "mp4Path": os.path.join(REELS_ROOT, mp4_rel),
         "contactSheetPath": os.path.join(REELS_ROOT, f"out/{prod}/{slg}-Contact-Sheet.png"),
-        "coverPngPath": os.path.join(REELS_ROOT, cover_rel),
+        "coverPngPath": cover_abs,
         "framesDir": os.path.join(REELS_ROOT, f"out/{prod}/frames/{cid}"),
         "integratedLufs": lufs,
     }
@@ -613,12 +663,12 @@ for round_num in range(1, 5):
     manifest = json.load(open(manifest_path, "r", encoding="utf-8"))
     total_frames = manifest["totalFrames"]
     ok_qa, qa_res = await asyncio.to_thread(
-        run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames
+        run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames, render_cover=(round_num == 1)
     )
     if not ok_qa:
         log(f"Direct QA flagged issue in R{round_num}; invoking targeted QA fixer...")
         await agent_retry(
-            f"""Fix `{comp_path}` using `edit_file` so the following TypeScript / `audit-reel.mjs` error resolves cleanly (TIP: if `minForegroundContrastPct < 2.2%`, NEVER put CSS `filter: blur(...)` on a `width: 0, height: 0` div — move `filter` to a full `1080px` wrapper div!):
+            f"""Fix `{comp_path}` using `edit_file` so the following TypeScript / `audit-reel.mjs` error resolves cleanly (TIP: if `minForegroundContrastPct < 2.2%`, NEVER put CSS `filter: blur(...)` on a `width: 0, height: 0` div and keep whip-pan shifts `<= 520px`!):
 {qa_res}
 Run `cd {REELS_ROOT} && npx tsc --noEmit` once, then IMMEDIATELY call `finish({{"compId": "{comp_id}", "filePath": "{comp_path}"}})` — NEVER end with plain text!""",
             schema=WORLD_BUILD_SCHEMA,
@@ -627,7 +677,7 @@ Run `cd {REELS_ROOT} && npx tsc --noEmit` once, then IMMEDIATELY call `finish({{
             recover_comp_id=comp_id,
         )
         ok_qa, qa_res = await asyncio.to_thread(
-            run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames
+            run_deterministic_render_and_qa, product, comp_id, slug, style_id, total_frames, render_cover=(round_num == 1)
         )
         if not ok_qa:
             raise RuntimeError(f"QA still failing after fix on {comp_id}: {qa_res}")

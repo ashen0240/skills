@@ -47,11 +47,10 @@ def _find_ffmpeg():
     return "ffmpeg", dict(os.environ)
 
 
-def prepare_blind_pairwise_streams(cand_mp4, cid, rnd):
+def ensure_benchmark_720p_stream():
     blind_dir = os.path.join(REELS_ROOT, "out", ".blind")
     os.makedirs(blind_dir, exist_ok=True)
     bench_stream = os.path.join(blind_dir, "benchmark-720p-stream.mp4")
-    cand_stream = os.path.join(blind_dir, f"{cid}-r{rnd}-cand-720p.mp4")
     ff_bin, ff_env = _find_ffmpeg()
     if not os.path.exists(bench_stream) or os.path.getsize(bench_stream) > 3_800_000:
         subprocess.run(
@@ -61,6 +60,16 @@ def prepare_blind_pairwise_streams(cand_mp4, cid, rnd):
             check=True,
             capture_output=True,
         )
+    return bench_stream
+
+
+def prepare_blind_pairwise_streams(cand_mp4, cid, rnd, bench_stream=None):
+    blind_dir = os.path.join(REELS_ROOT, "out", ".blind")
+    os.makedirs(blind_dir, exist_ok=True)
+    if not bench_stream:
+        bench_stream = ensure_benchmark_720p_stream()
+    cand_stream = os.path.join(blind_dir, f"{cid}-r{rnd}-cand-720p.mp4")
+    ff_bin, ff_env = _find_ffmpeg()
     subprocess.run(
         [ff_bin, "-y", "-i", cand_mp4, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "25", "-preset", "veryfast", "-c:a", "copy", cand_stream],
         cwd=REELS_ROOT,
@@ -121,7 +130,11 @@ ACTIVE_BENCHMARKS_PATH = os.path.join(SKILLS_REPO, "references", "benchmarks", "
 active_benchmarks = json.load(open(ACTIVE_BENCHMARKS_PATH, "r", encoding="utf-8")) if os.path.exists(ACTIVE_BENCHMARKS_PATH) else {}
 DISTINCT_VOICE_POOL = ["eric", "charlie", "jessica", "liam", "chris", "will", "laura", "roger"]
 
-AGENT_SEMAPHORE = asyncio.Semaphore(5)
+BUILD_SEMAPHORE = asyncio.Semaphore(int(args.get("buildConcurrency", 5)))
+CRITIC_SEMAPHORE = asyncio.Semaphore(int(args.get("criticConcurrency", 10)))
+RENDER_WORKERS = int(args.get("renderConcurrency", max(1, min(3, (os.cpu_count() or 4) // 2))))
+RENDER_SEMAPHORE = asyncio.Semaphore(RENDER_WORKERS)
+REMOTION_PER_RENDER_CONCURRENCY = max(2, (os.cpu_count() or 4) // RENDER_WORKERS)
 
 
 def check_file_syntax_clean(tsx_path):
@@ -145,11 +158,12 @@ async def agent_retry(
     **kwargs,
 ):
     role_label = kwargs.get("role", "subagent")
+    sem = CRITIC_SEMAPHORE if kwargs.get("type_name") == "research" else BUILD_SEMAPHORE
     last_err = None
     for attempt in range(1, retries + 1):
         t0 = time.time()
         try:
-            async with AGENT_SEMAPHORE:
+            async with sem:
                 return await asyncio.wait_for(agent(prompt, **kwargs), timeout=timeout_sec)
         except Exception as err:
             last_err = err
@@ -214,32 +228,103 @@ def ensure_registered_in_root(prod, cid, total_frames):
     open(ROOT_TSX_PATH, "w", encoding="utf-8").write(txt)
 
 
-def run_deterministic_render_and_qa(prod, cid, slg, sty, total_frames):
-    ensure_registered_in_root(prod, cid, total_frames)
+def build_shared_bundle(bundle_rel="out/.bundle"):
+    """Run tsc once and pre-bundle Remotion once per round so parallel renders/stills skip redundant Webpack builds."""
+    p_tsc = subprocess.run(["npx", "tsc", "--noEmit"], cwd=REELS_ROOT, capture_output=True, text=True)
+    if p_tsc.returncode != 0:
+        return False, f"Command `npx tsc --noEmit` failed:\n{p_tsc.stdout}\n{p_tsc.stderr}"
+    bundle_abs = os.path.join(REELS_ROOT, bundle_rel)
+    if os.path.exists(bundle_abs):
+        shutil.rmtree(bundle_abs, ignore_errors=True)
+    p_bnd = subprocess.run(
+        ["npx", "remotion", "bundle", "src/index.ts", f"--out-dir={bundle_rel}"],
+        cwd=REELS_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if p_bnd.returncode != 0:
+        return False, f"Command `npx remotion bundle` failed:\n{p_bnd.stdout}\n{p_bnd.stderr}"
+    return True, bundle_rel
+
+
+def run_deterministic_render_and_qa(
+    prod,
+    cid,
+    slg,
+    sty,
+    total_frames,
+    *,
+    bundle_dir=None,
+    render_cover=True,
+    skip_root_and_tsc=False,
+):
+    from concurrent.futures import ThreadPoolExecutor
+
+    if not skip_root_and_tsc:
+        ensure_registered_in_root(prod, cid, total_frames)
+        p_tsc = subprocess.run(["npx", "tsc", "--noEmit"], cwd=REELS_ROOT, capture_output=True, text=True)
+        if p_tsc.returncode != 0:
+            return False, f"Command `npx tsc --noEmit` failed:\n{p_tsc.stdout}\n{p_tsc.stderr}"
+
     os.makedirs(os.path.join(REELS_ROOT, "out", prod), exist_ok=True)
     mp4_rel = f"out/{prod}/{slg}.mp4"
     cover_rel = f"out/{prod}/{slg}-Cover.png"
-    cmds = [
-        ["npx", "tsc", "--noEmit"],
-        ["npx", "remotion", "render", "src/index.ts", cid, mp4_rel, "--codec=h264"],
-        ["npx", "remotion", "still", "src/index.ts", f"{cid}Cover", cover_rel, "--frame=0"],
-        ["node", "scripts/master-audio.mjs", mp4_rel],
-        ["node", "scripts/audit-reel.mjs", cid, mp4_rel, str(total_frames), f"--style={sty}"],
+    cover_abs = os.path.join(REELS_ROOT, cover_rel)
+    entry = bundle_dir or "src/index.ts"
+
+    # 1) Render H.264 MP4 from pre-built bundle (avoids redundant Webpack compile)
+    render_cmd = [
+        "npx", "remotion", "render", entry, cid, mp4_rel,
+        "--codec=h264", "--crf=18", "--pixel-format=yuv420p",
+        f"--concurrency={REMOTION_PER_RENDER_CONCURRENCY}",
     ]
-    last_stdout = ""
-    for cmd in cmds:
-        p = subprocess.run(cmd, cwd=REELS_ROOT, capture_output=True, text=True)
-        if p.returncode != 0:
-            return False, f"Command `{' '.join(cmd)}` failed:\n{p.stdout}\n{p.stderr}"
-        last_stdout = p.stdout
+    p_ren = subprocess.run(render_cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+    if p_ren.returncode != 0:
+        return False, f"Command `{' '.join(render_cmd)}` failed:\n{p_ren.stdout}\n{p_ren.stderr}"
+
+    # 2) Run Cover PNG still (R1 or if missing) IN PARALLEL with -14 LUFS audio mastering + 0.5s audit!
+    def _master_and_audit():
+        p_m = subprocess.run(["node", "scripts/master-audio.mjs", mp4_rel], cwd=REELS_ROOT, capture_output=True, text=True)
+        if p_m.returncode != 0:
+            return False, f"Command `node scripts/master-audio.mjs {mp4_rel}` failed:\n{p_m.stdout}\n{p_m.stderr}"
+        p_a = subprocess.run(
+            ["node", "scripts/audit-reel.mjs", cid, mp4_rel, str(total_frames), f"--style={sty}"],
+            cwd=REELS_ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if p_a.returncode != 0:
+            return False, f"Command `node scripts/audit-reel.mjs {cid}` failed:\n{p_a.stdout}\n{p_a.stderr}"
+        return True, p_a.stdout
+
+    def _render_cover():
+        if not render_cover and os.path.exists(cover_abs):
+            return True, ""
+        still_cmd = ["npx", "remotion", "still", entry, f"{cid}Cover", cover_rel, "--frame=0"]
+        p_s = subprocess.run(still_cmd, cwd=REELS_ROOT, capture_output=True, text=True)
+        if p_s.returncode != 0:
+            return False, f"Command `{' '.join(still_cmd)}` failed:\n{p_s.stdout}\n{p_s.stderr}"
+        return True, p_s.stdout
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_qa = pool.submit(_master_and_audit)
+        f_cov = pool.submit(_render_cover)
+        ok_qa, qa_out = f_qa.result()
+        ok_cov, cov_out = f_cov.result()
+
+    if not ok_cov:
+        return False, cov_out
+    if not ok_qa:
+        return False, qa_out
+
     lufs = -14.0
-    m = re.search(r'"integratedLufs":\s*(-?[0-9.]+)', last_stdout)
+    m = re.search(r'"integratedLufs":\s*(-?[0-9.]+)', qa_out)
     if m:
         lufs = float(m.group(1))
     return True, {
         "mp4Path": os.path.join(REELS_ROOT, mp4_rel),
         "contactSheetPath": os.path.join(REELS_ROOT, f"out/{prod}/{slg}-Contact-Sheet.png"),
-        "coverPngPath": os.path.join(REELS_ROOT, cover_rel),
+        "coverPngPath": cover_abs,
         "framesDir": os.path.join(REELS_ROOT, f"out/{prod}/frames/{cid}"),
         "integratedLufs": lufs,
     }
@@ -594,10 +679,10 @@ MANDATORY STORYLINE DIVERSITY ASSIGNMENT:
   - `"sellIntensity": "{jb['sellIntensity']}"`
   - `"storyArchetype": "{jb['storyArchetype']}"`
   - `"formatSourceId": "{jb['formatSourceId']}"`
-  - `"modelId": "eleven_v3"`, `"stability": 0.50`, `"targetBreathGapSec": 0.165`, `"playbackRate": 1.0`, `"musicBed": "none"`
+  - `"modelId": "eleven_v3"`, `"stability": 0.50`, `"voiceSpeed": 1.07`, `"targetBreathGapSec": 0.135`, `"outroTailFrames": 28`, `"playbackRate": 1.0`, `"musicBed": "none"`
 Target script path: `{jb['scriptPath']}`
 Brief: {jb['brief']}
-Write 5-7 crisp 4th-6th grade spoken beats (`38-54` words total, `3-11` words/beat, mixing setups with 2-5w punches + a mid-reel open-loop twist/question, ZERO AI participial `", while... / , turning... until..."` chains!) matching `@reelfactory.dev` (`overbooking-bouncy` / `passwords-tech` / `made-twice-navy`) and strictly honoring `{jb['storyArchetype']}` AND `{jb['sellIntensity']}` (`{'SOFT_SELL: 100% entertaining Reel with ZERO verbal callout of product name, domain, or CTA anywhere in audio!' if jb['sellIntensity'] == 'SOFT_SELL' else ('MEDIUM_SELL: entertaining Reel FIRST with ZERO product/domain/founder-pitch before the final sentence, calling out \"' + jb['spokenDomainPhrase'] + '\" ONLY in the final sentence!' if jb['sellIntensity'] == 'MEDIUM_SELL' else 'HARD_SELL: call out \"' + jb['canonicalBrand'] + '\" early (clips 1-2) AND throughout (>= 2 clips) with a live visual product demo + final \"' + jb['spokenDomainPhrase'] + '\"!')}`), plus a 4-item `"storyboardBeats"` visual plan in `{jb['scriptPath']}`.
+Write 5-7 crisp 4th-6th grade spoken beats (`38-54` words total, `3-11` words/beat, mixing setups with 2-5w punches + a mid-reel open-loop twist/question, ZERO AI participial `", while... / , turning... until..."` chains!) matching `@reelfactory.dev` (`overbooking-bouncy` / `passwords-tech` / `made-twice-navy`) — NEVER mention the product name or website in `clips[0]` Hook (even in `HARD_SELL`!) — and strictly honoring `{jb['storyArchetype']}` AND `{jb['sellIntensity']}` (`{'SOFT_SELL: 100% entertaining Reel with ZERO verbal callout of product name, domain, or CTA anywhere in audio, plus subtle visible product mark on screen!' if jb['sellIntensity'] == 'SOFT_SELL' else ('MEDIUM_SELL: entertaining Reel FIRST with ZERO product/domain/founder-pitch before the final sentence, calling out \"' + jb['spokenDomainPhrase'] + '\" ONLY in the final sentence!' if jb['sellIntensity'] == 'MEDIUM_SELL' else 'HARD_SELL: keep clips[0] Hook brand-free, then call out \"' + jb['canonicalBrand'] + '\" right after the hook (clips 2-3) AND throughout (>= 2 clips) with a live visual product demo + final \"' + jb['spokenDomainPhrase'] + '\"!')}`), plus a 4-item `"storyboardBeats"` visual plan in `{jb['scriptPath']}`.
 Run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {jb['scriptPath']} --force` (100% real ElevenLabs `eleven_v3`; do NOT edit generate-vo.mjs!).
 MANDATORY FINAL ACTION: Call the `finish` tool with scriptPath, manifestPath, hookScore, asrTranscript, and totalFrames — NEVER end with plain text!""",
             schema=SCRIPT_VO_SCHEMA,
@@ -875,41 +960,94 @@ else:
         if not active_jobs:
             break
 
-        phase(f"2.{round_num} Direct H.264 Render, Cover PNG, -14 LUFS Master & v5.0 Machine QA ({len(active_jobs)} Reel(s))")
+        phase(f"2.{round_num} Parallel H.264 Render, Cover PNG, -14 LUFS Master & v5.0 Machine QA ({len(active_jobs)} Reel(s), {RENDER_WORKERS} workers)")
+        # 1) Register all active_jobs in Root.tsx once (thread-safe), then run tsc + Remotion bundle ONCE per round!
         for jb in active_jobs:
             jb["rounds"] = round_num
             m = json.load(open(jb["manifestPath"], "r", encoding="utf-8"))
-            tf = m["totalFrames"]
-            ok_qa, qa_res = await asyncio.to_thread(
-                run_deterministic_render_and_qa, jb["product"], jb["compId"], jb["slug"], jb["styleId"], tf
-            )
-            if not ok_qa:
-                log(f"[{jb['compId']}] Direct QA flagged issue in R{round_num}; invoking targeted QA fixer...")
-                await agent_retry(
-                    f"""Fix `{jb['compPath']}` so the following TypeScript / `audit-reel.mjs` error resolves cleanly (TIP: if `minForegroundContrastPct < 2.2%`, NEVER put CSS `filter: blur(...)` on a `width: 0, height: 0` div — move `filter` to a full `1080px` wrapper div!):
-    {qa_res}
+            jb["_tf"] = m["totalFrames"]
+            ensure_registered_in_root(jb["product"], jb["compId"], jb["_tf"])
+
+        ok_bnd, bnd_res = await asyncio.to_thread(build_shared_bundle, f"out/.bundle-r{round_num}")
+        if not ok_bnd:
+            log(f"[Round {round_num}] Shared tsc/bundle failed; invoking parallel QA fixers on failing compositions...")
+            failing_tsc = [jb for jb in active_jobs if os.path.relpath(jb["compPath"], REELS_ROOT) in bnd_res] or active_jobs
+            await parallel(
+                failing_tsc,
+                lambda jb: agent_retry(
+                    f"""Fix `{jb['compPath']}` so TypeScript / Remotion bundle succeeds cleanly:
+    {bnd_res}
     Run `cd {REELS_ROOT} && npx tsc --noEmit` once, then IMMEDIATELY call `finish({{"compId": "{jb['compId']}", "filePath": "{jb['compPath']}"}})` — NEVER end with plain text!""",
                     schema=WORLD_BUILD_SCHEMA,
-                    role=f"QA Fixer ({jb['compId']} R{round_num})",
+                    role=f"BuildFixer ({jb['compId']} R{round_num})",
                     recover_tsx_path=jb["compPath"],
                     recover_comp_id=jb["compId"],
+                ),
+            )
+            ok_bnd, bnd_res = await asyncio.to_thread(build_shared_bundle, f"out/.bundle-r{round_num}")
+            if not ok_bnd:
+                raise RuntimeError(f"Shared bundle still failing in R{round_num}:\n{bnd_res}")
+
+        async def _render_one(jb, bundle_path):
+            async with RENDER_SEMAPHORE:
+                return await asyncio.to_thread(
+                    run_deterministic_render_and_qa,
+                    jb["product"],
+                    jb["compId"],
+                    jb["slug"],
+                    jb["styleId"],
+                    jb["_tf"],
+                    bundle_dir=bundle_path,
+                    render_cover=(round_num == 1),
+                    skip_root_and_tsc=True,
                 )
-                ok_qa, qa_res = await asyncio.to_thread(
-                    run_deterministic_render_and_qa, jb["product"], jb["compId"], jb["slug"], jb["styleId"], tf
-                )
+
+        qa_outcomes = await asyncio.gather(*(_render_one(jb, bnd_res) for jb in active_jobs))
+        failed_qa = []
+        for jb, (ok_qa, qa_res) in zip(active_jobs, qa_outcomes):
+            if ok_qa:
+                jb["assembled"] = qa_res
+                log(f"[{jb['compId']}] R{round_num} rendered & passed ElevenLabs + Brand + 0.5s QA ({jb['assembled']['integratedLufs']} LUFS).")
+            else:
+                failed_qa.append((jb, qa_res))
+
+        if failed_qa:
+            log(f"[Round {round_num}] Direct QA flagged {len(failed_qa)} Reel(s); invoking parallel QA fixers...")
+            await parallel(
+                failed_qa,
+                lambda pair: agent_retry(
+                    f"""Fix `{pair[0]['compPath']}` so the following TypeScript / `audit-reel.mjs` error resolves cleanly (TIP: if `minForegroundContrastPct < 2.2%`, NEVER put CSS `filter: blur(...)` on a `width: 0, height: 0` div and keep whip-pan shifts `<= 520px`!):
+    {pair[1]}
+    Run `cd {REELS_ROOT} && npx tsc --noEmit` once, then IMMEDIATELY call `finish({{"compId": "{pair[0]['compId']}", "filePath": "{pair[0]['compPath']}"}})` — NEVER end with plain text!""",
+                    schema=WORLD_BUILD_SCHEMA,
+                    role=f"QA Fixer ({pair[0]['compId']} R{round_num})",
+                    recover_tsx_path=pair[0]["compPath"],
+                    recover_comp_id=pair[0]["compId"],
+                ),
+            )
+            ok_bnd2, bnd_res2 = await asyncio.to_thread(build_shared_bundle, f"out/.bundle-r{round_num}-fix")
+            if not ok_bnd2:
+                raise RuntimeError(f"Re-bundle after QA fix failed in R{round_num}:\n{bnd_res2}")
+            fixed_jobs = [p[0] for p in failed_qa]
+            qa_recheck = await asyncio.gather(*(_render_one(jb, bnd_res2) for jb in fixed_jobs))
+            for jb, (ok_qa, qa_res) in zip(fixed_jobs, qa_recheck):
                 if not ok_qa:
                     raise RuntimeError(f"QA still failing after fix on {jb['compId']}: {qa_res}")
-            jb["assembled"] = qa_res
-            log(f"[{jb['compId']}] R{round_num} rendered & passed ElevenLabs + Brand + 0.5s QA ({jb['assembled']['integratedLufs']} LUFS).")
+                jb["assembled"] = qa_res
+                log(f"[{jb['compId']}] R{round_num} QA-fixed & passed ({jb['assembled']['integratedLufs']} LUFS).")
 
         phase(f"3.{round_num} Parallel Blind Side-by-Side Pairwise Critics vs DhSXCN0uq96.mp4 ({len(active_jobs) * 2} critics)")
+        bench_720p = await asyncio.to_thread(ensure_benchmark_720p_stream)
+        blind_streams = await asyncio.gather(
+            *(
+                asyncio.to_thread(prepare_blind_pairwise_streams, jb["assembled"]["mp4Path"], jb["compId"], round_num, bench_720p)
+                for jb in active_jobs
+            )
+        )
         critic_calls = []
-        for jb in active_jobs:
+        for jb, (cand_label_a, vx_a, vy_a, cand_label_b, vx_b, vy_b) in zip(active_jobs, blind_streams):
             bench = STYLE_BENCHMARK_MAP.get(jb["styleId"], STYLE_BENCHMARK_MAP["minimalistic"])
             asm = jb["assembled"]
-            cand_label_a, vx_a, vy_a, cand_label_b, vx_b, vy_b = await asyncio.to_thread(
-                prepare_blind_pairwise_streams, asm["mp4Path"], jb["compId"], round_num
-            )
             stills_str = ", ".join(f"`{p}`" for p in pick_three_stills(asm["framesDir"]))
 
             critic_calls.append((
@@ -1049,41 +1187,57 @@ else:
                     voice_upgrades.append((jb, all_defects))
                 world_upgrades.append((jb, ca, cb, all_defects))
 
-        if voice_upgrades:
-            phase(f"4a.{round_num} Parallel Conversational Script & ElevenLabs 1.0x Voice Upgrades ({len(voice_upgrades)} Reel(s))")
-            await parallel(
-                voice_upgrades,
-                lambda pair: agent_retry(
-                    f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{pair[0]['scriptPath']}`.
-    Edit ONLY `{pair[0]['scriptPath']}` (NEVER edit `scripts/generate-vo.mjs`!) to resolve every voice/script/brand pronunciation defect below (`<= 16` words/clause, exact spoken domain `"{pair[0]['spokenDomainPhrase']}"`, `"playbackRate": 1.0`):
-    {json.dumps(pair[1], indent=2)}
-    Then run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {pair[0]['scriptPath']} --force` and IMMEDIATELY call `finish`!""",
-                    schema=SCRIPT_VO_SCHEMA,
-                    role=f"UpgradeVO ({pair[0]['compId']} R{round_num})",
-                    recover_manifest_path=pair[0]["manifestPath"],
-                    recover_script_path=pair[0]["scriptPath"],
-                ),
-            )
+        vo_comp_ids = {pair[0]["compId"] for pair in voice_upgrades}
+        independent_world_upgrades = [q for q in world_upgrades if q[0]["compId"] not in vo_comp_ids]
+        post_vo_world_upgrades = [q for q in world_upgrades if q[0]["compId"] in vo_comp_ids]
 
-        if world_upgrades:
-            phase(f"4b.{round_num} Parallel Fluid Kinetic Story-World Upgrades ({len(world_upgrades)} Reel(s))")
-            await parallel(
-                world_upgrades,
-                lambda quad: agent_retry(
-                    f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{quad[0]['manifestPath']}`, and `{quad[0]['compPath']}` ONLY (NEVER read `src/shared/*.tsx`, `Root.tsx`, or `package.json`!).
-    {'SURGICAL PATCH MODE (`minScore >= 83`): Do NOT call `write_file` and do NOT rewrite unaffected acts! Use `edit_file` ONLY on the specific lines/frames flagged below, keep strict 60/30/10 palette discipline (NEVER introduce `#10B981` emerald/mint green into minimalistic/blueprint styles!), and preserve existing multi-beat camera zooms and live healing!' if quad[0]['bestMinTotal'] >= 83.0 else 'Keep file <= 540 lines, enforce strict 60/30/10 palette discipline (NO `#10B981` green SaaS fills in minimalistic/blueprint!), shift camera scale >=1.45x every 1.5s-2.2s, and never clip rounded phone bezels in mid-air.'}
+        def _make_world_upgrade_coro(quad):
+            return agent_retry(
+                f"""Read `{SKILLS_ROOT}/agents/world-director.md`, `{REELS_ROOT}/COMPONENT_CATALOG.md`, `{quad[0]['manifestPath']}`, and `{quad[0]['compPath']}` ONLY (NEVER read `src/shared/*.tsx`, `Root.tsx`, or `package.json`!).
+    {'SURGICAL PATCH MODE (`minScore >= 83`): Do NOT call `write_file` and do NOT rewrite unaffected acts! Use `edit_file` ONLY on the specific lines/frames flagged below, keep strict 60/30/10 palette discipline (NEVER introduce `#10B981` emerald/mint green into minimalistic/blueprint styles!), and preserve existing multi-beat camera zooms and live healing!' if quad[0]['bestMinTotal'] >= 83.0 else 'Keep file <= 540 lines, enforce strict 60/30/10 palette discipline (NO `#10B981` green SaaS fills in minimalistic/blueprint!), shift camera scale >=1.45x every 1.3s-2.0s, and never clip rounded phone bezels in mid-air.'}
     Close EVERY gap vs `DhSXCN0uq96.mp4` flagged by Critic A and Critic B:
     Critic A: {quad[1]['summary']} | gaps={json.dumps(quad[1]['dimensionGapsVsDhSXCN0uq96'])}
     Critic B: {quad[2]['summary']} | gaps={json.dumps(quad[2]['dimensionGapsVsDhSXCN0uq96'])}
     Defects to fix:
     {json.dumps(quad[3], indent=2)}
     FAST 3-TURN RULE: Patch `{quad[0]['compPath']}`, run `cd {REELS_ROOT} && npx tsc --noEmit` ONCE (NEVER run `npx remotion render`!), and IMMEDIATELY call `finish({{"compId": "{quad[0]['compId']}", "filePath": "{quad[0]['compPath']}"}})`!""",
-                    schema=WORLD_BUILD_SCHEMA,
-                    role=f"UpgradeWorld ({quad[0]['compId']} R{round_num})",
-                    recover_tsx_path=quad[0]["compPath"],
-                    recover_comp_id=quad[0]["compId"],
-                ),
+                schema=WORLD_BUILD_SCHEMA,
+                role=f"UpgradeWorld ({quad[0]['compId']} R{round_num})",
+                recover_tsx_path=quad[0]["compPath"],
+                recover_comp_id=quad[0]["compId"],
             )
+
+        # Overlap Voice Upgrades (4a) with independent World-Only Upgrades (4b) so unaffected Reels never stall!
+        wave_tasks = []
+        if voice_upgrades:
+            phase(f"4a.{round_num} Parallel Voice ({len(voice_upgrades)}) + Independent World ({len(independent_world_upgrades)}) Upgrades")
+            wave_tasks.append(
+                parallel(
+                    voice_upgrades,
+                    lambda pair: agent_retry(
+                        f"""Read `{SKILLS_ROOT}/agents/scripter.md`, `{RUBRIC_PATH}`, `{REGISTRY_PATH}`, and `{pair[0]['scriptPath']}`.
+    Edit ONLY `{pair[0]['scriptPath']}` (NEVER edit `scripts/generate-vo.mjs`!) to resolve every voice/script/brand pronunciation defect below (`<= 16` words/clause, exact spoken domain `"{pair[0]['spokenDomainPhrase']}"`, `"voiceSpeed": 1.07`, `"targetBreathGapSec": 0.135`, `"playbackRate": 1.0`):
+    {json.dumps(pair[1], indent=2)}
+    Then run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {pair[0]['scriptPath']} --force` and IMMEDIATELY call `finish`!""",
+                        schema=SCRIPT_VO_SCHEMA,
+                        role=f"UpgradeVO ({pair[0]['compId']} R{round_num})",
+                        recover_manifest_path=pair[0]["manifestPath"],
+                        recover_script_path=pair[0]["scriptPath"],
+                    ),
+                )
+            )
+        elif independent_world_upgrades:
+            phase(f"4b.{round_num} Parallel Fluid Kinetic Story-World Upgrades ({len(independent_world_upgrades)} Reel(s))")
+
+        if independent_world_upgrades:
+            wave_tasks.append(parallel(independent_world_upgrades, _make_world_upgrade_coro))
+
+        if wave_tasks:
+            await asyncio.gather(*wave_tasks)
+
+        if post_vo_world_upgrades:
+            phase(f"4b.{round_num} Post-VO World Sync Upgrades ({len(post_vo_world_upgrades)} Reel(s))")
+            await parallel(post_vo_world_upgrades, _make_world_upgrade_coro)
 
     summary = [
         {
