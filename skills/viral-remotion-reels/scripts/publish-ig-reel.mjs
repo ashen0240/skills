@@ -65,6 +65,12 @@ function parseArgs(argv) {
     recordManual: false,
     mediaId: '',
     permalink: '',
+    coverHeadline: '',
+    nativeAudio: false,
+    followers: '',
+    accountAgeDays: '',
+    warmed: false,
+    cold: false,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -85,6 +91,12 @@ function parseArgs(argv) {
     else if (a === '--record-manual') opts.recordManual = true;
     else if (a === '--media-id') opts.mediaId = argv[++i] || '';
     else if (a === '--permalink') opts.permalink = argv[++i] || '';
+    else if (a === '--cover-headline') opts.coverHeadline = argv[++i] || '';
+    else if (a === '--native-audio') opts.nativeAudio = true;
+    else if (a === '--followers') opts.followers = argv[++i] || '';
+    else if (a === '--account-age-days') opts.accountAgeDays = argv[++i] || '';
+    else if (a === '--warmed') opts.warmed = true;
+    else if (a === '--cold') opts.cold = true;
   }
   return opts;
 }
@@ -114,6 +126,12 @@ function stampLedgerPublish({ opts, mediaId, containerId = '', mode = 'STANDARD_
   if (opts.caption) args.push('--caption', opts.caption);
   if (opts.permalink) args.push('--permalink', opts.permalink);
   if (opts.coverUrl || opts.cover) args.push('--has-custom-cover');
+  if (opts.coverHeadline) args.push('--cover-headline', opts.coverHeadline);
+  if (opts.nativeAudio) args.push('--native-audio');
+  if (opts.followers) args.push('--followers', String(opts.followers));
+  if (opts.accountAgeDays) args.push('--account-age-days', String(opts.accountAgeDays));
+  if (opts.warmed) args.push('--warmed');
+  if (opts.cold) args.push('--cold');
   if (opts.scheduleIso) args.push('--scheduled-for', opts.scheduleIso);
   if (publishedAt) args.push('--published-at', publishedAt);
   try {

@@ -386,13 +386,18 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25, ledger_pat
         caption_text = (m.get("caption") or "").strip()
         permalink = m.get("permalink") or ""
 
+        views_n = int(ins_map.get("views", 0) or 0)
+        reach_n = int(ins_map.get("reach", 0) or 0)
+        replays_per_reach = round(views_n / reach_n, 2) if (reach_n > 0 and views_n > 0) else None
+
         row = {
             "id": mid,
             "permalink": permalink,
             "timestamp": m.get("timestamp"),
             "captionHeadline": caption_text.splitlines()[0][:100] if caption_text else "",
-            "views": int(ins_map.get("views", 0) or 0),
-            "reach": int(ins_map.get("reach", 0) or 0),
+            "views": views_n,
+            "reach": reach_n,
+            "replaysPerReach": replays_per_reach,
             "saved": int(ins_map.get("saved", 0) or 0),
             "shares": int(ins_map.get("shares", 0) or 0),
             "likes": int(m.get("like_count", 0) or 0),
@@ -409,6 +414,7 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25, ledger_pat
             if lkey and lrec:
                 matched_keys[mid] = lkey
                 dna = lrec.get("dna") or {}
+                pacing = lrec.get("pacing") or {}
                 qual = lrec.get("quality") or {}
                 post = (lrec.get("posts") or {}).get("instagram") or {}
                 row.update({
@@ -418,12 +424,15 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25, ledger_pat
                     "styleId": dna.get("styleId", ""),
                     "sellTier": dna.get("sellTier", ""),
                     "storyArchetype": dna.get("storyArchetype", ""),
+                    "formatSourceId": dna.get("formatSourceId", ""),
+                    "formatOrigin": dna.get("formatOrigin", ""),
                     "hookFormula": dna.get("hookFormula", ""),
                     "openingLine": dna.get("openingLine", ""),
                     "openingWordCount": dna.get("openingWordCount"),
                     "voice": dna.get("voice", ""),
                     "durationSec": dna.get("durationSec") or 22.0,
                     "durationBucket": dna.get("durationBucket", ""),
+                    "hasContrastFlip": pacing.get("hasContrastFlip"),
                     "componentsUsed": dna.get("componentsUsed") or [],
                     "scriptCriticAvg": qual.get("scriptCriticAvg"),
                     "videoCriticAvg": qual.get("videoCriticAvg"),
@@ -452,6 +461,7 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25, ledger_pat
                 {
                     "views": r["views"],
                     "reach": r["reach"],
+                    "replaysPerReach": r.get("replaysPerReach"),
                     "likes": r["likes"],
                     "comments": r["comments"],
                     "saved": r["saved"],
@@ -1539,24 +1549,23 @@ def main():
             limit=args.limit,
             ledger_path=args.ledger or None,
         )
+        if reel_ledger is not None:
+            rec_out = (Path(args.out).parent / "next-batch-recommendations.json") if args.out else None
+            sync_summary = reel_ledger.sync_learning_loop(
+                ledger_path=args.ledger or None,
+                recommendations_out_path=rec_out,
+                ranked_result=res,
+            )
+            res["learningLoopSync"] = {
+                "selfGoldenPromoted": sync_summary.get("selfGoldenPromoted", []),
+                "exploreFormatsCount": len((sync_summary.get("batchBlueprint") or {}).get("exploreFormats") or []),
+                "retiredFormatIds": (sync_summary.get("batchBlueprint") or {}).get("retiredFormatIds", []),
+            }
         payload = json.dumps(res, indent=2)
         if args.out:
             out_path = Path(args.out)
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(payload, encoding="utf-8")
-            rec_path = out_path.parent / "next-batch-recommendations.json"
-            rec_path.write_text(
-                json.dumps(
-                    {
-                        "generatedAt": reel_ledger.utc_now_iso() if reel_ledger else "",
-                        "medianViews": res.get("medianViews", 0),
-                        "dnaBreakdowns": res.get("dnaBreakdowns", {}),
-                        "recommendations": res.get("recommendations", {}),
-                    },
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
         print(payload)
         return
 

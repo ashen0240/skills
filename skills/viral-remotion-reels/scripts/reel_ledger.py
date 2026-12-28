@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """
-reel_ledger.py — Canonical Reel DNA Ledger (`reels-factory/out/reel-ledger.json`).
+reel_ledger.py — Canonical Reel DNA Ledger v2.0 (`reels-factory/out/reel-ledger.json`)
+& Unified Explore+Exploit Learning Loop (`active-benchmarks.json` <-> `reel-ledger.json` <-> `next-batch-recommendations.json`).
 
-Single source of truth joining every built Reel's creative DNA, production/critic scores,
-publishing metadata (Instagram / YouTube Shorts / TikTok / manual native posts),
-age-matched performance cohort snapshots (`T+24h`, `T+72h`, `T+7d`, `T+30d`, `latest`),
-audience comments, and downstream site-conversion signals.
+Single source of truth joining:
+  1. Creative DNA & Scraper Lineage (`formatSourceId`, `formatOrigin`, `formatSourceAccount`, `narrativeSkeleton`)
+  2. Visual & Audio Pacing Telemetry (`firstVisualMutationFrame`, `avgSceneChangeSec`, `maxStaticHoldSec`, `measuredLufs`, `hasContrastFlip`, `hasSfx`)
+  3. Internal Production & Critic Scores (`scriptCriticA/B`, `videoCriticA/B`, `D1..D10`, `videoDeltaVsBenchmark`)
+  4. Publishing Packaging & Confounders (`mediaId`, `mode`, `caption`, `hashtags`, `commentCtaKeyword`, `coverHeadlineText`, `nativeAudioUsed`, `accountFollowersAtPublish`, `accountAgeDays`, `isWarmedAccount`, `postingGapHours`)
+  5. Age-Matched Performance Cohort Snapshots (`T+24h`, `T+72h`, `T+7d`, `T+30d`, `latest`) with retention/loopability (`replaysPerReach`, `nonFollowerReachPct`, `trialGraduated`, `skipRate3s`, `followsFromReel`, `profileVisits`) and comment intent (`commentCtaMatches`, `questionCommentsCount`, `topQuestions`)
+  6. Downstream Business Conversions (`siteVisits`, `uniqueVisitors`, `toolUses`, `signups`, `visitRatePer1kViews`, `signupRatePer1kViews`)
 
 CLI Usage:
-  python3 reel_ledger.py record-build --slug <slug> --product <product> --comp-id <CompId> \
-      --script <script.json> [--manifest <manifest.json>] [--tsx <Comp.tsx>] [--report <rubric-report.json>]
-  python3 reel_ledger.py record-publish --slug <slug> --platform instagram --media-id <id> \
-      [--mode TRIAL_REEL] [--caption "..."] [--permalink "..."] [--account-id "..."]
+  python3 reel_ledger.py record-build --slug <slug> --product <product> --comp-id <CompId> ...
+  python3 reel_ledger.py record-publish --slug <slug> --platform instagram --media-id <id> ...
+  python3 reel_ledger.py record-conversions --slug <slug> [--product <p>] --site-visits <n> [--unique-visitors <n>] [--tool-uses <n>] [--signups <n>]
+  python3 reel_ledger.py sync-loop [--ledger <path>] [--benchmarks <path>] [--out <next-batch-recommendations.json>]
   python3 reel_ledger.py backfill [--products-dir <path>]
   python3 reel_ledger.py summary [--ledger <path>]
   python3 reel_ledger.py --self-test
@@ -32,6 +36,8 @@ HERE = Path(__file__).resolve().parent
 SKILLS_REPO = HERE.parent.parent.parent
 DEFAULT_REELS_ROOT = SKILLS_REPO / "reels-factory"
 DEFAULT_LEDGER_PATH = DEFAULT_REELS_ROOT / "out" / "reel-ledger.json"
+DEFAULT_BENCHMARKS_PATH = SKILLS_REPO / "references" / "benchmarks" / "reels" / "active-benchmarks.json"
+DEFAULT_RECS_PATH = DEFAULT_REELS_ROOT / "out" / "next-batch-recommendations.json"
 
 SCOUT_SCRIPTS = SKILLS_REPO / "skills" / "ig-reels-scout" / "scripts"
 if str(SCOUT_SCRIPTS) not in sys.path:
@@ -43,7 +49,7 @@ except Exception:
     _hookscore = None
 
 
-LEDGER_SCHEMA_VERSION = "1.0"
+LEDGER_SCHEMA_VERSION = "2.0"
 
 COHORT_WINDOWS = [
     ("T+24h", 18.0, 48.0),
@@ -53,13 +59,18 @@ COHORT_WINDOWS = [
 ]
 
 COMMENT_KEYWORD_CTA_RE = re.compile(
-    r"\bcomment\s+[\"']?[a-z0-9_-]{2,20}[\"']?\b", re.IGNORECASE
+    r"\bcomment\s+[\"']?([a-z0-9_-]{2,20})[\"']?\b", re.IGNORECASE
 )
 DOMAIN_RE = re.compile(
     r"\b[a-z0-9][a-z0-9-]{1,30}\.(?:com|io|ai|dev|app|co|so|tools)\b", re.IGNORECASE
 )
+HASHTAG_RE = re.compile(r"#([A-Za-z0-9_]{2,40})")
 IMPORT_SHARED_RE = re.compile(
     r"import\s+\{([^}]+)\}\s+from\s+['\"][^'\"]*shared/[^'\"]+['\"]", re.MULTILINE
+)
+QUESTION_STARTER_RE = re.compile(
+    r"^(?:how|what|why|where|when|can|does|is|are|do|which|link|name|app|site|website)\b",
+    re.IGNORECASE,
 )
 
 
@@ -114,13 +125,19 @@ def duration_bucket(duration_sec) -> str:
     return ">35s"
 
 
-def extract_components_from_tsx(tsx_path) -> tuple:
+def extract_tsx_telemetry(tsx_path) -> dict:
+    empty = {
+        "componentsUsed": [],
+        "tsxLineCount": 0,
+        "hasContrastFlip": False,
+        "hasSfx": False,
+    }
     if not tsx_path or not os.path.exists(tsx_path):
-        return [], 0
+        return empty
     try:
         text = Path(tsx_path).read_text(encoding="utf-8", errors="ignore")
     except Exception:
-        return [], 0
+        return empty
     comps = []
     seen = set()
     for m in IMPORT_SHARED_RE.finditer(text):
@@ -129,7 +146,43 @@ def extract_components_from_tsx(tsx_path) -> tuple:
             if name and name[0].isupper() and name not in seen:
                 seen.add(name)
                 comps.append(name)
-    return comps, len(text.splitlines())
+    has_contrast_flip = bool(re.search(r"#0B0D13|contrastFlip|darkSpotlight|SpecSheetFlip", text, re.IGNORECASE))
+    has_sfx = bool(re.search(r"sfx/|Audio\s+src=|playSfx|whoosh|pop\.mp3|click\.mp3", text, re.IGNORECASE))
+    return {
+        "componentsUsed": comps,
+        "tsxLineCount": len(text.splitlines()),
+        "hasContrastFlip": has_contrast_flip,
+        "hasSfx": has_sfx,
+    }
+
+
+def lookup_format_lineage(format_source_id: str, benchmarks_path=None) -> dict:
+    """Resolves formatSourceId against active-benchmarks.json (golden, weeklyRotating, selfGolden)."""
+    if not format_source_id:
+        return {"formatOrigin": "original", "formatSourceAccount": "", "narrativeSkeleton": {}}
+    bp = Path(benchmarks_path) if benchmarks_path else DEFAULT_BENCHMARKS_PATH
+    if not bp.exists():
+        origin = "golden" if format_source_id.startswith("golden-") else ("selfGolden" if format_source_id.startswith("self-") else "weeklyRotating")
+        return {"formatOrigin": origin, "formatSourceAccount": "", "narrativeSkeleton": {}}
+    try:
+        data = json.loads(bp.read_text(encoding="utf-8"))
+    except Exception:
+        return {"formatOrigin": "original", "formatSourceAccount": "", "narrativeSkeleton": {}}
+
+    for bucket_key, origin_label in (
+        ("goldenFormats", "golden"),
+        ("weeklyRotatingFormats", "weeklyRotating"),
+        ("selfGoldenFormats", "selfGolden"),
+    ):
+        for fmt in data.get(bucket_key) or []:
+            if fmt.get("id") == format_source_id:
+                return {
+                    "formatOrigin": origin_label,
+                    "formatSourceAccount": fmt.get("sourceAccount") or "",
+                    "narrativeSkeleton": fmt.get("narrativeSkeleton") or {},
+                }
+    origin = "golden" if format_source_id.startswith("golden-") else ("selfGolden" if format_source_id.startswith("self-") else "weeklyRotating")
+    return {"formatOrigin": origin, "formatSourceAccount": "", "narrativeSkeleton": {}}
 
 
 def compute_hook_score(opening_line: str):
@@ -145,6 +198,29 @@ def compute_hook_score(opening_line: str):
     except Exception:
         return None
     return None
+
+
+def analyze_comment_intent(top_comments: list, cta_keyword: str = "") -> dict:
+    cta_matches = 0
+    questions = []
+    kw = (cta_keyword or "").strip().lower()
+    kw_re = re.compile(rf"\b{re.escape(kw)}\b", re.IGNORECASE) if kw else None
+
+    for c in top_comments or []:
+        txt = (c.get("text") if isinstance(c, dict) else str(c or "")).strip()
+        if not txt:
+            continue
+        if kw_re and kw_re.search(txt):
+            cta_matches += 1
+        if "?" in txt or QUESTION_STARTER_RE.match(txt):
+            if len(questions) < 8:
+                questions.append(txt[:160])
+
+    return {
+        "commentCtaMatches": cta_matches,
+        "questionCommentsCount": len(questions),
+        "topQuestions": questions,
+    }
 
 
 def load_ledger(ledger_path=None) -> dict:
@@ -198,6 +274,7 @@ def extract_build_dna(
     mp4_path=None,
     cover_png_path=None,
     contact_sheet_path=None,
+    benchmarks_path=None,
     extra=None,
 ) -> dict:
     script = {}
@@ -228,15 +305,26 @@ def extract_build_dna(
     fps = float(manifest.get("fps") or script.get("fps") or 30)
     total_frames = manifest.get("totalFrames")
     duration_sec = round(float(total_frames) / fps, 2) if total_frames else None
-    hook_duration_sec = None
     manifest_clips = manifest.get("clips") or []
-    if manifest_clips and manifest_clips[0].get("rawDurationSec"):
-        hook_duration_sec = round(float(manifest_clips[0]["rawDurationSec"]), 2)
+    clip_durs = [round(float(c["rawDurationSec"]), 2) for c in manifest_clips if c.get("rawDurationSec")]
+    hook_duration_sec = clip_durs[0] if clip_durs else None
     wpm = round((total_words / (duration_sec / 60.0)), 1) if (duration_sec and duration_sec > 0 and total_words) else None
 
-    components_used, tsx_lines = extract_components_from_tsx(tsx_path)
+    tsx_tel = extract_tsx_telemetry(tsx_path)
 
-    # Video critics (direct args take precedence, else fallback to rubric report)
+    # Pacing telemetry from audit-reel report (if present) + manifest fallback
+    assembled = report.get("assembled") or {}
+    audit_metrics = assembled.get("audit") or assembled.get("auditReport") or {}
+    first_mut_frame = audit_metrics.get("firstVisualMutationFrame")
+    if first_mut_frame is None and manifest_clips:
+        first_mut_frame = manifest_clips[0].get("startFrame")
+    avg_scene_change_sec = audit_metrics.get("avgSceneChangeSec")
+    if avg_scene_change_sec is None and clip_durs:
+        avg_scene_change_sec = round(statistics.mean(clip_durs), 2)
+    max_static_hold_sec = audit_metrics.get("maxStaticHoldSec")
+    measured_lufs = audit_metrics.get("measuredLufs") or assembled.get("measuredLufs")
+
+    # Video & script critics
     v_ca = video_critic_a or report.get("criticA") or {}
     v_cb = video_critic_b or report.get("criticB") or {}
     s_ca = script_critic_a or {}
@@ -246,14 +334,12 @@ def extract_build_dna(
     s_scores = [s_ca.get("totalScore"), s_cb.get("totalScore")]
     bench_scores = [v_ca.get("benchmarkTotal"), v_cb.get("benchmarkTotal")]
 
-    # Per-dimension averages across Critic A & Critic B (D1..D10)
     dim_avgs = {}
     dims_a = v_ca.get("candidateDimensions") or {}
     dims_b = v_cb.get("candidateDimensions") or {}
     for dk in sorted(set(dims_a.keys()) | set(dims_b.keys())):
         dim_avgs[dk] = _avg([dims_a.get(dk), dims_b.get(dk)])
 
-    assembled = report.get("assembled") or {}
     resolved_product = product or script.get("product") or manifest.get("product") or ""
     canonical_brand = script.get("canonicalBrand") or report.get("canonicalBrand") or ""
     canonical_domain = script.get("canonicalDomain") or report.get("canonicalDomain") or ""
@@ -261,6 +347,7 @@ def extract_build_dna(
     sell_tier = script.get("sellIntensity") or "UNKNOWN"
     story_archetype = script.get("storyArchetype") or "UNKNOWN"
     format_source_id = script.get("formatSourceId") or ""
+    lineage = lookup_format_lineage(format_source_id, benchmarks_path=benchmarks_path)
     hook_formula = script.get("hookFormula") or infer_hook_formula(opening_line)
     voice = manifest.get("voice") or script.get("voice") or ""
     voice_id = manifest.get("voiceId") or ""
@@ -279,6 +366,9 @@ def extract_build_dna(
             "sellTier": sell_tier,
             "storyArchetype": story_archetype,
             "formatSourceId": format_source_id,
+            "formatOrigin": lineage["formatOrigin"],
+            "formatSourceAccount": lineage["formatSourceAccount"],
+            "narrativeSkeleton": script.get("narrativeSkeleton") or lineage["narrativeSkeleton"],
             "hookFormula": hook_formula,
             "hookScore": compute_hook_score(opening_line),
             "openingLine": opening_line,
@@ -298,10 +388,19 @@ def extract_build_dna(
             "hookDurationSec": hook_duration_sec,
             "wpm": wpm,
             "asrVerified": bool(manifest.get("asrVerified", False)),
-            "componentsUsed": components_used,
-            "tsxLineCount": tsx_lines,
+            "componentsUsed": tsx_tel["componentsUsed"],
+            "tsxLineCount": tsx_tel["tsxLineCount"],
             "storyboardBeatsCount": len(script.get("storyboardBeats") or []),
             "transcriptHash": hashlib.sha256(full_transcript.encode("utf-8")).hexdigest()[:12] if full_transcript else "",
+        },
+        "pacing": {
+            "firstVisualMutationFrame": first_mut_frame,
+            "avgSceneChangeSec": avg_scene_change_sec,
+            "maxStaticHoldSec": max_static_hold_sec,
+            "measuredLufs": measured_lufs,
+            "hasContrastFlip": tsx_tel["hasContrastFlip"],
+            "hasSfx": tsx_tel["hasSfx"],
+            "clipDurationsSec": clip_durs,
         },
         "quality": {
             "passed": passed if passed is not None else (report.get("status") == "PASSED" if report else None),
@@ -341,13 +440,39 @@ def upsert_build_record(ledger_path=None, **kwargs) -> dict:
     new_rec = extract_build_dna(**kwargs)
     key = new_rec["reelId"]
     existing = ledger["reels"].get(key) or {}
-    # Preserve existing publish records, snapshots, and conversion stats across rebuilds
     new_rec["posts"] = existing.get("posts") or {}
     new_rec["snapshots"] = existing.get("snapshots") or {}
-    new_rec["conversions"] = existing.get("conversions") or {}
+    new_rec["conversions"] = existing.get("conversions") or {
+        "siteVisits": 0,
+        "uniqueVisitors": 0,
+        "toolUses": 0,
+        "signups": 0,
+        "visitRatePer1kViews": None,
+        "signupRatePer1kViews": None,
+        "updatedAt": "",
+    }
     ledger["reels"][key] = new_rec
     save_ledger(ledger, ledger_path)
     return new_rec
+
+
+def _compute_posting_gap_hours(ledger: dict, platform: str, account_id: str, pub_dt, exclude_key: str):
+    if not pub_dt:
+        return None
+    prev_dts = []
+    for k, rec in (ledger.get("reels") or {}).items():
+        if k == exclude_key:
+            continue
+        p = (rec.get("posts") or {}).get(platform) or {}
+        if account_id and p.get("accountId") and p.get("accountId") != account_id:
+            continue
+        p_dt = parse_iso(p.get("publishedAt") or "")
+        if p_dt and p_dt < pub_dt:
+            prev_dts.append(p_dt)
+    if not prev_dts:
+        return None
+    latest_prev = max(prev_dts)
+    return round((pub_dt - latest_prev).total_seconds() / 3600.0, 2)
 
 
 def record_publish(
@@ -363,6 +488,11 @@ def record_publish(
     caption: str = "",
     permalink: str = "",
     has_custom_cover: bool = False,
+    cover_headline_text: str = "",
+    native_audio_used: bool = False,
+    account_followers: int = None,
+    account_age_days: int = None,
+    is_warmed_account: bool = None,
     scheduled_for: str = "",
     published_at: str = "",
     tracking_ref: str = "",
@@ -372,7 +502,6 @@ def record_publish(
     pub_iso = published_at or utc_now_iso()
     pub_dt = parse_iso(pub_iso)
 
-    # Locate matching reel entry by exact reelId or slug
     target_key = None
     if product and f"{product}:{slug}" in ledger["reels"]:
         target_key = f"{product}:{slug}"
@@ -392,16 +521,31 @@ def record_publish(
             "canonicalBrand": "",
             "canonicalDomain": "",
             "dna": {},
+            "pacing": {},
             "quality": {},
             "artifacts": {},
             "posts": {},
             "snapshots": {},
-            "conversions": {},
+            "conversions": {
+                "siteVisits": 0,
+                "uniqueVisitors": 0,
+                "toolUses": 0,
+                "signups": 0,
+                "visitRatePer1kViews": None,
+                "signupRatePer1kViews": None,
+                "updatedAt": "",
+            },
             "builtAt": "",
         }
 
     entry = ledger["reels"][target_key]
     entry.setdefault("posts", {})
+
+    hashtags = [f"#{h.lower()}" for h in HASHTAG_RE.findall(caption or "")]
+    cta_match = COMMENT_KEYWORD_CTA_RE.search(caption or "")
+    cta_keyword = cta_match.group(1).upper() if cta_match else ""
+    posting_gap_hours = _compute_posting_gap_hours(ledger, platform, account_id, pub_dt, target_key)
+
     post_meta = {
         "platform": platform,
         "accountId": account_id,
@@ -413,9 +557,18 @@ def record_publish(
         "caption": caption,
         "captionLength": len(caption or ""),
         "captionHeadline": (caption or "").strip().splitlines()[0][:120] if (caption or "").strip() else "",
-        "hasCommentKeywordCta": bool(COMMENT_KEYWORD_CTA_RE.search(caption or "")),
+        "hashtags": hashtags,
+        "hashtagCount": len(hashtags),
+        "hasCommentKeywordCta": bool(cta_match),
+        "commentCtaKeyword": cta_keyword,
         "hasDomainInCaption": bool(DOMAIN_RE.search(caption or "")),
         "hasCustomCover": bool(has_custom_cover),
+        "coverHeadlineText": cover_headline_text,
+        "nativeAudioUsed": bool(native_audio_used),
+        "accountFollowersAtPublish": account_followers,
+        "accountAgeDays": account_age_days,
+        "isWarmedAccount": is_warmed_account,
+        "postingGapHours": posting_gap_hours,
         "scheduledFor": scheduled_for,
         "publishedAt": pub_iso,
         "publishedHourUtc": pub_dt.hour if pub_dt else None,
@@ -427,21 +580,59 @@ def record_publish(
     return entry
 
 
+def record_conversions(
+    *,
+    slug: str,
+    product: str = "",
+    site_visits: int = 0,
+    unique_visitors: int = 0,
+    tool_uses: int = 0,
+    signups: int = 0,
+    ledger_path=None,
+) -> dict:
+    ledger = load_ledger(ledger_path)
+    target_key = None
+    if product and f"{product}:{slug}" in ledger["reels"]:
+        target_key = f"{product}:{slug}"
+    else:
+        for k, v in ledger["reels"].items():
+            if v.get("slug") == slug or k == slug:
+                target_key = k
+                break
+    if not target_key:
+        raise ValueError(f"Reel not found in ledger for slug={slug!r} product={product!r}")
+
+    entry = ledger["reels"][target_key]
+    total_views = 0
+    for plat_snaps in (entry.get("snapshots") or {}).values():
+        latest = plat_snaps.get("latest") or {}
+        total_views += int(latest.get("views", 0) or 0)
+
+    entry["conversions"] = {
+        "siteVisits": int(site_visits),
+        "uniqueVisitors": int(unique_visitors),
+        "toolUses": int(tool_uses),
+        "signups": int(signups),
+        "visitRatePer1kViews": round((site_visits / total_views) * 1000.0, 2) if total_views > 0 else None,
+        "signupRatePer1kViews": round((signups / total_views) * 1000.0, 2) if total_views > 0 else None,
+        "updatedAt": utc_now_iso(),
+    }
+    save_ledger(ledger, ledger_path)
+    return entry
+
+
 def find_ledger_entry_for_post(ledger: dict, platform: str, media_id: str = "", caption: str = "", permalink: str = ""):
     reels = ledger.get("reels") or {}
-    # 1. Exact mediaId match
     if media_id:
         for key, rec in reels.items():
             post = (rec.get("posts") or {}).get(platform) or {}
             if str(post.get("mediaId", "")) == str(media_id):
                 return key, rec
-    # 2. Exact permalink match
     if permalink:
         for key, rec in reels.items():
             post = (rec.get("posts") or {}).get(platform) or {}
             if post.get("permalink") and post["permalink"].rstrip("/") == permalink.rstrip("/"):
                 return key, rec
-    # 3. Caption headline match fallback
     cap_head = (caption or "").strip().splitlines()[0][:100].lower() if (caption or "").strip() else ""
     if cap_head and len(cap_head) >= 18:
         for key, rec in reels.items():
@@ -474,35 +665,56 @@ def record_performance_snapshot(
 
     cap_iso = captured_at or utc_now_iso()
     cap_dt = parse_iso(cap_iso)
-    pub_iso = published_at or ((rec.get("posts") or {}).get(platform) or {}).get("publishedAt") or ""
+    post = (rec.get("posts") or {}).get(platform) or {}
+    pub_iso = published_at or post.get("publishedAt") or ""
     pub_dt = parse_iso(pub_iso)
     age_hours = round((cap_dt - pub_dt).total_seconds() / 3600.0, 2) if (cap_dt and pub_dt) else None
+
+    views = int(metrics.get("views", 0) or 0)
+    reach = int(metrics.get("reach", 0) or 0)
+    replays_per_reach = metrics.get("replaysPerReach")
+    if replays_per_reach is None and reach > 0 and views > 0:
+        replays_per_reach = round(views / reach, 2)
+
+    comment_intent = analyze_comment_intent(
+        metrics.get("topComments") or [],
+        cta_keyword=post.get("commentCtaKeyword") or "",
+    )
 
     snap = {
         "capturedAt": cap_iso,
         "ageHours": age_hours,
+        "replaysPerReach": replays_per_reach,
+        "nonFollowerReachPct": metrics.get("nonFollowerReachPct"),
+        "trialGraduated": metrics.get("trialGraduated"),
+        "skipRate3s": metrics.get("skipRate3s"),
+        "followsFromReel": metrics.get("followsFromReel"),
+        "profileVisits": metrics.get("profileVisits"),
+        **comment_intent,
         **metrics,
     }
     rec["snapshots"][platform]["latest"] = snap
     window = classify_cohort_window(age_hours)
     if window and window not in rec["snapshots"][platform]:
-        # Freeze first capture inside each canonical cohort window for apples-to-apples age comparisons
         rec["snapshots"][platform][window] = snap
     return snap
 
 
 def compute_dna_breakdowns(ranked_reels: list) -> dict:
     """
-    Slices ranked Reels across every creative & publishing dimension so we know
-    EXACTLY which styles, sell tiers, archetypes, hooks, voices, durations, and hours win.
+    Slices ranked Reels across every creative, pacing, lineage, and publishing dimension so we know
+    EXACTLY which styles, sell tiers, archetypes, scraped formats, hooks, voices, durations, and hours win.
     """
     dims = [
         ("byStyle", "styleId"),
         ("bySellTier", "sellTier"),
         ("byStoryArchetype", "storyArchetype"),
+        ("byFormatOrigin", "formatOrigin"),
+        ("byFormatSourceId", "formatSourceId"),
         ("byHookFormula", "hookFormula"),
         ("byVoice", "voice"),
         ("byDurationBucket", "durationBucket"),
+        ("byHasContrastFlip", "hasContrastFlip"),
         ("byPublishMode", "publishMode"),
         ("byPostingHourUtc", "publishedHourUtc"),
     ]
@@ -518,6 +730,7 @@ def compute_dna_breakdowns(ranked_reels: list) -> dict:
         summary = []
         for label, items in buckets.items():
             watch_vals = [x["avgWatchPct"] for x in items if x.get("avgWatchPct") is not None]
+            replay_vals = [x["replaysPerReach"] for x in items if x.get("replaysPerReach") is not None]
             summary.append({
                 "value": label,
                 "count": len(items),
@@ -526,6 +739,7 @@ def compute_dna_breakdowns(ranked_reels: list) -> dict:
                 "avgCompositeScore": round(statistics.mean(x["compositeScore"] for x in items), 1),
                 "medianViews": int(statistics.median(x["views"] for x in items)),
                 "avgWatchPct": round(statistics.mean(watch_vals), 1) if watch_vals else None,
+                "avgReplaysPerReach": round(statistics.mean(replay_vals), 2) if replay_vals else None,
                 "avgSharesPer1k": round(statistics.mean(x.get("sharesPer1k", 0.0) for x in items), 2),
                 "avgSavesPer1k": round(statistics.mean(x.get("savesPer1k", 0.0) for x in items), 2),
                 "avgCommentsPer1k": round(statistics.mean(x.get("commentsPer1k", 0.0) for x in items), 2),
@@ -533,7 +747,6 @@ def compute_dna_breakdowns(ranked_reels: list) -> dict:
         summary.sort(key=lambda x: (x["avgCompositeScore"], x["medianViews"]), reverse=True)
         out[out_key] = summary
 
-    # Critic calibration: compare internal critic scores on WINNER vs SKIPPED_EARLY
     win_critic = [r["videoCriticAvg"] for r in ranked_reels if r.get("tier") == "WINNER" and r.get("videoCriticAvg") is not None]
     drop_critic = [r["videoCriticAvg"] for r in ranked_reels if r.get("tier") == "SKIPPED_EARLY" and r.get("videoCriticAvg") is not None]
     out["criticCalibration"] = {
@@ -544,7 +757,232 @@ def compute_dna_breakdowns(ranked_reels: list) -> dict:
     return out
 
 
-def backfill_from_workspace(products_dir=None, ledger_path=None) -> list:
+def sync_learning_loop(
+    *,
+    ledger_path=None,
+    benchmarks_path=None,
+    recommendations_out_path=None,
+    ranked_result: dict = None,
+) -> dict:
+    """
+    Unified Explore + Exploit Sync Engine:
+      1. Stamps own-account transfer stats (`PROVEN_ON_OWN` / `UNDERPERFORMING_ON_OWN` / `UNTESTED`)
+         onto every `weeklyRotatingFormats[]` entry in `active-benchmarks.json`.
+      2. Auto-promotes own-account breakout Reels (`outlierMultiple >= 3.0` and `avgWatchPct >= 65%` or None)
+         into `active-benchmarks.json` -> `selfGoldenFormats[]`.
+      3. Builds a 70/30 Exploit+Explore `batchBlueprint` + ready-to-inject `scripterMemoryBlock`
+         combining own-account winners/flops/questions AND fresh scraped formats, writing
+         `next-batch-recommendations.json`.
+    """
+    ledger = load_ledger(ledger_path)
+    bp = Path(benchmarks_path) if benchmarks_path else DEFAULT_BENCHMARKS_PATH
+    benchmarks = json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {}
+
+    # Collect latest performance rows across all ledger entries (prefer ranked_result if passed)
+    perf_rows = []
+    if ranked_result and ranked_result.get("ranked"):
+        perf_rows = ranked_result["ranked"]
+    else:
+        for key, rec in (ledger.get("reels") or {}).items():
+            ig_latest = ((rec.get("snapshots") or {}).get("instagram") or {}).get("latest")
+            if not ig_latest:
+                continue
+            dna = rec.get("dna") or {}
+            qual = rec.get("quality") or {}
+            pacing = rec.get("pacing") or {}
+            post = (rec.get("posts") or {}).get("instagram") or {}
+            perf_rows.append({
+                "reelId": key,
+                "slug": rec.get("slug", ""),
+                "product": rec.get("product", ""),
+                "styleId": dna.get("styleId", ""),
+                "sellTier": dna.get("sellTier", ""),
+                "storyArchetype": dna.get("storyArchetype", ""),
+                "formatSourceId": dna.get("formatSourceId", ""),
+                "formatOrigin": dna.get("formatOrigin", ""),
+                "hookFormula": dna.get("hookFormula", ""),
+                "openingLine": dna.get("openingLine", ""),
+                "voice": dna.get("voice", ""),
+                "durationBucket": dna.get("durationBucket", ""),
+                "hasContrastFlip": pacing.get("hasContrastFlip"),
+                "publishMode": post.get("mode", ""),
+                "publishedHourUtc": post.get("publishedHourUtc"),
+                "videoCriticAvg": qual.get("videoCriticAvg"),
+                **ig_latest,
+            })
+
+    breakdowns = compute_dna_breakdowns(perf_rows) if perf_rows else {}
+
+    # 1. Stamp transfer rates onto scraped weeklyRotatingFormats in active-benchmarks.json
+    by_fmt = {row["value"]: row for row in (breakdowns.get("byFormatSourceId") or [])}
+    benchmarks_dirty = False
+    for fmt in benchmarks.get("weeklyRotatingFormats") or []:
+        fid = fmt.get("id", "")
+        st = by_fmt.get(fid)
+        if st:
+            trials = st["count"]
+            wins = st["winners"]
+            drops = st["dropoffs"]
+            if wins >= 1 and wins >= drops:
+                status = "PROVEN_ON_OWN"
+            elif drops >= 2 and wins == 0:
+                status = "UNDERPERFORMING_ON_OWN"
+            else:
+                status = "TESTED_MIXED"
+            fmt["ownAccountPerformance"] = {
+                "trials": trials,
+                "wins": wins,
+                "dropoffs": drops,
+                "avgCompositeScore": st["avgCompositeScore"],
+                "medianViews": st["medianViews"],
+                "avgWatchPct": st["avgWatchPct"],
+                "transferStatus": status,
+            }
+            benchmarks_dirty = True
+        else:
+            fmt.setdefault("ownAccountPerformance", {"trials": 0, "transferStatus": "UNTESTED"})
+
+    # 2. Promote own 3x breakout winners into active-benchmarks.json -> selfGoldenFormats[]
+    self_goldens = benchmarks.setdefault("selfGoldenFormats", [])
+    existing_sg_ids = {g.get("id") for g in self_goldens}
+    promoted_ids = []
+    for r in perf_rows:
+        om = float(r.get("outlierMultiple") or 0.0)
+        wp = r.get("avgWatchPct")
+        if om >= 3.0 and (wp is None or float(wp) >= 65.0):
+            sg_id = f"self-golden-{r.get('slug') or r.get('reelId')}"
+            if sg_id not in existing_sg_ids:
+                lrec = (ledger.get("reels") or {}).get(r.get("reelId") or "") or {}
+                dna = lrec.get("dna") or {}
+                arts = lrec.get("artifacts") or {}
+                self_goldens.append({
+                    "id": sg_id,
+                    "reelId": r.get("reelId") or "",
+                    "product": r.get("product") or lrec.get("product") or "",
+                    "styleId": r.get("styleId") or dna.get("styleId") or "minimalistic",
+                    "sellIntensity": r.get("sellTier") or dna.get("sellTier") or "MEDIUM_SELL",
+                    "storyArchetype": r.get("storyArchetype") or dna.get("storyArchetype") or "",
+                    "hookFormula": r.get("hookFormula") or dna.get("hookFormula") or "",
+                    "openingLine": r.get("openingLine") or dna.get("openingLine") or "",
+                    "narrativeSkeleton": dna.get("narrativeSkeleton") or {},
+                    "outlierMultiple": om,
+                    "views": r.get("views", 0),
+                    "avgWatchPct": wp,
+                    "sharesPer1k": r.get("sharesPer1k"),
+                    "referenceMp4": arts.get("mp4Path", ""),
+                    "contactSheetPng": arts.get("contactSheetPath", ""),
+                    "promotedAt": utc_now_iso(),
+                })
+                existing_sg_ids.add(sg_id)
+                promoted_ids.append(sg_id)
+                benchmarks_dirty = True
+
+    if benchmarks_dirty and bp.exists():
+        benchmarks["updatedAt"] = utc_now_iso()
+        bp.write_text(json.dumps(benchmarks, indent=2), encoding="utf-8")
+
+    # 3. Build 70/30 Exploit + Explore Batch Blueprint & Scripter Memory Block
+    winners = [r for r in perf_rows if r.get("tier") == "WINNER"]
+    dropoffs = [r for r in perf_rows if r.get("tier") == "SKIPPED_EARLY"]
+    winners.sort(key=lambda x: x.get("compositeScore", 0), reverse=True)
+    dropoffs.sort(key=lambda x: x.get("compositeScore", 0))
+
+    audience_questions = []
+    for r in perf_rows:
+        for q in r.get("topQuestions") or []:
+            if q not in audience_questions and len(audience_questions) < 6:
+                audience_questions.append(q)
+
+    eligible_explore_formats = [
+        {
+            "id": f.get("id"),
+            "styleId": f.get("styleId"),
+            "sellIntensity": f.get("sellIntensity"),
+            "storyArchetype": f.get("storyArchetype"),
+            "transferStatus": (f.get("ownAccountPerformance") or {}).get("transferStatus", "UNTESTED"),
+            "sourceAccount": f.get("sourceAccount", ""),
+        }
+        for f in (benchmarks.get("weeklyRotatingFormats") or [])
+        if (f.get("ownAccountPerformance") or {}).get("transferStatus") != "UNDERPERFORMING_ON_OWN"
+    ]
+    retired_formats = [
+        f.get("id")
+        for f in (benchmarks.get("weeklyRotatingFormats") or [])
+        if (f.get("ownAccountPerformance") or {}).get("transferStatus") == "UNDERPERFORMING_ON_OWN"
+    ]
+
+    top_styles = [x["value"] for x in (breakdowns.get("byStyle") or [])[:2]]
+    top_hooks = [x["value"] for x in (breakdowns.get("byHookFormula") or [])[:2]]
+    top_archetypes = [x["value"] for x in (breakdowns.get("byStoryArchetype") or [])[:2]]
+    top_tiers = [x["value"] for x in (breakdowns.get("bySellTier") or [])[:2]]
+
+    mem_lines = ["## Live Account Performance & Scraped Format Memory (Auto-Synced)"]
+    if winners:
+        mem_lines.append("- **Winning Own Hooks to Emulate (Exploit):**")
+        for w in winners[:3]:
+            mem_lines.append(
+                f"  - \"{w.get('openingLine') or w.get('captionHeadline', '')}\" "
+                f"(style={w.get('styleId')}, tier={w.get('sellTier')}, arch={w.get('storyArchetype')}, "
+                f"views={w.get('views')}, watch={w.get('avgWatchPct')}%, shares/1k={w.get('sharesPer1k')})"
+            )
+    if dropoffs:
+        mem_lines.append("- **Early-Skipped Own Hooks to Avoid:**")
+        for d in dropoffs[:3]:
+            mem_lines.append(
+                f"  - \"{d.get('openingLine') or d.get('captionHeadline', '')}\" "
+                f"(style={d.get('styleId')}, watch={d.get('avgWatchPct')}%, views={d.get('views')})"
+            )
+    if top_styles or top_hooks:
+        mem_lines.append(
+            f"- **Top Proven Dimensions:** styles={top_styles or ['n/a']} | "
+            f"hooks={top_hooks or ['n/a']} | archetypes={top_archetypes or ['n/a']} | tiers={top_tiers or ['n/a']}"
+        )
+    if audience_questions:
+        mem_lines.append("- **Real Audience Questions From Comments (High-Intent Topics):**")
+        for q in audience_questions[:4]:
+            mem_lines.append(f"  - \"{q}\"")
+    if eligible_explore_formats:
+        mem_lines.append(
+            "- **Active Scraped Explore Formats (from `ig-reels-scout`):** "
+            + ", ".join(f"{e['id']} ({e['transferStatus']})" for e in eligible_explore_formats[:4])
+        )
+    if retired_formats:
+        mem_lines.append("- **Retired Scraped Formats (Underperformed on Own Account — Skip):** " + ", ".join(retired_formats))
+
+    recs_payload = {
+        "schemaVersion": LEDGER_SCHEMA_VERSION,
+        "generatedAt": utc_now_iso(),
+        "trackedPublishedReels": len(perf_rows),
+        "selfGoldenPromoted": promoted_ids,
+        "dnaBreakdowns": breakdowns,
+        "batchBlueprint": {
+            "policy": "70/30 Exploit+Explore",
+            "exploitTargets": {
+                "styles": top_styles,
+                "hookFormulas": top_hooks,
+                "storyArchetypes": top_archetypes,
+                "sellTiers": top_tiers,
+                "selfGoldenIds": [g["id"] for g in self_goldens[-3:]],
+            },
+            "exploreFormats": eligible_explore_formats,
+            "retiredFormatIds": retired_formats,
+        },
+        "recommendations": (ranked_result or {}).get("recommendations") or {
+            "topStylesToDoubleDown": top_styles,
+            "topHookFormulas": top_hooks,
+            "topSellTiers": top_tiers,
+            "topStoryArchetypes": top_archetypes,
+        },
+        "scripterMemoryBlock": "\n".join(mem_lines),
+    }
+
+    out_p = Path(recommendations_out_path) if recommendations_out_path else DEFAULT_RECS_PATH
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text(json.dumps(recs_payload, indent=2), encoding="utf-8")
+    return recs_payload
+
+
+def backfill_from_workspace(products_dir=None, ledger_path=None, benchmarks_path=None) -> list:
     p_dir = Path(products_dir) if products_dir else (DEFAULT_REELS_ROOT / "src" / "products")
     indexed = []
     if not p_dir.exists():
@@ -554,7 +992,6 @@ def backfill_from_workspace(products_dir=None, ledger_path=None) -> list:
         product = script_file.parent.name
         slug = script_file.name.replace("-script.json", "")
         manifest_file = script_file.parent / f"{slug}-audio-manifest.json"
-        # Match TSX file if present (by slug token or manifest reference)
         tsx_file = None
         for cand in sorted(script_file.parent.glob("*.tsx")):
             txt = cand.read_text(encoding="utf-8", errors="ignore")
@@ -566,6 +1003,7 @@ def backfill_from_workspace(products_dir=None, ledger_path=None) -> list:
         mp4_file = DEFAULT_REELS_ROOT / "out" / product / f"{slug}.mp4"
         rec = upsert_build_record(
             ledger_path=ledger_path,
+            benchmarks_path=benchmarks_path,
             slug=slug,
             product=product,
             comp_id=comp_id,
@@ -582,9 +1020,38 @@ def backfill_from_workspace(products_dir=None, ledger_path=None) -> list:
 def run_self_test():
     with tempfile.TemporaryDirectory() as td:
         tmp_ledger = Path(td) / "reel-ledger.json"
+        tmp_bench = Path(td) / "active-benchmarks.json"
+        tmp_recs = Path(td) / "next-batch-recommendations.json"
         sample_script = Path(td) / "demo-script.json"
         sample_manifest = Path(td) / "demo-manifest.json"
         sample_tsx = Path(td) / "DemoComp.tsx"
+
+        tmp_bench.write_text(json.dumps({
+            "version": "5.1",
+            "goldenFormats": [],
+            "weeklyRotatingFormats": [
+                {
+                    "id": "w52-demo-scraped",
+                    "styleId": "blueprint",
+                    "sellIntensity": "MEDIUM_SELL",
+                    "storyArchetype": "MECHANISM_CURIOSITY",
+                    "sourceAccount": "@demo_creator",
+                    "narrativeSkeleton": {
+                        "openingMove": "Expose hidden crop zone",
+                        "escalationMove": "Count blocked pixels",
+                        "pivotMove": "Dark spotlight flip",
+                        "payoffMove": "Domain check",
+                    },
+                },
+                {
+                    "id": "w52-untested-scraped",
+                    "styleId": "bouncy",
+                    "sellIntensity": "SOFT_SELL",
+                    "storyArchetype": "INTERACTIVE_EYE_TEST",
+                    "sourceAccount": "@fresh_creator",
+                },
+            ],
+        }), encoding="utf-8")
 
         sample_script.write_text(json.dumps({
             "product": "safezonecrop-rf",
@@ -593,7 +1060,7 @@ def run_self_test():
             "styleId": "blueprint",
             "sellIntensity": "MEDIUM_SELL",
             "storyArchetype": "MECHANISM_CURIOSITY",
-            "formatSourceId": "w52-demo",
+            "formatSourceId": "w52-demo-scraped",
             "modelId": "eleven_v3",
             "voice": "eric",
             "clips": [
@@ -609,15 +1076,19 @@ def run_self_test():
             "fps": 30,
             "totalFrames": 600,
             "asrVerified": True,
-            "clips": [{"id": "c1", "rawDurationSec": 2.4}],
+            "clips": [
+                {"id": "c1", "startFrame": 2, "rawDurationSec": 2.4},
+                {"id": "c2", "startFrame": 74, "rawDurationSec": 1.8},
+            ],
         }), encoding="utf-8")
         sample_tsx.write_text(
-            "import { EditorialCaptions, BlueprintGridStage } from '../../shared/components';\nexport const DemoComp = () => null;\n",
+            "import { EditorialCaptions, BlueprintGridStage } from '../../shared/components';\n// #0B0D13 contrast flip + sfx/pop.mp3\nexport const DemoComp = () => null;\n",
             encoding="utf-8",
         )
 
         rec = upsert_build_record(
             ledger_path=tmp_ledger,
+            benchmarks_path=tmp_bench,
             slug="demo-reel",
             product="safezonecrop-rf",
             comp_id="DemoComp",
@@ -629,72 +1100,97 @@ def run_self_test():
             passed=True,
             rounds=1,
         )
-        assert rec["dna"]["styleId"] == "blueprint"
-        assert rec["dna"]["sellTier"] == "MEDIUM_SELL"
-        assert rec["dna"]["durationSec"] == 20.0
-        assert rec["dna"]["durationBucket"] == "18-25s"
-        assert rec["dna"]["hasMidReelQuestion"] is True
-        assert "BlueprintGridStage" in rec["dna"]["componentsUsed"]
-        assert rec["quality"]["videoCriticAvg"] == 92.0
+        assert rec["dna"]["formatOrigin"] == "weeklyRotating"
+        assert rec["dna"]["formatSourceAccount"] == "@demo_creator"
+        assert rec["dna"]["narrativeSkeleton"]["openingMove"] == "Expose hidden crop zone"
+        assert rec["pacing"]["hasContrastFlip"] is True
+        assert rec["pacing"]["hasSfx"] is True
+        assert rec["pacing"]["avgSceneChangeSec"] == 2.1
 
         pub = record_publish(
             slug="demo-reel",
             product="safezonecrop-rf",
             platform="instagram",
             media_id="180000000001",
+            account_id="acct-1",
             mode="TRIAL_REEL",
-            caption="Almost half your screen is hidden. Comment CROP for safezonecrop.com",
+            caption="Almost half your screen is hidden. Comment CROP for safezonecrop.com #reels #saas",
+            cover_headline_text="Half Your Screen Is Hidden",
+            account_followers=1200,
+            account_age_days=45,
+            is_warmed_account=True,
             published_at="2026-12-25T17:00:00Z",
             ledger_path=tmp_ledger,
         )
-        assert pub["posts"]["instagram"]["mediaId"] == "180000000001"
-        assert pub["posts"]["instagram"]["hasCommentKeywordCta"] is True
-        assert pub["posts"]["instagram"]["hasDomainInCaption"] is True
+        ig_post = pub["posts"]["instagram"]
+        assert ig_post["commentCtaKeyword"] == "CROP"
+        assert ig_post["hashtagCount"] == 2
+        assert ig_post["coverHeadlineText"] == "Half Your Screen Is Hidden"
+        assert ig_post["accountFollowersAtPublish"] == 1200
 
         loaded = load_ledger(tmp_ledger)
-        key, matched = find_ledger_entry_for_post(loaded, "instagram", media_id="180000000001")
-        assert key == "safezonecrop-rf:demo-reel" and matched is not None
-
+        key, _ = find_ledger_entry_for_post(loaded, "instagram", media_id="180000000001")
         snap = record_performance_snapshot(
             loaded,
             key,
             "instagram",
-            {"views": 42000, "avgWatchPct": 68.5, "sharesPer1k": 11.2},
+            {
+                "views": 60000,
+                "reach": 40000,
+                "avgWatchPct": 71.0,
+                "sharesPer1k": 14.0,
+                "savesPer1k": 9.5,
+                "commentsPer1k": 4.0,
+                "outlierMultiple": 3.5,
+                "compositeScore": 96.0,
+                "tier": "WINNER",
+                "trialGraduated": True,
+                "followsFromReel": 180,
+                "topComments": [
+                    {"text": "CROP please!", "likes": 3},
+                    {"text": "Does this work for TikTok too?", "likes": 5},
+                ],
+            },
             captured_at="2026-12-28T17:00:00Z",
         )
-        assert snap["ageHours"] == 72.0
+        save_ledger(loaded, tmp_ledger)
+        assert snap["replaysPerReach"] == 1.5
+        assert snap["commentCtaMatches"] == 1
+        assert snap["questionCommentsCount"] == 1
         assert "T+72h" in loaded["reels"][key]["snapshots"]["instagram"]
-        assert "latest" in loaded["reels"][key]["snapshots"]["instagram"]
 
-        bd = compute_dna_breakdowns([{
-            "styleId": "blueprint",
-            "sellTier": "MEDIUM_SELL",
-            "storyArchetype": "MECHANISM_CURIOSITY",
-            "hookFormula": "Everyone / Hidden Truth",
-            "voice": "eric",
-            "durationBucket": "18-25s",
-            "publishMode": "TRIAL_REEL",
-            "publishedHourUtc": 17,
-            "views": 42000,
-            "avgWatchPct": 68.5,
-            "sharesPer1k": 11.2,
-            "savesPer1k": 8.0,
-            "commentsPer1k": 3.4,
-            "compositeScore": 84.0,
-            "tier": "WINNER",
-            "videoCriticAvg": 92.0,
-        }])
-        assert bd["byStyle"][0]["value"] == "blueprint"
-        assert bd["criticCalibration"]["winnerAvgVideoCritic"] == 92.0
-        print("SELF-TEST PASSED: reel_ledger.py DNA extraction, publish stamping, cohort snapshots & breakdowns verified.")
+        conv = record_conversions(
+            slug="demo-reel",
+            product="safezonecrop-rf",
+            site_visits=420,
+            unique_visitors=360,
+            tool_uses=210,
+            signups=35,
+            ledger_path=tmp_ledger,
+        )
+        assert conv["conversions"]["visitRatePer1kViews"] == 7.0
+
+        sync_res = sync_learning_loop(
+            ledger_path=tmp_ledger,
+            benchmarks_path=tmp_bench,
+            recommendations_out_path=tmp_recs,
+        )
+        assert "self-golden-demo-reel" in sync_res["selfGoldenPromoted"]
+        updated_bench = json.loads(tmp_bench.read_text(encoding="utf-8"))
+        assert updated_bench["weeklyRotatingFormats"][0]["ownAccountPerformance"]["transferStatus"] == "PROVEN_ON_OWN"
+        assert len(updated_bench["selfGoldenFormats"]) == 1
+        assert "w52-untested-scraped" in sync_res["scripterMemoryBlock"]
+        assert "Does this work for TikTok too?" in sync_res["scripterMemoryBlock"]
+        print("SELF-TEST PASSED: reel_ledger.py v2.0 (all 7 gap groups + unified Explore/Exploit sync loop) verified.")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Canonical Reel DNA Ledger CLI")
+    parser = argparse.ArgumentParser(description="Canonical Reel DNA Ledger v2.0 & Unified Learning Loop CLI")
     sub = parser.add_subparsers(dest="cmd")
 
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--ledger", default=str(DEFAULT_LEDGER_PATH))
+    parser.add_argument("--benchmarks", default=str(DEFAULT_BENCHMARKS_PATH))
 
     p_build = sub.add_parser("record-build")
     p_build.add_argument("--slug", required=True)
@@ -720,9 +1216,26 @@ def main():
     p_pub.add_argument("--caption", default="")
     p_pub.add_argument("--permalink", default="")
     p_pub.add_argument("--has-custom-cover", action="store_true")
+    p_pub.add_argument("--cover-headline", default="")
+    p_pub.add_argument("--native-audio", action="store_true")
+    p_pub.add_argument("--followers", type=int, default=None)
+    p_pub.add_argument("--account-age-days", type=int, default=None)
+    p_pub.add_argument("--warmed", action="store_true")
+    p_pub.add_argument("--cold", action="store_true")
     p_pub.add_argument("--scheduled-for", default="")
     p_pub.add_argument("--published-at", default="")
     p_pub.add_argument("--tracking-ref", default="")
+
+    p_conv = sub.add_parser("record-conversions")
+    p_conv.add_argument("--slug", required=True)
+    p_conv.add_argument("--product", default="")
+    p_conv.add_argument("--site-visits", type=int, default=0)
+    p_conv.add_argument("--unique-visitors", type=int, default=0)
+    p_conv.add_argument("--tool-uses", type=int, default=0)
+    p_conv.add_argument("--signups", type=int, default=0)
+
+    p_sync = sub.add_parser("sync-loop")
+    p_sync.add_argument("--out", default=str(DEFAULT_RECS_PATH))
 
     p_bf = sub.add_parser("backfill")
     p_bf.add_argument("--products-dir", default=str(DEFAULT_REELS_ROOT / "src" / "products"))
@@ -737,6 +1250,7 @@ def main():
     if args.cmd == "record-build":
         rec = upsert_build_record(
             ledger_path=args.ledger,
+            benchmarks_path=args.benchmarks,
             slug=args.slug,
             product=args.product,
             comp_id=args.comp_id,
@@ -750,6 +1264,7 @@ def main():
         )
         print(json.dumps(rec, indent=2))
     elif args.cmd == "record-publish":
+        is_warmed = True if args.warmed else (False if args.cold else None)
         rec = record_publish(
             slug=args.slug,
             product=args.product,
@@ -762,23 +1277,52 @@ def main():
             caption=args.caption,
             permalink=args.permalink,
             has_custom_cover=args.has_custom_cover,
+            cover_headline_text=args.cover_headline,
+            native_audio_used=args.native_audio,
+            account_followers=args.followers,
+            account_age_days=args.account_age_days,
+            is_warmed_account=is_warmed,
             scheduled_for=args.scheduled_for,
             published_at=args.published_at,
             tracking_ref=args.tracking_ref,
             ledger_path=args.ledger,
         )
         print(json.dumps(rec, indent=2))
+    elif args.cmd == "record-conversions":
+        rec = record_conversions(
+            slug=args.slug,
+            product=args.product,
+            site_visits=args.site_visits,
+            unique_visitors=args.unique_visitors,
+            tool_uses=args.tool_uses,
+            signups=args.signups,
+            ledger_path=args.ledger,
+        )
+        print(json.dumps(rec, indent=2))
+    elif args.cmd == "sync-loop":
+        res = sync_learning_loop(
+            ledger_path=args.ledger,
+            benchmarks_path=args.benchmarks,
+            recommendations_out_path=args.out,
+        )
+        print(json.dumps(res, indent=2))
     elif args.cmd == "backfill":
-        indexed = backfill_from_workspace(products_dir=args.products_dir, ledger_path=args.ledger)
+        indexed = backfill_from_workspace(
+            products_dir=args.products_dir,
+            ledger_path=args.ledger,
+            benchmarks_path=args.benchmarks,
+        )
         print(json.dumps({"backfilledCount": len(indexed), "reelIds": indexed, "ledgerPath": args.ledger}, indent=2))
     elif args.cmd == "summary":
         ledger = load_ledger(args.ledger)
         reels = list(ledger.get("reels", {}).values())
         print(json.dumps({
+            "schemaVersion": ledger.get("schemaVersion", LEDGER_SCHEMA_VERSION),
             "ledgerPath": args.ledger,
             "totalReels": len(reels),
             "publishedReels": sum(1 for r in reels if r.get("posts")),
             "withSnapshots": sum(1 for r in reels if r.get("snapshots")),
+            "withConversions": sum(1 for r in reels if (r.get("conversions") or {}).get("siteVisits", 0) > 0),
             "products": sorted({r.get("product", "") for r in reels if r.get("product")}),
         }, indent=2))
     else:

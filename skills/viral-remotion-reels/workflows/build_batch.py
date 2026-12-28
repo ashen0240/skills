@@ -592,7 +592,18 @@ def unblind_and_calibrate_critic(raw_rev, cand_label, pspec, sell_tier="MEDIUM_S
 
 
 # Auto-assign distinct voices + evolving Golden/Weekly-Rotating storyline formats if omitted
-rotating_fmts = active_benchmarks.get("weeklyRotatingFormats", [])
+# Combines external scraped formats (Explore) with own-account performance memory (Exploit)
+RECS_PATH = os.path.join(REELS_ROOT, "out", "next-batch-recommendations.json")
+next_batch_recs = json.load(open(RECS_PATH, "r", encoding="utf-8")) if os.path.exists(RECS_PATH) else {}
+scripter_memory_block = (next_batch_recs.get("scripterMemoryBlock") or "").strip()
+retired_fmt_ids = set((next_batch_recs.get("batchBlueprint") or {}).get("retiredFormatIds") or [])
+
+all_rotating_fmts = active_benchmarks.get("weeklyRotatingFormats", [])
+rotating_fmts = [
+    f for f in all_rotating_fmts
+    if f.get("id") not in retired_fmt_ids
+    and (f.get("ownAccountPerformance") or {}).get("transferStatus") != "UNDERPERFORMING_ON_OWN"
+] or all_rotating_fmts
 golden_fmts = active_benchmarks.get("goldenFormats", [])
 default_slots = [
     ("SOFT_SELL", "MECHANISM_CURIOSITY", rotating_fmts[3]["id"] if len(rotating_fmts) > 3 else "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity"),
@@ -682,6 +693,7 @@ MANDATORY STORYLINE DIVERSITY ASSIGNMENT:
   - `"modelId": "eleven_v3"`, `"stability": 0.50`, `"voiceSpeed": 1.07`, `"targetBreathGapSec": 0.135`, `"outroTailFrames": 28`, `"playbackRate": 1.0`, `"musicBed": "none"`
 Target script path: `{jb['scriptPath']}`
 Brief: {jb['brief']}
+{scripter_memory_block}
 Write 5-7 crisp 4th-6th grade spoken beats (`38-54` words total, `3-11` words/beat, mixing setups with 2-5w punches + a mid-reel open-loop twist/question, ZERO AI participial `", while... / , turning... until..."` chains!) matching `@reelfactory.dev` (`overbooking-bouncy` / `passwords-tech` / `made-twice-navy`) — NEVER mention the product name or website in `clips[0]` Hook (even in `HARD_SELL`!) — and strictly honoring `{jb['storyArchetype']}` AND `{jb['sellIntensity']}` (`{'SOFT_SELL: 100% entertaining Reel with ZERO verbal callout of product name, domain, or CTA anywhere in audio, plus subtle visible product mark on screen!' if jb['sellIntensity'] == 'SOFT_SELL' else ('MEDIUM_SELL: entertaining Reel FIRST with ZERO product/domain/founder-pitch before the final sentence, calling out \"' + jb['spokenDomainPhrase'] + '\" ONLY in the final sentence!' if jb['sellIntensity'] == 'MEDIUM_SELL' else 'HARD_SELL: keep clips[0] Hook brand-free, then call out \"' + jb['canonicalBrand'] + '\" right after the hook (clips 2-3) AND throughout (>= 2 clips) with a live visual product demo + final \"' + jb['spokenDomainPhrase'] + '\"!')}`), plus a 4-item `"storyboardBeats"` visual plan in `{jb['scriptPath']}`.
 Run `cd {REELS_ROOT} && node scripts/generate-vo.mjs {jb['scriptPath']} --force` (100% real ElevenLabs `eleven_v3`; do NOT edit generate-vo.mjs!).
 MANDATORY FINAL ACTION: Call the `finish` tool with scriptPath, manifestPath, hookScore, asrTranscript, and totalFrames — NEVER end with plain text!""",

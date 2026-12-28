@@ -1469,6 +1469,14 @@ def cmd_record_rubric(args):
         }
         ab["weeklyRotatingFormats"] = new_rotating
         active_bench_path.write_text(json.dumps(ab, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        try:
+            _rl_dir = str(SKILLS_REPO / "skills" / "viral-remotion-reels" / "scripts")
+            if _rl_dir not in sys.path:
+                sys.path.insert(0, _rl_dir)
+            import reel_ledger as _reel_ledger
+            _reel_ledger.sync_learning_loop(benchmarks_path=str(active_bench_path))
+        except Exception:
+            pass
 
     print(
         f"[record-rubric] Updated {args.candidate_id}: RUBRIC={args.rubric_score}/100 | "
