@@ -1,19 +1,79 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { extname, join, posix, relative, resolve } from 'node:path';
+import { dirname, extname, join, posix, relative, resolve } from 'node:path';
 
 /**
- * Zero-Token-Bloat Cloudflare Pages Direct Upload Packer & Asset Uploader (`v7.1`).
+ * Zero-Token-Bloat Cloudflare Pages Direct Upload Packer & Asset Uploader (`v7.2`).
+ *
+ * Mechanical Git-Sync Gate:
+ *   Refuses to pack/deploy `dist/` unless the enclosing git repo has a clean working tree
+ *   and `HEAD` is already pushed to `origin/main` (override only for emergency debugging via `--allow-unpushed`).
  *
  * Workflow:
- * 1. Fetch short-lived upload JWT (200 bytes) via `cloudflare_cloudflare` MCP `execute`:
+ * 1. Fetch short-lived upload JWT (200 bytes) via `cloudflare_cloudflare` MCP `execute` or `$CLOUDFLARE_API_TOKEN`:
  *      GET /accounts/${accountId}/pages/projects/<project>/upload-token
  * 2. Upload all heavy asset blobs directly from local Node (0 LLM context tokens, <2s!):
  *      node ~/repos/skills/scripts/pack-pages-deploy.mjs dist /tmp/<project>-manifest.json --upload-with-jwt "<JWT>"
- * 3. Create final Pages deployment via `cloudflare_cloudflare` MCP `execute` passing only the tiny 2 KB
- *    `manifest` (+ `_headers` / `_redirects`) from `/tmp/<project>-manifest.json`!
+ * 3. Create final Pages deployment passing only the tiny 2 KB `manifest` (+ `_headers` / `_redirects`).
  */
+
+function assertGitSynced(distDir) {
+  const repoCwd = dirname(distDir);
+  const runGit = (gitArgs) =>
+    execFileSync('git', gitArgs, { cwd: repoCwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+
+  let topLevel;
+  try {
+    topLevel = runGit(['rev-parse', '--show-toplevel']);
+  } catch {
+    console.error(
+      `❌ GIT SYNC GATE FAILED: ${repoCwd} is not inside a git repository.\n` +
+        `   All products MUST live inside ~/repos/web-apps/apps/<slug>/ and be pushed to origin/main before deploying.`,
+    );
+    process.exit(1);
+  }
+
+  let originUrl = '';
+  try {
+    originUrl = runGit(['remote', 'get-url', 'origin']);
+  } catch {
+    console.error(
+      `❌ GIT SYNC GATE FAILED: Repo ${topLevel} has no 'origin' remote configured.\n` +
+        `   Configure origin (ashen0240/web-apps) and push main before deploying to Cloudflare Pages.`,
+    );
+    process.exit(1);
+  }
+
+  const dirty = runGit(['status', '--porcelain']);
+  if (dirty) {
+    console.error(
+      `❌ GIT SYNC GATE FAILED: Uncommitted changes detected in ${topLevel}:\n${dirty}\n` +
+        `   Commit and push to origin/main BEFORE deploying to Cloudflare Pages.`,
+    );
+    process.exit(1);
+  }
+
+  let unpushed = '';
+  try {
+    unpushed = runGit(['rev-list', '--count', 'origin/main..HEAD']);
+  } catch {
+    console.error(
+      `❌ GIT SYNC GATE FAILED: Remote tracking branch 'origin/main' not found for ${originUrl}.\n` +
+        `   Run 'git push -u origin main' BEFORE deploying to Cloudflare Pages.`,
+    );
+    process.exit(1);
+  }
+
+  if (Number(unpushed) > 0) {
+    console.error(
+      `❌ GIT SYNC GATE FAILED: ${unpushed} local commit(s) in ${topLevel} have NOT been pushed to origin/main (${originUrl}).\n` +
+        `   Run 'git pull --rebase origin main && git push origin main' BEFORE deploying to Cloudflare Pages.`,
+    );
+    process.exit(1);
+  }
+}
 
 const MIME_BY_EXT = {
   '.html': 'text/html; charset=utf-8',
@@ -47,15 +107,22 @@ function walk(dir) {
 
 async function main() {
   const args = process.argv.slice(2);
+  const allowUnpushed = args.includes('--allow-unpushed');
   const jwtIdx = args.indexOf('--upload-with-jwt');
   const jwt = jwtIdx !== -1 ? args[jwtIdx + 1] : null;
-  const positional = args.filter((_, i) => i !== jwtIdx && (jwtIdx === -1 || i !== jwtIdx + 1));
+  const positional = args.filter(
+    (a, i) => a !== '--allow-unpushed' && i !== jwtIdx && (jwtIdx === -1 || i !== jwtIdx + 1),
+  );
 
   const [distArg = 'dist', outArg = '/tmp/pages-manifest.json'] = positional;
   const distDir = resolve(process.cwd(), distArg);
   if (!existsSync(distDir)) {
     console.error(`Missing dist directory: ${distDir}`);
     process.exit(1);
+  }
+
+  if (!allowUnpushed) {
+    assertGitSynced(distDir);
   }
 
   const manifest = {};

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -387,6 +388,22 @@ if (!existsSync(robotsPath)) {
   } else {
     pass('dist/robots.txt explicitly welcomes AI search & browser agents + points to /llms.txt');
   }
+}
+
+// 4. Git Remote Hygiene Check (ensures code is never stranded local-only without a GitHub remote)
+try {
+  const originUrl = execFileSync('git', ['remote', 'get-url', 'origin'], {
+    cwd: repoDir,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+  if (!originUrl) {
+    fail('Git repo has empty `origin` remote — all products must live inside ashen0240/web-apps and push to origin/main.');
+  } else {
+    pass(`Git origin remote configured (${originUrl})`);
+  }
+} catch {
+  fail('App directory is not inside a git repo with an `origin` remote — move into ~/repos/web-apps/apps/<slug>/ and push to origin/main.');
 }
 
 finish();
