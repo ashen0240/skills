@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findFfmpegRunner } from '../../scripts/lib/runtime-bins.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
@@ -464,9 +465,8 @@ async function verifyPronunciationWithScribe(apiKey, mp3Path, expectedFullText, 
   };
 }
 
-function resolveFfmpegBin() {
-  const bundled = resolve(rootDir, 'node_modules', '@remotion', 'compositor-darwin-arm64', 'ffmpeg');
-  return existsSync(bundled) ? bundled : 'ffmpeg';
+function resolveFfmpegRunner() {
+  return findFfmpegRunner(rootDir);
 }
 
 /**
@@ -540,17 +540,13 @@ function tightenInterSentencePauses(mp3Path, alignment, targetGapSec = 0.165, ma
   }
   segments.push({ start: cursor, end: totalDur });
 
-  const ffBin = resolveFfmpegBin();
-  const ffEnv = { ...process.env };
-  if (ffBin.includes('compositor-darwin-arm64')) {
-    ffEnv.DYLD_LIBRARY_PATH = dirname(ffBin);
-  }
+  const { bin: ffBin, prefix: ffPrefix, env: ffEnv } = resolveFfmpegRunner();
 
   const SR = 44100;
   const wavInPath = `${mp3Path}.in.wav`;
   const wavOutPath = `${mp3Path}.out.wav`;
   const tmpOut = `${mp3Path}.tight.mp3`;
-  execFileSync(ffBin, ['-y', '-i', mp3Path, '-f', 'wav', '-c:a', 'pcm_s16le', '-ac', '1', '-ar', String(SR), wavInPath], { env: ffEnv, stdio: 'pipe' });
+  execFileSync(ffBin, [...ffPrefix, '-y', '-i', mp3Path, '-f', 'wav', '-c:a', 'pcm_s16le', '-ac', '1', '-ar', String(SR), wavInPath], { env: ffEnv, stdio: 'pipe' });
   const wavBuf = readFileSync(wavInPath);
   let dataOffset = 44;
   for (let p = 12; p < Math.min(wavBuf.length - 8, 512); p++) {

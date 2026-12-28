@@ -32,16 +32,26 @@ FLAGSHIP_MP4 = f"{GOLDEN_DIR}/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4"
 FLAGSHIP_PNG = f"{GOLDEN_DIR}/Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch-16Frame-Grid.png"
 
 
+def _find_ffmpeg():
+    wrapper = os.path.join(SKILLS_REPO, "bin", "ffmpeg")
+    if os.path.exists(wrapper) and os.access(wrapper, os.X_OK):
+        return wrapper, dict(os.environ)
+    for cand in sorted(glob.glob(os.path.join(REELS_ROOT, "node_modules", "@remotion", "compositor-*", "ffmpeg"))):
+        if os.path.exists(cand):
+            env = dict(os.environ)
+            lib_dir = os.path.dirname(cand)
+            env["DYLD_LIBRARY_PATH"] = lib_dir
+            env["LD_LIBRARY_PATH"] = f"{lib_dir}:{env['LD_LIBRARY_PATH']}" if env.get("LD_LIBRARY_PATH") else lib_dir
+            return cand, env
+    return "ffmpeg", dict(os.environ)
+
+
 def prepare_blind_pairwise_streams(cand_mp4, cid, rnd):
     blind_dir = os.path.join(REELS_ROOT, "out", ".blind")
     os.makedirs(blind_dir, exist_ok=True)
     bench_stream = os.path.join(blind_dir, "benchmark-720p-stream.mp4")
     cand_stream = os.path.join(blind_dir, f"{cid}-r{rnd}-cand-720p.mp4")
-    direct_ff = os.path.join(REELS_ROOT, "node_modules", "@remotion", "compositor-darwin-arm64", "ffmpeg")
-    ff_bin = direct_ff if os.path.exists(direct_ff) else "ffmpeg"
-    ff_env = dict(os.environ)
-    if os.path.exists(direct_ff):
-        ff_env["DYLD_LIBRARY_PATH"] = os.path.dirname(direct_ff)
+    ff_bin, ff_env = _find_ffmpeg()
     if not os.path.exists(bench_stream) or os.path.getsize(bench_stream) > 3_800_000:
         subprocess.run(
             [ff_bin, "-y", "-i", FLAGSHIP_MP4, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "26", "-preset", "veryfast", "-c:a", "copy", bench_stream],

@@ -8,24 +8,13 @@ import {
   encodeWavS16Stereo,
   measureItu1770LufsFromFloatsStereo,
 } from './lufs-itu1770.mjs';
+import { findFfmpegRunner } from '../../scripts/lib/runtime-bins.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
 
 function getFfmpegRunner() {
-  const directBin = resolve(rootDir, 'node_modules', '@remotion', 'compositor-darwin-arm64', 'ffmpeg');
-  if (existsSync(directBin)) {
-    return {
-      bin: directBin,
-      prefix: [],
-      env: { ...process.env, DYLD_LIBRARY_PATH: dirname(directBin) },
-    };
-  }
-  return {
-    bin: resolve(rootDir, 'node_modules', '.bin', 'remotion'),
-    prefix: ['ffmpeg'],
-    env: process.env,
-  };
+  return findFfmpegRunner(rootDir);
 }
 
 /**

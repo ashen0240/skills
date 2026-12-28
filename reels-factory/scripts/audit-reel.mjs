@@ -7,6 +7,7 @@ import {
   decodeMp4AudioToWavFloats,
   measureItu1770LufsFromFloatsStereo,
 } from './lufs-itu1770.mjs';
+import { findFfmpegRunner } from '../../scripts/lib/runtime-bins.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
@@ -294,11 +295,7 @@ function main() {
   if (existsSync(framesDir)) rmSync(framesDir, { recursive: true, force: true });
   mkdirSync(framesDir, { recursive: true });
 
-  const directBin = resolve(rootDir, 'node_modules', '@remotion', 'compositor-darwin-arm64', 'ffmpeg');
-  const useDirect = existsSync(directBin);
-  const bin = useDirect ? directBin : resolve(rootDir, 'node_modules', '.bin', 'remotion');
-  const prefix = useDirect ? [] : ['ffmpeg'];
-  const env = useDirect ? { ...process.env, DYLD_LIBRARY_PATH: dirname(directBin) } : process.env;
+  const { bin, prefix, env } = findFfmpegRunner(rootDir);
 
   // 2. Audio Stream & ITU-R BS.1770-4 Loudness Check
   const decodedAudio = decodeMp4AudioToWavFloats(bin, prefix, env, rootDir, mp4Path);

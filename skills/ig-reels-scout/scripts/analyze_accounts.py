@@ -176,10 +176,12 @@ def _find_ffmpeg():
     wrapper = SKILLS_REPO / "bin" / "ffmpeg"
     if wrapper.exists():
         return str(wrapper), None
-    remotion_dir = Path.home() / "repos" / "reels-factory" / "node_modules" / "@remotion" / "compositor-darwin-arm64"
-    remotion_ffmpeg = remotion_dir / "ffmpeg"
-    if remotion_ffmpeg.exists():
-        return str(remotion_ffmpeg), str(remotion_dir)
+    remotion_base = Path.home() / "repos" / "reels-factory" / "node_modules" / "@remotion"
+    if remotion_base.exists():
+        for remotion_dir in sorted(remotion_base.glob("compositor-*")):
+            remotion_ffmpeg = remotion_dir / "ffmpeg"
+            if remotion_ffmpeg.exists():
+                return str(remotion_ffmpeg), str(remotion_dir)
     return "ffmpeg", None
 
 

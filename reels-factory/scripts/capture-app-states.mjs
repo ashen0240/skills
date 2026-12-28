@@ -6,10 +6,11 @@ import http from 'node:http';
 import os from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findChromeBinary } from '../../scripts/lib/runtime-bins.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = findChromeBinary([rootDir]);
 
 /**
  * v7.1 True CDP `Emulation.setDeviceMetricsOverride` 2x Retina App State Capturer (Zero Dependencies!).
@@ -153,7 +154,9 @@ async function main() {
     console.error('Usage: node scripts/capture-app-states.mjs <product> <https://domain.pages.dev|http://localhost:4173> [/,/about]');
     process.exit(1);
   }
-  if (!existsSync(CHROME)) throw new Error(`Google Chrome not found at ${CHROME}`);
+  if (!CHROME || !existsSync(CHROME)) {
+    throw new Error('Google Chrome/Chromium not found (checked CHROME_BIN, macOS/Linux system Chrome, Remotion & Playwright caches).');
+  }
 
   const outDir = resolve(rootDir, 'public', 'captures', product);
   mkdirSync(outDir, { recursive: true });
