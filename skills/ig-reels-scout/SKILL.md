@@ -49,17 +49,27 @@ python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py filter-
   --mp4 <candidate.mp4> --transcript "<scribe_v1_text>" --caption "<ig_caption>" --duration <sec>
 ```
 
-### Step 3 — Multimodal `.mp4` `RUBRIC.md` Gate & Automatic Watchlist Snowball (`record-rubric`)
+### Step 3 — Multimodal `.mp4` `RUBRIC.md` Gate, 3 Viral Takeaways & Automatic Watchlist Snowball (`record-rubric`)
 1. Call `read_file` on each surviving candidate's **`.mp4` video+audio** AND `*-Contact-Sheet.png` alongside `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` (`16Frame-Grid.png`).
-2. Grade all 10 dimensions of `~/repos/skills/skills/viral-remotion-reels/RUBRIC.md` and record the multimodal verdict:
+2. Grade all 10 dimensions of `~/repos/skills/skills/viral-remotion-reels/RUBRIC.md` **AND extract an open-ended Viral Creative Teardown**:
+   - **3 concrete things this Reel does well that made it go viral** (`--takeaway`, repeated 3x — hook/psychology, visual/motion craft, retention/comment trigger; NOT generic archetype labels).
+   - **1 specific technique to steal in our next batch** (`--experiment`).
+   - **Optional new visual/motion pattern** worth adding to `COMPONENT_CATALOG.md` (`--component-idea`).
+3. Record the verdict and takeaways:
    ```bash
    python3 ~/repos/skills/skills/ig-reels-scout/scripts/scout_outliers.py record-rubric \
      --manifest ~/repos/skills/references/benchmarks/reels/weekly/<YYYY-Www>/scout-manifest.json \
      --candidate-id <Candidate-XX-slug> --rubric-score <score> \
-     --m1 pass --m2 pass --m3 pass --m4 pass --notes "Style + COMPONENT_CATALOG mapping"
+     --m1 pass --m2 pass --m3 pass --m4 pass \
+     --takeaway "1) Specific hook/story move that stopped the scroll" \
+     --takeaway "2) Specific visual/motion/pacing craft detail that held retention" \
+     --takeaway "3) Specific payoff/comment/share trigger that drove distribution" \
+     --experiment "Concrete technique to test in our next batch" \
+     --component-idea "Optional new Remotion motion/UI primitive to build" \
+     --notes "Style + COMPONENT_CATALOG mapping"
    ```
    - **Auto-Snowball:** Any newly discovered creator scoring `>= 80/100` with `M1–M5 == pass` is **automatically added to `data/watchlist.json`** (`bucket: "snowballed_product_motion"`).
-   - **Weekly Benchmark Promotion (`>= 85/100`):** Upload the top 3 verified survivors (`.mp4`, `-Contact-Sheet.png`, Landscape Format Card PDFs) paced (`1.5s`) to `My Drive > work > Reels > 01-Weekly-Rotating/YYYY-Www/` (`19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`) and update `active-benchmarks.json`.
+   - **Weekly Benchmark & Creative Brief Sync (`>= 85/100`):** Auto-populates `weeklyRotatingFormats[]` AND `weeklyCreativeBrief` (`viralTakeaways`, `experimentsToTry`, `newComponentIdeas`) in `active-benchmarks.json`. Upload the top 3–4 verified survivors (`.mp4`, `-Contact-Sheet.png`, Landscape Format Card PDFs) paced (`1.5s`) to `My Drive > work > Reels > 01-Weekly-Rotating/YYYY-Www/` (`19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`).
 
 ---
 

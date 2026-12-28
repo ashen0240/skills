@@ -1361,6 +1361,12 @@ def cmd_record_rubric(args):
     m5["passed"] = bool(m5.get("machineCraftScore", 80.0) >= 72.0 and args.rubric_score >= min_snowball)
     if args.notes:
         m5["multimodalNotes"] = args.notes
+    if getattr(args, "takeaway", None):
+        matched["viral_takeaways"] = [t.strip() for t in args.takeaway if t and t.strip()]
+    if getattr(args, "experiment", None):
+        matched["experiment_to_try"] = args.experiment.strip()
+    if getattr(args, "component_idea", None):
+        matched["new_component_idea"] = args.component_idea.strip()
 
     all_m_pass = all(
         gates.get(k, {}).get("passed", True)
@@ -1393,7 +1399,7 @@ def cmd_record_rubric(args):
     manifest["mimic_eligible_survivors_count"] = len(reranked)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Auto-sync `weeklyRotatingFormats` (including extracted `storyArchetype` + `narrativeSkeleton`) into `active-benchmarks.json`
+    # Auto-sync `weeklyRotatingFormats` (including extracted `storyArchetype` + `narrativeSkeleton` + open-ended `viralTakeaways`) into `active-benchmarks.json`
     active_bench_path = BENCHMARKS_ROOT / "active-benchmarks.json"
     weekly_ready = [c for c in reranked if (c.get("mimic_gate") or {}).get("weeklyBenchmarkReady")]
     if active_bench_path.exists() and len(weekly_ready) >= 3:
@@ -1406,6 +1412,9 @@ def cmd_record_rubric(args):
             "Rotating-04-Soft-Sell",
         ]
         new_rotating = []
+        brief_takeaways = []
+        brief_experiments = []
+        brief_component_ideas = []
         for idx, cand in enumerate(chosen[:4]):
             mg = cand.get("mimic_gate") or {}
             dna = mg.get("storylineDna") or analyze_accounts.extract_storyline_dna(
@@ -1414,7 +1423,12 @@ def cmd_record_rubric(args):
             slot_lbl = slot_names[idx] if idx < len(slot_names) else f"Rotating-0{idx + 1}"
             mp4_rel = os.path.relpath(cand.get("mp4_path", ""), BENCHMARKS_ROOT.parent.parent) if cand.get("mp4_path") else ""
             png_rel = os.path.relpath(cand.get("contact_sheet_png", ""), BENCHMARKS_ROOT.parent.parent) if cand.get("contact_sheet_png") else ""
-            new_rotating.append({
+            cand_takeaways = cand.get("viral_takeaways") or []
+            cand_exp = cand.get("experiment_to_try") or ""
+            cand_comp = cand.get("new_component_idea") or ""
+            cand_notes = ((mg.get("gates") or {}).get("M5_craftFloor") or {}).get("multimodalNotes") or ""
+            acct_lbl = cand.get("account_label") or cand.get("instagram_handle") or ""
+            entry = {
                 "slot": slot_lbl,
                 "sellIntensity": cand.get("sell_intensity", "MEDIUM_SELL"),
                 "storyArchetype": dna["storyArchetype"],
@@ -1423,7 +1437,7 @@ def cmd_record_rubric(args):
                 "id": f"{manifest.get('week', 'weekly').lower()}-{cand.get('candidate_id', f'cand-{idx+1}').lower()}",
                 "styleId": mg.get("detectedStyleHint", "minimalistic"),
                 "sourceUrl": cand.get("url", ""),
-                "sourceAccount": cand.get("account_label") or cand.get("instagram_handle") or "",
+                "sourceAccount": acct_lbl,
                 "outlierMultiple": (cand.get("performance_ranking") or {}).get("outlierMultiple"),
                 "views": cand.get("views", 0),
                 "rubricScore": ((mg.get("gates") or {}).get("M5_craftFloor") or {}).get("multimodalRubricScore"),
@@ -1431,15 +1445,35 @@ def cmd_record_rubric(args):
                 "name": f"{cand.get('sell_intensity', 'MEDIUM_SELL')} · {dna['storyArchetype']} — {dna['archetypeSummary']}",
                 "contactSheetPng": png_rel,
                 "referenceMp4": mp4_rel,
-            })
+            }
+            if cand_takeaways:
+                entry["viralTakeaways"] = cand_takeaways
+                for t in cand_takeaways:
+                    brief_takeaways.append(f"[{acct_lbl}] {t}")
+            if cand_exp:
+                entry["experimentToTry"] = cand_exp
+                brief_experiments.append(f"[{acct_lbl}] {cand_exp}")
+            if cand_comp:
+                entry["newComponentIdea"] = cand_comp
+                brief_component_ideas.append(f"[{acct_lbl}] {cand_comp}")
+            if cand_notes:
+                entry["reviewerNotes"] = cand_notes
+            new_rotating.append(entry)
         ab["activeWeek"] = manifest.get("week", ab.get("activeWeek"))
         ab["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        ab["weeklyCreativeBrief"] = {
+            "week": ab["activeWeek"],
+            "viralTakeaways": brief_takeaways,
+            "experimentsToTry": brief_experiments,
+            "newComponentIdeas": brief_component_ideas,
+        }
         ab["weeklyRotatingFormats"] = new_rotating
         active_bench_path.write_text(json.dumps(ab, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(
         f"[record-rubric] Updated {args.candidate_id}: RUBRIC={args.rubric_score}/100 | "
         f"arch={gate.get('storyArchetype')} | mimicEligible={gate['mimicEligible']} | weeklyBenchmarkReady={gate['weeklyBenchmarkReady']}"
+        + (f" | takeaways={len(matched.get('viral_takeaways') or [])}" if matched.get("viral_takeaways") else "")
         + (f" | AUTO-SNOWBALLED {snowballed} into watchlist.json!" if snowballed else "")
     )
 
@@ -1588,6 +1622,9 @@ def main():
     p_rubric.add_argument("--m2", choices=["pass", "fail"], help="Optional multimodal override for M2 Sells/Demos Website or Product")
     p_rubric.add_argument("--m3", choices=["pass", "fail"], help="Optional multimodal override for M3 Voiced Hook->Proof->CTA")
     p_rubric.add_argument("--m4", choices=["pass", "fail"], help="Optional multimodal override for M4 Replicable in Remotion")
+    p_rubric.add_argument("--takeaway", action="append", help="Repeatable (3x): concrete thing this Reel does well that made it go viral")
+    p_rubric.add_argument("--experiment", help="1 concrete technique from this Reel to test in our next batch")
+    p_rubric.add_argument("--component-idea", help="Optional new Remotion motion/UI primitive worth adding to COMPONENT_CATALOG.md")
     p_rubric.add_argument("--notes", help="Optional reviewer notes / mapped COMPONENT_CATALOG primitives")
     p_rubric.set_defaults(func=cmd_record_rubric)
 

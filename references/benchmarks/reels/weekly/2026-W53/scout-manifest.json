@@ -1,0 +1,2408 @@
+{
+  "schema_version": "4.0",
+  "generated_at": "2026-12-28T17:56:05.211368+00:00",
+  "week": "2026-W53",
+  "adapter": "apify",
+  "apify_free_tier_budget": {
+    "start": {
+      "usedUsd": 3.157,
+      "limitUsd": 5.0,
+      "remainingUsd": 1.843,
+      "usedPct": 63.1,
+      "swapReminderTriggered": false
+    },
+    "end": {
+      "usedUsd": 3.834,
+      "limitUsd": 5.0,
+      "remainingUsd": 1.166,
+      "usedPct": 76.7,
+      "swapReminderTriggered": false
+    }
+  },
+  "pipeline_order": "Stage-1 M1-M5 Mimic-Eligibility Gate FIRST -> Stage-2 Outlier/Views/Likes/Comments Ranking SECOND",
+  "total_posts_collected": 124,
+  "broad_discovery_posts": 64,
+  "candidates_inspected": 20,
+  "mimic_eligible_survivors_count": 3,
+  "accounts_scanned": 7,
+  "account_summaries": [
+    {
+      "account": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "handle": "@reelfactory.dev",
+      "bucket": "motion_ui_flagship",
+      "posts_scanned": 12,
+      "median_views": 1668,
+      "max_views": 6045,
+      "max_outlier": 3.62
+    },
+    {
+      "account": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "handle": "@sultanmotions",
+      "bucket": "motion_ui_flagship",
+      "posts_scanned": 5,
+      "median_views": 14886,
+      "max_views": 1015455,
+      "max_outlier": 68.22
+    },
+    {
+      "account": "Noah MGFX (Voiced SaaS Motion-UI Product Reels)",
+      "handle": "@noahmgfx",
+      "bucket": "snowballed_product_motion",
+      "posts_scanned": 4,
+      "median_views": 3486,
+      "max_views": 128706,
+      "max_outlier": 36.92
+    },
+    {
+      "account": "Nav Kapoor (Code-Rendered Remotion Product Reels)",
+      "handle": "@navkapoor.tech",
+      "bucket": "snowballed_product_motion",
+      "posts_scanned": 6,
+      "median_views": 8572,
+      "max_views": 402446,
+      "max_outlier": 46.95
+    },
+    {
+      "account": "Post2All (Medium-Sell Remotion SaaS & Value-First Reels)",
+      "handle": "@_post2all",
+      "bucket": "snowballed_product_motion",
+      "posts_scanned": 12,
+      "median_views": 363,
+      "max_views": 1404,
+      "max_outlier": 3.87
+    },
+    {
+      "account": "App Engineering (Soft-Sell Tech & Software Mechanism Motion Reels)",
+      "handle": "@app.engineering",
+      "bucket": "snowballed_product_motion",
+      "posts_scanned": 10,
+      "median_views": 2557,
+      "max_views": 4904459,
+      "max_outlier": 1918.05
+    },
+    {
+      "account": "Divyansh FX (Medium-Sell Minimalist Product Clarity Motion Reels)",
+      "handle": "@divyansh.fx_",
+      "bucket": "snowballed_product_motion",
+      "posts_scanned": 11,
+      "median_views": 31712,
+      "max_views": 629239,
+      "max_outlier": 19.84
+    }
+  ],
+  "ranked_mimic_survivors": [
+    {
+      "id": "DfkLRsexpNn",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DfkLRsexpNn/",
+      "download_url": "https://scontent-sea5-1.cdninstagram.com/o1/v/t2/f2/m86/AQP2_6vSJ9bNogXLSYx_1TAZ0BYU49-WpXhDUzJ9wYF_Qk_yLLF8RSdtiiuDmsTCav_8Mq9KQUV-V2RvaCtNQD7pstAIQfm7T_UqZ1A.mp4?_nc_cat=110&_nc_sid=5e9851&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_ohc=kDr0SqlZYScQ7kNvwEcYZgI&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTQ4MTk0MjYxNDAzNTc1MCwiYXNzZXRfYWdlX2RheXMiOjQ4LCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6NTUsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=6e8ee6f35de5f0c0&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC84MkQ4QzE3QjREOUM0MzAwQkEwNTI0N0NEQkE4MkVBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VDNzQxRjM4QjBEMDQ5MDc4MzUwQjE2Q0Q0RDAwQjlFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbMtLLxtPShBRUCKAJDMywXQEvVP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=-ovVtSdO583D4RKylF59pA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=VF6j6K-eF1KeNDD_c5JTvLBiBKuSJ4giEcpcVz2COog8LXe3wPB8t44tHPxMQotAQu9u5g3MnDi1iH3_OIblAL_yn1kO4kHjMaMRRUlc8xgG8uxTK11WMd9lUws&oh=00_AQbjOh47f0OSLKbja7MQqul9qwGeBIN3tlUrT6zX8hvc2Q&oe=6B3496FB",
+      "audio_url": "https://scontent-sea5-1.cdninstagram.com/o1/v/t2/f2/m78/AQOzWTZzYmDbCO_r8D5MJpHoyXeX6hdH3csPFiBTz1ClOEIolLFos5PMdXcTo5oU-K7qFI-tHX61mYbh2jT3VCTVIDuXFh-3GvflKxk.mp4?_nc_cat=106&_nc_sid=9ca052&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_ohc=2lcwV1Y1HzgQ7kNvwHGnLOf&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxNDgxOTQyNjE0MDM1NzUwLCJhc3NldF9hZ2VfZGF5cyI6NDgsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo1NSwiYml0cmF0ZSI6NjY4NzQsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=-ovVtSdO583D4RKylF59pA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=VG-sslFNmydCyyRuQFY-j3qweOvYNe3PKcM0kDUsAkGzji_50wbFXDuz7VZuLyC0-RPpFhL96VhMIMZconL0qa8kncxeE1txQaT4DY46DaQgZghkkxmF_AWev4w&oh=00_AQaJvABNwBIKim4hnuGtuCA1VruVHPq-scme2foeg-x2bw&oe=6B34779F",
+      "title": "💬 Comment SCAN and I’ll send you the free scan.",
+      "caption": "💬 Comment SCAN and I’ll send you the free scan.\nHow someone can steal your vibe-coded app in 60 seconds: exposed .env, source maps, open .git, no RLS. Check yours before launch. Go to scanmysaas.com for a start.\n#vibecoding #appsecurity #saas #indiehacker",
+      "views": 183613,
+      "views_estimated": false,
+      "likes": 1053,
+      "comments": 478,
+      "instagram_handle": "@stef__builds",
+      "raw_handle": "stef__builds",
+      "discovered_via": "ig-query:saas,ai tool,web app",
+      "account_label": "@stef__builds",
+      "bucket": "broad_discovery",
+      "is_watchlist_account": false,
+      "account_median_views": 848,
+      "outlier_multiple": 216.52,
+      "title_formula": "unclassified",
+      "title_hook_score": 47.2,
+      "product_intent_priority": 3,
+      "candidate_id": "Candidate-02-stef-builds-comment-scan-and-i-ll-send-you",
+      "mp4_path": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-02-stef-builds-comment-scan-and-i-ll-send-you.mp4",
+      "contact_sheet_png": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-02-stef-builds-comment-scan-and-i-ll-send-you-Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        8.13,
+        16.01,
+        23.89,
+        31.78,
+        39.66,
+        47.54,
+        55.42
+      ],
+      "video_metrics": {
+        "duration_sec": 55.77,
+        "resolution": "720x1280",
+        "scene_cuts": 21,
+        "avg_sec_per_cut": 2.54,
+        "cut_timestamps": [
+          6.0,
+          6.8,
+          8.0,
+          10.4,
+          11.2,
+          12.8,
+          14.8,
+          16.4,
+          18.8,
+          19.6,
+          21.6,
+          24.4,
+          27.2,
+          28.4,
+          30.4,
+          35.2,
+          36.0,
+          44.4,
+          49.2,
+          52.0,
+          52.8
+        ]
+      },
+      "transcript": {
+        "text": "Can someone steal your app in 60 seconds? Watch. I don't need your password, I just need your link. One, I add /.env to your address. It opens your keys, your database password, all of it. Two, your source map is public, so I read your whole code like you wrote it for me. Three, your .git folder is open too. I download your entire project, history included. Four, your database. One table has no row-level security. Every user, every email. Five, your login cookie can be read by any script. One bad script, and I'm logged in as you. 60 seconds, five doors, and I never hacked anything. I just looked. The AI built what you asked for, not what you forgot to ask. So, I built a scanner that looks before they do. Paste your link. 60-plus checks. You get a score and every open door. The first scan is free. Comment \"scan,\" and I'll send you the link. [music]",
+        "language_code": "eng",
+        "audio_duration_secs": 55.6568125,
+        "timeline_lines": [
+          "[ 0.1s] Can someone steal your app in 60 seconds? Watch. I don't need your password,",
+          "[ 5.0s] I just need your link. One, I add /.env to your address.",
+          "[ 9.6s] It opens your keys, your database password, all of it.",
+          "[13.2s] Two, your source map is public, so I read your whole code like you wrote it for",
+          "[17.6s] me. Three, your .git folder is open too. I download your entire project,",
+          "[22.7s] history included. Four, your database. One table has no row-level security.",
+          "[28.1s] Every user, every email. Five, your login cookie can be read by any",
+          "[32.6s] script. One bad script, and I'm logged in as you. 60 seconds,",
+          "[36.8s] five doors, and I never hacked anything. I just looked. The AI built what you",
+          "[41.2s] asked for, not what you forgot to ask. So, I built a scanner that looks before they",
+          "[45.6s] do. Paste your link. 60-plus checks. You get a score and every open",
+          "[50.3s] door. The first scan is free. Comment \"scan,\" and I'll send you the link.",
+          "[53.9s] [music]"
+        ],
+        "hook_0_3s": "Can someone steal your app in 60 seconds? Watch."
+      },
+      "hook_analysis": {
+        "hook_text": "Can someone steal your app in 60 seconds? Watch.",
+        "formula_id": 16,
+        "formula_name": "The Verbatim Question",
+        "hook_score": 54.8,
+        "verdict": "OK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 162,
+        "notes": [
+          "Beat 1 takes 5.1s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "MECHANISM_CURIOSITY",
+        "storylineDna": {
+          "storyArchetype": "MECHANISM_CURIOSITY",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Pure mechanism curiosity: reveal a surprising hidden behavior visually with zero sales pitch.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): curiosity question ('Can someone steal your app in 60 seconds?')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Watch.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'Five, your login cookie can be read by any script.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[music]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "bouncy",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "FigmaSelectionBox",
+          "TactileFloatingCard",
+          "StepPillProgression",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "bouncy",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "domain:scanmysaas.com",
+              "software_product_category:saas"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment SCAN and I’ll send",
+              "direct_visit_or_bio_cta:Go to scanmysaas",
+              "interactive_ui_demo_action:download"
+            ],
+            "domainTopicSignals": [
+              "code",
+              "database"
+            ],
+            "domainsDetected": [
+              "scanmysaas.com"
+            ],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: code, database, domain:scanmysaas.com, software_product_category:saas)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 161,
+            "wpm": 173.2,
+            "hookScore": 52.2,
+            "sentenceCount": 24,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "bouncy",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "FigmaSelectionBox",
+              "TactileFloatingCard",
+              "StepPillProgression",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 79.2,
+            "slopHumanVoiceScore": 59.4,
+            "multimodalRubricScore": 94.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "216.5x outlier (183k views, 478 comments). Warm paper bouncy grid, zero talking head, 100% Remotion-native."
+          }
+        },
+        "wordCount": 161,
+        "wpm": 173.2,
+        "hookScore": 52.2,
+        "machineCraftScore": 79.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "bouncy",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "MECHANISM_CURIOSITY",
+        "storylineDna": {
+          "storyArchetype": "MECHANISM_CURIOSITY",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Pure mechanism curiosity: reveal a surprising hidden behavior visually with zero sales pitch.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): curiosity question ('Can someone steal your app in 60 seconds?')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Watch.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'Five, your login cookie can be read by any script.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[music]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "bouncy",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "FigmaSelectionBox",
+          "TactileFloatingCard",
+          "StepPillProgression",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "bouncy",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "domain:scanmysaas.com",
+              "software_product_category:saas"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment SCAN and I’ll send",
+              "direct_visit_or_bio_cta:Go to scanmysaas",
+              "interactive_ui_demo_action:download"
+            ],
+            "domainTopicSignals": [
+              "code",
+              "database"
+            ],
+            "domainsDetected": [
+              "scanmysaas.com"
+            ],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: code, database, domain:scanmysaas.com, software_product_category:saas)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 161,
+            "wpm": 173.2,
+            "hookScore": 52.2,
+            "sentenceCount": 24,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "bouncy",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "FigmaSelectionBox",
+              "TactileFloatingCard",
+              "StepPillProgression",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 79.2,
+            "slopHumanVoiceScore": 59.4,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 161,
+        "wpm": 173.2,
+        "hookScore": 52.2,
+        "machineCraftScore": 79.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "bouncy",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 0.57,
+      "comment_rate_pct": 0.26,
+      "performance_ranking": {
+        "performanceScore": 72.0,
+        "outlierMultiple": 216.52,
+        "views": 183613,
+        "likes": 1053,
+        "comments": 478,
+        "likeRatePct": 0.57,
+        "commentRatePct": 0.26,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 45.0,
+          "reachPoints": 15.1,
+          "likePoints": 1.4,
+          "commentPoints": 10.5
+        }
+      },
+      "mimic_rank": 1,
+      "sell_intensity": "SOFT_SELL",
+      "story_archetype": "MECHANISM_CURIOSITY",
+      "viral_takeaways": [
+        "Live dual-tracker tension HUD (0:60 countdown clock + 0/5 red doors progress tray) that flips into 5/5 green checkmarks the instant the product appears — creating a visual payoff loop that holds viewers to the end.",
+        "Ultra-simple vector stick-figure mascot (robber with beanie + magnifying glass) that physically reacts on every beat and drops its robber mask when the solution enters, adding huge personality without talking-head footage.",
+        "Scannable 3-line myth-buster pivot ('guess a password' crossed out, 'write a virus' crossed out, 'just looked' highlighted) followed by an animated IG comment input typing 'SCAN' + a simulated DM bubble."
+      ],
+      "experiment_to_try": "Add a persistent bottom progress/score tray that flips from red failure slots to green verified slots at the product reveal, plus an animated comment-bar CTA.",
+      "new_component_idea": "CountdownDoorProgressTray + AnimatedCommentDmCta + CrossedOutMythStack"
+    },
+    {
+      "id": "DhfZhHRCFnx",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhfZhHRCFnx/",
+      "download_url": "https://scontent-iad6-1.cdninstagram.com/o1/v/t2/f2/m86/AQOrc_42s5jS6Nqg1jlWRRa3xDIWuI-OgjvpWrSrBuwOzMQWXBQpak4fsI1ZwFnteSYmafzgmQz7I8C9fWDkn0BXthaLk-Be-ZrukyM.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=om9Ga7zrqp4Q7kNvwEbA_Dn&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NzQzMTM3NDM4MzQ3NiwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo1NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=7596550a3b2969f9&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9DRUZCRjYwRUFCNjI0MDc5OTY3QzI1MDlGQUI0RDlENl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VBOTU5MEM2QjE1NjRGQzM4RkVDNDU4NjIwNkUyQUVCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbopbP755rRBhUCKAJDMywXQEyVP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=mVsPvl5zzTDWu1GcbSiBPQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=VPptp2Cr3CRzoeHJMgGmK-LzJvtm-o2u13ynS3DhN4CiF6gMmBPnLIt1rSZrR8t4IY0aZW4Cmttho5kCQSY8Xmwoo3qecpbMCWVeu3MHoxH8ZOf4qwsFnmdo820&oh=00_AQZy9TqNH7-X12hk5pPtt0hMnBfm5ZimeWC0D8LuDjhaYg&oe=6B348585",
+      "audio_url": "https://scontent-iad3-1.cdninstagram.com/o1/v/t2/f2/m78/AQMNE3B_MLaQ68r8mPMQVr_vvQcKthcgcWBAKvZz9BSSHLMBtf-e4mz-dK1MC7fpb9bS0zlWfxuxxIBkh6wt1QToV1pIH_AJrRALiNs.mp4?_nc_cat=104&_nc_sid=9ca052&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=I-BnKnSP17kQ7kNvwHYFDWU&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxODY3NDMxMzc0MzgzNDc2LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjU3LCJiaXRyYXRlIjo1NjU0MCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=mVsPvl5zzTDWu1GcbSiBPQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=VJeczA7JS8FUjK8WSWbZoV3vNL2l9sLnA2qV6tAvndNTR1Bu4ca7rOtfuXFQfoRJMIOHnjo3dkBFKUb9XYz1IriMNz1agVXu2Q6-Hz-AlT9RnEWSHB09eG_t2nM&oh=00_AQaYOqGGg8qcER4Pcxornuthw5JX_OMSAl185KDAHzQzSQ&oe=6B3469B9",
+      "title": "Comment APP and I'll send you the ReelFactory setup.",
+      "caption": "Comment APP and I'll send you the ReelFactory setup.\n\nIf you use Claude Code, the double usage running until January 3rd is enough to plan, make and post a week of Instagram reels, without filming or opening an editor. Give it one job a day:\n\nDay 1: Type /reelfactory plan my first week of content, and tell it what you sell.\nDay 2: Read the scripts, say yes, and let it make them all.\nDay 3: Pick your favourite and ask for two more openings.\nDay 4: Connect your Instagram and pick the times. Claude posts them for you.\nDay 5: Ask which one is winning. It reads the views, the skips and the comments.\nDay 6: Plan the next week around the winner, while you still have double.\n\n#claudecode #claudeai #instagramreels #contentplan #aimarketing",
+      "views": 6045,
+      "views_estimated": false,
+      "likes": 76,
+      "comments": 28,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1668,
+      "outlier_multiple": 3.62,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-14-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-14-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-14-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        8.35,
+        16.44,
+        24.54,
+        32.64,
+        40.74,
+        48.83,
+        56.93
+      ],
+      "video_metrics": {
+        "duration_sec": 57.28,
+        "resolution": "720x1280",
+        "scene_cuts": 21,
+        "avg_sec_per_cut": 2.6,
+        "cut_timestamps": [
+          3.2,
+          6.0,
+          10.0,
+          11.2,
+          15.2,
+          18.8,
+          21.6,
+          24.0,
+          26.8,
+          28.0,
+          30.0,
+          30.8,
+          35.2,
+          37.6,
+          38.4,
+          42.8,
+          47.6,
+          50.4,
+          51.2,
+          54.0,
+          55.6
+        ]
+      },
+      "transcript": {
+        "text": "Double Claude usage ends on January 3rd. So, here are six jobs to give it before then, one a day. Do all six, and January's content is already moving without filming a thing. Day one, open Claude Code and type \"/RealFactory plan my first week of content.\" Tell it what you sell. Say it's customer training for software companies. It finds what your customers already watch and writes the week. Day two, read the scripts, say yes, and let it make them all. Every scene is built in code, like the one you're watching right now. Day three, pick your favorite and ask for two more openings. Most people swipe in the first few seconds, so that's three chances, not one. That was the easy half. The next three days are where the customers come from. Day four, connect your Instagram. You pick the times, and Claude posts them for you. Day five, ask it which one is winning. It reads the views, the skips, and the comments. Day six, plan the next week around the winner while you still have double. That's six days, and you never opened an editor. It's called RealFactory. Comment \"app,\" and I'll send you the setup. [notification sound]",
+        "language_code": "eng",
+        "audio_duration_secs": 57.1733125,
+        "timeline_lines": [
+          "[ 0.1s] Double Claude usage ends on January 3rd. So, here are six jobs to give it before then,",
+          "[ 4.8s] one a day. Do all six, and January's content is already moving without filming a thing.",
+          "[ 9.7s] Day one, open Claude Code and type \"/RealFactory plan my first week",
+          "[14.0s] of content.\" Tell it what you sell. Say it's customer training for software companies.",
+          "[18.2s] It finds what your customers already watch and writes the week. Day two,",
+          "[21.9s] read the scripts, say yes, and let it make them all. Every scene is built in code,",
+          "[26.1s] like the one you're watching right now. Day three, pick your favorite and ask for two more openings.",
+          "[30.6s] Most people swipe in the first few seconds, so that's three chances, not one.",
+          "[34.6s] That was the easy half. The next three days are where the customers come from. Day four,",
+          "[38.9s] connect your Instagram. You pick the times, and Claude posts them for you. Day five,",
+          "[43.2s] ask it which one is winning. It reads the views, the skips, and the comments.",
+          "[47.1s] Day six, plan the next week around the winner while you still have double.",
+          "[50.9s] That's six days, and you never opened an editor. It's called RealFactory.",
+          "[54.9s] Comment \"app,\" and I'll send you the setup. [notification sound]"
+        ],
+        "hook_0_3s": "Double Claude usage ends on January 3rd. So, here are six"
+      },
+      "hook_analysis": {
+        "hook_text": "Double Claude usage ends on January 3rd. So, here are six",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 48.2,
+        "verdict": "WEAK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 204,
+        "notes": [
+          "Beat 1 takes 6.2s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 7 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Beats 11-13 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "INTERACTIVE_EYE_TEST",
+        "storylineDna": {
+          "storyArchetype": "INTERACTIVE_EYE_TEST",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Viewer perception test: put the viewer through a 3-second visual eye-test on screen first, then reveal what their eyes missed.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): 'Double Claude usage ends on January 3rd.'",
+            "escalationMove": "Beat 2 (Tension/Setup): 'So, here are six jobs to give it before then, one a day.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That was the easy half.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[notification sound]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "named_product_intro:called RealFactory"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:open Claude"
+            ],
+            "domainTopicSignals": [
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: claude, code, named_product_intro:called RealFactory)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 204,
+            "wpm": 213.7,
+            "hookScore": 86.8,
+            "sentenceCount": 22,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 88.2,
+            "slopHumanVoiceScore": 65.2,
+            "multimodalRubricScore": 91.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "3.62x outlier on @reelfactory.dev. Crisp minimalistic grid, subtle persistent 'Made with ReelFactory' footer pill."
+          }
+        },
+        "wordCount": 204,
+        "wpm": 213.7,
+        "hookScore": 86.8,
+        "machineCraftScore": 88.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "INTERACTIVE_EYE_TEST",
+        "storylineDna": {
+          "storyArchetype": "INTERACTIVE_EYE_TEST",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Viewer perception test: put the viewer through a 3-second visual eye-test on screen first, then reveal what their eyes missed.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): 'Double Claude usage ends on January 3rd.'",
+            "escalationMove": "Beat 2 (Tension/Setup): 'So, here are six jobs to give it before then, one a day.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That was the easy half.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[notification sound]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "named_product_intro:called RealFactory"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:open Claude"
+            ],
+            "domainTopicSignals": [
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: claude, code, named_product_intro:called RealFactory)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 204,
+            "wpm": 213.7,
+            "hookScore": 86.8,
+            "sentenceCount": 22,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 88.2,
+            "slopHumanVoiceScore": 65.2,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 204,
+        "wpm": 213.7,
+        "hookScore": 86.8,
+        "machineCraftScore": 88.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 1.26,
+      "comment_rate_pct": 0.463,
+      "performance_ranking": {
+        "performanceScore": 59.3,
+        "outlierMultiple": 3.62,
+        "views": 6045,
+        "likes": 76,
+        "comments": 28,
+        "likeRatePct": 1.26,
+        "commentRatePct": 0.463,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 35.3,
+          "reachPoints": 5.2,
+          "likePoints": 3.1,
+          "commentPoints": 15.6
+        }
+      },
+      "mimic_rank": 2,
+      "sell_intensity": "SOFT_SELL",
+      "story_archetype": "INTERACTIVE_EYE_TEST",
+      "viral_takeaways": [
+        "Calendar-deadline urgency hook ('Double Claude usage ends Jan 3rd — here are 6 jobs, one a day') creates immediate FOMO without opening with the product name.",
+        "Persistent 6-slot bottom inventory tray that physically fills with a new visual badge after each day, creating an open-loop completion urge so viewers stay until slot 6 locks in.",
+        "Explicit mid-reel rehook right at the halfway mark ('That was the easy half. The next three days are where the customers come from.') resets attention before the final payoff."
+      ],
+      "experiment_to_try": "Use a persistent multi-slot bottom visual tray that fills one icon per beat and pair it with a deliberate halfway rehook sentence.",
+      "new_component_idea": "VisualInventorySlotTray (4-6 mini cards that snap from dimmed placeholders into vivid icons as beats progress)"
+    },
+    {
+      "id": "DhcZRtyvuRY",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhcZRtyvuRY/",
+      "download_url": "https://scontent-atl3-2.cdninstagram.com/o1/v/t2/f2/m86/AQO55gXnkWBfmqSLv-Jaj5aXIwGV8vK5Rt_LjAY9lV5ZxmKMdBm4iZg6nKcE7EFCytYp_KHKr9agr4uq7Oj6sCv6vqB7klnbBD6qrVs.mp4?_nc_cat=111&_nc_sid=5e9851&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_ohc=m8RV7Kw_S9IQ7kNvwEtgSKd&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTQ5MjgxMjUzOTY4NzEwNiwiYXNzZXRfYWdlX2RheXMiOjEsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo5MSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=a4dedece708944b5&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9ENUIxNUVBRDMxRDA0OUUzQTk4M0U2Q0RBQ0Q3RUM0QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0M3NTZGRjNCMjY5NTQ5QzRCNjhEQTQ4NzFDNDFDNkVDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaEw6eSkO2mBRUCKAJDMywXQFb3bItDlYEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=HAXYkRoWYJz_ui3w2lWTxQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=VHGI5xrpBDz9Opiwc10uUHmNbtF2DFMqIdefIIgOoYNIEoEMC-z6NF_Yw3v1LpeBlBCdTXkkxtJ-cQcCBxip_tjeW3ndLhJdU0aYqDIrT4Yp9zCv1TczHpZoUs0&oh=00_AQa0OgIX01kRW0PfZ28SQtLGhTU-6NMFc2R55PSFQC_Ahw&oe=6B346734",
+      "audio_url": "https://scontent-atl3-2.cdninstagram.com/o1/v/t2/f2/m78/AQNHHi29mTr8ToBpLcTSZ-4RGreL1wVEg7AbbjH98yi53-K37DLoHvL9nW_AvObQXPwtxvJ4j4fcRbNESRarRwFuANpqIKotaccg85Y.mp4?_nc_cat=110&_nc_sid=9ca052&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_ohc=KrbQSPNlrF4Q7kNvwFyUKJh&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxNDkyODEyNTM5Njg3MTA2LCJhc3NldF9hZ2VfZGF5cyI6MSwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjkxLCJiaXRyYXRlIjo1NjYzMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=HAXYkRoWYJz_ui3w2lWTxQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=VIwmhH6t0rdvuY45dpbpwKlBhZ_79-Y1T2wWnAOYguEqjE9RyEUC_nEdfoBMHE4ZgWXhWb9yfcrUEAOmAQO1XapAgox2n5iuInAM0uBSfPV80nNlaYeNnC1hvbs&oh=00_AQZ4Lv0ceX01PN0yXJPy4Gj9uq5FvKeA4dl2WcyrR9_XTw&oe=6B3483EF",
+      "title": "Comment APP and I'll send you the prompt that sets it up.",
+      "caption": "Comment APP and I'll send you the prompt that sets it up.\n\nMaking animated Instagram reels with Claude Code, start to finish: a one-time setup of about two minutes, then one line per reel. Claude writes the script, records the voice, builds the scenes, posts it, and reads the results.\n\nThe seven steps:\n\n1. Install the Claude desktop app. The browser version can't touch your files.\n2. Paste one prompt into Claude Code. It installs the animation tools, a voice, and captions timed to every word.\n3. Pick your colours, your font and your voice.\n4. Type slash ReelFactory and your topic, in one line.\n5. Something feels off? Say it the way you'd tell an editor. It changes just that.\n6. Have Claude schedule it to your Instagram, as a trial reel if you want to reach people who don't follow you yet.\n7. Ask Claude how your reels did. It reads the views, the skips and the comments, finds your winners, and makes more like them.\n\n#claudecode #claudeai #instagramreels #saasmarketing #motiongraphics",
+      "views": 4132,
+      "views_estimated": false,
+      "likes": 72,
+      "comments": 73,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1668,
+      "outlier_multiple": 2.48,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-16-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-16-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-16-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        13.31,
+        26.36,
+        39.42,
+        52.47,
+        65.53,
+        78.58,
+        91.64
+      ],
+      "video_metrics": {
+        "duration_sec": 91.99,
+        "resolution": "720x1280",
+        "scene_cuts": 26,
+        "avg_sec_per_cut": 3.41,
+        "cut_timestamps": [
+          4.8,
+          6.0,
+          9.6,
+          14.4,
+          17.6,
+          23.2,
+          25.2,
+          27.2,
+          32.4,
+          36.0,
+          38.8,
+          39.6,
+          41.2,
+          44.8,
+          45.6,
+          53.6,
+          66.8,
+          68.4,
+          69.2,
+          71.2,
+          74.8,
+          77.6,
+          82.0,
+          84.8
+        ]
+      },
+      "transcript": {
+        "text": "How to get Opus 5.6 to make your reels, post them, and learn which ones win. Reels, like the one you're watching right now. It takes seven steps. Sounds like a lot. It's not. Claude sets everything up in two minutes with one prompt, and you only do that once. And stay for step seven. It's the one that turns this into a machine. Step one, install the Claude desktop app. The browser version can't touch your files, so it can't make a video. Step two, paste one prompt into Claude Code. I'll give you the prompt at the end. Claude installs everything it needs, the animation tools, a voice, and captions timed to every word. And it learns what good motion looks like and to check its own frames. Step three, pick your colors, your font, and your voice. Every reel after that comes out in your brand. That's the setup. Two minutes and you never do it again. Now, the fun part. Step four, type \"/reel factory\" and what the reel is about in one line. Something like \"/reel factory, why your SaaS trial users never upgrade.\" It writes the script and shows you. It records the voice, builds every scene, lands each caption on its word, and checks its own frames. Step five, if something feels off, say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just that. Most people would stop here. Don't. The last two steps are where the customers come from. Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want it to reach people who don't follow you yet. And step seven, the one that turns it into a machine, ask Claude how your reels did. It reads the views, the skips, and the comments, finds your winners, and makes more like them. That's the whole loop, from one line to reels that learn. Comment \"app\" and I'll send you the prompt that sets it up.",
+        "language_code": "eng",
+        "audio_duration_secs": 91.8826875,
+        "timeline_lines": [
+          "[ 0.1s] How to get Opus 5.6 to make your reels, post them, and learn which ones win.",
+          "[ 4.5s] Reels, like the one you're watching right now. It takes seven steps. Sounds like a lot.",
+          "[ 8.8s] It's not. Claude sets everything up in two minutes with one prompt,",
+          "[12.3s] and you only do that once. And stay for step seven. It's the one that turns this into a machine.",
+          "[17.3s] Step one, install the Claude desktop app. The browser version can't touch your files,",
+          "[21.5s] so it can't make a video. Step two, paste one prompt into Claude Code.",
+          "[25.4s] I'll give you the prompt at the end. Claude installs everything it needs, the animation tools,",
+          "[29.4s] a voice, and captions timed to every word. And it learns what good motion looks like",
+          "[34.1s] and to check its own frames. Step three, pick your colors, your font,",
+          "[37.7s] and your voice. Every reel after that comes out in your brand. That's the setup.",
+          "[41.9s] Two minutes and you never do it again. Now, the fun part. Step four,",
+          "[45.7s] type \"/reel factory\" and what the reel is about in one line. Something like \"/reel factory,",
+          "[51.0s] why your SaaS trial users never upgrade.\" It writes the script and shows you.",
+          "[55.0s] It records the voice, builds every scene, lands each caption on its word,",
+          "[58.7s] and checks its own frames. Step five, if something feels off,",
+          "[62.3s] say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just that.",
+          "[66.5s] Most people would stop here. Don't. The last two steps are where the customers come from.",
+          "[70.8s] Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want",
+          "[75.2s] it to reach people who don't follow you yet. And step seven, the one that turns it into a machine,",
+          "[79.7s] ask Claude how your reels did. It reads the views, the skips, and the comments,",
+          "[83.8s] finds your winners, and makes more like them. That's the whole loop, from one line to reels that",
+          "[88.4s] learn. Comment \"app\" and I'll send you the prompt that sets it up."
+        ],
+        "hook_0_3s": "How to get Opus 5.6 to make your reels, post them, and learn"
+      },
+      "hook_analysis": {
+        "hook_text": "How to get Opus 5.6 to make your reels, post them, and learn",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 52.2,
+        "verdict": "OK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 338,
+        "notes": [
+          "Beat 1 takes 6.2s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 4, 18, 19, 21 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Loops: the last beat repeats \"learn\" from the hook. Second watches are free reach."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "VALUE_STACK_BLUEPRINT",
+        "storylineDna": {
+          "storyArchetype": "VALUE_STACK_BLUEPRINT",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "85% value stack / numbered blueprint: teach a 3-5 part system or checklist step-by-step, revealing the tool naturally as the final unlock.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): concrete number/contrast proof ('How to get Opus 5.6 to make your reels, post them, and l')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Reels, like the one you're watching right now.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That's the setup.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): 'Comment \"app\" and I'll send you the prompt that sets it '"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainTopicSignals": [
+              "animation",
+              "browser",
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: animation, browser, claude, code)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 337,
+            "wpm": 219.8,
+            "hookScore": 55.4,
+            "sentenceCount": 34,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 76.5,
+            "slopHumanVoiceScore": 53.1,
+            "multimodalRubricScore": 89.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "2.48x outlier with 1.77% comment rate on @reelfactory.dev. Top chapter-pill bar + minimalistic studio grid."
+          }
+        },
+        "wordCount": 337,
+        "wpm": 219.8,
+        "hookScore": 55.4,
+        "machineCraftScore": 76.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "VALUE_STACK_BLUEPRINT",
+        "storylineDna": {
+          "storyArchetype": "VALUE_STACK_BLUEPRINT",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "85% value stack / numbered blueprint: teach a 3-5 part system or checklist step-by-step, revealing the tool naturally as the final unlock.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): concrete number/contrast proof ('How to get Opus 5.6 to make your reels, post them, and l')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Reels, like the one you're watching right now.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That's the setup.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): 'Comment \"app\" and I'll send you the prompt that sets it '"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainTopicSignals": [
+              "animation",
+              "browser",
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: animation, browser, claude, code)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 337,
+            "wpm": 219.8,
+            "hookScore": 55.4,
+            "sentenceCount": 34,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 76.5,
+            "slopHumanVoiceScore": 53.1,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 337,
+        "wpm": 219.8,
+        "hookScore": 55.4,
+        "machineCraftScore": 76.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 1.74,
+      "comment_rate_pct": 1.767,
+      "performance_ranking": {
+        "performanceScore": 57.2,
+        "outlierMultiple": 2.48,
+        "views": 4132,
+        "likes": 72,
+        "comments": 73,
+        "likeRatePct": 1.74,
+        "commentRatePct": 1.767,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 28.8,
+          "reachPoints": 4.1,
+          "likePoints": 4.3,
+          "commentPoints": 20.0
+        }
+      },
+      "mimic_rank": 3,
+      "sell_intensity": "SOFT_SELL",
+      "story_archetype": "VALUE_STACK_BLUEPRINT",
+      "viral_takeaways": [
+        "Front-loaded delayed payoff promise in the first 12s ('And stay for step seven — it's the one that turns this into a machine') explicitly telegraphs why viewers shouldn't swipe early.",
+        "Concrete physical metaphors for abstract software steps (a locked 'Trial -> Upgrade' cage, a live 'Make the hook bigger' chat bubble mutating a chart, a conveyor-belt gear machine).",
+        "1.77% comment-to-view rate (73 comments on 4.1k views) driven by promising a concrete reusable asset ('Comment APP and I'll send you the prompt that sets it up') teased back in step 2."
+      ],
+      "experiment_to_try": "Tease a concrete giveaway or final step in the first 10s, then pay it off with a literal visual metaphor and a single-word comment trigger.",
+      "new_component_idea": "LiveChatEditMutationStage (user chat bubble morphs a live chart/headline on camera)"
+    }
+  ],
+  "deconstructed_candidates": [
+    {
+      "id": "DfkLRsexpNn",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DfkLRsexpNn/",
+      "download_url": "https://scontent-sea5-1.cdninstagram.com/o1/v/t2/f2/m86/AQP2_6vSJ9bNogXLSYx_1TAZ0BYU49-WpXhDUzJ9wYF_Qk_yLLF8RSdtiiuDmsTCav_8Mq9KQUV-V2RvaCtNQD7pstAIQfm7T_UqZ1A.mp4?_nc_cat=110&_nc_sid=5e9851&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_ohc=kDr0SqlZYScQ7kNvwEcYZgI&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTQ4MTk0MjYxNDAzNTc1MCwiYXNzZXRfYWdlX2RheXMiOjQ4LCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6NTUsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=6e8ee6f35de5f0c0&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC84MkQ4QzE3QjREOUM0MzAwQkEwNTI0N0NEQkE4MkVBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VDNzQxRjM4QjBEMDQ5MDc4MzUwQjE2Q0Q0RDAwQjlFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbMtLLxtPShBRUCKAJDMywXQEvVP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=-ovVtSdO583D4RKylF59pA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=VF6j6K-eF1KeNDD_c5JTvLBiBKuSJ4giEcpcVz2COog8LXe3wPB8t44tHPxMQotAQu9u5g3MnDi1iH3_OIblAL_yn1kO4kHjMaMRRUlc8xgG8uxTK11WMd9lUws&oh=00_AQbjOh47f0OSLKbja7MQqul9qwGeBIN3tlUrT6zX8hvc2Q&oe=6B3496FB",
+      "audio_url": "https://scontent-sea5-1.cdninstagram.com/o1/v/t2/f2/m78/AQOzWTZzYmDbCO_r8D5MJpHoyXeX6hdH3csPFiBTz1ClOEIolLFos5PMdXcTo5oU-K7qFI-tHX61mYbh2jT3VCTVIDuXFh-3GvflKxk.mp4?_nc_cat=106&_nc_sid=9ca052&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_ohc=2lcwV1Y1HzgQ7kNvwHGnLOf&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxNDgxOTQyNjE0MDM1NzUwLCJhc3NldF9hZ2VfZGF5cyI6NDgsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo1NSwiYml0cmF0ZSI6NjY4NzQsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=-ovVtSdO583D4RKylF59pA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=VG-sslFNmydCyyRuQFY-j3qweOvYNe3PKcM0kDUsAkGzji_50wbFXDuz7VZuLyC0-RPpFhL96VhMIMZconL0qa8kncxeE1txQaT4DY46DaQgZghkkxmF_AWev4w&oh=00_AQaJvABNwBIKim4hnuGtuCA1VruVHPq-scme2foeg-x2bw&oe=6B34779F",
+      "title": "💬 Comment SCAN and I’ll send you the free scan.",
+      "caption": "💬 Comment SCAN and I’ll send you the free scan.\nHow someone can steal your vibe-coded app in 60 seconds: exposed .env, source maps, open .git, no RLS. Check yours before launch. Go to scanmysaas.com for a start.\n#vibecoding #appsecurity #saas #indiehacker",
+      "views": 183613,
+      "views_estimated": false,
+      "likes": 1053,
+      "comments": 478,
+      "instagram_handle": "@stef__builds",
+      "raw_handle": "stef__builds",
+      "discovered_via": "ig-query:saas,ai tool,web app",
+      "account_label": "@stef__builds",
+      "bucket": "broad_discovery",
+      "is_watchlist_account": false,
+      "account_median_views": 848,
+      "outlier_multiple": 216.52,
+      "title_formula": "unclassified",
+      "title_hook_score": 47.2,
+      "product_intent_priority": 3,
+      "candidate_id": "Candidate-02-stef-builds-comment-scan-and-i-ll-send-you",
+      "mp4_path": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-02-stef-builds-comment-scan-and-i-ll-send-you.mp4",
+      "contact_sheet_png": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-02-stef-builds-comment-scan-and-i-ll-send-you-Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        8.13,
+        16.01,
+        23.89,
+        31.78,
+        39.66,
+        47.54,
+        55.42
+      ],
+      "video_metrics": {
+        "duration_sec": 55.77,
+        "resolution": "720x1280",
+        "scene_cuts": 21,
+        "avg_sec_per_cut": 2.54,
+        "cut_timestamps": [
+          6.0,
+          6.8,
+          8.0,
+          10.4,
+          11.2,
+          12.8,
+          14.8,
+          16.4,
+          18.8,
+          19.6,
+          21.6,
+          24.4,
+          27.2,
+          28.4,
+          30.4,
+          35.2,
+          36.0,
+          44.4,
+          49.2,
+          52.0,
+          52.8
+        ]
+      },
+      "transcript": {
+        "text": "Can someone steal your app in 60 seconds? Watch. I don't need your password, I just need your link. One, I add /.env to your address. It opens your keys, your database password, all of it. Two, your source map is public, so I read your whole code like you wrote it for me. Three, your .git folder is open too. I download your entire project, history included. Four, your database. One table has no row-level security. Every user, every email. Five, your login cookie can be read by any script. One bad script, and I'm logged in as you. 60 seconds, five doors, and I never hacked anything. I just looked. The AI built what you asked for, not what you forgot to ask. So, I built a scanner that looks before they do. Paste your link. 60-plus checks. You get a score and every open door. The first scan is free. Comment \"scan,\" and I'll send you the link. [music]",
+        "language_code": "eng",
+        "audio_duration_secs": 55.6568125,
+        "timeline_lines": [
+          "[ 0.1s] Can someone steal your app in 60 seconds? Watch. I don't need your password,",
+          "[ 5.0s] I just need your link. One, I add /.env to your address.",
+          "[ 9.6s] It opens your keys, your database password, all of it.",
+          "[13.2s] Two, your source map is public, so I read your whole code like you wrote it for",
+          "[17.6s] me. Three, your .git folder is open too. I download your entire project,",
+          "[22.7s] history included. Four, your database. One table has no row-level security.",
+          "[28.1s] Every user, every email. Five, your login cookie can be read by any",
+          "[32.6s] script. One bad script, and I'm logged in as you. 60 seconds,",
+          "[36.8s] five doors, and I never hacked anything. I just looked. The AI built what you",
+          "[41.2s] asked for, not what you forgot to ask. So, I built a scanner that looks before they",
+          "[45.6s] do. Paste your link. 60-plus checks. You get a score and every open",
+          "[50.3s] door. The first scan is free. Comment \"scan,\" and I'll send you the link.",
+          "[53.9s] [music]"
+        ],
+        "hook_0_3s": "Can someone steal your app in 60 seconds? Watch."
+      },
+      "hook_analysis": {
+        "hook_text": "Can someone steal your app in 60 seconds? Watch.",
+        "formula_id": 16,
+        "formula_name": "The Verbatim Question",
+        "hook_score": 54.8,
+        "verdict": "OK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 162,
+        "notes": [
+          "Beat 1 takes 5.1s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "MECHANISM_CURIOSITY",
+        "storylineDna": {
+          "storyArchetype": "MECHANISM_CURIOSITY",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Pure mechanism curiosity: reveal a surprising hidden behavior visually with zero sales pitch.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): curiosity question ('Can someone steal your app in 60 seconds?')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Watch.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'Five, your login cookie can be read by any script.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[music]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "bouncy",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "FigmaSelectionBox",
+          "TactileFloatingCard",
+          "StepPillProgression",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "bouncy",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "domain:scanmysaas.com",
+              "software_product_category:saas"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment SCAN and I’ll send",
+              "direct_visit_or_bio_cta:Go to scanmysaas",
+              "interactive_ui_demo_action:download"
+            ],
+            "domainTopicSignals": [
+              "code",
+              "database"
+            ],
+            "domainsDetected": [
+              "scanmysaas.com"
+            ],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: code, database, domain:scanmysaas.com, software_product_category:saas)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 161,
+            "wpm": 173.2,
+            "hookScore": 52.2,
+            "sentenceCount": 24,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "bouncy",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "FigmaSelectionBox",
+              "TactileFloatingCard",
+              "StepPillProgression",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 79.2,
+            "slopHumanVoiceScore": 59.4,
+            "multimodalRubricScore": 94.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "216.5x outlier (183k views, 478 comments). Warm paper bouncy grid, zero talking head, 100% Remotion-native."
+          }
+        },
+        "wordCount": 161,
+        "wpm": 173.2,
+        "hookScore": 52.2,
+        "machineCraftScore": 79.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "bouncy",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "MECHANISM_CURIOSITY",
+        "storylineDna": {
+          "storyArchetype": "MECHANISM_CURIOSITY",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Pure mechanism curiosity: reveal a surprising hidden behavior visually with zero sales pitch.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): curiosity question ('Can someone steal your app in 60 seconds?')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Watch.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'Five, your login cookie can be read by any script.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[music]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "bouncy",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "FigmaSelectionBox",
+          "TactileFloatingCard",
+          "StepPillProgression",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "bouncy",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "domain:scanmysaas.com",
+              "software_product_category:saas"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment SCAN and I’ll send",
+              "direct_visit_or_bio_cta:Go to scanmysaas",
+              "interactive_ui_demo_action:download"
+            ],
+            "domainTopicSignals": [
+              "code",
+              "database"
+            ],
+            "domainsDetected": [
+              "scanmysaas.com"
+            ],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: code, database, domain:scanmysaas.com, software_product_category:saas)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 161,
+            "wpm": 173.2,
+            "hookScore": 52.2,
+            "sentenceCount": 24,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "bouncy",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "FigmaSelectionBox",
+              "TactileFloatingCard",
+              "StepPillProgression",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 79.2,
+            "slopHumanVoiceScore": 59.4,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 161,
+        "wpm": 173.2,
+        "hookScore": 52.2,
+        "machineCraftScore": 79.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "bouncy",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 0.57,
+      "comment_rate_pct": 0.26,
+      "performance_ranking": {
+        "performanceScore": 72.0,
+        "outlierMultiple": 216.52,
+        "views": 183613,
+        "likes": 1053,
+        "comments": 478,
+        "likeRatePct": 0.57,
+        "commentRatePct": 0.26,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 45.0,
+          "reachPoints": 15.1,
+          "likePoints": 1.4,
+          "commentPoints": 10.5
+        }
+      },
+      "mimic_rank": 1,
+      "sell_intensity": "SOFT_SELL",
+      "story_archetype": "MECHANISM_CURIOSITY",
+      "viral_takeaways": [
+        "Live dual-tracker tension HUD (0:60 countdown clock + 0/5 red doors progress tray) that flips into 5/5 green checkmarks the instant the product appears — creating a visual payoff loop that holds viewers to the end.",
+        "Ultra-simple vector stick-figure mascot (robber with beanie + magnifying glass) that physically reacts on every beat and drops its robber mask when the solution enters, adding huge personality without talking-head footage.",
+        "Scannable 3-line myth-buster pivot ('guess a password' crossed out, 'write a virus' crossed out, 'just looked' highlighted) followed by an animated IG comment input typing 'SCAN' + a simulated DM bubble."
+      ],
+      "experiment_to_try": "Add a persistent bottom progress/score tray that flips from red failure slots to green verified slots at the product reveal, plus an animated comment-bar CTA.",
+      "new_component_idea": "CountdownDoorProgressTray + AnimatedCommentDmCta + CrossedOutMythStack"
+    },
+    {
+      "id": "DhfZhHRCFnx",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhfZhHRCFnx/",
+      "download_url": "https://scontent-iad6-1.cdninstagram.com/o1/v/t2/f2/m86/AQOrc_42s5jS6Nqg1jlWRRa3xDIWuI-OgjvpWrSrBuwOzMQWXBQpak4fsI1ZwFnteSYmafzgmQz7I8C9fWDkn0BXthaLk-Be-ZrukyM.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=om9Ga7zrqp4Q7kNvwEbA_Dn&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NzQzMTM3NDM4MzQ3NiwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo1NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=7596550a3b2969f9&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9DRUZCRjYwRUFCNjI0MDc5OTY3QzI1MDlGQUI0RDlENl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VBOTU5MEM2QjE1NjRGQzM4RkVDNDU4NjIwNkUyQUVCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbopbP755rRBhUCKAJDMywXQEyVP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=mVsPvl5zzTDWu1GcbSiBPQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=VPptp2Cr3CRzoeHJMgGmK-LzJvtm-o2u13ynS3DhN4CiF6gMmBPnLIt1rSZrR8t4IY0aZW4Cmttho5kCQSY8Xmwoo3qecpbMCWVeu3MHoxH8ZOf4qwsFnmdo820&oh=00_AQZy9TqNH7-X12hk5pPtt0hMnBfm5ZimeWC0D8LuDjhaYg&oe=6B348585",
+      "audio_url": "https://scontent-iad3-1.cdninstagram.com/o1/v/t2/f2/m78/AQMNE3B_MLaQ68r8mPMQVr_vvQcKthcgcWBAKvZz9BSSHLMBtf-e4mz-dK1MC7fpb9bS0zlWfxuxxIBkh6wt1QToV1pIH_AJrRALiNs.mp4?_nc_cat=104&_nc_sid=9ca052&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=I-BnKnSP17kQ7kNvwHYFDWU&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxODY3NDMxMzc0MzgzNDc2LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjU3LCJiaXRyYXRlIjo1NjU0MCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=mVsPvl5zzTDWu1GcbSiBPQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=VJeczA7JS8FUjK8WSWbZoV3vNL2l9sLnA2qV6tAvndNTR1Bu4ca7rOtfuXFQfoRJMIOHnjo3dkBFKUb9XYz1IriMNz1agVXu2Q6-Hz-AlT9RnEWSHB09eG_t2nM&oh=00_AQaYOqGGg8qcER4Pcxornuthw5JX_OMSAl185KDAHzQzSQ&oe=6B3469B9",
+      "title": "Comment APP and I'll send you the ReelFactory setup.",
+      "caption": "Comment APP and I'll send you the ReelFactory setup.\n\nIf you use Claude Code, the double usage running until January 3rd is enough to plan, make and post a week of Instagram reels, without filming or opening an editor. Give it one job a day:\n\nDay 1: Type /reelfactory plan my first week of content, and tell it what you sell.\nDay 2: Read the scripts, say yes, and let it make them all.\nDay 3: Pick your favourite and ask for two more openings.\nDay 4: Connect your Instagram and pick the times. Claude posts them for you.\nDay 5: Ask which one is winning. It reads the views, the skips and the comments.\nDay 6: Plan the next week around the winner, while you still have double.\n\n#claudecode #claudeai #instagramreels #contentplan #aimarketing",
+      "views": 6045,
+      "views_estimated": false,
+      "likes": 76,
+      "comments": 28,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1668,
+      "outlier_multiple": 3.62,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-14-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-14-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-14-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        8.35,
+        16.44,
+        24.54,
+        32.64,
+        40.74,
+        48.83,
+        56.93
+      ],
+      "video_metrics": {
+        "duration_sec": 57.28,
+        "resolution": "720x1280",
+        "scene_cuts": 21,
+        "avg_sec_per_cut": 2.6,
+        "cut_timestamps": [
+          3.2,
+          6.0,
+          10.0,
+          11.2,
+          15.2,
+          18.8,
+          21.6,
+          24.0,
+          26.8,
+          28.0,
+          30.0,
+          30.8,
+          35.2,
+          37.6,
+          38.4,
+          42.8,
+          47.6,
+          50.4,
+          51.2,
+          54.0,
+          55.6
+        ]
+      },
+      "transcript": {
+        "text": "Double Claude usage ends on January 3rd. So, here are six jobs to give it before then, one a day. Do all six, and January's content is already moving without filming a thing. Day one, open Claude Code and type \"/RealFactory plan my first week of content.\" Tell it what you sell. Say it's customer training for software companies. It finds what your customers already watch and writes the week. Day two, read the scripts, say yes, and let it make them all. Every scene is built in code, like the one you're watching right now. Day three, pick your favorite and ask for two more openings. Most people swipe in the first few seconds, so that's three chances, not one. That was the easy half. The next three days are where the customers come from. Day four, connect your Instagram. You pick the times, and Claude posts them for you. Day five, ask it which one is winning. It reads the views, the skips, and the comments. Day six, plan the next week around the winner while you still have double. That's six days, and you never opened an editor. It's called RealFactory. Comment \"app,\" and I'll send you the setup. [notification sound]",
+        "language_code": "eng",
+        "audio_duration_secs": 57.1733125,
+        "timeline_lines": [
+          "[ 0.1s] Double Claude usage ends on January 3rd. So, here are six jobs to give it before then,",
+          "[ 4.8s] one a day. Do all six, and January's content is already moving without filming a thing.",
+          "[ 9.7s] Day one, open Claude Code and type \"/RealFactory plan my first week",
+          "[14.0s] of content.\" Tell it what you sell. Say it's customer training for software companies.",
+          "[18.2s] It finds what your customers already watch and writes the week. Day two,",
+          "[21.9s] read the scripts, say yes, and let it make them all. Every scene is built in code,",
+          "[26.1s] like the one you're watching right now. Day three, pick your favorite and ask for two more openings.",
+          "[30.6s] Most people swipe in the first few seconds, so that's three chances, not one.",
+          "[34.6s] That was the easy half. The next three days are where the customers come from. Day four,",
+          "[38.9s] connect your Instagram. You pick the times, and Claude posts them for you. Day five,",
+          "[43.2s] ask it which one is winning. It reads the views, the skips, and the comments.",
+          "[47.1s] Day six, plan the next week around the winner while you still have double.",
+          "[50.9s] That's six days, and you never opened an editor. It's called RealFactory.",
+          "[54.9s] Comment \"app,\" and I'll send you the setup. [notification sound]"
+        ],
+        "hook_0_3s": "Double Claude usage ends on January 3rd. So, here are six"
+      },
+      "hook_analysis": {
+        "hook_text": "Double Claude usage ends on January 3rd. So, here are six",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 48.2,
+        "verdict": "WEAK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 204,
+        "notes": [
+          "Beat 1 takes 6.2s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 7 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Beats 11-13 have nothing concrete in them. Put a number, a name or a price in one of them.",
+          "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "INTERACTIVE_EYE_TEST",
+        "storylineDna": {
+          "storyArchetype": "INTERACTIVE_EYE_TEST",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Viewer perception test: put the viewer through a 3-second visual eye-test on screen first, then reveal what their eyes missed.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): 'Double Claude usage ends on January 3rd.'",
+            "escalationMove": "Beat 2 (Tension/Setup): 'So, here are six jobs to give it before then, one a day.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That was the easy half.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[notification sound]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "named_product_intro:called RealFactory"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:open Claude"
+            ],
+            "domainTopicSignals": [
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: claude, code, named_product_intro:called RealFactory)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 204,
+            "wpm": 213.7,
+            "hookScore": 86.8,
+            "sentenceCount": 22,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 88.2,
+            "slopHumanVoiceScore": 65.2,
+            "multimodalRubricScore": 91.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "3.62x outlier on @reelfactory.dev. Crisp minimalistic grid, subtle persistent 'Made with ReelFactory' footer pill."
+          }
+        },
+        "wordCount": 204,
+        "wpm": 213.7,
+        "hookScore": 86.8,
+        "machineCraftScore": 88.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "INTERACTIVE_EYE_TEST",
+        "storylineDna": {
+          "storyArchetype": "INTERACTIVE_EYE_TEST",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "Viewer perception test: put the viewer through a 3-second visual eye-test on screen first, then reveal what their eyes missed.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): 'Double Claude usage ends on January 3rd.'",
+            "escalationMove": "Beat 2 (Tension/Setup): 'So, here are six jobs to give it before then, one a day.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That was the easy half.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): '[notification sound]'"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "named_product_intro:called RealFactory"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:open Claude"
+            ],
+            "domainTopicSignals": [
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: claude, code, named_product_intro:called RealFactory)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 204,
+            "wpm": 213.7,
+            "hookScore": 86.8,
+            "sentenceCount": 22,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 88.2,
+            "slopHumanVoiceScore": 65.2,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 204,
+        "wpm": 213.7,
+        "hookScore": 86.8,
+        "machineCraftScore": 88.2,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 1.26,
+      "comment_rate_pct": 0.463,
+      "performance_ranking": {
+        "performanceScore": 59.3,
+        "outlierMultiple": 3.62,
+        "views": 6045,
+        "likes": 76,
+        "comments": 28,
+        "likeRatePct": 1.26,
+        "commentRatePct": 0.463,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 35.3,
+          "reachPoints": 5.2,
+          "likePoints": 3.1,
+          "commentPoints": 15.6
+        }
+      },
+      "mimic_rank": 2,
+      "sell_intensity": "SOFT_SELL",
+      "story_archetype": "INTERACTIVE_EYE_TEST",
+      "viral_takeaways": [
+        "Calendar-deadline urgency hook ('Double Claude usage ends Jan 3rd — here are 6 jobs, one a day') creates immediate FOMO without opening with the product name.",
+        "Persistent 6-slot bottom inventory tray that physically fills with a new visual badge after each day, creating an open-loop completion urge so viewers stay until slot 6 locks in.",
+        "Explicit mid-reel rehook right at the halfway mark ('That was the easy half. The next three days are where the customers come from.') resets attention before the final payoff."
+      ],
+      "experiment_to_try": "Use a persistent multi-slot bottom visual tray that fills one icon per beat and pair it with a deliberate halfway rehook sentence.",
+      "new_component_idea": "VisualInventorySlotTray (4-6 mini cards that snap from dimmed placeholders into vivid icons as beats progress)"
+    },
+    {
+      "id": "DhcZRtyvuRY",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/p/DhcZRtyvuRY/",
+      "download_url": "https://scontent-atl3-2.cdninstagram.com/o1/v/t2/f2/m86/AQO55gXnkWBfmqSLv-Jaj5aXIwGV8vK5Rt_LjAY9lV5ZxmKMdBm4iZg6nKcE7EFCytYp_KHKr9agr4uq7Oj6sCv6vqB7klnbBD6qrVs.mp4?_nc_cat=111&_nc_sid=5e9851&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_ohc=m8RV7Kw_S9IQ7kNvwEtgSKd&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTQ5MjgxMjUzOTY4NzEwNiwiYXNzZXRfYWdlX2RheXMiOjEsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo5MSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=a4dedece708944b5&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9ENUIxNUVBRDMxRDA0OUUzQTk4M0U2Q0RBQ0Q3RUM0QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0M3NTZGRjNCMjY5NTQ5QzRCNjhEQTQ4NzFDNDFDNkVDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaEw6eSkO2mBRUCKAJDMywXQFb3bItDlYEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=HAXYkRoWYJz_ui3w2lWTxQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=VHGI5xrpBDz9Opiwc10uUHmNbtF2DFMqIdefIIgOoYNIEoEMC-z6NF_Yw3v1LpeBlBCdTXkkxtJ-cQcCBxip_tjeW3ndLhJdU0aYqDIrT4Yp9zCv1TczHpZoUs0&oh=00_AQa0OgIX01kRW0PfZ28SQtLGhTU-6NMFc2R55PSFQC_Ahw&oe=6B346734",
+      "audio_url": "https://scontent-atl3-2.cdninstagram.com/o1/v/t2/f2/m78/AQNHHi29mTr8ToBpLcTSZ-4RGreL1wVEg7AbbjH98yi53-K37DLoHvL9nW_AvObQXPwtxvJ4j4fcRbNESRarRwFuANpqIKotaccg85Y.mp4?_nc_cat=110&_nc_sid=9ca052&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_ohc=KrbQSPNlrF4Q7kNvwFyUKJh&efg=eyJ2ZW5jb2RlX3RhZyI6ImlnLXhwdmRzLmNsaXBzLmlnd3d3LUMzLmRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjpudWxsLCJvaWxfdXJsZ2VuX2FwcF9pZCI6OTM2NjE5NzQzMzkyNDU5LCJjbGllbnRfbmFtZSI6ImlnIiwieHB2X2Fzc2V0X2lkIjoxNDkyODEyNTM5Njg3MTA2LCJhc3NldF9hZ2VfZGF5cyI6MSwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjkxLCJiaXRyYXRlIjo1NjYzMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=HAXYkRoWYJz_ui3w2lWTxQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKLBwAAAA&_nc_enc=VIwmhH6t0rdvuY45dpbpwKlBhZ_79-Y1T2wWnAOYguEqjE9RyEUC_nEdfoBMHE4ZgWXhWb9yfcrUEAOmAQO1XapAgox2n5iuInAM0uBSfPV80nNlaYeNnC1hvbs&oh=00_AQZ4Lv0ceX01PN0yXJPy4Gj9uq5FvKeA4dl2WcyrR9_XTw&oe=6B3483EF",
+      "title": "Comment APP and I'll send you the prompt that sets it up.",
+      "caption": "Comment APP and I'll send you the prompt that sets it up.\n\nMaking animated Instagram reels with Claude Code, start to finish: a one-time setup of about two minutes, then one line per reel. Claude writes the script, records the voice, builds the scenes, posts it, and reads the results.\n\nThe seven steps:\n\n1. Install the Claude desktop app. The browser version can't touch your files.\n2. Paste one prompt into Claude Code. It installs the animation tools, a voice, and captions timed to every word.\n3. Pick your colours, your font and your voice.\n4. Type slash ReelFactory and your topic, in one line.\n5. Something feels off? Say it the way you'd tell an editor. It changes just that.\n6. Have Claude schedule it to your Instagram, as a trial reel if you want to reach people who don't follow you yet.\n7. Ask Claude how your reels did. It reads the views, the skips and the comments, finds your winners, and makes more like them.\n\n#claudecode #claudeai #instagramreels #saasmarketing #motiongraphics",
+      "views": 4132,
+      "views_estimated": false,
+      "likes": 72,
+      "comments": 73,
+      "instagram_handle": "@reelfactory.dev",
+      "raw_handle": "reelfactory.dev",
+      "discovered_via": "watchlist:@reelfactory.dev",
+      "account_label": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "youtube_handle": "",
+      "bucket": "motion_ui_flagship",
+      "is_watchlist_account": true,
+      "account_median_views": 1668,
+      "outlier_multiple": 2.48,
+      "title_formula": "unclassified",
+      "title_hook_score": 37.8,
+      "product_intent_priority": 1,
+      "candidate_id": "Candidate-16-reelfactory-dev-comment-app-and-i-ll-send-",
+      "mp4_path": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-16-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "contact_sheet_png": "/home/antigravity/ashen0240/skills/references/benchmarks/reels/weekly/2026-W53/Candidate-16-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "frame_timestamps_sec": [
+        0.25,
+        13.31,
+        26.36,
+        39.42,
+        52.47,
+        65.53,
+        78.58,
+        91.64
+      ],
+      "video_metrics": {
+        "duration_sec": 91.99,
+        "resolution": "720x1280",
+        "scene_cuts": 26,
+        "avg_sec_per_cut": 3.41,
+        "cut_timestamps": [
+          4.8,
+          6.0,
+          9.6,
+          14.4,
+          17.6,
+          23.2,
+          25.2,
+          27.2,
+          32.4,
+          36.0,
+          38.8,
+          39.6,
+          41.2,
+          44.8,
+          45.6,
+          53.6,
+          66.8,
+          68.4,
+          69.2,
+          71.2,
+          74.8,
+          77.6,
+          82.0,
+          84.8
+        ]
+      },
+      "transcript": {
+        "text": "How to get Opus 5.6 to make your reels, post them, and learn which ones win. Reels, like the one you're watching right now. It takes seven steps. Sounds like a lot. It's not. Claude sets everything up in two minutes with one prompt, and you only do that once. And stay for step seven. It's the one that turns this into a machine. Step one, install the Claude desktop app. The browser version can't touch your files, so it can't make a video. Step two, paste one prompt into Claude Code. I'll give you the prompt at the end. Claude installs everything it needs, the animation tools, a voice, and captions timed to every word. And it learns what good motion looks like and to check its own frames. Step three, pick your colors, your font, and your voice. Every reel after that comes out in your brand. That's the setup. Two minutes and you never do it again. Now, the fun part. Step four, type \"/reel factory\" and what the reel is about in one line. Something like \"/reel factory, why your SaaS trial users never upgrade.\" It writes the script and shows you. It records the voice, builds every scene, lands each caption on its word, and checks its own frames. Step five, if something feels off, say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just that. Most people would stop here. Don't. The last two steps are where the customers come from. Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want it to reach people who don't follow you yet. And step seven, the one that turns it into a machine, ask Claude how your reels did. It reads the views, the skips, and the comments, finds your winners, and makes more like them. That's the whole loop, from one line to reels that learn. Comment \"app\" and I'll send you the prompt that sets it up.",
+        "language_code": "eng",
+        "audio_duration_secs": 91.8826875,
+        "timeline_lines": [
+          "[ 0.1s] How to get Opus 5.6 to make your reels, post them, and learn which ones win.",
+          "[ 4.5s] Reels, like the one you're watching right now. It takes seven steps. Sounds like a lot.",
+          "[ 8.8s] It's not. Claude sets everything up in two minutes with one prompt,",
+          "[12.3s] and you only do that once. And stay for step seven. It's the one that turns this into a machine.",
+          "[17.3s] Step one, install the Claude desktop app. The browser version can't touch your files,",
+          "[21.5s] so it can't make a video. Step two, paste one prompt into Claude Code.",
+          "[25.4s] I'll give you the prompt at the end. Claude installs everything it needs, the animation tools,",
+          "[29.4s] a voice, and captions timed to every word. And it learns what good motion looks like",
+          "[34.1s] and to check its own frames. Step three, pick your colors, your font,",
+          "[37.7s] and your voice. Every reel after that comes out in your brand. That's the setup.",
+          "[41.9s] Two minutes and you never do it again. Now, the fun part. Step four,",
+          "[45.7s] type \"/reel factory\" and what the reel is about in one line. Something like \"/reel factory,",
+          "[51.0s] why your SaaS trial users never upgrade.\" It writes the script and shows you.",
+          "[55.0s] It records the voice, builds every scene, lands each caption on its word,",
+          "[58.7s] and checks its own frames. Step five, if something feels off,",
+          "[62.3s] say it the way you'd tell an editor, \"Make the hook bigger,\" and it changes just that.",
+          "[66.5s] Most people would stop here. Don't. The last two steps are where the customers come from.",
+          "[70.8s] Step six, post it. Claude schedules the reel to your Instagram as a trial reel if you want",
+          "[75.2s] it to reach people who don't follow you yet. And step seven, the one that turns it into a machine,",
+          "[79.7s] ask Claude how your reels did. It reads the views, the skips, and the comments,",
+          "[83.8s] finds your winners, and makes more like them. That's the whole loop, from one line to reels that",
+          "[88.4s] learn. Comment \"app\" and I'll send you the prompt that sets it up."
+        ],
+        "hook_0_3s": "How to get Opus 5.6 to make your reels, post them, and learn"
+      },
+      "hook_analysis": {
+        "hook_text": "How to get Opus 5.6 to make your reels, post them, and learn",
+        "formula_id": null,
+        "formula_name": "unclassified",
+        "hook_score": 52.2,
+        "verdict": "OK",
+        "flags": []
+      },
+      "beat_summary": {
+        "total_words": 338,
+        "notes": [
+          "Beat 1 takes 6.2s to say. Cut it to 10 words or fewer, or the hook lands after the decision has been made.",
+          "Beat(s) 4, 18, 19, 21 run past 6.5s. Either split the line or trigger a mid-sentence visual mutation.",
+          "Loops: the last beat repeats \"learn\" from the hook. Second watches are free reach."
+        ],
+        "hard_failures": [
+          "hook_too_long"
+        ]
+      },
+      "mimic_gate": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": true,
+        "snowballAccountReady": true,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "VALUE_STACK_BLUEPRINT",
+        "storylineDna": {
+          "storyArchetype": "VALUE_STACK_BLUEPRINT",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "85% value stack / numbered blueprint: teach a 3-5 part system or checklist step-by-step, revealing the tool naturally as the final unlock.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): concrete number/contrast proof ('How to get Opus 5.6 to make your reels, post them, and l')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Reels, like the one you're watching right now.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That's the setup.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): 'Comment \"app\" and I'll send you the prompt that sets it '"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainTopicSignals": [
+              "animation",
+              "browser",
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: animation, browser, claude, code)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 337,
+            "wpm": 219.8,
+            "hookScore": 55.4,
+            "sentenceCount": 34,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 76.5,
+            "slopHumanVoiceScore": 53.1,
+            "multimodalRubricScore": 89.0,
+            "multimodalStatus": "PASSED",
+            "reasons": [],
+            "multimodalNotes": "2.48x outlier with 1.77% comment rate on @reelfactory.dev. Top chapter-pill bar + minimalistic studio grid."
+          }
+        },
+        "wordCount": 337,
+        "wpm": 219.8,
+        "hookScore": 55.4,
+        "machineCraftScore": 76.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "theme_prefilter": {
+        "mimicEligible": true,
+        "eligibleForMultimodalRubric": true,
+        "weeklyBenchmarkReady": false,
+        "snowballAccountReady": false,
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "VALUE_STACK_BLUEPRINT",
+        "storylineDna": {
+          "storyArchetype": "VALUE_STACK_BLUEPRINT",
+          "sellIntensity": "SOFT_SELL",
+          "archetypeSummary": "85% value stack / numbered blueprint: teach a 3-5 part system or checklist step-by-step, revealing the tool naturally as the final unlock.",
+          "forbidsFounderBuiltPitch": true,
+          "narrativeSkeleton": {
+            "openingMove": "Beat 1 (Hook): concrete number/contrast proof ('How to get Opus 5.6 to make your reels, post them, and l')",
+            "escalationMove": "Beat 2 (Tension/Setup): 'Reels, like the one you're watching right now.'",
+            "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That's the setup.'",
+            "payoffMove": "Beat 4 (Payoff/CTA): 'Comment \"app\" and I'll send you the prompt that sets it '"
+          }
+        },
+        "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+        "detectedStyleHint": "minimalistic",
+        "recommendedCatalogPrimitives": [
+          "EditorialCaptions",
+          "SpatialWorldCamera",
+          "LiteralBrowserStage",
+          "BentoMetricCard",
+          "CleanPromptEndCard"
+        ],
+        "gates": {
+          "M1_facelessMotionUi": {
+            "passed": true,
+            "canvasProbe": {
+              "structuredCanvasRatio": 1.0,
+              "talkingHeadFrameRatio": 0.0,
+              "detectedStyleHint": "minimalistic",
+              "passesCanvasGate": true,
+              "facelessVerified": true
+            },
+            "reasons": []
+          },
+          "M2_sellsOrDemosProduct": {
+            "passed": true,
+            "sellIntensity": "SOFT_SELL",
+            "artifactSignals": [
+              "software_product_category:desktop app",
+              "website_reference:Paste one prompt"
+            ],
+            "conversionSignals": [
+              "comment_keyword_cta:Comment APP and I'll send",
+              "direct_visit_or_bio_cta:sets it up",
+              "interactive_ui_demo_action:Install"
+            ],
+            "domainTopicSignals": [
+              "animation",
+              "browser",
+              "claude",
+              "code"
+            ],
+            "domainsDetected": [],
+            "hasCommentKeywordCta": true,
+            "triviaSignals": [],
+            "reason": "Verified SOFT_SELL (zero verbal product callout; entertaining story + brief visual cameo: animation, browser, claude, code)"
+          },
+          "M3_voicedHookProofCta": {
+            "passed": true,
+            "wordCount": 337,
+            "wpm": 219.8,
+            "hookScore": 55.4,
+            "sentenceCount": 34,
+            "hasPayoffClose": true,
+            "reasons": []
+          },
+          "M4_replicableInRemotion": {
+            "passed": true,
+            "styleId": "minimalistic",
+            "recommendedPrimitives": [
+              "EditorialCaptions",
+              "SpatialWorldCamera",
+              "LiteralBrowserStage",
+              "BentoMetricCard",
+              "CleanPromptEndCard"
+            ],
+            "reasons": []
+          },
+          "M5_craftFloor": {
+            "passed": true,
+            "machineCraftScore": 76.5,
+            "slopHumanVoiceScore": 53.1,
+            "multimodalRubricScore": null,
+            "multimodalStatus": "PENDING_MULTIMODAL_REVIEW",
+            "reasons": []
+          }
+        },
+        "wordCount": 337,
+        "wpm": 219.8,
+        "hookScore": 55.4,
+        "machineCraftScore": 76.5,
+        "canvasProbe": {
+          "structuredCanvasRatio": 1.0,
+          "talkingHeadFrameRatio": 0.0,
+          "detectedStyleHint": "minimalistic",
+          "passesCanvasGate": true,
+          "facelessVerified": true
+        },
+        "rejectReasons": []
+      },
+      "like_rate_pct": 1.74,
+      "comment_rate_pct": 1.767,
+      "performance_ranking": {
+        "performanceScore": 57.2,
+        "outlierMultiple": 2.48,
+        "views": 4132,
+        "likes": 72,
+        "comments": 73,
+        "likeRatePct": 1.74,
+        "commentRatePct": 1.767,
+        "hasCommentKeywordCta": true,
+        "breakdown": {
+          "outlierPoints": 28.8,
+          "reachPoints": 4.1,
+          "likePoints": 4.3,
+          "commentPoints": 20.0
+        }
+      },
+      "mimic_rank": 3,
+      "sell_intensity": "SOFT_SELL",
+      "story_archetype": "VALUE_STACK_BLUEPRINT",
+      "viral_takeaways": [
+        "Front-loaded delayed payoff promise in the first 12s ('And stay for step seven — it's the one that turns this into a machine') explicitly telegraphs why viewers shouldn't swipe early.",
+        "Concrete physical metaphors for abstract software steps (a locked 'Trial -> Upgrade' cage, a live 'Make the hook bigger' chat bubble mutating a chart, a conveyor-belt gear machine).",
+        "1.77% comment-to-view rate (73 comments on 4.1k views) driven by promising a concrete reusable asset ('Comment APP and I'll send you the prompt that sets it up') teased back in step 2."
+      ],
+      "experiment_to_try": "Tease a concrete giveaway or final step in the first 10s, then pay it off with a literal visual metaphor and a single-word comment trigger.",
+      "new_component_idea": "LiveChatEditMutationStage (user chat bubble morphs a live chart/headline on camera)"
+    }
+  ],
+  "snowball_candidates": [
+    {
+      "candidate_id": "Candidate-02-stef-builds-comment-scan-and-i-ll-send-you",
+      "instagram_handle": "@stef__builds",
+      "youtube_handle": "",
+      "discovered_via": "ig-query:saas,ai tool,web app",
+      "sample_url": "https://www.instagram.com/p/DfkLRsexpNn/",
+      "performance_score": 72.0,
+      "machine_craft_score": 79.2
+    },
+    {
+      "candidate_id": "Candidate-05-kuldeep-mp4-saas-explainer-video-for-heymy",
+      "instagram_handle": "@kuldeep.mp4",
+      "youtube_handle": "",
+      "discovered_via": "ig-query:saas,ai tool,web app",
+      "sample_url": "https://www.instagram.com/p/DNMHK85z74D/",
+      "performance_score": 70.0,
+      "machine_craft_score": 72.0
+    }
+  ],
+  "auto_snowballed_accounts": [
+    "@stef__builds"
+  ],
+  "rejected_candidates_log": [
+    {
+      "url": "https://www.instagram.com/p/Db8LFGvhQEU/",
+      "account": "@bhawna.io",
+      "views": 3800407,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 100% of frames",
+        "[M3] Weak/preamble opening hook (37.8 < 45.0)",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 70.0 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/Deer24evyMa/",
+      "account": "@noob.to.ai",
+      "views": 126386,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 17% of frames",
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')",
+        "[M3] Abnormal speech cadence (300.3 WPM outside 105-235 WPM conversational range)",
+        "[M3] Weak/preamble opening hook (36.3 < 45.0)",
+        "[M3] Missing multi-step Hook -> Problem/Proof -> Payoff sentence progression (<3 clauses)",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 65.3 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DhNKtz0MaPN/",
+      "account": "@tubearn.ai",
+      "views": 70105,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DgsdT4dtrJt/",
+      "account": "@joanna.stoffregen",
+      "views": 1052548,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 33% of frames",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 60.4 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DgQE5V6t-Cs/",
+      "account": "@srii_tech_",
+      "views": 2357563,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected SILENT_PORTFOLIO_MONTAGE (0 spoken words < 32 minimum; requires voiced narration)",
+        "[M3] Weak/preamble opening hook (0.0 < 45.0)",
+        "[M5] Machine craft score 63.4 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DeordbOjqb7/",
+      "account": "Nav Kapoor (Code-Rendered Remotion Product Reels)",
+      "views": 12413,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 17% of frames",
+        "[M3] Abnormal speech cadence (100.0 WPM outside 105-235 WPM conversational range)",
+        "[M3] Weak/preamble opening hook (44.2 < 45.0)",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 70.9 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DdZBYYrvG9o/",
+      "account": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "views": 9982,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 33% of frames",
+        "[M2] Rejected NON_PRODUCT_REEL — neither a software/web product pitch nor a software/UI/mechanism value reel",
+        "[M3] Weak/preamble opening hook (36.6 < 45.0)",
+        "[M4] Landscape 1276x720 video — not vertical 9:16 short-form",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 63.5 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DSEInFVD-iq/",
+      "account": "@thermahugcompany",
+      "stage": "M3_duration",
+      "reasons": [
+        "Duration 13.72s outside 14s-96s window"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DcLzGYovY9B/",
+      "account": "Sultan Motions (SaaS & Tech Product Explainer Motion-UI Reels)",
+      "views": 1015455,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 17% of frames",
+        "[M1] Rejected NON_GRID_FOOTAGE (studio canvas uniformity 0.17 < 0.50 — camera/meme/B-roll footage)",
+        "[M4] Landscape 960x720 video — not vertical 9:16 short-form",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 53.2 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DehAXjXv0Dy/",
+      "account": "Nav Kapoor (Code-Rendered Remotion Product Reels)",
+      "views": 402446,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='deu')",
+        "[M3] Rejected SILENT_PORTFOLIO_MONTAGE (2 spoken words < 32 minimum; requires voiced narration)",
+        "[M3] Weak/preamble opening hook (33.2 < 45.0)"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DYSC48Xo9Dy/",
+      "account": "Noah MGFX (Voiced SaaS Motion-UI Product Reels)",
+      "views": 128706,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M2] Rejected NON_PRODUCT_REEL — neither a software/web product pitch nor a software/UI/mechanism value reel",
+        "[M3] Missing clear product payoff or CTA close"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DbGH8fBJKfm/",
+      "account": "Divyansh FX (Medium-Sell Minimalist Product Clarity Motion Reels)",
+      "views": 99559,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M3] Weak/preamble opening hook (29.8 < 45.0)",
+        "[M5] Machine craft score 61.5 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DhQC-xxyBx_/",
+      "account": "Divyansh FX (Medium-Sell Minimalist Product Clarity Motion Reels)",
+      "views": 49371,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 17% of frames",
+        "[M2] Rejected NON_PRODUCT_REEL — neither a software/web product pitch nor a software/UI/mechanism value reel",
+        "[M3] Weak/preamble opening hook (44.2 < 45.0)",
+        "[M3] Missing clear product payoff or CTA close",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 66.7 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DY7Yd0iI0GO/",
+      "account": "Noah MGFX (Voiced SaaS Motion-UI Product Reels)",
+      "views": 3800,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M2] Rejected NON_PRODUCT_REEL — neither a software/web product pitch nor a software/UI/mechanism value reel",
+        "[M3] Missing clear product payoff or CTA close"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DfKUe98ybKG/",
+      "account": "@insideraix",
+      "views": 9253116,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M1] Detected human talking-head / live camera skin-shading across 17% of frames",
+        "[M2] Rejected NON_PRODUCT_REEL — neither a software/web product pitch nor a software/UI/mechanism value reel",
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')",
+        "[M3] Abnormal speech cadence (239.8 WPM outside 105-235 WPM conversational range)",
+        "[M3] Weak/preamble opening hook (26.1 < 45.0)",
+        "[M3] Missing multi-step Hook -> Problem/Proof -> Payoff sentence progression (<3 clauses)",
+        "[M4] Fails structured design-system canvas requirement for Remotion replication",
+        "[M5] Machine craft score 60.4 < 72.0 floor"
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/Dge9jr2itP3/",
+      "account": "@thesurajverse",
+      "views": 8222871,
+      "stage": "M1_M5_mimic_gate",
+      "reasons": [
+        "[M2] Rejected NON_PRODUCT_REEL — neither a software/web product pitch nor a software/UI/mechanism value reel",
+        "[M3] Rejected NON_ENGLISH_REEL (Detected non-English audio language_code='hin')",
+        "[M3] Weak/preamble opening hook (23.4 < 45.0)",
+        "[M3] Missing multi-step Hook -> Problem/Proof -> Payoff sentence progression (<3 clauses)",
+        "[M5] Machine craft score 68.9 < 72.0 floor"
+      ]
+    }
+  ]
+}

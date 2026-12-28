@@ -1,7 +1,7 @@
 {
   "version": "5.1",
-  "updatedAt": "2026-12-27T14:05:00Z",
-  "activeWeek": "2026-W52",
+  "updatedAt": "2026-12-28T17:57:45.958502+00:00",
+  "activeWeek": "2026-W53",
   "benchmarkPolicy": "100% AI_CODE_NATIVE ONLY — Zero human talking heads, webcam overlays, or physical camera recordings allowed in Golden or Weekly Rotating visual benchmarks.",
   "driveHub": {
     "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
@@ -116,97 +116,120 @@
   "weeklyRotatingFormats": [
     {
       "slot": "Rotating-01-Hard-Sell",
-      "sellIntensity": "HARD_SELL",
-      "storyArchetype": "PAIN_TO_PRODUCT_DEMO",
-      "forbidsFounderBuiltPitch": false,
-      "narrativeSkeleton": {
-        "openingMove": "Visceral workflow bottleneck in 1 crisp sentence",
-        "escalationMove": "Show why the manual 3-export workaround wastes time",
-        "pivotMove": "Drop into live product UI that solves all 3 in one move",
-        "payoffMove": "Direct try-it-now <domain>.com CTA (max 1 HARD_SELL per batch)"
-      },
-      "id": "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature",
-      "styleId": "minimalistic",
-      "sourceUrl": "https://www.instagram.com/reel/DYSC48Xo9Dy/",
-      "sourceAccount": "@noahmgfx",
-      "outlierMultiple": 36.25,
-      "views": 125924,
-      "rubricScore": 88.0,
-      "aiNative": true,
-      "name": "HARD SELL (36.25x, 126k views) — Missed-Call Pain Hook -> Dark UI Feature Reveal -> Crisp White Payoff",
-      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/Cand-05-noahmgfx-dysc48xo9dy-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/Cand-05-noahmgfx-dysc48xo9dy.mp4"
-    },
-    {
-      "slot": "Rotating-02-Medium-Sell-A",
-      "sellIntensity": "MEDIUM_SELL",
-      "storyArchetype": "INTERACTIVE_EYE_TEST",
-      "forbidsFounderBuiltPitch": true,
-      "narrativeSkeleton": {
-        "openingMove": "3-second viewer eye-test / perception challenge right on screen",
-        "escalationMove": "Reveal the surprising human-vision or platform-crop stat",
-        "pivotMove": "Slide live diagnostic lens across the UI to heal the failure on camera",
-        "payoffMove": "85% insight -> 15% natural <domain>.com instrument reveal"
-      },
-      "id": "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas",
-      "styleId": "minimalistic",
-      "sourceUrl": "https://www.instagram.com/reel/DfrvfEtHP8j/",
-      "sourceAccount": "@_post2all",
-      "outlierMultiple": 2502.9,
-      "views": 805933,
-      "rubricScore": 94.0,
-      "aiNative": true,
-      "name": "MEDIUM SELL #1 (2,503x, 806k views, 10.8k comments) — 85% Free Open-Source Stack Value -> 15% Natural SaaS Tie-In",
-      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/Pure-10-post2all-dfrvfethp8j-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/Pure-10-post2all-dfrvfethp8j.mp4"
-    },
-    {
-      "slot": "Rotating-03-Medium-Sell-B",
-      "sellIntensity": "MEDIUM_SELL",
-      "storyArchetype": "LIVE_TEARDOWN_REWRITE",
-      "forbidsFounderBuiltPitch": true,
-      "narrativeSkeleton": {
-        "openingMove": "Challenge viewer to open their own profile/page and check 1 red flag",
-        "escalationMove": "Tear down the broken before-state live on screen",
-        "pivotMove": "Rewrite/re-center the layout live while teaching the underlying rule",
-        "payoffMove": "Natural <domain>.com check (zero founder 'I wasted / So I built' monologue)"
-      },
-      "id": "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson",
-      "styleId": "tech",
-      "sourceUrl": "https://www.instagram.com/reel/DhVXhMmqV9E/",
-      "secondarySourceUrl": "https://www.instagram.com/reel/Da0DayIpsie/",
-      "sourceAccount": "@_post2all",
-      "outlierMultiple": 4.18,
-      "views": 622359,
-      "rubricScore": 92.0,
-      "aiNative": true,
-      "name": "MEDIUM SELL #2 (4.18x Live-Rewrite Teardown + 622k-view @divyansh.fx_ Clarity Lesson) — Teach the Craft While Using Your Product as the Example",
-      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/F-05-post2all-DhVXhMmqV9E-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/F-05-post2all-DhVXhMmqV9E.mp4"
-    },
-    {
-      "slot": "Rotating-04-Soft-Sell",
       "sellIntensity": "SOFT_SELL",
       "storyArchetype": "MECHANISM_CURIOSITY",
       "forbidsFounderBuiltPitch": true,
       "narrativeSkeleton": {
-        "openingMove": "Surprising hidden platform mechanism ('Every vertical video gets cropped 3 secret ways...')",
-        "escalationMove": "Visual anatomy of the 3 conflicting overlays eating 38% of the screen",
-        "pivotMove": "Reveal the exact safe-intersection geometry that survives every app",
-        "payoffMove": "Quiet authority close showing <domain>.com as the live reference map"
+        "openingMove": "Beat 1 (Hook): curiosity question ('Can someone steal your app in 60 seconds?')",
+        "escalationMove": "Beat 2 (Tension/Setup): 'Watch.'",
+        "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'Five, your login cookie can be read by any script.'",
+        "payoffMove": "Beat 4 (Payoff/CTA): '[music]'"
       },
-      "id": "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity",
-      "styleId": "tech",
-      "sourceUrl": "https://www.instagram.com/reel/DegBX3qB-FP/",
-      "secondarySourceUrl": "https://www.instagram.com/reel/DedyscIB4qp/",
-      "sourceAccount": "@app.engineering",
-      "outlierMultiple": 119.26,
-      "views": 4566786,
-      "rubricScore": 93.0,
+      "id": "2026-w53-candidate-02-stef-builds-comment-scan-and-i-ll-send-you",
+      "styleId": "bouncy",
+      "sourceUrl": "https://www.instagram.com/p/DfkLRsexpNn/",
+      "sourceAccount": "@stef__builds",
+      "outlierMultiple": 216.52,
+      "views": 183613,
+      "rubricScore": 94.0,
       "aiNative": true,
-      "name": "SOFT SELL (119.3x, 4.57M views, 334k likes) — 100% Pure Domain Mechanism Curiosity + Friend-Share Loop (Zero Pitch)",
-      "contactSheetPng": "references/benchmarks/reels/weekly/2026-W52/F-02-app_engineering-DegBX3qB-FP-Contact-Sheet.png",
-      "referenceMp4": "references/benchmarks/reels/weekly/2026-W52/F-02-app_engineering-DegBX3qB-FP.mp4"
+      "name": "SOFT_SELL · MECHANISM_CURIOSITY — Pure mechanism curiosity: reveal a surprising hidden behavior visually with zero sales pitch.",
+      "contactSheetPng": "benchmarks/reels/weekly/2026-W53/Candidate-02-stef-builds-comment-scan-and-i-ll-send-you-Contact-Sheet.png",
+      "referenceMp4": "benchmarks/reels/weekly/2026-W53/Candidate-02-stef-builds-comment-scan-and-i-ll-send-you.mp4",
+      "viralTakeaways": [
+        "Live dual-tracker tension HUD (0:60 countdown clock + 0/5 red doors progress tray) that flips into 5/5 green checkmarks the instant the product appears — creating a visual payoff loop that holds viewers to the end.",
+        "Ultra-simple vector stick-figure mascot (robber with beanie + magnifying glass) that physically reacts on every beat and drops its robber mask when the solution enters, adding huge personality without talking-head footage.",
+        "Scannable 3-line myth-buster pivot ('guess a password' crossed out, 'write a virus' crossed out, 'just looked' highlighted) followed by an animated IG comment input typing 'SCAN' + a simulated DM bubble."
+      ],
+      "experimentToTry": "Add a persistent bottom progress/score tray that flips from red failure slots to green verified slots at the product reveal, plus an animated comment-bar CTA.",
+      "newComponentIdea": "CountdownDoorProgressTray + AnimatedCommentDmCta + CrossedOutMythStack",
+      "reviewerNotes": "216.5x outlier (183k views, 478 comments). Warm paper bouncy grid, zero talking head, 100% Remotion-native."
+    },
+    {
+      "slot": "Rotating-02-Medium-Sell-A",
+      "sellIntensity": "SOFT_SELL",
+      "storyArchetype": "INTERACTIVE_EYE_TEST",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "Beat 1 (Hook): 'Double Claude usage ends on January 3rd.'",
+        "escalationMove": "Beat 2 (Tension/Setup): 'So, here are six jobs to give it before then, one a day.'",
+        "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That was the easy half.'",
+        "payoffMove": "Beat 4 (Payoff/CTA): '[notification sound]'"
+      },
+      "id": "2026-w53-candidate-14-reelfactory-dev-comment-app-and-i-ll-send-",
+      "styleId": "minimalistic",
+      "sourceUrl": "https://www.instagram.com/p/DhfZhHRCFnx/",
+      "sourceAccount": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "outlierMultiple": 3.62,
+      "views": 6045,
+      "rubricScore": 91.0,
+      "aiNative": true,
+      "name": "SOFT_SELL · INTERACTIVE_EYE_TEST — Viewer perception test: put the viewer through a 3-second visual eye-test on screen first, then reveal what their eyes missed.",
+      "contactSheetPng": "benchmarks/reels/weekly/2026-W53/Candidate-14-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "referenceMp4": "benchmarks/reels/weekly/2026-W53/Candidate-14-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "viralTakeaways": [
+        "Calendar-deadline urgency hook ('Double Claude usage ends Jan 3rd — here are 6 jobs, one a day') creates immediate FOMO without opening with the product name.",
+        "Persistent 6-slot bottom inventory tray that physically fills with a new visual badge after each day, creating an open-loop completion urge so viewers stay until slot 6 locks in.",
+        "Explicit mid-reel rehook right at the halfway mark ('That was the easy half. The next three days are where the customers come from.') resets attention before the final payoff."
+      ],
+      "experimentToTry": "Use a persistent multi-slot bottom visual tray that fills one icon per beat and pair it with a deliberate halfway rehook sentence.",
+      "newComponentIdea": "VisualInventorySlotTray (4-6 mini cards that snap from dimmed placeholders into vivid icons as beats progress)",
+      "reviewerNotes": "3.62x outlier on @reelfactory.dev. Crisp minimalistic grid, subtle persistent 'Made with ReelFactory' footer pill."
+    },
+    {
+      "slot": "Rotating-03-Medium-Sell-B",
+      "sellIntensity": "SOFT_SELL",
+      "storyArchetype": "VALUE_STACK_BLUEPRINT",
+      "forbidsFounderBuiltPitch": true,
+      "narrativeSkeleton": {
+        "openingMove": "Beat 1 (Hook): concrete number/contrast proof ('How to get Opus 5.6 to make your reels, post them, and l')",
+        "escalationMove": "Beat 2 (Tension/Setup): 'Reels, like the one you're watching right now.'",
+        "pivotMove": "Beat 3 (Visual Twist/Mechanism): 'That's the setup.'",
+        "payoffMove": "Beat 4 (Payoff/CTA): 'Comment \"app\" and I'll send you the prompt that sets it '"
+      },
+      "id": "2026-w53-candidate-16-reelfactory-dev-comment-app-and-i-ll-send-",
+      "styleId": "minimalistic",
+      "sourceUrl": "https://www.instagram.com/p/DhcZRtyvuRY/",
+      "sourceAccount": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)",
+      "outlierMultiple": 2.48,
+      "views": 4132,
+      "rubricScore": 89.0,
+      "aiNative": true,
+      "name": "SOFT_SELL · VALUE_STACK_BLUEPRINT — 85% value stack / numbered blueprint: teach a 3-5 part system or checklist step-by-step, revealing the tool naturally as the final unlock.",
+      "contactSheetPng": "benchmarks/reels/weekly/2026-W53/Candidate-16-reelfactory-dev-comment-app-and-i-ll-send--Contact-Sheet.png",
+      "referenceMp4": "benchmarks/reels/weekly/2026-W53/Candidate-16-reelfactory-dev-comment-app-and-i-ll-send-.mp4",
+      "viralTakeaways": [
+        "Front-loaded delayed payoff promise in the first 12s ('And stay for step seven — it's the one that turns this into a machine') explicitly telegraphs why viewers shouldn't swipe early.",
+        "Concrete physical metaphors for abstract software steps (a locked 'Trial -> Upgrade' cage, a live 'Make the hook bigger' chat bubble mutating a chart, a conveyor-belt gear machine).",
+        "1.77% comment-to-view rate (73 comments on 4.1k views) driven by promising a concrete reusable asset ('Comment APP and I'll send you the prompt that sets it up') teased back in step 2."
+      ],
+      "experimentToTry": "Tease a concrete giveaway or final step in the first 10s, then pay it off with a literal visual metaphor and a single-word comment trigger.",
+      "newComponentIdea": "LiveChatEditMutationStage (user chat bubble morphs a live chart/headline on camera)",
+      "reviewerNotes": "2.48x outlier with 1.77% comment rate on @reelfactory.dev. Top chapter-pill bar + minimalistic studio grid."
     }
-  ]
+  ],
+  "weeklyCreativeBrief": {
+    "week": "2026-W53",
+    "viralTakeaways": [
+      "[@stef__builds] Live dual-tracker tension HUD (0:60 countdown clock + 0/5 red doors progress tray) that flips into 5/5 green checkmarks the instant the product appears — creating a visual payoff loop that holds viewers to the end.",
+      "[@stef__builds] Ultra-simple vector stick-figure mascot (robber with beanie + magnifying glass) that physically reacts on every beat and drops its robber mask when the solution enters, adding huge personality without talking-head footage.",
+      "[@stef__builds] Scannable 3-line myth-buster pivot ('guess a password' crossed out, 'write a virus' crossed out, 'just looked' highlighted) followed by an animated IG comment input typing 'SCAN' + a simulated DM bubble.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Calendar-deadline urgency hook ('Double Claude usage ends Jan 3rd — here are 6 jobs, one a day') creates immediate FOMO without opening with the product name.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Persistent 6-slot bottom inventory tray that physically fills with a new visual badge after each day, creating an open-loop completion urge so viewers stay until slot 6 locks in.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Explicit mid-reel rehook right at the halfway mark ('That was the easy half. The next three days are where the customers come from.') resets attention before the final payoff.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Front-loaded delayed payoff promise in the first 12s ('And stay for step seven — it's the one that turns this into a machine') explicitly telegraphs why viewers shouldn't swipe early.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Concrete physical metaphors for abstract software steps (a locked 'Trial -> Upgrade' cage, a live 'Make the hook bigger' chat bubble mutating a chart, a conveyor-belt gear machine).",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] 1.77% comment-to-view rate (73 comments on 4.1k views) driven by promising a concrete reusable asset ('Comment APP and I'll send you the prompt that sets it up') teased back in step 2."
+    ],
+    "experimentsToTry": [
+      "[@stef__builds] Add a persistent bottom progress/score tray that flips from red failure slots to green verified slots at the product reveal, plus an animated comment-bar CTA.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Use a persistent multi-slot bottom visual tray that fills one icon per beat and pair it with a deliberate halfway rehook sentence.",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] Tease a concrete giveaway or final step in the first 10s, then pay it off with a literal visual metaphor and a single-word comment trigger."
+    ],
+    "newComponentIdeas": [
+      "[@stef__builds] CountdownDoorProgressTray + AnimatedCommentDmCta + CrossedOutMythStack",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] VisualInventorySlotTray (4-6 mini cards that snap from dimmed placeholders into vivid icons as beats progress)",
+      "[ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)] LiveChatEditMutationStage (user chat bubble morphs a live chart/headline on camera)"
+    ]
+  }
 }
