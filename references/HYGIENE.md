@@ -39,7 +39,7 @@ Edit this file anytime to tighten naming conventions, protect folders/repos, or 
   - `Processes` Constitution Google Doc: `1Aq354OG02pAtDycmugNkXdXoP6rTLHl3teSgciKX2F4`
   - `Accounts` & Products Registry Sheet: `1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`
 
-### 5 Weekly Audit & Cleanup Passes
+### 6 Weekly Audit & Cleanup Passes
 1. **Version & Header Drift**:
    - Compare version numbers across each skill's YAML frontmatter `description`, `# Heading`, `README.md`, script header comments (`scripts/*.mjs`, `reels-factory/scripts/*.mjs`), and references inside sibling skills.
    - Sync stale version strings so `README.md` and cross-skill references always match the authoritative `SKILL.md` version.
@@ -52,8 +52,15 @@ Edit this file anytime to tighten naming conventions, protect folders/repos, or 
    - Flag or remove dead/unreferenced helper scripts, leftover `TODO`/`FIXME`/`HACK` markers, `.DS_Store` files, or stale temporary outputs.
 4. **Progressive-Disclosure Streamlining**:
    - Identify duplicated rule blocks pasted across multiple `SKILL.md` files or `SKILL.md` files exceeding ~450 lines where verbose tables/examples can be extracted into lazy-loaded `references/*.md` files without losing trigger clarity.
-5. **Mechanical Verification**:
-   - Run `npx tsc --noEmit` in `/Users/andy/repos/skills/reels-factory` before committing any changes.
+5. **Agent Retrospective & Workflow Audit (Last 7 Days)**:
+   - **Critic & QA Loop Audit:** Inspect `Products/*/QA/Step-XX/Turn-N-*.pdf` files modified in the last 7 days inside `My Drive > work > Products` (`1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`). Flag any step that required `Turn 2+` loops or hit vetoes (`OBVIOUSLY_AI_UI: YES`, `MATCHES_BENCHMARK_QUALITY: NO`, `AGENT_USABILITY_PASS: NO`), and group the recurring defect categories (e.g., copy-law leaks, mobile overflow, WebMCP/DOM bugs, font/CSP issues).
+   - **Pipeline & CI Bottlenecks:** Check recent failed GitHub Actions runs across active `ashen0240/*` repos and list any products stalled mid-pipeline (e.g., missing Step 08 QA or unpushed local repos).
+   - **Shift-Left & Streamlining Upgrades:** Propose (and where safe/mechanical, implement in the same `chore/skills-hygiene-YYYY-MM-DD` PR) up to 2–3 high-leverage preventative fixes:
+     - Move recurring critic/QA defects into `<1s` deterministic checks in `scripts/verify-repo-gates.mjs`.
+     - Clarify ambiguous instructions or prune redundant steps/tool calls in `studio-pipeline`, `impeccable-ui`, or `viral-remotion-reels`.
+   - Include a dedicated **`## Agent Retrospective & Streamlining`** section in the weekly digest (`YYYY-MM-DD-skills-hygiene.md`).
+6. **Mechanical Verification**:
+   - Run `npx tsc --noEmit` in `/Users/andy/repos/skills/reels-factory` and `node --check scripts/verify-repo-gates.mjs` before committing any changes.
    - Check open PRs (`gh pr list -R ashen0240/skills --state open`) to avoid opening duplicate hygiene PRs; update or supersede any unmerged `chore/skills-hygiene-*` branch cleanly.
 
 ---
