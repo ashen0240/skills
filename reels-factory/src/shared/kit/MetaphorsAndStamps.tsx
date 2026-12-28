@@ -2,6 +2,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { REEL_FONTS, REEL_STYLES, ReelStyleId } from '../reelStyles';
 import { ReelVectorIcon, VectorIconKind } from '../ReelUiPrimitives';
+import { StudioGridCanvas } from '../StudioGridCanvas';
 
 /**
  * 27. TactileStampBadge — Angled rubber-stamp vector seal (`BLOCKED`, `DONE`, `VERIFIED`, `NO SEAT`) with decisive spring slam.
@@ -470,62 +471,64 @@ export const GridCoverFrame: React.FC<{
   const parts = accentWord ? headline.split(new RegExp(`(${accentWord})`, 'i')) : [headline];
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 430, // Centered inside 1080x1080 (y=420..1500) and 3:4 (y=240..1680) profile grid crop!
-        left: 96,
-        right: 96,
-        height: 1060,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        textAlign: 'center',
-      }}
-    >
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-        <span
-          style={{
-            padding: '8px 20px',
-            borderRadius: 999,
-            backgroundColor: tokens.pillActiveBg,
-            border: `1.5px solid ${tokens.pillActiveBorder}`,
-            color: tokens.pillActiveText,
-            fontFamily: REEL_FONTS.mono,
-            fontSize: 16,
-            fontWeight: 800,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-          }}
-        >
-          {kicker}
-        </span>
+    <StudioGridCanvas styleId={styleId}>
+      <div
+        style={{
+          position: 'absolute',
+          top: 430, // Centered inside 1080x1080 (y=420..1500) and 3:4 (y=240..1680) profile grid crop!
+          left: 96,
+          right: 96,
+          height: 1060,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          textAlign: 'center',
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
+          <span
+            style={{
+              padding: '8px 20px',
+              borderRadius: 999,
+              backgroundColor: tokens.pillActiveBg,
+              border: `1.5px solid ${tokens.pillActiveBorder}`,
+              color: tokens.pillActiveText,
+              fontFamily: REEL_FONTS.mono,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {kicker}
+          </span>
 
-        <div
-          style={{
-            fontFamily: REEL_FONTS.sans,
-            fontSize: 68,
-            fontWeight: 880,
-            lineHeight: 1.08,
-            letterSpacing: '-0.035em',
-            color: tokens.ink,
-          }}
-        >
-          {parts.map((part, idx) =>
-            accentWord && part.toLowerCase() === accentWord.toLowerCase() ? (
-              <span key={idx} style={{ color: tokens.accent }}>
-                {part}
-              </span>
-            ) : (
-              <span key={idx}>{part}</span>
-            ),
-          )}
+          <div
+            style={{
+              fontFamily: REEL_FONTS.sans,
+              fontSize: 68,
+              fontWeight: 880,
+              lineHeight: 1.08,
+              letterSpacing: '-0.035em',
+              color: tokens.ink,
+            }}
+          >
+            {parts.map((part, idx) =>
+              accentWord && part.toLowerCase() === accentWord.toLowerCase() ? (
+                <span key={idx} style={{ color: tokens.accent }}>
+                  {part}
+                </span>
+              ) : (
+                <span key={idx}>{part}</span>
+              ),
+            )}
+          </div>
         </div>
-      </div>
 
-      <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>{visualNode}</div>
-    </div>
+        <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>{visualNode}</div>
+      </div>
+    </StudioGridCanvas>
   );
 };
 

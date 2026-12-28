@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
@@ -743,6 +743,26 @@ async function main() {
         console.log(
           `  [Smooth Breath Tightener] Trimmed ${tightened.tightenedCount} dead-air sentence gap(s) -> ~${Math.round(targetBreathGapSec * 1000)}ms natural breaths (saved ${tightened.savedSec}s).`,
         );
+      }
+      // Verify residual internal silence gaps via ffmpeg silencedetect (<= 280ms target to prevent D1 cue-card pauses)
+      try {
+        const ff = findFfmpegRunner([rootDir]);
+        const probeRes = spawnSync(
+          ff.bin,
+          ['-hide_banner', '-i', fullMp3Path, '-af', 'silencedetect=noise=-38dB:d=0.28', '-f', 'null', '-'],
+          { encoding: 'utf8', env: ff.env, stdio: ['ignore', 'pipe', 'pipe'] },
+        );
+        const stderrTxt = String(probeRes.stderr || '');
+        const longGaps = [...stderrTxt.matchAll(/silence_duration:\s*([0-9.]+)/g)]
+          .map((m) => Number(m[1]))
+          .filter((d) => Number.isFinite(d) && d > 0.28);
+        if (longGaps.length > 0) {
+          console.warn(
+            `  [Silence Gate WARN] Detected ${longGaps.length} internal pause(s) > 280ms (max ${Math.round(Math.max(...longGaps) * 1000)}ms) in ${fullMp3Name}. Lower targetBreathGapSec or re-roll with --force if D1 flags cue-card pacing.`,
+          );
+        }
+      } catch {
+        // Non-fatal if ffprobe/ffmpeg unavailable
       }
       alignment = tightened.alignment;
       resolvedModelId = synth.resolvedModelId;

@@ -69,11 +69,43 @@ function main() {
       .map((name) => join(abs, name))
       .filter((p) => statSync(p).isFile());
     const mp4s = entries.filter((p) => p.endsWith('.mp4') && !basename(p).startsWith('.'));
-    const supporting = entries.filter((p) =>
-      /(-Cover\.png|-Contact-Sheet\.png|-audit\.json|-review\.json|\.pdf)$/i.test(basename(p)),
-    );
+
+    // Collect supporting artifacts from BOTH top-level <localOutDir> AND <localOutDir>/storyboards/
+    const supportingRe = /(-Cover\.png|-Contact-Sheet\.png|-audit\.json|-review\.json|\.pdf)$/i;
+    const supportingMap = new Map();
+    for (const p of entries) {
+      if (supportingRe.test(basename(p))) supportingMap.set(basename(p), p);
+    }
+    const localSbDir = join(abs, 'storyboards');
+    if (existsSync(localSbDir) && statSync(localSbDir).isDirectory()) {
+      for (const name of readdirSync(localSbDir)) {
+        const p = join(localSbDir, name);
+        if (statSync(p).isFile() && supportingRe.test(name)) {
+          supportingMap.set(name, p);
+        }
+      }
+    }
+    const supporting = [...supportingMap.values()];
 
     if (mp4s.length > 0) {
+      // Auto-archive any existing top-level .mp4 files in <driveFolderId> into <driveFolderId>/Archive/
+      // so the main Reels/ folder ALWAYS contains ONLY the latest final versions!
+      const lsOut = runSafe(['ls', driveFolderId]);
+      const existingMp4Ids = lsOut
+        .split('\n')
+        .filter((l) => /\.mp4\b/i.test(l) && !/\bfolder\b/i.test(l))
+        .map((l) => l.trim().split(/\s+/)[0])
+        .filter((id) => id && id.length > 10);
+      if (existingMp4Ids.length > 0) {
+        const archiveId = findOrCreateSubfolder(driveFolderId, 'Archive');
+        console.log(
+          `[sync-artifacts-drive] Archiving ${existingMp4Ids.length} older top-level MP4(s) to Archive (${archiveId})...`,
+        );
+        for (const oldId of existingMp4Ids) {
+          spawnSync('gdrive', ['mutate', 'mv', oldId, archiveId], { encoding: 'utf8' });
+        }
+      }
+
       console.log(`[sync-artifacts-drive] Uploading ${mp4s.length} final MP4(s) to Drive folder ${driveFolderId}...`);
       console.log(runSafe(['upload-many', driveFolderId, ...mp4s]).trim());
     }

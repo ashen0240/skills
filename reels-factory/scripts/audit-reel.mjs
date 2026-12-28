@@ -228,6 +228,12 @@ function main() {
 
       if (existsSync(manifestPath)) {
         const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+        if (typeof manifest.totalFrames === 'number' && Math.abs(manifest.totalFrames - totalFrames) > 1) {
+          console.error(
+            `FAIL [Duration Sync Gate]: ${compId} passed totalFrames=${totalFrames} but ${mp4BaseSlug}-audio-manifest.json has totalFrames=${manifest.totalFrames}! Sync Root.tsx to manifest.totalFrames before rendering.`,
+          );
+          process.exit(1);
+        }
         if (manifest.ttsProvider !== 'elevenlabs') {
           console.error(
             `FAIL [ElevenLabs-Only Voice Gate]: ${mp4BaseSlug}-audio-manifest.json used ttsProvider="${manifest.ttsProvider ?? 'legacy/non-elevenlabs'}"! Only real ElevenLabs voiceovers are permitted.`,

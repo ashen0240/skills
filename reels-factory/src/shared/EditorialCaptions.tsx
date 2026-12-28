@@ -355,13 +355,23 @@ export const EditorialCaptions: React.FC<EditorialCaptionsProps> = ({
     }
   }
 
-  // Pick at most ONE primary accent word (domain/number/explicit highlight) and keep context words calm slate-gray
+  // Pick at most ONE primary accent word: prioritize canonical domain tokens (.com/.dev/.io/.ai/.app)
+  // before numbers or explicit highlight words so a generic word never steals the accent slot from the domain.
   let primaryAccentIdx = -1;
   for (let i = 0; i < activePhrase.length; i++) {
     const norm = normalizeToken(activePhrase[i]!.word);
-    if (/\.(com|dev|io|ai)$/i.test(norm) || /[0-9%$×]/.test(norm) || highlightSet.has(norm)) {
+    if (/\.(com|dev|io|ai|app)$/i.test(norm)) {
       primaryAccentIdx = i;
       break;
+    }
+  }
+  if (primaryAccentIdx === -1) {
+    for (let i = 0; i < activePhrase.length; i++) {
+      const norm = normalizeToken(activePhrase[i]!.word);
+      if (/[0-9%$×]/.test(norm) || highlightSet.has(norm)) {
+        primaryAccentIdx = i;
+        break;
+      }
     }
   }
   let boldInkIdx = -1;

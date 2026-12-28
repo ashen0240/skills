@@ -30,13 +30,19 @@ import { RFV502Blueprint, RFV502BlueprintCover } from './products/safezonecrop-r
 import { RFV503Bouncy, RFV503BouncyCover } from './products/safezonecrop-rf/RFV503Bouncy';
 import { RFV504Tech, RFV504TechCover } from './products/safezonecrop-rf/RFV504Tech';
 import { RFV505SplitHue, RFV505SplitHueCover } from './products/splithue-rf/RFV505SplitHue';
+import v501Manifest from './products/safezonecrop-rf/v5-01-minimalistic-safezone-audio-manifest.json';
+import v502Manifest from './products/safezonecrop-rf/v5-02-blueprint-adcompare-audio-manifest.json';
+import v503Manifest from './products/safezonecrop-rf/v5-03-bouncy-profilegrid-audio-manifest.json';
+import v504Manifest from './products/safezonecrop-rf/v5-04-tech-multiapp-audio-manifest.json';
+import v505Manifest from './products/splithue-rf/v5-05-minimalistic-splithue-audio-manifest.json';
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
         id="RFV505SplitHue"
         component={RFV505SplitHue}
-        durationInFrames={582}
+        durationInFrames={v505Manifest.totalFrames}
         fps={30}
         width={1080}
         height={1920}
@@ -52,7 +58,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV504Tech"
         component={RFV504Tech}
-        durationInFrames={670}
+        durationInFrames={v504Manifest.totalFrames}
         fps={30}
         width={1080}
         height={1920}
@@ -68,7 +74,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV503Bouncy"
         component={RFV503Bouncy}
-        durationInFrames={649}
+        durationInFrames={v503Manifest.totalFrames}
         fps={30}
         width={1080}
         height={1920}
@@ -84,7 +90,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV502Blueprint"
         component={RFV502Blueprint}
-        durationInFrames={628}
+        durationInFrames={v502Manifest.totalFrames}
         fps={30}
         width={1080}
         height={1920}
@@ -100,7 +106,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RFV501Minimalistic"
         component={RFV501Minimalistic}
-        durationInFrames={578}
+        durationInFrames={v501Manifest.totalFrames}
         fps={30}
         width={1080}
         height={1920}

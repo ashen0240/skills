@@ -47,6 +47,7 @@ fi
 echo "==> [3/5] Installing Remotion & 49-Component Motion-UI dependencies ..."
 cd "${REPO_ROOT}/reels-factory"
 npm install
+chmod +x node_modules/@remotion/compositor-*/ffmpeg node_modules/@remotion/compositor-*/ffprobe node_modules/@remotion/compositor-*/remotion 2>/dev/null || true
 node scripts/generate-sfx.mjs
 # Ensure headless browser exists on Linux cloud agents where system Chrome may be absent
 if ! node -e "import('./../scripts/lib/runtime-bins.mjs').then(m => process.exit(m.findChromeBinary([process.cwd()]) ? 0 : 1))" 2>/dev/null; then
