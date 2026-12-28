@@ -54,7 +54,7 @@ const ACT = {
   guillotine: manifest.clips[3].startFrame, // 219
   morphStart: 310, // continuous 1:1 square -> Tile #1 zoom-out morph (f310..340)
   gridZoomOut: manifest.clips[4].startFrame, // 338
-  endReveal: W.safe - 7, // 548 (MEDIUM_SELL: final sentence only)
+  endReveal: 530, // immediate zoom-whip after 6/6 SAFE lift (MEDIUM_SELL: final sentence only)
   endStamp: W.safe + 47, // 602
 };
 
@@ -68,14 +68,14 @@ const CHAPTER_STEPS = [
 // Diagonal wave cascade offsets (3-4f stagger across 3x2 grid: (0,0)->(0,1)->(1,0)->(0,2)->(1,1)->(1,2))
 const WAVE_DELAY = [0, 4, 11, 7, 14, 18];
 
-// Consistent Hero Cover headline in Tile 0 + 5 companion covers
+// D4: Tile #1 (Hero) & Tile #2 bold readable text; 4 background tiles simplified to chunky clean skeleton headline bars
 const GRID_TILES = [
-  { top: 'HOW TO SCALE', bot: 'FULL GUIDE', isHero: true },
-  { top: '5 HOOK RULES', bot: 'WATCH NOW', isHero: false },
-  { top: 'STOP LOSING', bot: 'VIEWS FAST', isHero: false },
-  { top: 'FIX YOUR BIO', bot: '3 MIN AUDIT', isHero: false },
-  { top: 'GROW DAILY', bot: 'NEW SYSTEM', isHero: false },
-  { top: 'SAVE HOURS', bot: 'START HERE', isHero: false },
+  { top: 'HOW TO SCALE', bot: 'FULL GUIDE', isHero: true, hasText: true, topBarW: 78, botBarW: 60 },
+  { top: '5 HOOK RULES', bot: 'WATCH NOW', isHero: false, hasText: true, topBarW: 76, botBarW: 58 },
+  { top: '', bot: '', isHero: false, hasText: false, topBarW: 78, botBarW: 56 },
+  { top: '', bot: '', isHero: false, hasText: false, topBarW: 72, botBarW: 62 },
+  { top: '', bot: '', isHero: false, hasText: false, topBarW: 80, botBarW: 54 },
+  { top: '', bot: '', isHero: false, hasText: false, topBarW: 74, botBarW: 60 },
 ];
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -83,14 +83,26 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const spr = (frame: number, fps: number, start: number, damping = 13, stiffness = 190, mass = 0.85) =>
   frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, stiffness, mass } });
 
-const horizWhip = (frame: number, fps: number, enterFrame: number, exitFrame: number) => {
-  const inP = enterFrame <= 0 ? 1 : spr(frame, fps, enterFrame, 15, 220, 0.68);
-  const outP = exitFrame >= 9999 ? 0 : spr(frame, fps, exitFrame, 15, 220, 0.68);
-  const x = (1 - inP) * 1100 - outP * 1100;
-  const inC = clamp01(inP);
-  const outC = clamp01(outP);
-  const pulse = Math.max(4 * inC * (1 - inC), 4 * outC * (1 - outC));
-  return { x, blur: Math.min(8, pulse * 8.4), scaleX: 1 + pulse * 0.08 };
+const zoomWhip = (frame: number, fps: number, triggerFrame: number, direction: 'in' | 'out') => {
+  const p = spr(frame, fps, triggerFrame, 14, 215, 0.68);
+  const c = clamp01(p);
+  const pulse = 4 * c * (1 - c);
+  if (direction === 'out') {
+    return {
+      x: -p * 420,
+      scale: 1 + p * 0.62,
+      scaleX: 1 + pulse * 0.08,
+      blur: Math.min(10, pulse * 10.5),
+      opacity: interpolate(c, [0.18, 0.72], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+    };
+  }
+  return {
+    x: (1 - p) * 380,
+    scale: interpolate(p, [0, 1], [0.64, 1]),
+    scaleX: 1 + pulse * 0.08,
+    blur: Math.min(9, pulse * 9.5),
+    opacity: interpolate(c, [0, 0.32], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+  };
 };
 
 const FigmaHandles: React.FC<{ color?: string }> = ({ color = ACCENT }) => (
@@ -134,31 +146,45 @@ const Acts1And2HeroCover: React.FC<{ frame: number; fps: number }> = ({ frame, f
   const sliceP = spr(frame, fps, W.slices - 8, 12, 180);
   const morphOutP = spr(frame, fps, ACT.morphStart, 15, 135, 1.0);
 
-  // D6: Bold camera scale & tilt shifts every 1.5s-2.2s (no static >2.5s phone holds)
-  // f0..23: 0.94x -> f23..80: 1.30x (-2deg) -> f80..150: 0.96x (+1.5deg) -> f150..219: 0.88x -> f219..275: 1.28x (-1.5deg) -> recoil 1.14x
+  const tapWhipOut = spr(frame, fps, ACT.tap - 5, 16, 260, 0.62);
+  const tapWhipIn = spr(frame, fps, ACT.tap, 15, 225, 0.66);
+  const tapWhipX = frame < ACT.tap ? -tapWhipOut * 960 : (1 - tapWhipIn) * 960;
+  const tapWhipC = frame < ACT.tap ? clamp01(tapWhipOut) : clamp01(tapWhipIn);
+  const tapWhipPulse = 4 * tapWhipC * (1 - tapWhipC);
+  const tapWhipBlur = Math.min(8.5, tapWhipPulse * 9.0);
+  const tapWhipScaleX = 1 + tapWhipPulse * 0.085;
+
+  // D5 & D6: Bold camera scale, off-center pan & tilt shifts (breaks centered phone hold)
+  // f0..23: 0.94x -> f23..85 (f30..90): 1.38x (-3.0deg, off-center cover edge focus) -> f85..145: 0.96x (+2.0deg) -> whip-pan @ f150 -> 0.86x -> f219..275: 1.28x (-1.5deg) -> recoil 1.14x
   let scale = 0.86 + introP * 0.08;
-  scale += teaseP * 0.36; // macro punch-in to 1.30x on "stole half"
-  scale -= retractP * 0.34; // pull-back full magazine hero to 0.96x on "like a magazine"
+  scale += teaseP * 0.44; // deeper 1.38x macro punch-in on top/bottom cover edges
+  scale -= retractP * 0.42; // pull-back full magazine hero to 0.96x on "like a magazine"
   scale += Math.sin(clamp01(stampBeatP) * Math.PI) * 0.04; // subtle celebratory pulse on SPOTLESS stamp
-  scale -= tapModeP * 0.08; // pull-back to 0.88x for floating profile tap overlay
-  scale += guilModeP * 0.4; // assertive 1.28x crop-blade zoom at f219..275
+  scale -= tapModeP * 0.1; // pull-back to 0.86x for PROFILE GRID toggle beat
+  scale += guilModeP * 0.42; // assertive 1.28x crop-blade zoom at f219..275
   scale += Math.sin(clamp01(cropLockP) * Math.PI) * 0.05; // blade lock punch
   scale -= sliceP * 0.14; // gravity recoil to 1.14x as sliced ends detach
 
   let tiltDeg = 0;
-  tiltDeg += teaseP * -2.0; // -2deg macro punch-in
-  tiltDeg += retractP * 3.5; // swings to +1.5deg full magazine hero
-  tiltDeg -= tapModeP * 1.5; // straightens to 0deg for profile tap
+  tiltDeg += teaseP * -3.0; // -3.0deg dramatic macro punch-in
+  tiltDeg += retractP * 5.0; // swings to +2.0deg full magazine hero
+  tiltDeg -= tapModeP * 2.0; // straightens to 0deg after whip-pan into profile tap
   tiltDeg += Math.sin(clamp01(tapClickP) * Math.PI) * -1.2; // tactile tap nudge
   tiltDeg += guilModeP * -1.5; // -1.5deg crop-blade zoom angle
   tiltDeg += cropLockP * 1.5; // locks straight at 0deg when 1:1 blade clamps
   tiltDeg += Math.sin(clamp01(sliceP) * Math.PI) * 1.4; // physical recoil jolt on slice
 
+  // Off-center silhouette shift during f30..90 cover-edge punch-in, then crisp whip-pan into f150 toggle beat
+  const edgeFocusPanX = teaseP * (1 - retractP) * -38;
+  const edgeFocusPanY = teaseP * (1 - retractP) * 62;
+  const baseX = edgeFocusPanX + tapWhipX;
+  const baseY = edgeFocusPanY + tapModeP * (1 - guilModeP) * -76;
+
   // D5: Continuous scale-out morph directly into Tile #1 (top-left of 3x2 grid) across f310..340
   const finalScale = interpolate(morphOutP, [0, 1], [scale, 0.61]);
   const finalTilt = interpolate(morphOutP, [0, 1], [tiltDeg, 0]);
-  const morphX = interpolate(morphOutP, [0, 1], [0, -273]);
-  const morphY = interpolate(morphOutP, [0, 1], [tapModeP * (1 - guilModeP) * -76, -129]);
+  const morphX = interpolate(morphOutP, [0, 1], [baseX, -273]);
+  const morphY = interpolate(morphOutP, [0, 1], [baseY, -129]);
   const morphOpacity = interpolate(morphOutP, [0.58, 0.96], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   // Tease crop-danger tint (f23..82) vs guillotine blade lock (f246+)
@@ -193,6 +219,7 @@ const Acts1And2HeroCover: React.FC<{ frame: number; fps: number }> = ({ frame, f
         alignItems: 'center',
         justifyContent: 'center',
         opacity: morphOpacity,
+        filter: tapWhipBlur > 0.15 ? `blur(${tapWhipBlur.toFixed(2)}px)` : undefined,
       }}
     >
       {/* Persistent 9:16 Hero Reel Cover Phone (410x720 -> 3 physical pieces so top/bottom strips detach & fall freely) */}
@@ -202,7 +229,7 @@ const Acts1And2HeroCover: React.FC<{ frame: number; fps: number }> = ({ frame, f
           height: 720,
           position: 'relative',
           overflow: 'visible',
-          transform: `translate3d(${morphX}px, ${morphY}px, 0) scale(${finalScale}) rotate(${finalTilt}deg)`,
+          transform: `translate3d(${morphX}px, ${morphY}px, 0) scale(${finalScale}) scaleX(${tapWhipScaleX}) rotate(${finalTilt}deg)`,
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -415,7 +442,7 @@ const Acts1And2HeroCover: React.FC<{ frame: number; fps: number }> = ({ frame, f
             boxShadow: '0 14px 0 rgba(24,24,27,0.12)',
             display: 'flex',
             gap: 16,
-            transform: `translateY(${tapBarY}px)`,
+            transform: `translate3d(${frame >= ACT.tap ? tapWhipX : 0}px, ${tapBarY}px, 0) scaleX(${tapWhipScaleX})`,
             opacity: tapBarOpacity,
           }}
         >
@@ -474,18 +501,21 @@ const Acts1And2HeroCover: React.FC<{ frame: number; fps: number }> = ({ frame, f
   );
 };
 
-// ACT 3 (310..572): Persistent Framed Profile Grid Viewport
-// Continuous zoom-out morph from Hero Tile #1 (f310..340) -> Zooms into Tile #1 ("TYPO!") -> Pulls back -> Diagonal Wave Cascade Healing (0/6 -> 6/6 SAFE)
+// ACT 3 (310..554): Persistent Framed Profile Grid Viewport
+// Continuous zoom-out morph from Hero Tile #1 (f310..340) -> Zooms into Tile #1 ("TYPO!") -> Pulls back -> Diagonal Wave Cascade Healing (0/6 -> 6/6 SAFE) -> Celebratory 1.06x lift -> Zoom-whip @ f530
 const Act3ProfileGridWorld: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const whipOut = horizWhip(frame, fps, 0, ACT.endReveal);
+  const whipOut = zoomWhip(frame, fps, ACT.endReveal, 'out');
   const gridInP = spr(frame, fps, ACT.morphStart + 4, 15, 130, 1.0);
   const typoZoomP = spr(frame, fps, W.typos, 13, 170);
   const pullBackP = spr(frame, fps, W.smart, 14, 175);
-  const celebrateP = spr(frame, fps, W.preview, 12, 165);
+
+  // D5 & D6: Smooth continuous camera pull-back during f450..500 tile healing cascade + celebratory 1.06x lift as 0/6 -> 6/6 SAFE locks in
+  const healPullBack = interpolate(frame, [450, 496], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const celebrateLiftP = spr(frame, fps, 492, 12, 165);
 
   // Inner camera zoom inside the rounded viewport card (zero mid-air bezel chopping!)
   const zoomToTile1 = clamp01(typoZoomP) * (1 - clamp01(pullBackP));
-  const innerScale = 1 + zoomToTile1 * 0.42 + celebrateP * 0.07;
+  const innerScale = 1 + zoomToTile1 * 0.42 + celebrateLiftP * 0.03;
   const innerPanX = zoomToTile1 * 165;
   const innerPanY = zoomToTile1 * 112;
   const shakeX = frame >= W.typos && frame < W.typos + 12 ? Math.sin((frame - W.typos) * 1.9) * 8 : 0;
@@ -504,11 +534,13 @@ const Act3ProfileGridWorld: React.FC<{ frame: number; fps: number }> = ({ frame,
     return acc;
   }, 0);
 
-  // D5: Continuous zoom-out morph from Tile #1 into the full 3x2 Profile Grid across f310..340
-  const outerScale = interpolate(gridInP, [0, 1], [1.42, 1]);
+  // D5: Continuous zoom-out morph from Tile #1 (f310..340) -> continuous heal pull-back (0.94x) -> celebratory 1.06x lift -> zoom-whip out @ f530
+  const baseOuterScale = interpolate(gridInP, [0, 1], [1.42, 1]) - healPullBack * 0.06 + celebrateLiftP * 0.12;
+  const outerScale = baseOuterScale * whipOut.scale;
   const outerPanX = interpolate(gridInP, [0, 1], [160, 0]);
-  const outerPanY = interpolate(gridInP, [0, 1], [86, 0]);
-  const outerOpacity = interpolate(gridInP, [0.12, 0.52], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const outerPanY = interpolate(gridInP, [0, 1], [86, 0]) - celebrateLiftP * 12;
+  const outerOpacity =
+    interpolate(gridInP, [0.12, 0.52], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) * whipOut.opacity;
 
   return (
     <div
@@ -520,7 +552,7 @@ const Act3ProfileGridWorld: React.FC<{ frame: number; fps: number }> = ({ frame,
         justifyContent: 'center',
         transform: `translate3d(${whipOut.x + outerPanX + shakeX}px, ${outerPanY}px, 0) scale(${outerScale}) scaleX(${whipOut.scaleX})`,
         opacity: outerOpacity,
-        filter: whipOut.blur > 0.15 ? `blur(${whipOut.blur}px)` : undefined,
+        filter: whipOut.blur > 0.15 ? `blur(${whipOut.blur.toFixed(2)}px)` : undefined,
       }}
     >
       {/* Intentional Rounded Studio Viewport Card — all 4 rounded corners 100% unclipped */}
@@ -656,43 +688,80 @@ const Act3ProfileGridWorld: React.FC<{ frame: number; fps: number }> = ({ frame,
                   </div>
                 )}
 
-                {/* Top Headline Line (sliced off edge when broken -> glides into center square) */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: 10,
-                    right: 10,
-                    top: topY,
-                    textAlign: 'center',
-                    fontSize: tile.isHero ? 25 : 23,
-                    fontWeight: 900,
-                    color: healed ? INK : DANGER,
-                    lineHeight: 1.05,
-                    whiteSpace: 'nowrap',
-                    zIndex: 3,
-                  }}
-                >
-                  {tile.top}
-                </div>
+                {/* D4: Tile #1 & Tile #2 bold readable headlines; 4 background tiles simplified to chunky clean skeleton headline bars */}
+                {tile.hasText ? (
+                  <>
+                    {/* Top Headline Line (sliced off edge when broken -> glides into center square) */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: 10,
+                        right: 10,
+                        top: topY,
+                        textAlign: 'center',
+                        fontSize: tile.isHero ? 25 : 23,
+                        fontWeight: 900,
+                        color: healed ? INK : DANGER,
+                        lineHeight: 1.05,
+                        whiteSpace: 'nowrap',
+                        zIndex: 3,
+                      }}
+                    >
+                      {tile.top}
+                    </div>
 
-                {/* Bottom Headline Line (sliced off bottom edge when broken -> glides into center square) */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: 10,
-                    right: 10,
-                    top: botY,
-                    textAlign: 'center',
-                    fontSize: tile.isHero ? 24 : 22,
-                    fontWeight: 900,
-                    color: healed ? ACCENT : DANGER,
-                    lineHeight: 1.05,
-                    whiteSpace: 'nowrap',
-                    zIndex: 3,
-                  }}
-                >
-                  {tile.bot}
-                </div>
+                    {/* Bottom Headline Line (sliced off bottom edge when broken -> glides into center square) */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: 10,
+                        right: 10,
+                        top: botY,
+                        textAlign: 'center',
+                        fontSize: tile.isHero ? 24 : 22,
+                        fontWeight: 900,
+                        color: healed ? ACCENT : DANGER,
+                        lineHeight: 1.05,
+                        whiteSpace: 'nowrap',
+                        zIndex: 3,
+                      }}
+                    >
+                      {tile.bot}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {/* Chunky Top Skeleton Headline Bar (sliced off top edge -> glides into center safe box) */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: '50%',
+                        top: interpolate(rawFix, [0, 1], [-10, 102]),
+                        transform: 'translateX(-50%)',
+                        width: `${tile.topBarW}%`,
+                        height: 22,
+                        borderRadius: 8,
+                        background: healed ? INK : DANGER,
+                        zIndex: 3,
+                      }}
+                    />
+
+                    {/* Chunky Bottom Skeleton Headline Bar (sliced off bottom edge -> glides into center safe box) */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: '50%',
+                        top: interpolate(rawFix, [0, 1], [260, 142]),
+                        transform: 'translateX(-50%)',
+                        width: `${tile.botBarW}%`,
+                        height: 20,
+                        borderRadius: 8,
+                        background: healed ? ACCENT : DANGER,
+                        zIndex: 3,
+                      }}
+                    />
+                  </>
+                )}
               </div>
             );
           })}
@@ -717,9 +786,9 @@ const Act3ProfileGridWorld: React.FC<{ frame: number; fps: number }> = ({ frame,
   );
 };
 
-// ACT 4 (548..649): Ultra-Clean MEDIUM_SELL End Card — Bold safezonecrop.com bar + ONE chunky badge
+// ACT 4 (530..649): Ultra-Clean MEDIUM_SELL End Card — Motion-blurred zoom-whip into bold safezonecrop.com bar + ONE chunky badge
 const Act4EndReveal: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const whip = horizWhip(frame, fps, ACT.endReveal, 9999);
+  const whip = zoomWhip(frame, fps, ACT.endReveal, 'in');
   const punchP = spr(frame, fps, ACT.endStamp, 13, 175);
   const domain = 'safezonecrop.com';
   const chars = Math.min(domain.length, Math.max(0, Math.floor((frame - (ACT.endReveal + 6)) * 0.75)));
@@ -736,8 +805,9 @@ const Act4EndReveal: React.FC<{ frame: number; fps: number }> = ({ frame, fps })
         alignItems: 'center',
         justifyContent: 'center',
         gap: 36,
-        transform: `translate3d(${whip.x}px, 0, 0) scale(${1 + punchP * 0.06}) scaleX(${whip.scaleX})`,
-        filter: whip.blur > 0.15 ? `blur(${whip.blur}px)` : undefined,
+        transform: `translate3d(${whip.x}px, 0, 0) scale(${whip.scale * (1 + punchP * 0.06)}) scaleX(${whip.scaleX})`,
+        opacity: whip.opacity,
+        filter: whip.blur > 0.15 ? `blur(${whip.blur.toFixed(2)}px)` : undefined,
       }}
     >
       {/* Single Bold Prompt URL Bar — zero stacked small chrome pills */}
@@ -808,10 +878,11 @@ export const RFV503Bouncy: React.FC = () => {
 
   const sfxEvents = [
     { frame: W.stole, sfx: 'pop' as const, volume: 0.13 },
+    { frame: ACT.tap - 2, sfx: 'whoosh' as const, volume: 0.11 },
     { frame: W.taps, sfx: 'click' as const, volume: 0.14 },
     { frame: W.slices, sfx: 'whoosh' as const, volume: 0.13 },
     { frame: W.hug, sfx: 'pop' as const, volume: 0.13 },
-    { frame: ACT.endReveal, sfx: 'whoosh' as const, volume: 0.12 },
+    { frame: ACT.endReveal, sfx: 'whoosh' as const, volume: 0.13 },
   ];
 
   return (

@@ -91,6 +91,10 @@ interface ReelPhoneProps {
   fps: number;
   scanProgress: number;
   perimeterPulse: number;
+  hookFracture: number;
+  fractureSlashDraw: number;
+  playBarProgress: number;
+  playBarPulse: number;
   rightButtonsPop: number[];
   rightEatProgress: number;
   bottomCaptionsProgress: number;
@@ -99,9 +103,7 @@ interface ReelPhoneProps {
   topSafeGlow: number;
   topChopProgress: number;
   postcardOutlineProgress: number;
-  healHeadline: number;
-  healHero: number;
-  healCta: number;
+  healProgress: number;
   solidSnap: number;
   peelProgress: number;
 }
@@ -109,6 +111,10 @@ interface ReelPhoneProps {
 const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
   scanProgress,
   perimeterPulse,
+  hookFracture,
+  fractureSlashDraw,
+  playBarProgress,
+  playBarPulse,
   rightButtonsPop,
   rightEatProgress,
   bottomCaptionsProgress,
@@ -117,9 +123,7 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
   topSafeGlow,
   topChopProgress,
   postcardOutlineProgress,
-  healHeadline,
-  healHero,
-  healCta,
+  healProgress,
   solidSnap,
   peelProgress,
 }) => {
@@ -135,21 +139,29 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
   const bottomPeelY = peelProgress * 480;
   const topPeelY = -peelProgress * 460;
 
-  // Live on-camera staggered spring glide & compression from full-bleed -> inside SAFE_CORE postcard
-  const headlineTop = interpolate(healHeadline, [0, 1], [104, SAFE_TOP + 92]);
-  const headlineLeft = interpolate(healHeadline, [0, 1], [32, SAFE_LEFT + 18]);
-  const headlineWidth = interpolate(healHeadline, [0, 1], [400, SAFE_W - 36]);
-  const headlineScale = interpolate(healHeadline, [0, 1], [1, 0.74]);
-
-  const heroTop = interpolate(healHero, [0, 1], [238, SAFE_TOP + 170]);
-  const heroLeft = interpolate(healHero, [0, 1], [28, SAFE_LEFT + 24]);
-  const heroWidth = interpolate(healHero, [0, 1], [408, SAFE_W - 48]);
-  const heroHeight = interpolate(healHero, [0, 1], [344, 114]);
-
-  const ctaTop = interpolate(healCta, [0, 1], [634, SAFE_TOP + 306]);
-  const ctaLeft = interpolate(healCta, [0, 1], [48, SAFE_LEFT + 34]);
-  const ctaWidth = interpolate(healCta, [0, 1], [368, SAFE_W - 68]);
-  const ctaHeight = interpolate(healCta, [0, 1], [72, 54]);
+  // Unified smoothly scaling inner safe-core flex container (aligned strictly inside dashed blue safe-core before peel)
+  const clampedHeal = Math.min(1, Math.max(0, healProgress));
+  const contentTop = interpolate(clampedHeal, [0, 1], [104, SAFE_TOP + 76], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const contentLeft = interpolate(clampedHeal, [0, 1], [28, SAFE_LEFT + 18], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const contentRight = interpolate(clampedHeal, [0, 1], [28, PHONE_W - (SAFE_LEFT + SAFE_W - 18)], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const contentWidth = PHONE_W - contentLeft - contentRight;
+  const contentHeight = interpolate(clampedHeal, [0, 1], [602, SAFE_H - 94], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const contentGap = interpolate(clampedHeal, [0, 1], [24, 12], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   // Crisp solid royal-blue state switch (no lingering translucent cross-fade or double borders)
   const isSolidHealed = solidSnap >= 0.5;
@@ -157,6 +169,11 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+
+  const isFractureAlert = hookFracture > 0.25 && !isSolidHealed;
+  const activePlayColor = isSolidHealed ? SURFACE : isFractureAlert ? RED : BLUE;
+  const playCirclePulseScale =
+    !isSolidHealed && healProgress < 0.05 ? 1 + playBarPulse * (isFractureAlert ? 0.075 : 0.045) : 1;
 
   return (
     <div style={{ width: PHONE_W, height: PHONE_H, position: 'relative' }}>
@@ -252,9 +269,10 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
               position: 'absolute',
               inset: 0,
               borderRadius: 43,
-              border: `${(18 * perimeterPulse).toFixed(1)}px solid rgba(220, 38, 38, ${(0.24 * perimeterPulse).toFixed(3)})`,
+              border: `${(16 * perimeterPulse).toFixed(1)}px solid rgba(220, 38, 38, ${(0.38 * perimeterPulse).toFixed(3)})`,
+              boxShadow: `inset 0 0 ${(32 * perimeterPulse).toFixed(1)}px rgba(220, 38, 38, ${(0.24 * perimeterPulse).toFixed(3)})`,
               pointerEvents: 'none',
-              zIndex: 7,
+              zIndex: 8,
             }}
           />
         )}
@@ -276,6 +294,77 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
           />
         )}
       </div>
+
+      {/* Opening Hook (f40..95) Bold Red Diagonal & Perimeter Fracture Split slicing the screen in half */}
+      {hookFracture > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: 48,
+            overflow: 'hidden',
+            pointerEvents: 'none',
+            opacity: hookFracture,
+            zIndex: 9,
+          }}
+        >
+          <svg width={PHONE_W} height={PHONE_H} viewBox="0 0 464 824" style={{ position: 'absolute', inset: 0 }}>
+            <defs>
+              <clipPath id="rfv501-half-lie-clip">
+                <polygon points="464,132 464,824 0,824 0,692" />
+              </clipPath>
+              <pattern
+                id="rfv501-hazard-hatch"
+                width="26"
+                height="26"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <line x1="0" y1="0" x2="0" y2="26" stroke={RED} strokeWidth="4" strokeOpacity="0.24" />
+              </pattern>
+            </defs>
+
+            {/* Crimson shaded "lie" half-screen with architectural hazard hatch */}
+            <g clipPath="url(#rfv501-half-lie-clip)" opacity={fractureSlashDraw}>
+              <rect x="0" y="0" width="464" height="824" fill="rgba(220, 38, 38, 0.18)" />
+              <rect x="0" y="0" width="464" height="824" fill="url(#rfv501-hazard-hatch)" />
+            </g>
+
+            {/* Bold crimson fracture glow + razor-sharp diagonal split line */}
+            <path
+              d="M 464 132 L 262 376 L 234 366 L 204 446 L 176 436 L 0 692"
+              fill="none"
+              stroke="rgba(220, 38, 38, 0.32)"
+              strokeWidth={22}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="860"
+              strokeDashoffset={(1 - fractureSlashDraw) * 860}
+            />
+            <path
+              d="M 464 132 L 262 376 L 234 366 L 204 446 L 176 436 L 0 692"
+              fill="none"
+              stroke={RED}
+              strokeWidth={9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="860"
+              strokeDashoffset={(1 - fractureSlashDraw) * 860}
+            />
+            <path
+              d="M 464 132 L 262 376 L 234 366 L 204 446 L 176 436 L 0 692"
+              fill="none"
+              stroke={SURFACE}
+              strokeWidth={2.5}
+              strokeOpacity={0.85}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="860"
+              strokeDashoffset={(1 - fractureSlashDraw) * 860}
+            />
+          </svg>
+        </div>
+      )}
 
       {/* Red Danger Zones Layer (clips neatly to phone radius until peel begins, then flies outward off-screen) */}
       <div
@@ -462,7 +551,7 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
         <div
           style={{
             position: 'absolute',
-            top: SAFE_TOP + 24,
+            top: SAFE_TOP + 22,
             left: SAFE_LEFT + 22,
             width: SAFE_W - 44,
             display: 'flex',
@@ -501,120 +590,174 @@ const ReelPhoneWorld: React.FC<ReelPhoneProps> = ({
         </div>
       )}
 
-      {/* LIVE FULL-BLEED REEL CONTENT -> PHYSICALLY GLIDES & COMPRESSES INTO SAFE CORE, THEN SNAPS CRISP ON SOLID BLUE! */}
-      {/* 1. Headline Block */}
+      {/* UNIFIED INNER SAFE-CORE FLEX CONTAINER: BIG IDEA + Play Hero + WATCH NOW scale smoothly together with zero z-order clipping */}
       <div
         style={{
           position: 'absolute',
-          top: headlineTop,
-          left: headlineLeft,
-          width: headlineWidth,
-          padding: isSolidHealed ? '6px 12px' : '16px 22px',
-          borderRadius: 20,
-          backgroundColor: isSolidHealed ? 'transparent' : BLUE_TINT,
-          border: isSolidHealed ? 'none' : `3px solid ${BLUE}`,
-          transform: `scale(${headlineScale.toFixed(3)})`,
-          transformOrigin: 'center center',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: isSolidHealed ? 13 : 5,
-        }}
-      >
-        <span
-          style={{
-            fontFamily: FONT_SANS,
-            fontSize: 44,
-            fontWeight: 800,
-            letterSpacing: '-0.03em',
-            color: isSolidHealed ? SURFACE : INK,
-            lineHeight: 1.05,
-            whiteSpace: 'nowrap',
-          }}
-        >
-          BIG IDEA
-        </span>
-      </div>
-
-      {/* 2. Hero Focal Graphic Block */}
-      <div
-        style={{
-          position: 'absolute',
-          top: heroTop,
-          left: heroLeft,
-          width: heroWidth,
-          height: heroHeight,
-          borderRadius: 24,
-          backgroundColor: isSolidHealed ? 'transparent' : '#EFF6FF',
-          border: isSolidHealed ? 'none' : `3.5px solid ${BLUE}`,
+          top: contentTop,
+          left: contentLeft,
+          right: contentRight,
+          width: contentWidth,
+          height: contentHeight,
+          boxSizing: 'border-box',
+          overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'center',
-          gap: isSolidHealed ? 14 : 20,
-          overflow: 'hidden',
+          justifyContent: 'space-between',
+          gap: contentGap,
           zIndex: isSolidHealed ? 13 : 5,
         }}
       >
+        {/* 1. Headline Block */}
         <div
           style={{
-            width: interpolate(healHero, [0, 1], [108, 56]),
-            height: interpolate(healHero, [0, 1], [108, 56]),
-            borderRadius: 999,
-            backgroundColor: isSolidHealed ? SURFACE : BLUE,
+            width: '100%',
+            boxSizing: 'border-box',
+            flexShrink: 0,
+            padding: isSolidHealed
+              ? '4px 10px'
+              : `${interpolate(clampedHeal, [0, 1], [16, 8]).toFixed(1)}px ${interpolate(clampedHeal, [0, 1], [22, 12]).toFixed(1)}px`,
+            borderRadius: interpolate(clampedHeal, [0, 1], [20, 14]),
+            backgroundColor: isSolidHealed ? 'transparent' : BLUE_TINT,
+            border: isSolidHealed ? 'none' : `3px solid ${BLUE}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <svg
-            width={interpolate(healHero, [0, 1], [44, 24])}
-            height={interpolate(healHero, [0, 1], [44, 24])}
-            viewBox="0 0 24 24"
-            fill={isSolidHealed ? BLUE : SURFACE}
+          <span
+            style={{
+              fontFamily: FONT_SANS,
+              fontSize: interpolate(clampedHeal, [0, 1], [44, 32]),
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              color: isSolidHealed ? SURFACE : INK,
+              lineHeight: 1.05,
+              whiteSpace: 'nowrap',
+            }}
           >
-            <path d="M7 4.5v15l13-7.5-13-7.5Z" />
-          </svg>
+            BIG IDEA
+          </span>
         </div>
+
+        {/* 2. Hero Focal Graphic Block */}
         <div
           style={{
-            width: '66%',
-            height: interpolate(healHero, [0, 1], [16, 10]),
-            borderRadius: 999,
-            backgroundColor: isSolidHealed ? SURFACE : BLUE,
-            opacity: isSolidHealed ? 0.92 : 0.85,
-          }}
-        />
-      </div>
-
-      {/* 3. Bottom CTA Pill */}
-      <div
-        style={{
-          position: 'absolute',
-          top: ctaTop,
-          left: ctaLeft,
-          width: ctaWidth,
-          height: ctaHeight,
-          borderRadius: 999,
-          backgroundColor: isSolidHealed ? SURFACE : INK,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: isSolidHealed ? 13 : 5,
-        }}
-      >
-        <span
-          style={{
-            fontFamily: FONT_SANS,
-            fontSize: interpolate(healCta, [0, 1], [32, 26]),
-            fontWeight: 800,
-            letterSpacing: '0.02em',
-            color: isSolidHealed ? BLUE : SURFACE,
-            whiteSpace: 'nowrap',
+            width: '100%',
+            boxSizing: 'border-box',
+            flex: 1,
+            minHeight: 0,
+            borderRadius: interpolate(clampedHeal, [0, 1], [24, 18]),
+            backgroundColor: isSolidHealed ? 'transparent' : '#EFF6FF',
+            border: isSolidHealed ? 'none' : `3.5px solid ${isFractureAlert ? RED : BLUE}`,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: interpolate(clampedHeal, [0, 1], [24, 14]),
+            overflow: 'hidden',
           }}
         >
-          WATCH NOW
-        </span>
+          <div
+            style={{
+              width: interpolate(clampedHeal, [0, 1], [108, 56]),
+              height: interpolate(clampedHeal, [0, 1], [108, 56]),
+              borderRadius: 999,
+              backgroundColor: activePlayColor,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transform: `scale(${playCirclePulseScale.toFixed(3)})`,
+              boxShadow: isFractureAlert
+                ? `0 0 ${(22 + playBarPulse * 14).toFixed(1)}px rgba(220, 38, 38, 0.45)`
+                : !isSolidHealed
+                  ? `0 10px 24px rgba(37, 99, 235, 0.25)`
+                  : 'none',
+            }}
+          >
+            <svg
+              width={interpolate(clampedHeal, [0, 1], [44, 24])}
+              height={interpolate(clampedHeal, [0, 1], [44, 24])}
+              viewBox="0 0 24 24"
+              fill={isSolidHealed ? BLUE : SURFACE}
+            >
+              <path d="M7 4.5v15l13-7.5-13-7.5Z" />
+            </svg>
+          </div>
+
+          {/* Pulsing Play Progress Bar */}
+          <div
+            style={{
+              width: '74%',
+              height: interpolate(clampedHeal, [0, 1], [16, 10]),
+              borderRadius: 999,
+              backgroundColor: isSolidHealed
+                ? 'rgba(255, 255, 255, 0.28)'
+                : isFractureAlert
+                  ? 'rgba(220, 38, 38, 0.22)'
+                  : 'rgba(37, 99, 235, 0.2)',
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <div
+              style={{
+                width: `${(isSolidHealed ? 100 : playBarProgress * 100).toFixed(1)}%`,
+                height: '100%',
+                borderRadius: 999,
+                backgroundColor: activePlayColor,
+                opacity: isSolidHealed ? 0.94 : 0.96,
+              }}
+            />
+            {!isSolidHealed && clampedHeal < 0.1 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: `${(playBarProgress * 100).toFixed(1)}%`,
+                  width: 24,
+                  height: 24,
+                  borderRadius: 999,
+                  backgroundColor: SURFACE,
+                  border: `5px solid ${activePlayColor}`,
+                  transform: `translateX(-50%) scale(${(0.95 + playBarPulse * 0.28).toFixed(3)})`,
+                  boxShadow: isFractureAlert
+                    ? `0 0 ${(14 + playBarPulse * 12).toFixed(1)}px rgba(220, 38, 38, 0.65)`
+                    : `0 0 ${(10 + playBarPulse * 8).toFixed(1)}px rgba(37, 99, 235, 0.45)`,
+                }}
+              />
+            )}
+          </div>
+        </div>
+
+        {/* 3. Bottom CTA Pill */}
+        <div
+          style={{
+            width: '92%',
+            boxSizing: 'border-box',
+            height: interpolate(clampedHeal, [0, 1], [72, 50]),
+            flexShrink: 0,
+            borderRadius: 999,
+            backgroundColor: isSolidHealed ? SURFACE : INK,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONT_SANS,
+              fontSize: interpolate(clampedHeal, [0, 1], [32, 24]),
+              fontWeight: 800,
+              letterSpacing: '0.02em',
+              color: isSolidHealed ? BLUE : SURFACE,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            WATCH NOW
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -633,7 +776,6 @@ export const RFV501Minimalistic: React.FC = () => {
   const fHalf = findWordFrame(0, 'half', 13);
   const fLie = findWordFrame(0, 'lie', 88);
   const fFour = findWordFrame(1, 'four', 133);
-  const fButtons = findWordFrame(1, 'buttons', 152);
   const fEat = findWordFrame(1, 'eat', 164);
   const fSpinning = findWordFrame(2, 'spinning', 223);
   const fSwallow = findWordFrame(2, 'swallow', 248);
@@ -645,23 +787,28 @@ export const RFV501Minimalistic: React.FC = () => {
 
   const sfxEvents = [
     { frame: fHalf, sfx: 'pop' as const, volume: 0.12 },
-    { frame: c2Start, sfx: 'whoosh' as const, volume: 0.12 },
-    { frame: c3Start, sfx: 'whoosh' as const, volume: 0.12 },
+    { frame: 40, sfx: 'click' as const, volume: 0.13 },
+    { frame: 105, sfx: 'whoosh' as const, volume: 0.12 },
+    { frame: 195, sfx: 'whoosh' as const, volume: 0.12 },
     { frame: fChops, sfx: 'click' as const, volume: 0.13 },
     { frame: fSurvives, sfx: 'pop' as const, volume: 0.13 },
   ];
 
-  // ONE continuous spatial camera across 12 rhythmic beats on the open studio grid (every hold 1.47s..1.87s, changing outer silhouette, scale & tilt)
+  // ONE continuous spatial camera with bold macro/micro framing shifts that break the parked phone silhouette
   const camera = useContinuousCamera(frame, fps, [
     { frame: 0, focusX: 0, focusY: 0, scale: 0.86, rotate: 0 },
     { frame: 4, focusX: 0, focusY: 0, scale: 0.94, rotate: 0, damping: 16, stiffness: 140 },
-    { frame: 52, focusX: 0, focusY: 8, scale: 1.08, rotate: 1.8, damping: 17, stiffness: 115 },
-    { frame: c2Start, focusX: 86, focusY: -6, scale: 1.24, rotate: -3.4, damping: 16, stiffness: 120 },
-    { frame: fButtons, focusX: 32, focusY: 0, scale: 0.98, rotate: -1.2, damping: 17, stiffness: 115 },
-    { frame: c3Start, focusX: -14, focusY: 50, scale: 1.2, rotate: 2.6, damping: 16, stiffness: 120 },
-    { frame: fSwallow, focusX: 0, focusY: 16, scale: 0.96, rotate: 0.8, damping: 17, stiffness: 115 },
-    { frame: c4Start, focusX: 0, focusY: -56, scale: 1.16, rotate: -2.2, damping: 16, stiffness: 125 },
-    { frame: c5Start, focusX: 0, focusY: 0, scale: 1.02, rotate: 0, damping: 16, stiffness: 115 },
+    // Assertive 1.24x punch-in at f52 as the bold red diagonal fracture slices the screen in half
+    { frame: 52, focusX: 16, focusY: 12, scale: 1.24, rotate: 2.2, damping: 15, stiffness: 135 },
+    // f105..195: Whip-zoom (1.58x, pan right) into the right edge so the 4 giant red social icons dominate the stage
+    { frame: 105, focusX: 148, focusY: -42, scale: 1.58, rotate: -3.2, damping: 15, stiffness: 145 },
+    { frame: fEat, focusX: 156, focusY: -38, scale: 1.62, rotate: -2.4, damping: 16, stiffness: 125 },
+    // f195..280: Whip-pan down (1.52x, pan bottom) so the spinning audio disc & caption bars visibly crush 'WATCH NOW'
+    { frame: 195, focusX: 6, focusY: 155, scale: 1.52, rotate: 2.4, damping: 15, stiffness: 140 },
+    { frame: fSwallow, focusX: 12, focusY: 168, scale: 1.56, rotate: 1.4, damping: 16, stiffness: 125 },
+    // f280..335: Pull back (1.04x, pan top) for 'TOP SAFE?' -> directional whip-pan into the 3x2 Instagram profile grid
+    { frame: 280, focusX: 0, focusY: -95, scale: 1.04, rotate: -1.8, damping: 16, stiffness: 130 },
+    { frame: c5Start, focusX: 0, focusY: 0, scale: 1.02, rotate: 0, damping: 16, stiffness: 125 },
     { frame: 392, focusX: 0, focusY: -105, scale: 1.24, rotate: 1.2, damping: 16, stiffness: 120 },
     { frame: c6Start, focusX: 0, focusY: 0, scale: 0.96, rotate: 0, damping: 16, stiffness: 115 },
     { frame: fMiddle - 5, focusX: SAFE_CX, focusY: SAFE_CY, scale: 1.38, rotate: 0, damping: 15, stiffness: 120 },
@@ -673,9 +820,25 @@ export const RFV501Minimalistic: React.FC = () => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const perimeterPulse =
-    spring({ frame: frame - fLie, fps, config: { damping: 14, stiffness: 170 } }) *
-    (1 - spring({ frame: frame - c2Start, fps, config: { damping: 18, stiffness: 140 } }));
+
+  // Opening Hook (f40..95): bold red diagonal/perimeter fracture split & pulsing play progress bar
+  const fractureIn = spring({ frame: frame - 40, fps, config: { damping: 13, stiffness: 195 } });
+  const fractureOut = spring({ frame: frame - 96, fps, config: { damping: 16, stiffness: 155 } });
+  const hookFracture = Math.max(0, fractureIn * (1 - fractureOut));
+  const fractureSlashDraw = interpolate(frame, [40, 56], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const playBarProgress = interpolate(frame, [0, 95], [0.16, 0.86], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const playBarPulse = 0.5 + 0.5 * Math.sin(frame * 0.42);
+
+  const lieBoost =
+    spring({ frame: frame - fLie, fps, config: { damping: 14, stiffness: 175 } }) *
+    (1 - spring({ frame: frame - c2Start, fps, config: { damping: 18, stiffness: 145 } }));
+  const perimeterPulse = Math.max(hookFracture * 0.88, lieBoost);
 
   const rightButtonsPop = [0, 1, 2, 3].map((i) =>
     spring({ frame: frame - (fFour + i * 4), fps, config: { damping: 12, stiffness: 210 } }),
@@ -693,11 +856,19 @@ export const RFV501Minimalistic: React.FC = () => {
     spring({ frame: frame - fTop, fps, config: { damping: 14, stiffness: 175 } }) *
     (1 - spring({ frame: frame - c5Start, fps, config: { damping: 18, stiffness: 160 } }));
 
-  // 3x2 Instagram Profile Grid morph + directional motion-blurred whip-pan
+  // 3x2 Instagram Profile Grid morph + directional motion-blurred whip-pans
   const gridEnter = spring({ frame: frame - c5Start, fps, config: { damping: 16, stiffness: 125 } });
   const gridExit = spring({ frame: frame - c6Start, fps, config: { damping: 16, stiffness: 130 } });
   const gridActive = Math.max(0, gridEnter * (1 - gridExit));
 
+  const whipRightImpulse = interpolate(frame, [103, 107, 114], [0, 1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const whipDownImpulse = interpolate(frame, [193, 197, 204], [0, 1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   const whipInImpulse = interpolate(frame, [c5Start - 2, c5Start + 2, c5Start + 10], [0, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -706,16 +877,23 @@ export const RFV501Minimalistic: React.FC = () => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const whipPanX = whipInImpulse * -120 + whipOutImpulse * 110;
-  const whipBlurPx = Math.max(whipInImpulse, whipOutImpulse) * 5.5;
+  const whipPanX = whipInImpulse * -120 + whipOutImpulse * 110 + whipRightImpulse * -38;
+  const whipPanY = whipDownImpulse * -34;
+  const whipBlurPx = Math.max(
+    whipRightImpulse * 4.2,
+    whipDownImpulse * 4.2,
+    whipInImpulse * 5.5,
+    whipOutImpulse * 5.5,
+  );
 
   const topChopProgress = spring({ frame: frame - fChops, fps, config: { damping: 14, stiffness: 185 } });
 
-  // Act 4: Dashed postcard target -> red danger zones peel outward as elements glide in -> crisp solid royal-blue snap
+  // Act 4: Dashed postcard target -> unified flex container glides strictly inside safe-core before red danger zones peel outward -> crisp solid royal-blue snap
   const postcardOutlineProgress = spring({ frame: frame - fPostcard, fps, config: { damping: 15, stiffness: 160 } });
-  const healHeadline = spring({ frame: frame - fMiddle, fps, config: { damping: 14, stiffness: 175 } });
-  const healHero = spring({ frame: frame - (fMiddle + 4), fps, config: { damping: 14, stiffness: 170 } });
-  const healCta = spring({ frame: frame - (fMiddle + 8), fps, config: { damping: 14, stiffness: 165 } });
+  const healProgress = Math.min(
+    1,
+    Math.max(0, spring({ frame: frame - fPostcard, fps, config: { damping: 20, stiffness: 200 } })),
+  );
   const peelProgress = spring({ frame: frame - (fMiddle - 2), fps, config: { damping: 16, stiffness: 130 } });
   const solidSnap = interpolate(frame, [fSurvives, fSurvives + 4], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -750,8 +928,18 @@ export const RFV501Minimalistic: React.FC = () => {
           sfxEvents={sfxEvents}
         />
 
-        {/* Open Studio Grid Spatial Stage (y = 510..1510, zero static clipping box) */}
-        <AbsoluteFill style={{ left: 0, top: 510, width: 1080, height: 1000, overflow: 'visible' }}>
+        {/* Open Studio Grid Spatial Stage (y = 510..1510, clipped below upper-third captions with soft top fade) */}
+        <AbsoluteFill
+          style={{
+            left: 0,
+            top: 510,
+            width: 1080,
+            height: 1000,
+            overflow: 'hidden',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, black 28px, black 100%)',
+            maskImage: 'linear-gradient(to bottom, transparent 0px, black 28px, black 100%)',
+          }}
+        >
           {/* Unified Open-Canvas World Camera */}
           <div
             style={{
@@ -760,7 +948,7 @@ export const RFV501Minimalistic: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              transform: `translate3d(${whipPanX.toFixed(1)}px, 0px, 0) scale(${camera.scale.toFixed(4)}) rotate(${camera.rotate.toFixed(2)}deg) translate3d(${(-camera.focusX).toFixed(1)}px, ${(-camera.focusY).toFixed(1)}px, 0)`,
+              transform: `translate3d(${whipPanX.toFixed(1)}px, ${whipPanY.toFixed(1)}px, 0) scale(${camera.scale.toFixed(4)}) rotate(${camera.rotate.toFixed(2)}deg) translate3d(${(-camera.focusX).toFixed(1)}px, ${(-camera.focusY).toFixed(1)}px, 0)`,
               transformOrigin: 'center center',
               filter: whipBlurPx > 0.15 ? `blur(${whipBlurPx.toFixed(1)}px)` : undefined,
             }}
@@ -833,6 +1021,10 @@ export const RFV501Minimalistic: React.FC = () => {
                 fps={fps}
                 scanProgress={scanProgress}
                 perimeterPulse={perimeterPulse}
+                hookFracture={hookFracture}
+                fractureSlashDraw={fractureSlashDraw}
+                playBarProgress={playBarProgress}
+                playBarPulse={playBarPulse}
                 rightButtonsPop={rightButtonsPop}
                 rightEatProgress={rightEatProgress}
                 bottomCaptionsProgress={bottomCaptionsProgress}
@@ -841,9 +1033,7 @@ export const RFV501Minimalistic: React.FC = () => {
                 topSafeGlow={topSafeGlow}
                 topChopProgress={topChopProgress}
                 postcardOutlineProgress={postcardOutlineProgress}
-                healHeadline={healHeadline}
-                healHero={healHero}
-                healCta={healCta}
+                healProgress={healProgress}
                 solidSnap={solidSnap}
                 peelProgress={peelProgress}
               />
@@ -905,6 +1095,10 @@ export const RFV501MinimalisticCover: React.FC = () => (
           fps={30}
           scanProgress={0}
           perimeterPulse={0}
+          hookFracture={0}
+          fractureSlashDraw={0}
+          playBarProgress={1}
+          playBarPulse={0}
           rightButtonsPop={[1, 1, 1, 1]}
           rightEatProgress={1}
           bottomCaptionsProgress={1}
@@ -913,9 +1107,7 @@ export const RFV501MinimalisticCover: React.FC = () => (
           topSafeGlow={0}
           topChopProgress={1}
           postcardOutlineProgress={1}
-          healHeadline={1}
-          healHero={1}
-          healCta={1}
+          healProgress={1}
           solidSnap={1}
           peelProgress={0}
         />

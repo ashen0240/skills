@@ -222,9 +222,9 @@ const DarkTechPhone: React.FC<{
             background: `rgba(239,68,68,${redAlpha.toFixed(2)})`,
             borderBottom: `4px solid ${DANGER}`,
             display: 'flex',
-            alignItems: 'flex-end',
+            alignItems: 'flex-start',
             justifyContent: 'center',
-            paddingBottom: 18,
+            paddingTop: 50,
             gap: 12,
             zIndex: 5,
           }}
@@ -282,34 +282,30 @@ const DarkTechPhone: React.FC<{
         </div>
       )}
 
-      {/* Center question indicator on "Wait, is any pixel safe?" */}
+      {/* Dashed collision boundary on All-3 beat (no text over avatar — 'SAFE?' pill sits cleanly above bezel) */}
       {showCenterQuestion && (
         <div
           style={{
             position: 'absolute',
-            top: 166,
-            bottom: 188,
-            left: 22,
-            right: 112,
+            top: 164,
+            bottom: 184,
+            left: 20,
+            right: 110,
             borderRadius: 20,
             border: `3.5px dashed ${DANGER}`,
-            background: 'rgba(9,10,14,0.68)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            background: 'transparent',
+            pointerEvents: 'none',
             zIndex: 6,
           }}
-        >
-          <span style={{ fontSize: 36, fontWeight: 900, color: INK }}>SAFE?</span>
-        </div>
+        />
       )}
 
-      {/* Unmistakable #BEF264 neon-lime 1 GREEN ZONE overlay — label sits cleanly ABOVE top border */}
+      {/* Unmistakable #BEF264 neon-lime 1 GREEN ZONE overlay — clean breathing room from SHORTS & head */}
       {greenZoneP > 0.01 && (
         <div
           style={{
             position: 'absolute',
-            top: 154,
+            top: 156,
             bottom: 178,
             left: 18,
             right: 106,
@@ -321,11 +317,11 @@ const DarkTechPhone: React.FC<{
             pointerEvents: 'none',
           }}
         >
-          {/* Positioned cleanly ABOVE the top border (top: -36px) so it NEVER touches the silhouette head */}
+          {/* Straddles top green border (top: -22px) with 52px gap below SHORTS and 26px gap above silhouette head */}
           <div
             style={{
               position: 'absolute',
-              top: -36,
+              top: -22,
               left: '50%',
               transform: 'translateX(-50%)',
               display: 'flex',
@@ -424,6 +420,14 @@ const Act01ConflictToDrop: React.FC = () => {
   });
   const phoneDropY = interpolate(dropMode, [0, 0.45, 1], [0, -52, 30]);
 
+  // Motion-blurred directional whip-pan exit (f146..150) feeding seamlessly into Act 2 (f150..156)
+  const exitWhipP =
+    frame >= 146
+      ? interpolate(frame, [146, 150], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : 0;
+  const exitTx = -exitWhipP * 1080;
+  const exitBlur = exitWhipP * 8;
+
   return (
     <SceneFrame enterTransition="zoom-in" sceneDurationInFrames={ACT2_START - ACT1_START}>
       <div
@@ -434,7 +438,8 @@ const Act01ConflictToDrop: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          transform: `scale(${stageScale.toFixed(3)}) rotate(${stageTilt.toFixed(2)}deg)`,
+          transform: `translate3d(${exitTx.toFixed(1)}px, 0, 0) scale(${stageScale.toFixed(3)}) rotate(${stageTilt.toFixed(2)}deg)`,
+          filter: exitBlur > 0.3 ? `blur(${exitBlur.toFixed(1)}px)` : 'none',
         }}
       >
         {/* Sleek open-canvas floating SafeZoneCrop header pill (NO parked 820x820 square box!) */}
@@ -535,47 +540,47 @@ const Act01ConflictToDrop: React.FC = () => {
   );
 };
 
-/** ACT 2 (150..380): Open-canvas 3-app tug-of-war with clamped <=1.18x zoom-ins & ±2deg camera tilt */
+/** ACT 2 (150..380): Motion-blurred whip-pan entry/exit + 4 decisive spatial framings (0.94x -> 1.16x -> 1.18x -> 0.88x) */
 const Act02ThreeAppTugOfWar: React.FC = () => {
   const frame = useCurrentFrame(); // local 0..230 (global 150..380)
   const { fps } = useVideoConfig();
+
+  // Motion-blurred directional whip-pan entry (f150..156, local 0..6) & exit (f376..380, local 226..230)
+  const enterT = interpolate(frame, [0, 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const enterRem = Math.pow(1 - enterT, 2);
+  const exitWhipP =
+    frame >= 226
+      ? interpolate(frame, [226, 230], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : 0;
+  const whipTx = enterRem * 1080 - exitWhipP * 1080;
+  const whipBlur = Math.max(enterRem, exitWhipP) * 8;
 
   // Exact word-synced triggers (local = global - 150)
   // c2: "fix"(3) "TikTok"(12) "Shorts"(42) "slices"(54) "forehead"(68)
   // c3: "fix"(88) "Shorts"(97) "Reels"(114) "buries"(128) "captions"(143)
   // c4: "Wait"(164) "any"(200) "pixel"(207) "safe"(218)
   const fixTikTokP = spring({ frame: Math.max(0, frame - 10), fps, config: { damping: 14, stiffness: 155 } });
-  const shortsSliceP = spring({ frame: Math.max(0, frame - 50), fps, config: { damping: 13, stiffness: 195 } });
+  const shortsSliceP = spring({ frame: Math.max(0, frame - 55), fps, config: { damping: 13, stiffness: 195 } });
   const fixShortsP = spring({ frame: Math.max(0, frame - 94), fps, config: { damping: 14, stiffness: 155 } });
-  const reelsBuryP = spring({ frame: Math.max(0, frame - 126), fps, config: { damping: 13, stiffness: 195 } });
-  const allThreeP = spring({ frame: Math.max(0, frame - 166), fps, config: { damping: 14, stiffness: 150 } });
+  const reelsBuryP = spring({ frame: Math.max(0, frame - 115), fps, config: { damping: 13, stiffness: 195 } });
+  const allThreeP = spring({ frame: Math.max(0, frame - 175), fps, config: { damping: 14, stiffness: 150 } });
 
-  // Dynamic camera choreography (5 distinct framings, scale strictly <= 1.18, pushed downward so top bezel stays strictly below y=520px)
-  const zoomShortsIn = spring({ frame: Math.max(0, frame - 42), fps, config: { damping: 14, stiffness: 145 } });
-  const zoomShortsOut = spring({ frame: Math.max(0, frame - 90), fps, config: { damping: 14, stiffness: 145 } });
-  const zoomReelsIn = spring({ frame: Math.max(0, frame - 120), fps, config: { damping: 14, stiffness: 145 } });
-  const zoomAllOut = spring({ frame: Math.max(0, frame - 164), fps, config: { damping: 14, stiffness: 145 } });
+  // Decisive 4-beat camera choreography every 1.6s–2.1s:
+  // 1) TikTok (f150..205, local 0..55): 0.94x shifted left (-32px)
+  // 2) Shorts forehead slice (f205..265, local 55..115): 1.16x pushed down (+56px, -2deg tilt, top bezel strictly < y=520px)
+  // 3) Reels captions buried (f265..325, local 115..175): 1.18x pushed up (-28px from base, +2deg tilt, top bezel strictly < y=520px)
+  // 4) All-3 collision (f325..380, local 175..230): crisp pullback (0.88x, centered) with "SAFE?" cleanly ABOVE bezel
+  const beatShorts = spring({ frame: Math.max(0, frame - 55), fps, config: { damping: 14, stiffness: 155 } });
+  const beatReels = spring({ frame: Math.max(0, frame - 115), fps, config: { damping: 14, stiffness: 155 } });
+  const beatAll3 = spring({ frame: Math.max(0, frame - 175), fps, config: { damping: 14, stiffness: 155 } });
 
-  const rawCamScale =
-    1.0 +
-    0.16 * zoomShortsIn -
-    0.14 * zoomShortsOut +
-    0.14 * zoomReelsIn -
-    0.22 * zoomAllOut;
-  const camScale = Math.min(1.18, rawCamScale);
-
-  const camTilt =
-    -2.0 * zoomShortsIn +
-    2.0 * zoomShortsOut +
-    2.0 * zoomReelsIn -
-    2.0 * zoomAllOut;
-
-  const camPanY =
-    36 +
-    28 * zoomShortsIn -
-    28 * zoomShortsOut +
-    8 * zoomReelsIn -
-    20 * zoomAllOut;
+  const camScale = Math.min(
+    1.18,
+    0.94 + 0.22 * beatShorts + 0.02 * beatReels - 0.3 * beatAll3
+  );
+  const camPanX = -32 + 32 * beatShorts;
+  const camPanY = 52 + 56 * beatShorts - 84 * beatReels + 40 * beatAll3;
+  const camTilt = -2.0 * beatShorts + 4.0 * beatReels - 2.0 * beatAll3;
 
   // Live on-camera content motion: starts low-right (hit by TikTok) -> slides UP-LEFT -> hits Shorts top -> slides DOWN -> hits Reels bottom -> returns center
   const contentShiftX = interpolate(fixTikTokP, [0, 1], [34, -22]) + interpolate(allThreeP, [0, 1], [0, 12]);
@@ -597,22 +602,27 @@ const Act02ThreeAppTugOfWar: React.FC = () => {
 
   // Clean status pill above the phone (changes live per beat, >= 28px)
   const pillText =
-    frame < 44
+    frame < 55
       ? fixTikTokP > 0.55
         ? 'TIKTOK CLEAR'
         : 'FIX TIKTOK'
-      : frame < 92
-      ? 'FOREHEAD SLICED'
-      : frame < 122
-      ? 'SHORTS CLEAR'
-      : frame < 166
+      : frame < 115
+      ? frame < 94
+        ? 'FOREHEAD SLICED'
+        : 'SHORTS CLEAR'
+      : frame < 175
       ? 'CAPTIONS BURIED'
       : '3 APPS COLLIDING';
-  const pillIsDanger = (frame >= 44 && frame < 92) || frame >= 122;
+  const pillIsDanger = (frame >= 55 && frame < 94) || frame >= 115;
+
+  // Crisp "SAFE?" badge pops cleanly ABOVE phone bezel during All-3 pullback (f325..380, emphasized at f366)
+  const safeQPop = spring({ frame: Math.max(0, frame - 180), fps, config: { damping: 11, stiffness: 210 } });
+  const safeQEmphasis = spring({ frame: Math.max(0, frame - 210), fps, config: { damping: 10, stiffness: 220 } });
+  const safeQScale = interpolate(safeQPop, [0, 1], [0.65, 1]) * interpolate(safeQEmphasis, [0, 0.5, 1], [1, 1.09, 1]);
 
   return (
     <SceneFrame enterTransition="none" sceneDurationInFrames={ACT3_START - ACT2_START}>
-      {/* Open obsidian grid stage — NO parked centered square box! */}
+      {/* Open obsidian grid stage with motion-blurred directional whip-pan */}
       <div
         style={{
           position: 'relative',
@@ -622,27 +632,29 @@ const Act02ThreeAppTugOfWar: React.FC = () => {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
+          transform: `translate3d(${whipTx.toFixed(1)}px, 0, 0)`,
+          filter: whipBlur > 0.3 ? `blur(${whipBlur.toFixed(1)}px)` : 'none',
         }}
       >
-        {/* Moving Camera World with clamped <=1.18x Zoom-Ins & ±2deg Tilt */}
+        {/* Moving Camera World with 4 distinct spatial framings (top bezel strictly below y=520px) */}
         <div
           style={{
-            transform: `translate3d(0, ${camPanY.toFixed(1)}px, 0) scale(${camScale.toFixed(3)}) rotate(${camTilt.toFixed(2)}deg)`,
+            transform: `translate3d(${camPanX.toFixed(1)}px, ${camPanY.toFixed(1)}px, 0) scale(${camScale.toFixed(3)}) rotate(${camTilt.toFixed(2)}deg)`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
           <DarkTechPhone
-            width={388}
-            height={668}
+            width={364}
+            height={616}
             borderColor={pillIsDanger ? DANGER : LIME}
             contentShiftX={contentShiftX}
             contentShiftY={contentShiftY}
             tiktokDanger={tiktokDanger}
             shortsDanger={shortsDanger}
             reelsDanger={reelsDanger}
-            showCenterQuestion={allThreeP > 0.55}
+            showCenterQuestion={allThreeP > 0.45}
           />
         </div>
 
@@ -664,15 +676,49 @@ const Act02ThreeAppTugOfWar: React.FC = () => {
         >
           {pillText}
         </div>
+
+        {/* "SAFE?" placed cleanly ABOVE the phone bezel during All-3 pullback (never over avatar silhouette!) */}
+        {frame >= 180 && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 122,
+              left: '50%',
+              transform: `translateX(-50%) scale(${safeQScale.toFixed(3)})`,
+              opacity: Math.min(1, safeQPop * 1.4),
+              padding: '10px 34px',
+              borderRadius: 999,
+              background: BG_OBSIDIAN,
+              border: `3.5px dashed ${DANGER}`,
+              boxShadow: '0 14px 32px rgba(0,0,0,0.55)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 11,
+            }}
+          >
+            <span style={{ fontSize: 36, fontWeight: 900, letterSpacing: '0.04em', color: INK }}>SAFE?</span>
+          </div>
+        )}
       </div>
     </SceneFrame>
   );
 };
 
-/** ACT 3 (380..540): Pull wide (0.96x) for ALL-3 SAFE MASK flip -> punch in 1.32x as REAL silhouette + CAPTIONS heal live -> blur(8px) whip-pan exit */
+/** ACT 3 (380..540): blur(8px) whip-pan entry -> pull wide (0.90x) for ALL-3 SAFE MASK flip -> punch in 1.16x with spring recoil -> blur(8px) whip-pan exit */
 const Act03GreenZoneSnap: React.FC = () => {
   const frame = useCurrentFrame(); // local 0..160 (global 380..540)
   const { fps } = useVideoConfig();
+
+  // Motion-blurred directional whip-pan entry (f380..386, local 0..6) & exit (f530..540, local 150..160)
+  const enterT = interpolate(frame, [0, 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const enterRem = Math.pow(1 - enterT, 2);
+  const exitWhipP =
+    frame > 150
+      ? interpolate(frame, [150, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+      : 0;
+  const whipTx = enterRem * 420 - exitWhipP * 540;
+  const whipBlur = Math.max(enterRem, exitWhipP) * 8;
 
   // Exact word-synced triggers (local = global - 380)
   // c5: "lights"(45) "one"(58) "green"(65) "drag"(91) "edit"(105) "in"(113)
@@ -682,13 +728,13 @@ const Act03GreenZoneSnap: React.FC = () => {
   const healP = spring({ frame: Math.max(0, frame - 84), fps, config: { damping: 10, stiffness: 145 } });
   const snapLockP = spring({ frame: Math.max(0, frame - 112), fps, config: { damping: 9, stiffness: 220 } });
 
-  // Beat 3A (0..68): Pull wide 0.96x for toggle + full phone
-  // Beat 3B (68..150): Punch in 1.14x centered on illuminated green safe zone with bouncy tactile recoil on lock
+  // Beat 3A (0..68): Pull wide 0.90x for toggle + full phone
+  // Beat 3B (68..150): Punch in 1.16x centered on illuminated green safe zone with bouncy tactile recoil on lock
   // (keeps bottom phone bezel at localY ~785px so '✓ LOCKED IN' sits cleanly BELOW the phone bezel at top: 814px)
   const recoilPulse = interpolate(snapLockP, [0, 0.45, 1], [1.0, 1.045, 1.0]);
-  const camScale = interpolate(punchInP, [0, 1], [0.96, 1.14]) * recoilPulse;
+  const camScale = interpolate(punchInP, [0, 1], [0.9, 1.16]) * recoilPulse;
   const camPanX = interpolate(punchInP, [0, 1], [0, 48]);
-  const camPanY = interpolate(punchInP, [0, 1], [54, -36]);
+  const camPanY = interpolate(punchInP, [0, 1], [54, -42]);
   const camTilt = interpolate(punchInP, [0, 0.65, 1], [0, -1.4, 0]);
 
   // Live on-camera healing: REAL person silhouette + CAPTIONS physically scale (1.0 -> 0.72) & glide into the green safe zone!
@@ -704,14 +750,6 @@ const Act03GreenZoneSnap: React.FC = () => {
   });
   const toggleShiftY = interpolate(punchInP, [0, 1], [0, -84]);
 
-  // Motion-blurred horizontal whip-pan exit (f530..540, local 150..160) launching into Act 4A
-  const exitWhipP =
-    frame > 150
-      ? interpolate(frame, [150, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
-      : 0;
-  const exitTx = -exitWhipP * 1080;
-  const exitBlur = exitWhipP * 8;
-
   // Clean neon-lime LOCKED IN stamp slamming cleanly below the phone bezel at local 114
   const stampPop = spring({ frame: Math.max(0, frame - 114), fps, config: { damping: 10, stiffness: 230 } });
 
@@ -725,11 +763,11 @@ const Act03GreenZoneSnap: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          transform: `translate3d(${exitTx.toFixed(1)}px, 0, 0)`,
-          filter: exitBlur > 0.3 ? `blur(${exitBlur.toFixed(1)}px)` : 'none',
+          transform: `translate3d(${whipTx.toFixed(1)}px, 0, 0)`,
+          filter: whipBlur > 0.3 ? `blur(${whipBlur.toFixed(1)}px)` : 'none',
         }}
       >
-        {/* Beat 3A Floating ALL-3 SAFE MASK Toggle Pill (no parked square outer box!) */}
+        {/* Beat 3A Floating ALL-3 SAFE MASK Toggle Pill (clean — no LIVE micro-tag) */}
         {toggleOpacity > 0.02 && (
           <div
             style={{
@@ -742,7 +780,6 @@ const Act03GreenZoneSnap: React.FC = () => {
           >
             <TactileTogglePill
               label="ALL-3 SAFE MASK"
-              subBadge="LIVE"
               flipFrame={toggleFlipFrame}
               leadingIcon="shield"
               width={740}
@@ -1079,6 +1116,14 @@ export const RFV504Tech: React.FC = () => {
     { frame: 540, sfx: 'pop' as const, volume: 0.13 },
   ];
 
+  // Subtle full-canvas #BEF264 lime pulse wave when ALL-3 SAFE MASK toggle flips at f422
+  const pulseP = interpolate(frame, [422, 452], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const pulseActive = frame >= 422 && frame <= 452;
+  const pulseEase = 1 - Math.pow(1 - pulseP, 3);
+  const pulseRingScale = interpolate(pulseEase, [0, 1], [0.15, 2.25]);
+  const pulseRingAlpha = interpolate(pulseP, [0, 0.14, 1], [0, 0.45, 0]);
+  const pulseWashAlpha = interpolate(pulseP, [0, 0.16, 1], [0, 0.13, 0]);
+
   return (
     <ReelFontLoader>
       <StudioGridCanvas styleId={STYLE} subtleGridDrift>
@@ -1090,6 +1135,32 @@ export const RFV504Tech: React.FC = () => {
           musicBed="none"
           sfxEvents={sfxEvents}
         />
+
+        {/* Subtle full-canvas #BEF264 lime pulse wave on toggle flip (f422..452) */}
+        {pulseActive && (
+          <AbsoluteFill
+            style={{
+              pointerEvents: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: `radial-gradient(circle at 50% 48%, rgba(190,242,100,${pulseWashAlpha.toFixed(3)}) 0%, rgba(190,242,100,0) 72%)`,
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                width: 960,
+                height: 960,
+                borderRadius: '50%',
+                border: `6px solid rgba(190,242,100,${pulseRingAlpha.toFixed(3)})`,
+                boxShadow: `0 0 72px rgba(190,242,100,${(pulseRingAlpha * 0.65).toFixed(3)})`,
+                transform: `scale(${pulseRingScale.toFixed(3)})`,
+              }}
+            />
+          </AbsoluteFill>
+        )}
+
         <ChapterPillBar steps={CHAPTER_STEPS} activeIndex={activeChapter} styleId={STYLE} />
         <EditorialCaptions clips={manifest.clips} styleId={STYLE} maxWordsPerPhrase={3} hasChapterPill />
 

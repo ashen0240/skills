@@ -366,6 +366,108 @@ const RoyalBluePulseWave: React.FC = () => {
   );
 };
 
+/** Act 2 (f145..255): Full-bleed edge-to-edge 1080x1920 optical colorblind lens wash + shutter beam */
+const ColorblindLensOverlay: React.FC<{ layer: 'wash' | 'beam' }> = ({ layer }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const shutterStart = Math.min(F_THROUGH_C3 - 18, 192);
+  if (frame < shutterStart || frame >= ACT3A_START + WHIP_FRAMES) return null;
+
+  const shutterP = clamp01(spring({ frame: frame - shutterStart, fps, config: { damping: 21, stiffness: 68 } }));
+  if (shutterP <= 0.005) return null;
+
+  const whipOutFade =
+    frame >= ACT3A_START
+      ? 1 -
+        interpolate(frame, [ACT3A_START, ACT3A_START + WHIP_FRAMES], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 1;
+
+  if (layer === 'wash') {
+    return (
+      <AbsoluteFill
+        style={{
+          top: 0,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          width: 1080,
+          height: 1920,
+          pointerEvents: 'none',
+          zIndex: 4,
+          opacity: whipOutFade,
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            bottom: 0,
+            height: 1920,
+            width: `${(shutterP * 100).toFixed(2)}%`,
+            backgroundColor: 'rgba(132, 122, 66, 0.14)',
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
+
+  // Vertical shutter beam + handle spanning full 1920px height while actively sweeping
+  if (frame >= ACT3A_START - 2 || shutterP >= 0.995) return null;
+
+  return (
+    <AbsoluteFill
+      style={{
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        width: 1080,
+        height: 1920,
+        pointerEvents: 'none',
+        zIndex: 35,
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          height: 1920,
+          left: `${(shutterP * 100).toFixed(2)}%`,
+          width: 6,
+          backgroundColor: INK,
+          transform: 'translateX(-50%)',
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 44,
+            height: 76,
+            borderRadius: 999,
+            backgroundColor: PAPER,
+            border: `4px solid ${INK}`,
+            boxShadow: '0 8px 18px rgba(17,17,17,0.22)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div style={{ width: 6, height: 28, borderRadius: 999, backgroundColor: INK }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** Act 3A (f255..330): Full-Stage 850x680px 1-in-12 Person Icon Grid with horizontal whip-pan */
 const FullStageOneInTwelve: React.FC = () => {
   const frame = useCurrentFrame();
@@ -388,16 +490,17 @@ const FullStageOneInTwelve: React.FC = () => {
   const tx = (1 - easeIn) * WHIP_DIST - easeOut * WHIP_DIST;
   const blur = Math.max(Math.sin(whipInP * Math.PI), Math.sin(whipOutP * Math.PI)) * 8;
 
-  // Live ticking hero counter (0 -> 1 on F_ONE_C4)
-  const counterTick = frame >= F_ONE_C4 + 4 ? 1 : 0;
+  // Live ticking hero counter (0 / 12 -> 1 / 12 as tile #1 locks olive)
+  const lockFrame = Math.max(F_ONE_C4 + 4, ACT3A_START + 16);
+  const counterTick = frame >= lockFrame ? 1 : 0;
   const counterPop =
-    frame >= F_ONE_C4 + 4
-      ? spring({ frame: frame - (F_ONE_C4 + 4), fps, config: { damping: 12, stiffness: 220 } })
+    frame >= lockFrame
+      ? spring({ frame: frame - lockFrame, fps, config: { damping: 11, stiffness: 240 } })
       : 0;
-  const counterScale = 1 + Math.sin(clamp01(counterPop) * Math.PI) * 0.14;
+  const counterScale = 1 + Math.sin(clamp01(counterPop) * Math.PI) * 0.22;
 
-  // Subtle macro drift during hold
-  const stageScale = interpolate(frame, [ACT3A_START, ACT3B_START], [0.98, 1.04], {
+  // Continuous 0.94x -> 1.08x camera push-in so outer silhouette never holds static
+  const stageScale = interpolate(frame, [ACT3A_START, ACT3B_START], [0.94, 1.08], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -432,7 +535,7 @@ const FullStageOneInTwelve: React.FC = () => {
           boxSizing: 'border-box',
         }}
       >
-        {/* Header: 1 IN 12 MEN pill + live ticking 1 / 12 hero counter */}
+        {/* Header: 1 IN 12 MEN pill + live ticking 0 / 12 -> 1 / 12 hero counter */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div
             style={{
@@ -458,13 +561,14 @@ const FullStageOneInTwelve: React.FC = () => {
               fontVariantNumeric: 'tabular-nums',
               lineHeight: 1,
               transform: `scale(${counterScale})`,
+              transformOrigin: 'right center',
             }}
           >
             {counterTick} / 12
           </div>
         </div>
 
-        {/* Full-Stage 4x3 Person Icon Grid with staggered diagonal wave highlight */}
+        {/* Full-Stage 4x3 Person Icon Grid with fast 3f per-tile staggered spring wave (0 -> 1.12 -> 1.0) */}
         <div
           style={{
             display: 'grid',
@@ -478,13 +582,23 @@ const FullStageOneInTwelve: React.FC = () => {
             const row = Math.floor(idx / 4);
             const col = idx % 4;
             const diag = row + col; // 0..5 diagonal wave index
-            const tileDelay = ACT3A_START + 5 + diag * 3.5;
-            const pop = spring({
-              frame: Math.max(0, frame - tileDelay),
-              fps,
-              config: { damping: 13, stiffness: 200 },
-            });
+            const tileDelay = ACT3A_START + 3 + idx * 3;
+            const hasStarted = frame >= tileDelay;
+            const pop = hasStarted
+              ? spring({
+                  frame: frame - tileDelay,
+                  fps,
+                  config: { damping: 16, stiffness: 260, mass: 0.8 },
+                })
+              : 0;
             const isAffected = idx === 0;
+            const affectedLock = isAffected && frame >= lockFrame;
+            const lockPunch = affectedLock
+              ? Math.sin(
+                  clamp01(spring({ frame: frame - lockFrame, fps, config: { damping: 12, stiffness: 240 } })) *
+                    Math.PI,
+                ) * 0.14
+              : 0;
 
             // Staggered diagonal wave shimmer across tiles on F_OLIVE_C4
             const waveLocal = frame - (F_OLIVE_C4 - 12 + diag * 2.4);
@@ -492,7 +606,8 @@ const FullStageOneInTwelve: React.FC = () => {
               waveLocal > 0 && waveLocal < 14
                 ? Math.sin((waveLocal / 14) * Math.PI) * (isAffected ? 0.14 : 0.06)
                 : 0;
-            const affectedLock = isAffected && frame >= F_ONE_C4 + 4;
+
+            const tileScale = hasStarted ? pop + lockPunch + diagWave : 0;
 
             return (
               <div
@@ -505,8 +620,8 @@ const FullStageOneInTwelve: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  transform: `scale(${interpolate(pop, [0, 1], [0.55, 1]) + diagWave})`,
-                  opacity: clamp01(pop * 1.45),
+                  transform: `scale(${tileScale.toFixed(4)})`,
+                  opacity: hasStarted ? clamp01(pop * 2.2) : 0,
                 }}
               >
                 <PersonGlyph color={affectedLock ? PAPER : INK} size={74} />
@@ -585,23 +700,24 @@ const DynamicButtonsStage: React.FC = () => {
     camScale = interpolate(enterP, [0, 1], [1.1, 1.28]);
     camX = interpolate(deletePanP, [0, 1], [16, -24]) + shake;
   } else if (frame < ACT2_START) {
-    // Act 1B (f72..145): Pull back to 0.96x with +1.5deg tilt as Green SAVE & Red DELETE pop in sequence
+    // Act 1B (f72..145): Pull back to 0.94x with +1.5deg tilt as Green SAVE & Red DELETE pop in sequence
     const pullBackP = spring({ frame: frame - ACT1B_START, fps, config: { damping: 16, stiffness: 150 } });
     const redFlipP =
       frame >= F_RED_C2 - 3
         ? spring({ frame: frame - (F_RED_C2 - 3), fps, config: { damping: 15, stiffness: 165 } })
         : 0;
-    camScale = interpolate(pullBackP, [0, 1], [1.28, 0.96]);
+    camScale = interpolate(pullBackP, [0, 1], [1.28, 0.94]);
     camRotate = interpolate(pullBackP, [0, 1], [0, 1.5]) - interpolate(redFlipP, [0, 1], [0, 3.0]);
     camX = interpolate(pullBackP, [0, 1], [-24, 18]) - interpolate(redFlipP, [0, 1], [0, 36]);
   } else if (frame < ACT3A_START) {
-    // Act 2 (f145..255): Optical colorblind lens shutter sweeps across full canvas with 1.18x zoom-through
+    // Act 2 (f145..255): Full-bleed colorblind lens shutter sweeps across full 1920px viewport with bold 1.35x push-in
     const settleP = spring({ frame: frame - ACT2_START, fps, config: { damping: 17, stiffness: 135 } });
-    const zoomThroughP = interpolate(frame, [ACT2_START + 10, ACT3A_START - 6], [0, 1], {
+    const zoomThroughP = interpolate(frame, [ACT2_START, ACT3A_START - 6], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-    camScale = interpolate(zoomThroughP, [0, 1], [0.98, 1.18]);
+    const easedZoom = 1 - Math.pow(1 - zoomThroughP, 2.2);
+    camScale = interpolate(easedZoom, [0, 1], [0.94, 1.35]);
     camRotate = interpolate(settleP, [0, 1], [-1.5, 0]);
     camX = interpolate(settleP, [0, 1], [-18, 0]);
   } else if (frame >= ACT3B_START && frame < ACT3C_START) {
@@ -917,57 +1033,6 @@ const DynamicButtonsStage: React.FC = () => {
         filter: whipBlur > 0.05 ? `blur(${whipBlur.toFixed(2)}px)` : 'none',
       }}
     >
-      {/* Full-Stage Optical Colorblind Lens Wash + Vertical Shutter Beam in Act 2 */}
-      {showFullStageShutter && (
-        <>
-          <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: -120,
-              bottom: -120,
-              width: `${(clamp01(shutterP) * 100).toFixed(2)}%`,
-              backgroundColor: 'rgba(132, 122, 66, 0.11)',
-              pointerEvents: 'none',
-              zIndex: 5,
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              top: -120,
-              bottom: -120,
-              left: `${(clamp01(shutterP) * 100).toFixed(2)}%`,
-              width: 6,
-              backgroundColor: INK,
-              transform: 'translateX(-50%)',
-              pointerEvents: 'none',
-              zIndex: 35,
-            }}
-          >
-            <div
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: 44,
-                height: 76,
-                borderRadius: 999,
-                backgroundColor: PAPER,
-                border: `4px solid ${INK}`,
-                boxShadow: '0 8px 18px rgba(17,17,17,0.22)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <div style={{ width: 6, height: 28, borderRadius: 999, backgroundColor: INK }} />
-            </div>
-          </div>
-        </>
-      )}
-
       {/* Minimal Floating Top Indicator */}
       <div style={{ position: 'relative', zIndex: 15 }}>{renderFloatingTopIndicator()}</div>
 
@@ -1016,7 +1081,7 @@ const DynamicButtonsStage: React.FC = () => {
             opacity={deleteOpacity}
           />
 
-          {/* Act 2 Live Optical Shutter Melt Overlay directly over the giant buttons */}
+          {/* Act 2 Live Optical Shutter Melt Overlay directly over the giant buttons (synced to full-bleed shutter beam) */}
           {showFullStageShutter && (
             <div
               style={{
@@ -1026,7 +1091,7 @@ const DynamicButtonsStage: React.FC = () => {
                 display: 'flex',
                 gap: 22,
                 justifyContent: 'center',
-                clipPath: `inset(0 ${((1 - clamp01((shutterP * 1080 - 133) / 814)) * 100).toFixed(2)}% 0 0)`,
+                clipPath: `inset(0 ${((1 - clamp01((clamp01(shutterP) * 1080 - (540 + camX - (814 * camScale) / 2)) / (814 * camScale))) * 100).toFixed(2)}% 0 0)`,
                 pointerEvents: 'none',
               }}
             >
@@ -1207,10 +1272,12 @@ export const RFV505SplitHue: React.FC = () => {
     <ReelFontLoader>
       <AbsoluteFill>
         <StudioGridCanvas styleId={STYLE_ID} subtleGridDrift>
+          <ColorblindLensOverlay layer="wash" />
           <RoyalBluePulseWave />
           <ChapterPillBar steps={CHAPTER_STEPS} activeIndex={activeChapter} styleId={STYLE_ID} top={280} />
           <EditorialCaptions clips={manifest.clips} styleId={STYLE_ID} maxWordsPerPhrase={3} hasChapterPill />
           <DynamicButtonsStage />
+          <ColorblindLensOverlay layer="beam" />
           <FullStageOneInTwelve />
           <Act4PayoffSlot />
         </StudioGridCanvas>

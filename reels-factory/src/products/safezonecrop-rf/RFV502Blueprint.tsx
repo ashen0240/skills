@@ -44,10 +44,13 @@ const F_HEAL_START = wordFrame(5, 'nobody', 460) + 14; // 474: live on-camera CT
 const F_CHECK = manifest.clips[6]?.startFrame ?? 498;
 const F_DOMAIN_START = wordFrame(6, 'safe', 537); // MEDIUM_SELL: domain revealed ONLY in final sentence
 
-// Act 1 outer-framing beat anchors (breaks 00:00-00:07 into 3 distinct framing shifts)
+// Act 1 outer-framing beat anchors (breaks 00:00-00:07 into 4 crisp framing shifts, every hold <= 2.0s)
 const F_BEAT_1B = 68;
-const F_BEAT_1C = 148;
+const F_BEAT_1C = 128;
+const F_BEAT_1D = 165;
+const F_BROKE_FOCAL = Math.min(F_BROKE_WORD - 26, F_SO_BROKE - 8, 174);
 const F_WHIP_START = F_EDITOR - 16;
+const F_SWALLOWED_PUSH = 438;
 const F_CLEAR_LOCK = F_HEAL_START + 12;
 
 const CHAPTERS = [
@@ -90,6 +93,7 @@ const HeroAdPhone: React.FC<{
   captionProgress: number;
   fixProgress: number;
   clearPulse?: number;
+  buriedPulse?: number;
   borderColor?: string;
   badgeText?: string;
   badgeColor?: string;
@@ -100,6 +104,7 @@ const HeroAdPhone: React.FC<{
   captionProgress,
   fixProgress,
   clearPulse = 0,
+  buriedPulse = 0,
   borderColor = SKY,
   badgeText,
   badgeColor = COBALT,
@@ -277,6 +282,43 @@ const HeroAdPhone: React.FC<{
           <div style={{width: '56%', height: 14, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.62)'}} />
         </div>
       )}
+
+      {/* Subtle red pulse on buried SHOP NOW -> outline beneath coral-hatched IG CAPTION hazard */}
+      {buriedPulse > 0.01 && captionH > 40 && fixProgress < 0.35 && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: ctaBottom + recoil,
+            left: 32,
+            right: 32,
+            height: 84,
+            borderRadius: 22,
+            border: `3.5px dashed rgba(254, 202, 202, ${(0.45 + buriedPulse * 0.5).toFixed(3)})`,
+            backgroundColor: `rgba(220, 38, 38, ${(0.14 + buriedPulse * 0.24).toFixed(3)})`,
+            boxShadow: `0 0 ${Math.round(12 + buriedPulse * 24)}px rgba(239, 68, 68, ${(0.45 + buriedPulse * 0.45).toFixed(3)}), inset 0 0 ${Math.round(8 + buriedPulse * 14)}px rgba(239, 68, 68, ${(0.25 + buriedPulse * 0.3).toFixed(3)})`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 14,
+            opacity: (1 - fixProgress / 0.35) * (0.4 + buriedPulse * 0.55),
+            pointerEvents: 'none',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: 'Geist, sans-serif',
+              fontSize: 32,
+              fontWeight: 900,
+              color: '#FEE2E2',
+              letterSpacing: '0.02em',
+              textShadow: '0 0 10px rgba(220, 38, 38, 0.85)',
+            }}
+          >
+            SHOP NOW
+          </span>
+          <ReelVectorIcon kind="arrow-right" size={28} color="#FEE2E2" strokeWidth={2.8} />
+        </div>
+      )}
     </div>
   );
 };
@@ -288,7 +330,7 @@ export const RFV502Blueprint: React.FC = () => {
   const activeChapter =
     frame < F_SO_BROKE ? 0 : frame < F_LIVE_IG ? 1 : frame < F_CHECK ? 2 : 3;
 
-  // Act 1 three-beat choreography springs (Beat 1A f0..68 -> Beat 1B f68..148 -> Beat 1C f148..210 -> whip-pan)
+  // Act 1 four-beat choreography springs (Beat 1A f0..68 -> 1B f68..128 -> 1C f128..165 -> 1D f165..224 -> whip-pan)
   const beat1AIn = spring({
     frame,
     fps,
@@ -304,10 +346,20 @@ export const RFV502Blueprint: React.FC = () => {
     fps,
     config: {damping: 14, stiffness: 195, mass: 0.8},
   });
+  const beat1DIn = spring({
+    frame: Math.max(0, frame - F_BEAT_1D),
+    fps,
+    config: {damping: 13, stiffness: 215, mass: 0.78},
+  });
   const whipOut = spring({
     frame: Math.max(0, frame - F_WHIP_START),
     fps,
     config: {damping: 18, stiffness: 260, mass: 0.7},
+  });
+  const swallowPush = spring({
+    frame: Math.max(0, frame - F_SWALLOWED_PUSH),
+    fps,
+    config: {damping: 14, stiffness: 210, mass: 0.78},
   });
 
   // Act transitions (smooth springs, zero abrupt teleports)
@@ -366,6 +418,13 @@ export const RFV502Blueprint: React.FC = () => {
     config: {damping: 14, stiffness: 155, mass: 0.88},
   });
 
+  // Subtle red warning pulse on buried SHOP NOW -> outline during f438..474 SWALLOWED tension push-in
+  const buriedCtaPulse =
+    frame >= F_SWALLOWED_PUSH && frame < F_HEAL_START + 8
+      ? swallowPush *
+        (0.35 + 0.65 * Math.pow(Math.sin(((frame - F_SWALLOWED_PUSH) / 14) * Math.PI), 2))
+      : 0;
+
   // Snappy dashed-border & badge pulse when CLEAR locks in
   const clearLockPulse = spring({
     frame: Math.max(0, frame - F_CLEAR_LOCK),
@@ -387,9 +446,9 @@ export const RFV502Blueprint: React.FC = () => {
       extrapolateRight: 'clamp',
     })
   );
-  // Live ticking view counter active throughout Beat 1B (f68..148) hitting 10,000 on "thousand"
+  // Live ticking view counter active throughout Beat 1B (f68..128) hitting 10,000 on "thousand"
   const viewsVal = Math.round(
-    interpolate(frame, [F_BEAT_1B + 2, Math.max(F_BEAT_1C - 10, F_THOUSAND + 18)], [0, 10000], {
+    interpolate(frame, [F_BEAT_1B + 2, Math.min(F_BEAT_1C - 4, F_THOUSAND + 8)], [0, 10000], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     })
@@ -417,7 +476,7 @@ export const RFV502Blueprint: React.FC = () => {
     beat1ASlamBump;
   const beat1ARotate = interpolate(beat1BIn, [0, 1], [-1.8, -5.2]);
 
-  // Continuous camera choreography for Hero Phone (Beat 1B -> Beat 1C -> Whip-Pan -> Post-Loupe Heal 1.15x -> Payoff)
+  // Continuous camera choreography for Hero Phone (Beat 1B -> 1C -> 1D Push-In -> Whip-Pan -> Post-Loupe Tension Push-In -> Heal -> Payoff)
   let heroScale = 0.96;
   let heroY = 0;
   let heroRotate = 0;
@@ -426,7 +485,7 @@ export const RFV502Blueprint: React.FC = () => {
   let heroBlur = 0;
 
   if (frame < F_BEAT_1C) {
-    // Beat 1B (f68..148): Pull back (scale 0.96 -> 1.04) into full live sneaker ad phone
+    // Beat 1B (f68..128): Pull back (scale 0.96 -> 1.04) into full live sneaker ad phone
     const b1bDrift = interpolate(frame, [F_BEAT_1B, F_BEAT_1C], [0.96, 1.04], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
@@ -435,28 +494,37 @@ export const RFV502Blueprint: React.FC = () => {
     heroY = 32;
     heroRotate = 0;
   } else if (frame < F_EDITOR - 6) {
-    // Beat 1C (f148..210+): Assertive punch-in (scale 1.24, +2deg tilt) -> directional motion-blurred whip-pan
-    heroScale = interpolate(beat1CIn, [0, 1], [1.04, 1.24]) * interpolate(whipOut, [0, 1], [1, 1.08]);
-    heroY = interpolate(beat1CIn, [0, 1], [32, -18]);
-    heroRotate = interpolate(beat1CIn, [0, 1], [0, 2.0]);
+    // Beat 1C (f128..165): Tilted phone (1.04 -> 1.12, +1.5deg) -> Beat 1D (f165+): Crisp mid-beat push-in (1.12 -> 1.28, +3.0deg) -> whip-pan
+    const cScale = interpolate(beat1CIn, [0, 1], [1.04, 1.12]);
+    const cY = interpolate(beat1CIn, [0, 1], [32, 4]);
+    const cRot = interpolate(beat1CIn, [0, 1], [0, 1.5]);
+    heroScale =
+      interpolate(beat1DIn, [0, 1], [cScale, 1.28]) * interpolate(whipOut, [0, 1], [1, 1.06]);
+    heroY = interpolate(beat1DIn, [0, 1], [cY, -16]);
+    heroRotate = interpolate(beat1DIn, [0, 1], [cRot, 3.0]);
     if (frame >= F_WHIP_START) {
       heroX = interpolate(whipOut, [0, 1], [0, -780]);
       heroSkewX = interpolate(whipOut, [0, 0.5, 1], [0, -8, -11]);
       heroBlur = Math.sin(Math.min(1, whipOut) * Math.PI) * 14;
     }
   } else if (frame >= F_PULLBACK && frame < F_HEAL_START - 4) {
+    // Post-loupe pullback (f402..438: 1.14 -> 0.98) -> f438 kinetic push-in (0.98 -> 1.12, -1.4deg tension tilt)
     const p = spring({frame: frame - F_PULLBACK, fps, config: {damping: 16, stiffness: 180}});
-    heroScale = interpolate(p, [0, 1], [1.14, 0.96]);
-    heroY = interpolate(p, [0, 1], [-10, 24]);
+    const baseScale = interpolate(p, [0, 1], [1.14, 0.98]);
+    const baseY = interpolate(p, [0, 1], [-10, 24]);
+    heroScale = interpolate(swallowPush, [0, 1], [baseScale, 1.12]);
+    heroY = interpolate(swallowPush, [0, 1], [baseY, -26]);
+    heroRotate = interpolate(swallowPush, [0, 1], [0, -1.4]);
   } else if (frame >= F_HEAL_START - 4 && frame < F_DOMAIN_START) {
-    // Crisp 1.15x camera punch-in during f474 live on-camera CTA glide heal
+    // Crisp 1.15x camera punch-in & tension-tilt unwind during f474 live on-camera CTA glide heal
     const healPunch = spring({
       frame: frame - (F_HEAL_START - 4),
       fps,
       config: {damping: 13, stiffness: 220, mass: 0.75},
     });
-    heroScale = interpolate(healPunch, [0, 1], [0.96, 1.15]);
-    heroY = interpolate(healPunch, [0, 1], [24, -20]);
+    heroScale = interpolate(healPunch, [0, 1], [1.12, 1.15]);
+    heroY = interpolate(healPunch, [0, 1], [-26, -20]);
+    heroRotate = interpolate(healPunch, [0, 1], [-1.4, 0]);
   } else if (frame >= F_DOMAIN_START) {
     heroScale = interpolate(payoffProgress, [0, 1], [1.15, 0.72]);
     heroY = interpolate(payoffProgress, [0, 1], [-20, -98]);
@@ -742,14 +810,15 @@ export const RFV502Blueprint: React.FC = () => {
                   captionProgress={isPostLoupe ? 1 : 0}
                   fixProgress={isPostLoupe ? fixProgress : 0}
                   clearPulse={isPostLoupe && frame >= F_CLEAR_LOCK ? clearLockPulse : 0}
+                  buriedPulse={isPostLoupe ? buriedCtaPulse : 0}
                   borderColor={
                     isPostLoupe ? (fixProgress > 0.55 ? SKY : CORAL) : SKY
                   }
                 />
               </div>
 
-              {/* Act 1C / 2A Slam Stamp: "WHAT BROKE?" */}
-              {frame >= F_SO_BROKE && frame < F_EDITOR - 6 && (
+              {/* Act 1D / 2A Slam Stamp: "WHAT BROKE?" triggered earlier to break Act 1 hold */}
+              {frame >= F_BROKE_FOCAL && frame < F_EDITOR - 6 && (
                 <div
                   style={{
                     position: 'absolute',
@@ -763,18 +832,19 @@ export const RFV502Blueprint: React.FC = () => {
                     text="WHAT BROKE?"
                     variant="danger"
                     angleDeg={-4}
-                    slamFrame={F_BROKE_WORD}
+                    slamFrame={F_BROKE_FOCAL + 4}
                     styleId="blueprint"
                   />
                 </div>
               )}
 
-              {/* Act 3B Wasted Spend Callout ($200 -> 0 TAPS) before healing */}
+              {/* Act 3B Wasted Spend Callout ($200 -> 0 TAPS) cleanly above phone frame before healing */}
               {isPostLoupe && frame < F_HEAL_START && (
                 <div
                   style={{
                     position: 'absolute',
-                    bottom: 24,
+                    bottom: '100%',
+                    marginBottom: 24,
                     padding: '12px 34px',
                     borderRadius: 18,
                     backgroundColor: CORAL_DARK,
@@ -783,6 +853,9 @@ export const RFV502Blueprint: React.FC = () => {
                     fontSize: 34,
                     fontWeight: 900,
                     color: PAPER,
+                    whiteSpace: 'nowrap',
+                    zIndex: 5,
+                    transform: `translateY(${Math.min(0, heroY - (heroScale - 1) * 380 - Math.abs(heroRotate) * 4.5).toFixed(1)}px)`,
                   }}
                 >
                   $200 · 0 TAPS
