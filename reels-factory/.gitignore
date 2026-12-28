@@ -2,4 +2,8 @@ node_modules/
 .env
 .env.local
 .DS_Store
-out/
+out/*
+!out/reel-ledger.json
+!out/next-batch-recommendations.json
+!out/publish-queue.json
+!out/weekly-learn-report.md

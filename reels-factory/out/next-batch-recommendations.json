@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.0",
+  "generatedAt": "2026-12-28T18:21:58Z",
+  "trackedPublishedReels": 0,
+  "selfGoldenPromoted": [],
+  "dnaBreakdowns": {},
+  "batchBlueprint": {
+    "policy": "70/30 Exploit+Explore",
+    "exploitTargets": {
+      "styles": [],
+      "hookFormulas": [],
+      "storyArchetypes": [],
+      "sellTiers": [],
+      "selfGoldenIds": []
+    },
+    "exploreFormats": [
+      {
+        "id": "2026-w53-candidate-02-stef-builds-comment-scan-and-i-ll-send-you",
+        "styleId": "bouncy",
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "MECHANISM_CURIOSITY",
+        "transferStatus": "UNTESTED",
+        "sourceAccount": "@stef__builds"
+      },
+      {
+        "id": "2026-w53-candidate-14-reelfactory-dev-comment-app-and-i-ll-send-",
+        "styleId": "minimalistic",
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "INTERACTIVE_EYE_TEST",
+        "transferStatus": "UNTESTED",
+        "sourceAccount": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)"
+      },
+      {
+        "id": "2026-w53-candidate-16-reelfactory-dev-comment-app-and-i-ll-send-",
+        "styleId": "minimalistic",
+        "sellIntensity": "SOFT_SELL",
+        "storyArchetype": "VALUE_STACK_BLUEPRINT",
+        "transferStatus": "UNTESTED",
+        "sourceAccount": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)"
+      }
+    ],
+    "retiredFormatIds": []
+  },
+  "recommendations": {
+    "topStylesToDoubleDown": [],
+    "topHookFormulas": [],
+    "topSellTiers": [],
+    "topStoryArchetypes": []
+  },
+  "scripterMemoryBlock": "## Live Account Performance & Scraped Format Memory (Auto-Synced)\n- **Active Scraped Explore Formats (from `ig-reels-scout`):** 2026-w53-candidate-02-stef-builds-comment-scan-and-i-ll-send-you (UNTESTED), 2026-w53-candidate-14-reelfactory-dev-comment-app-and-i-ll-send- (UNTESTED), 2026-w53-candidate-16-reelfactory-dev-comment-app-and-i-ll-send- (UNTESTED)"
+}
