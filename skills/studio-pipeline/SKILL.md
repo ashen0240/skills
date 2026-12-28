@@ -62,6 +62,7 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 | **13** | Grow | **Human Gate #4 (Storyboards)** | `steps/step-13-reels.md` + `viral-remotion-reels` | `13-Reels-Plan.pdf` (`--landscape`) + `5 MP4s in Reels/` + `QA/Step-13-Reels/` |
 | **14** | Grow | **Human Gate (Day 7 / 30)** | `steps/step-14-review.md` | `14-Day7-and-Day30-Review.pdf` + `00-Executive-Summary.pdf` + `QA/Step-14-Review/` |
 | **15** | Scale | **Human Gate (Monetize)** | `steps/step-15-monetize.md` | `15-Monetization-Scale.pdf` (`--landscape`) + `00-Executive-Summary.pdf` + `QA/Step-15-Monetization-Scale/` |
+| **Fleet** | Maintain | Automated (Delta Only) | `steps/fleet-patch.md` | *(No PDF/Drive churn — surgical delta across failing/target apps only)* |
 
 ## Shared Studio Constants
 - **Unified Product Monorepo (Default for ALL Web Products):** **`ashen0240/web-apps`** (`~/repos/web-apps/apps/<slug>/` · `https://github.com/ashen0240/web-apps.git`) — one private repo housing all apps (`apps/cleanpdf/`, `apps/splithue/`, `apps/swifttabs/`, `apps/safezonecrop/`, `apps/zonescrub/`). Each app deploys `apps/<slug>/dist` independently to its own Cloudflare Pages project (`<slug>.pages.dev`) and standalone `.com` domain. Always `git pull --rebase origin main` before pushing so parallel agents never conflict.
@@ -70,6 +71,7 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 - **Turnkey Scripts & Templates:**
   - `~/repos/skills/templates/eslint.config.js` (Lauren Tan ESLint boundary rules)
   - `node ~/repos/skills/scripts/verify-repo-gates.mjs <repoDir> [--stage=core|ui|prod]` (`<1s` mechanical, non-AI-font, self-hosted font/CSP, anti-slop & `/llms.txt`/WebMCP verifier)
+  - `node ~/repos/skills/scripts/fleet-audit.mjs [webAppsDir] [--stage=core|ui|prod] [--only=slug1,slug2] [--json]` (runs `verify-repo-gates.mjs` across all apps in `web-apps/apps/*` and reports only drift/failures)
   - `~/repos/skills/scripts/prerender-routes.mjs` (pre-renders static SEO routes + `hreflang` + `#seo-editorial` Why/Table/FAQs + `/llms.txt` + `/llms-full.txt` + `/.well-known/agent.json` + `IndexNow` key + Bing/AI `robots.txt`)
   - `node ~/repos/skills/scripts/ping-indexnow.mjs <repoDir>` (pushes all Hub/spoke URLs to Bing, DuckDuckGo, Yahoo, Ecosia, Copilot & Yandex via IndexNow)
   - `node ~/repos/skills/scripts/export-step-pdf.mjs <in.md> <out.pdf> "<Title>" [--landscape]`
