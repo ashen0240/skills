@@ -19,13 +19,14 @@
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const skillsRepo = resolve(__dirname, '..', '..', '..');
 const reelsRoot = resolve(skillsRepo, 'reels-factory');
 const queuePath = resolve(reelsRoot, 'out', 'publish-queue.json');
+const ledgerScript = resolve(__dirname, 'reel_ledger.py');
 
 const BANNED_COPY_RE =
   /\b(100%\s*free|free\s*forever|unlimited\s*(free|exports|usage)|100%\s*local|0\s*bytes\s*uploaded|never\s*leaves\s*your\s*browser)\b/i;
@@ -50,6 +51,8 @@ function parseArgs(argv) {
     mp4: '',
     cover: '',
     caption: '',
+    slug: '',
+    product: '',
     videoUrl: '',
     coverUrl: '',
     thumbOffsetMs: 0,
@@ -59,12 +62,17 @@ function parseArgs(argv) {
     dryRun: false,
     scheduleIso: '',
     runDue: false,
+    recordManual: false,
+    mediaId: '',
+    permalink: '',
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--mp4') opts.mp4 = argv[++i] || '';
     else if (a === '--cover') opts.cover = argv[++i] || '';
     else if (a === '--caption') opts.caption = argv[++i] || '';
+    else if (a === '--slug') opts.slug = argv[++i] || '';
+    else if (a === '--product') opts.product = argv[++i] || '';
     else if (a === '--video-url') opts.videoUrl = argv[++i] || '';
     else if (a === '--cover-url') opts.coverUrl = argv[++i] || '';
     else if (a === '--thumb-offset-ms') opts.thumbOffsetMs = Number(argv[++i] || 0);
@@ -74,8 +82,45 @@ function parseArgs(argv) {
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--schedule') opts.scheduleIso = argv[++i] || '';
     else if (a === '--run-due') opts.runDue = true;
+    else if (a === '--record-manual') opts.recordManual = true;
+    else if (a === '--media-id') opts.mediaId = argv[++i] || '';
+    else if (a === '--permalink') opts.permalink = argv[++i] || '';
   }
   return opts;
+}
+
+function inferSlugAndProduct(opts) {
+  const slug = opts.slug || (opts.mp4 ? basename(opts.mp4).replace(/\.mp4$/i, '') : '');
+  const product = opts.product || (opts.mp4 ? basename(dirname(resolve(process.cwd(), opts.mp4))) : '');
+  return { slug, product };
+}
+
+function stampLedgerPublish({ opts, mediaId, containerId = '', mode = 'STANDARD_REEL', publishedAt = '' }) {
+  if (!existsSync(ledgerScript)) return;
+  const { slug, product } = inferSlugAndProduct(opts);
+  if (!slug || !mediaId) return;
+  const args = [
+    ledgerScript,
+    'record-publish',
+    '--slug', slug,
+    '--platform', 'instagram',
+    '--media-id', String(mediaId),
+    '--mode', mode,
+  ];
+  if (product && product !== 'out') args.push('--product', product);
+  if (process.env.IG_USER_ID) args.push('--account-id', process.env.IG_USER_ID);
+  if (containerId) args.push('--container-id', String(containerId));
+  if (opts.trial && opts.graduation) args.push('--graduation', opts.graduation);
+  if (opts.caption) args.push('--caption', opts.caption);
+  if (opts.permalink) args.push('--permalink', opts.permalink);
+  if (opts.coverUrl || opts.cover) args.push('--has-custom-cover');
+  if (opts.scheduleIso) args.push('--scheduled-for', opts.scheduleIso);
+  if (publishedAt) args.push('--published-at', publishedAt);
+  try {
+    execFileSync('python3', args, { stdio: 'ignore' });
+  } catch (err) {
+    console.error(`Warning: reel-ledger publish stamp failed: ${err.message}`);
+  }
 }
 
 function preflightValidate({ mp4, cover, caption }) {
@@ -252,6 +297,17 @@ async function main() {
   loadEnv();
   const opts = parseArgs(process.argv);
 
+  if (opts.recordManual) {
+    if (!opts.mediaId || (!opts.slug && !opts.mp4)) {
+      console.error('Usage: node publish-ig-reel.mjs --record-manual --slug <slug> [--product <product>] --media-id <ig_media_id> [--permalink <url>] [--caption "..."]');
+      process.exit(1);
+    }
+    const publishedAt = new Date().toISOString();
+    stampLedgerPublish({ opts, mediaId: opts.mediaId, mode: 'NATIVE_MANUAL', publishedAt });
+    console.log(JSON.stringify({ status: 'RECORDED_MANUAL', ...inferSlugAndProduct(opts), mediaId: opts.mediaId, publishedAt }, null, 2));
+    return;
+  }
+
   if (opts.runDue) {
     const now = Date.now();
     const queue = loadQueue();
@@ -263,6 +319,13 @@ async function main() {
         item.status = 'PUBLISHED';
         item.publishedAt = new Date().toISOString();
         item.publishedMediaId = pub.publishedMediaId;
+        stampLedgerPublish({
+          opts: item,
+          mediaId: pub.publishedMediaId,
+          containerId: pub.containerId,
+          mode: pub.mode,
+          publishedAt: item.publishedAt,
+        });
         results.push({ id: item.id, ...pub });
       }
     }
@@ -273,7 +336,7 @@ async function main() {
 
   if (!opts.mp4) {
     console.error(
-      'Usage: node publish-ig-reel.mjs --mp4 <reel.mp4> [--cover <cover.png>] [--caption "..."] [--trial] [--schedule ISO] [--dry-run]',
+      'Usage: node publish-ig-reel.mjs --mp4 <reel.mp4> [--cover <cover.png>] [--caption "..."] [--slug <slug>] [--product <product>] [--trial] [--schedule ISO] [--dry-run]',
     );
     process.exit(1);
   }
@@ -287,6 +350,7 @@ async function main() {
       status: 'PENDING',
       createdAt: new Date().toISOString(),
       ...opts,
+      ...inferSlugAndProduct(opts),
       mp4: preflight.absMp4,
       cover: opts.cover ? resolve(process.cwd(), opts.cover) : '',
     };
@@ -301,6 +365,7 @@ async function main() {
       JSON.stringify(
         {
           status: 'DRY_RUN_PASS',
+          ...inferSlugAndProduct(opts),
           mp4: preflight.absMp4,
           mode: opts.trial ? `TRIAL_REEL (${opts.graduation})` : 'STANDARD_REEL',
           uploadProtocol: opts.videoUrl ? 'VIDEO_URL' : 'META_RESUMABLE_BINARY_UPLOAD',
@@ -314,7 +379,15 @@ async function main() {
   }
 
   const published = await publishToInstagramGraph(opts, preflight);
-  console.log(JSON.stringify({ status: 'PUBLISHED', ...published, checks: preflight.checks }, null, 2));
+  const publishedAt = new Date().toISOString();
+  stampLedgerPublish({
+    opts,
+    mediaId: published.publishedMediaId,
+    containerId: published.containerId,
+    mode: published.mode,
+    publishedAt,
+  });
+  console.log(JSON.stringify({ status: 'PUBLISHED', ...published, publishedAt, checks: preflight.checks }, null, 2));
 }
 
 main().catch((err) => {

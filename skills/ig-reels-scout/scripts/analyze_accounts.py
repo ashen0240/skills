@@ -49,6 +49,14 @@ try:
 except Exception:
     slop_detect = None
 
+REEL_SCRIPTS_DIR = SKILLS_REPO / "skills" / "viral-remotion-reels" / "scripts"
+if str(REEL_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(REEL_SCRIPTS_DIR))
+try:
+    import reel_ledger  # noqa: E402
+except Exception:
+    reel_ledger = None
+
 
 # ── M1 / M2 / M3 Pattern Lexicons ────────────────────────────────────────────
 
@@ -189,11 +197,19 @@ def _find_ffmpeg():
 
 def rank_account_reels(reels):
     """
-    Computes composite performance scores from views, watch time, saves, shares, and comments
-    (mirroring ReelFactory's `05 · LEARN` agent: views + skips/watch-time + saves/shares + comments).
+    Computes composite performance scores from views, watch time, saves, shares, likes, and comments,
+    slices performance across creative DNA dimensions (style, sellTier, storyArchetype, hookFormula,
+    voice, durationBucket, publishMode, postingHour), and generates next-batch recommendations.
     """
     if not reels:
-        return {"medianViews": 0, "ranked": [], "winners": [], "dropoffs": [], "recommendations": {}}
+        return {
+            "medianViews": 0,
+            "ranked": [],
+            "winners": [],
+            "dropoffs": [],
+            "dnaBreakdowns": {},
+            "recommendations": {},
+        }
 
     views_list = [max(1, int(r.get("views", 0))) for r in reels]
     median_views = statistics.median(views_list)
@@ -205,7 +221,7 @@ def rank_account_reels(reels):
         shares = int(r.get("shares", 0))
         comments = int(r.get("comments", 0))
         likes = int(r.get("likes", 0))
-        duration_sec = max(1.0, float(r.get("durationSec", 22.0)))
+        duration_sec = max(1.0, float(r.get("durationSec") or 22.0))
         avg_watch_sec = float(r.get("avgWatchTimeSec", 0.0))
 
         outlier_mult = round(views / max(1.0, median_views), 2)
@@ -213,6 +229,8 @@ def rank_account_reels(reels):
         saves_per_1k = round((saves / views) * 1000.0, 2)
         shares_per_1k = round((shares / views) * 1000.0, 2)
         comments_per_1k = round((comments / views) * 1000.0, 2)
+        likes_per_1k = round((likes / views) * 1000.0, 2)
+        engagement_rate_pct = round(((likes + comments + saves + shares) / views) * 100.0, 2)
 
         watch_factor = (watch_pct / 55.0) if watch_pct is not None else 1.0
         virality_bonus = 1.0 + min(1.5, (saves_per_1k * 0.05) + (shares_per_1k * 0.08) + (comments_per_1k * 0.06))
@@ -227,11 +245,14 @@ def rank_account_reels(reels):
 
         ranked.append({
             **r,
+            "durationSec": round(duration_sec, 2),
             "outlierMultiple": outlier_mult,
             "avgWatchPct": watch_pct,
             "savesPer1k": saves_per_1k,
             "sharesPer1k": shares_per_1k,
             "commentsPer1k": comments_per_1k,
+            "likesPer1k": likes_per_1k,
+            "engagementRatePct": engagement_rate_pct,
             "likes": likes,
             "compositeScore": composite_score,
             "tier": tier,
@@ -241,17 +262,56 @@ def rank_account_reels(reels):
     winners = [x for x in ranked if x["tier"] == "WINNER"]
     dropoffs = [x for x in ranked if x["tier"] == "SKIPPED_EARLY"]
 
-    winning_styles = {}
-    winning_hooks = {}
-    for w in winners or ranked[:2]:
-        st = w.get("styleId", "minimalistic")
-        hk = w.get("hookFormula", "Loss / Hidden Flaw")
-        winning_styles[st] = winning_styles.get(st, 0) + 1
-        winning_hooks[hk] = winning_hooks.get(hk, 0) + 1
+    dna_breakdowns = reel_ledger.compute_dna_breakdowns(ranked) if reel_ledger else {}
+
+    def _top_values(dim_key, fallback_field, default_val):
+        rows = dna_breakdowns.get(dim_key) or []
+        if rows:
+            return [row["value"] for row in rows[:3]]
+        counts = {}
+        for w in winners or ranked[:2]:
+            val = w.get(fallback_field, default_val)
+            if val:
+                counts[str(val)] = counts.get(str(val), 0) + 1
+        return sorted(counts, key=counts.get, reverse=True)
+
+    winning_hooks_memory = [
+        {
+            "reelId": w.get("reelId") or w.get("id"),
+            "openingLine": w.get("openingLine") or w.get("captionHeadline") or "",
+            "styleId": w.get("styleId", ""),
+            "sellTier": w.get("sellTier", ""),
+            "storyArchetype": w.get("storyArchetype", ""),
+            "views": w.get("views", 0),
+            "avgWatchPct": w.get("avgWatchPct"),
+            "sharesPer1k": w.get("sharesPer1k"),
+            "compositeScore": w.get("compositeScore"),
+        }
+        for w in (winners or ranked[:2])[:3]
+    ]
+    losing_hooks_memory = [
+        {
+            "reelId": d.get("reelId") or d.get("id"),
+            "openingLine": d.get("openingLine") or d.get("captionHeadline") or "",
+            "styleId": d.get("styleId", ""),
+            "sellTier": d.get("sellTier", ""),
+            "storyArchetype": d.get("storyArchetype", ""),
+            "views": d.get("views", 0),
+            "avgWatchPct": d.get("avgWatchPct"),
+            "compositeScore": d.get("compositeScore"),
+        }
+        for d in dropoffs[-3:]
+    ]
 
     recommendations = {
-        "topStylesToDoubleDown": sorted(winning_styles, key=winning_styles.get, reverse=True),
-        "topHookFormulas": sorted(winning_hooks, key=winning_hooks.get, reverse=True),
+        "topStylesToDoubleDown": _top_values("byStyle", "styleId", "minimalistic"),
+        "topHookFormulas": _top_values("byHookFormula", "hookFormula", "Loss / Hidden Flaw"),
+        "topSellTiers": _top_values("bySellTier", "sellTier", ""),
+        "topStoryArchetypes": _top_values("byStoryArchetype", "storyArchetype", ""),
+        "topVoices": _top_values("byVoice", "voice", ""),
+        "topDurationBuckets": _top_values("byDurationBucket", "durationBucket", ""),
+        "winningHooksToEmulate": winning_hooks_memory,
+        "losingHooksToAvoid": losing_hooks_memory,
         "diagnosis": (
             f"Identified {len(winners)} breakout winner(s) against {int(median_views):,} median views. "
             f"{len(dropoffs)} post(s) showed early 0-3s skip drop-off — tighten opening hook to <=9 words and hit first visual mutation by frame 12."
@@ -263,11 +323,12 @@ def rank_account_reels(reels):
         "ranked": ranked,
         "winners": winners,
         "dropoffs": dropoffs,
+        "dnaBreakdowns": dna_breakdowns,
         "recommendations": recommendations,
     }
 
 
-def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25):
+def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25, ledger_path=None):
     base = "https://graph.facebook.com/v21.0"
     fields = "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count"
     media_url = (
@@ -279,6 +340,9 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25):
         m for m in media_resp.get("data", [])
         if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO"
     ]
+
+    ledger = reel_ledger.load_ledger(ledger_path) if reel_ledger else None
+    matched_keys = {}
 
     enriched = []
     metric_names = "views,reach,saved,shares,ig_reels_avg_watch_time,ig_reels_video_view_total_time"
@@ -297,12 +361,34 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25):
         except Exception:
             pass
 
+        top_comments = []
+        try:
+            com_url = (
+                f"{base}/{mid}/comments"
+                f"?fields=text,like_count,timestamp&limit=15&access_token={urllib.parse.quote(access_token)}"
+            )
+            com_data = json.loads(urllib.request.urlopen(com_url, timeout=15).read().decode("utf-8"))
+            for c in com_data.get("data", [])[:15]:
+                txt = (c.get("text") or "").strip()
+                if txt:
+                    top_comments.append({
+                        "text": txt[:240],
+                        "likes": int(c.get("like_count", 0) or 0),
+                        "timestamp": c.get("timestamp", ""),
+                    })
+        except Exception:
+            pass
+
         avg_watch_ms = float(ins_map.get("ig_reels_avg_watch_time", 0) or 0)
         avg_watch_sec = avg_watch_ms / 1000.0 if avg_watch_ms > 200 else avg_watch_ms
+        total_watch_ms = float(ins_map.get("ig_reels_video_view_total_time", 0) or 0)
+        total_watch_sec = round(total_watch_ms / 1000.0, 1) if total_watch_ms > 200 else round(total_watch_ms, 1)
         caption_text = (m.get("caption") or "").strip()
-        enriched.append({
+        permalink = m.get("permalink") or ""
+
+        row = {
             "id": mid,
-            "permalink": m.get("permalink"),
+            "permalink": permalink,
             "timestamp": m.get("timestamp"),
             "captionHeadline": caption_text.splitlines()[0][:100] if caption_text else "",
             "views": int(ins_map.get("views", 0) or 0),
@@ -312,9 +398,87 @@ def fetch_own_ig_account_insights(ig_user_id, access_token, limit=25):
             "likes": int(m.get("like_count", 0) or 0),
             "comments": int(m.get("comments_count", 0) or 0),
             "avgWatchTimeSec": round(avg_watch_sec, 2),
-        })
+            "totalWatchTimeSec": total_watch_sec,
+            "topComments": top_comments,
+        }
 
-    return rank_account_reels(enriched)
+        if ledger is not None:
+            lkey, lrec = reel_ledger.find_ledger_entry_for_post(
+                ledger, "instagram", media_id=mid, caption=caption_text, permalink=permalink
+            )
+            if lkey and lrec:
+                matched_keys[mid] = lkey
+                dna = lrec.get("dna") or {}
+                qual = lrec.get("quality") or {}
+                post = (lrec.get("posts") or {}).get("instagram") or {}
+                row.update({
+                    "reelId": lkey,
+                    "slug": lrec.get("slug", ""),
+                    "product": lrec.get("product", ""),
+                    "styleId": dna.get("styleId", ""),
+                    "sellTier": dna.get("sellTier", ""),
+                    "storyArchetype": dna.get("storyArchetype", ""),
+                    "hookFormula": dna.get("hookFormula", ""),
+                    "openingLine": dna.get("openingLine", ""),
+                    "openingWordCount": dna.get("openingWordCount"),
+                    "voice": dna.get("voice", ""),
+                    "durationSec": dna.get("durationSec") or 22.0,
+                    "durationBucket": dna.get("durationBucket", ""),
+                    "componentsUsed": dna.get("componentsUsed") or [],
+                    "scriptCriticAvg": qual.get("scriptCriticAvg"),
+                    "videoCriticAvg": qual.get("videoCriticAvg"),
+                    "publishMode": post.get("mode", ""),
+                    "publishedHourUtc": post.get("publishedHourUtc"),
+                    "ledgerMatched": True,
+                })
+            else:
+                row["ledgerMatched"] = False
+
+        enriched.append(row)
+
+    result = rank_account_reels(enriched)
+
+    # Persist age-matched cohort snapshots (T+24h / T+72h / T+7d / T+30d / latest) back into reel-ledger.json
+    if ledger is not None and matched_keys:
+        for r in result["ranked"]:
+            mid = r.get("id")
+            lkey = matched_keys.get(mid)
+            if not lkey:
+                continue
+            reel_ledger.record_performance_snapshot(
+                ledger,
+                lkey,
+                "instagram",
+                {
+                    "views": r["views"],
+                    "reach": r["reach"],
+                    "likes": r["likes"],
+                    "comments": r["comments"],
+                    "saved": r["saved"],
+                    "shares": r["shares"],
+                    "avgWatchTimeSec": r["avgWatchTimeSec"],
+                    "avgWatchPct": r["avgWatchPct"],
+                    "totalWatchTimeSec": r.get("totalWatchTimeSec", 0.0),
+                    "savesPer1k": r["savesPer1k"],
+                    "sharesPer1k": r["sharesPer1k"],
+                    "commentsPer1k": r["commentsPer1k"],
+                    "likesPer1k": r["likesPer1k"],
+                    "engagementRatePct": r["engagementRatePct"],
+                    "outlierMultiple": r["outlierMultiple"],
+                    "compositeScore": r["compositeScore"],
+                    "tier": r["tier"],
+                    "topComments": r.get("topComments") or [],
+                },
+                published_at=r.get("timestamp") or "",
+            )
+        reel_ledger.save_ledger(ledger, ledger_path)
+        result["ledgerStats"] = {
+            "matchedReels": len(matched_keys),
+            "unmatchedReels": len(enriched) - len(matched_keys),
+            "ledgerPath": str(ledger_path or reel_ledger.DEFAULT_LEDGER_PATH),
+        }
+
+    return result
 
 
 # ── 2. Stage-1 Mimic-Eligibility Gate (`M1-M5`) ──────────────────────────────
@@ -1333,6 +1497,7 @@ def main():
     parser.add_argument("--self-test", action="store_true", help="Run built-in verification suite")
     parser.add_argument("--limit", type=int, default=25)
     parser.add_argument("--out", type=str, default="")
+    parser.add_argument("--ledger", type=str, default="", help="Optional path to reel-ledger.json")
     parser.add_argument("--mp4", type=str, default="")
     parser.add_argument("--transcript", type=str, default="")
     parser.add_argument("--caption", type=str, default="")
@@ -1368,10 +1533,30 @@ def main():
                 file=sys.stderr,
             )
             sys.exit(1)
-        res = fetch_own_ig_account_insights(ig_user_id, token, limit=args.limit)
+        res = fetch_own_ig_account_insights(
+            ig_user_id,
+            token,
+            limit=args.limit,
+            ledger_path=args.ledger or None,
+        )
         payload = json.dumps(res, indent=2)
         if args.out:
-            Path(args.out).write_text(payload, encoding="utf-8")
+            out_path = Path(args.out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(payload, encoding="utf-8")
+            rec_path = out_path.parent / "next-batch-recommendations.json"
+            rec_path.write_text(
+                json.dumps(
+                    {
+                        "generatedAt": reel_ledger.utc_now_iso() if reel_ledger else "",
+                        "medianViews": res.get("medianViews", 0),
+                        "dnaBreakdowns": res.get("dnaBreakdowns", {}),
+                        "recommendations": res.get("recommendations", {}),
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
         print(payload)
         return
 

@@ -1239,6 +1239,39 @@ else:
             phase(f"4b.{round_num} Post-VO World Sync Upgrades ({len(post_vo_world_upgrades)} Reel(s))")
             await parallel(post_vo_world_upgrades, _make_world_upgrade_coro)
 
+    # Record every built Reel's full creative DNA, critic scores & artifacts into reel-ledger.json
+    try:
+        import sys as _sys
+        _scripts_dir = os.path.join(SKILLS_ROOT, "scripts")
+        if _scripts_dir not in _sys.path:
+            _sys.path.insert(0, _scripts_dir)
+        import reel_ledger as _reel_ledger
+        _ledger_path = os.path.join(REELS_ROOT, "out", "reel-ledger.json")
+        for jb in jobs:
+            _asm = jb.get("assembled") or {}
+            _sb_rep = os.path.join(REELS_ROOT, "out", jb["product"], "storyboards", f"{jb['slug']}-rubric-report.json")
+            _reel_ledger.upsert_build_record(
+                ledger_path=_ledger_path,
+                slug=jb["slug"],
+                product=jb["product"],
+                comp_id=jb["compId"],
+                script_path=jb.get("scriptPath"),
+                manifest_path=jb.get("manifestPath"),
+                tsx_path=jb.get("compPath"),
+                report_path=_sb_rep if os.path.exists(_sb_rep) else None,
+                script_critic_a=jb.get("scriptCriticA"),
+                script_critic_b=jb.get("scriptCriticB"),
+                video_critic_a=jb.get("criticA"),
+                video_critic_b=jb.get("criticB"),
+                rounds=jb.get("rounds"),
+                passed=jb.get("passed"),
+                mp4_path=_asm.get("mp4Path"),
+                cover_png_path=_asm.get("coverPngPath"),
+                contact_sheet_path=_asm.get("contactSheetPath"),
+            )
+    except Exception as _ledger_err:
+        log(f"Warning: reel-ledger update skipped: {_ledger_err}")
+
     summary = [
         {
             "compId": jb["compId"],

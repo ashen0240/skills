@@ -155,7 +155,12 @@ Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles usin
     --cover ~/repos/reels-factory/out/<product>/storyboards/<slug>-Cover.png \
     --caption "<hook + value + CTA>" --trial --dry-run
   ```
+- **Canonical Reel DNA Ledger (`scripts/reel_ledger.py` -> `reels-factory/out/reel-ledger.json`):**
+  - `build_batch.py` and `build_reel.py` automatically record every Reel's full creative DNA (`styleId`, `sellTier`, `storyArchetype`, `formatSourceId`, `hookFormula`, `hookScore`, `openingLine`, `openingWordCount`, `voice`, `durationSec`, `durationBucket`, `wpm`, `componentsUsed`, `scriptCriticAvg`, `videoCriticAvg`, `videoDimensionsAvg`).
+  - `publish-ig-reel.mjs` automatically stamps live & `--run-due` publishes (and supports `--record-manual --slug <slug> --media-id <id>` for Mode A native iPhone posts).
+  - Run `python3 ~/repos/skills/skills/viral-remotion-reels/scripts/reel_ledger.py backfill` anytime to index existing workspace Reels.
 - **Own-Account & Theme-Matched Competitor Analysis (`analyze_accounts.py`):**
   ```bash
-  python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py own --limit 25
+  python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py own --limit 25 --out ~/repos/reels-factory/out/own-account-learn.json
   ```
+  *(Automatically joins Meta Graph API Insights + top comments against `reel-ledger.json`, freezes age-matched cohort snapshots `T+24h` / `T+72h` / `T+7d` / `T+30d`, computes DNA breakdowns + critic calibration, and writes `next-batch-recommendations.json`.)*

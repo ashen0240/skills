@@ -783,6 +783,31 @@ Grade BOTH `videoX` and `videoY` side-by-side across all 10 `RUBRIC.md` v5.0 dim
         json.dump(result_payload, rf, indent=2)
 
     if passed or round_num == 4:
+        try:
+            import sys as _sys
+            _scripts_dir = os.path.join(SKILLS_ROOT, "scripts")
+            if _scripts_dir not in _sys.path:
+                _sys.path.insert(0, _scripts_dir)
+            import reel_ledger as _reel_ledger
+            _reel_ledger.upsert_build_record(
+                ledger_path=os.path.join(REELS_ROOT, "out", "reel-ledger.json"),
+                slug=slug,
+                product=product,
+                comp_id=comp_id,
+                script_path=script_path,
+                manifest_path=manifest_path,
+                tsx_path=comp_path,
+                report_path=report_path,
+                video_critic_a=cal_a,
+                video_critic_b=cal_b,
+                rounds=round_num,
+                passed=passed,
+                mp4_path=assembled.get("mp4Path"),
+                cover_png_path=assembled.get("coverPngPath"),
+                contact_sheet_path=assembled.get("contactSheetPath"),
+            )
+        except Exception as _ledger_err:
+            log(f"Warning: reel-ledger update skipped: {_ledger_err}")
         print(json.dumps(result_payload, indent=2))
         break
 
