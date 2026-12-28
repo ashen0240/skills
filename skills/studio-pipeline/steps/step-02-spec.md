@@ -18,7 +18,7 @@
    - Reserve **1–2 zero-CLS ad zones** (hidden until traffic threshold; never adjacent to Download/Export buttons per Google AdSense policy) + optional non-gating contextual partner links.
    - Bake in **1 built-in Organic Share Loop** (zero-DB URL state `?z=...` or branded export footer).
    - **Zero `Pro` Paywalls + Optionality Copy Law:** Ship every tool feature free to use with **zero `Pro` buttons, zero `ProModal`/`ProPreviewModal`, zero pricing modals, zero artificial daily/page gates, and zero paid `/functions` endpoints** — while **banning** any UI/SEO/legal claims of `"100% local"`, `"100% browser-local"`, `"100% free"`, `"free forever"`, `"always free"`, `"unlimited"`, `"0 bytes uploaded"`, `"files never leave your device"`, `"never leaves your browser"`, or `"works in Airplane Mode"`. Use truthful operational copy (*"Standard tools run directly in your browser tab. No account required to start."*).
-6. **Upfront Google Analytics 4 (GA4-Only) Event Spec:** Lock 6–10 PII-free `snake_case` `object_action` GA4 events covering Acquisition/Share Loop, Activation, Export, and Repeat/Spoke Engagement.
+6. **Upfront Google Analytics 4 (GA4-Only) Observability & Feature Discovery Map (`references/observability-standard.md`):** Lock the canonical studio-wide events (`app_open`, `input_loaded`, `feature_used`, `output_exported`, `feature_error`, `ui_friction`, `web_vital`, `sibling_link_clicked`, `consent_updated`, `exception`) plus a Feature Map table enumerating every v1 feature's `feature_name`, `data-track-id`, and handled `error_code`s (strictly zero-PII `snake_case`, `<=40` chars).
 
 ## Mandatory Step PDF & `QA/Step-02-Spec/Turn-N` Bot Reports (NEVER SKIP)
 1. Save `SPEC.md` + `BACKLOG.md`.

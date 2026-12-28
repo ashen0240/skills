@@ -75,5 +75,5 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
   - `node ~/repos/skills/scripts/export-step-pdf.mjs <in.md> <out.pdf> "<Title>" [--landscape]`
   - `node ~/repos/skills/scripts/upload-drive-safe.mjs <mkdir|upload|upload-many|update|ls|trash> ...`
   - `node ~/repos/skills/scripts/pack-pages-deploy.mjs dist /tmp/<project>-manifest.json --upload-with-jwt "<JWT>"`
-- **Analytics Standard:** **100% Google Analytics 4 (`gtag.js` ONLY)** under `ashen0246@gmail.com`.
+- **Analytics & Observability Standard:** **100% Google Analytics 4 (`gtag.js` ONLY)** under `ashen0246@gmail.com`, standardized via `~/repos/skills/scripts/templates/studioTelemetry.ts` and `references/observability-standard.md` (10 canonical zero-PII events + 10 GA4 Custom Dimensions + native GSC link + single-pane "Studio Health" GA4 collection; enforced by `verify-repo-gates.mjs --stage=prod`).
 - **Processes Google Doc:** `1Aq354OG02pAtDycmugNkXdXoP6rTLHl3teSgciKX2F4` · **Accounts Sheet:** `1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`.

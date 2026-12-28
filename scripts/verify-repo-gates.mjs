@@ -390,6 +390,35 @@ if (!existsSync(robotsPath)) {
   }
 }
 
+// 3b. Standardized Studio GA4 Observability Gate (`studio-pipeline` v7.9)
+const studioTelemetryPath = join(repoDir, 'src', 'lib', 'studioTelemetry.ts');
+if (!existsSync(studioTelemetryPath)) {
+  fail(
+    'Missing src/lib/studioTelemetry.ts — copy ~/repos/skills/scripts/templates/studioTelemetry.ts so every site emits canonical funnel, feature_error, ui_friction, web_vital, exception, and sibling_link_clicked telemetry!',
+  );
+} else {
+  const st = readFileSync(studioTelemetryPath, 'utf8');
+  const requiredTokens = [
+    'app_open',
+    'input_loaded',
+    'feature_used',
+    'output_exported',
+    'feature_error',
+    'ui_friction',
+    'web_vital',
+    'sibling_link_clicked',
+    'exception',
+  ];
+  const missingTokens = requiredTokens.filter((tok) => !st.includes(`'${tok}'`));
+  if (missingTokens.length > 0) {
+    fail(`src/lib/studioTelemetry.ts missing canonical studio event(s): ${missingTokens.join(', ')}`);
+  } else if (!/dataLayer\??\.push\(arguments\)/.test(st)) {
+    fail('src/lib/studioTelemetry.ts must push `arguments` (not a plain Array) to window.dataLayer for gtag.js compatibility!');
+  } else {
+    pass('src/lib/studioTelemetry.ts verified with all 9 canonical studio observability signals + gtag arguments hygiene');
+  }
+}
+
 // 4. Git Remote Hygiene Check (ensures code is never stranded local-only without a GitHub remote)
 try {
   const originUrl = execFileSync('git', ['remote', 'get-url', 'origin'], {

@@ -5,9 +5,9 @@
 - **Zero Code Mutation Rule:** Step 11 performs **zero HTML/JS edits** (preserving Step 10's Post-Deploy QA sign-off). It verifies live `.com` GA4 network beacons, registers the domain in Google Search Console + Bing/IndexNow so SEO indexing begins immediately, and wires reciprocal Cross-Portfolio Sibling Backlinks.
 
 ## Actions (Expert Frameworks: *Dave McClure's AARRR* + *Google's HEART UX Framework*)
-1. **AARRR + HEART GA4-Only Measurement Plan & Admin Setup Table (`$0/mo`, Zero PII):**
-   - Document the live GA4 Data Dictionary (`snake_case`, `object_action`, `<=40` chars, **100% GA4-only — zero Cloudflare Web Analytics**) across Acquisition (`utm_source`/`?ref=`), Activation (`app_open -> input_loaded -> core_action_completed -> export_completed`), Retention, Referral (Share Loop K-factor), Revenue, HEART Task Success, and 3-tier `exception` Crash-Free Rate.
-   - Output the exact **Custom Dimensions** and **Key Events (Conversions)** registration checklist for GA4 Admin (`G-...`).
+1. **Single-Pane GA4 "Studio Health" Admin Setup (`references/observability-standard.md`, `$0/mo`, Zero PII):**
+   - Document the live GA4 Data Dictionary covering all 10 standardized studio events (`app_open`, `input_loaded`, `feature_used`, `output_exported`, `feature_error`, `ui_friction`, `web_vital`, `sibling_link_clicked`, `consent_updated`, `exception`) plus any app-specific events (**100% GA4-only — zero Cloudflare Web Analytics JS**).
+   - Output the exact one-time GA4 Admin checklist: register the **10 canonical Event-Scoped Custom Dimensions** (`feature_name`, `input_source`, `output_format`, `error_code`, `error_source`, `friction_kind`, `target_id`, `metric_name`, `metric_rating`, `target_domain`), mark `output_exported` as a **Key Event**, link **Google Search Console** natively inside GA4 Admin (so SEO queries live in the same GA4 sidebar), and publish the 5-report **"Studio Health"** GA4 collection.
 2. **Live `.com` GA4 Network Beacon Verification:**
    - Verify (reusing Step 10's live network trace or 1 focused `browser` beacon check) that primary action + export/share triggers `googletagmanager.com/gtag/js?id=G-...` and `google-analytics.com/g/collect` returning HTTP `200`/`204` with **0 CSP blocks and 0 PII in query params**.
 3. **Google Search Console, Bing Webmaster & Automated `IndexNow` Batch Push:**

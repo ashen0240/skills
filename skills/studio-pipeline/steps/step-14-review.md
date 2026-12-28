@@ -7,12 +7,12 @@
   - **Stage B — Day-30 Portfolio Capital-Allocation Gate:** Make the ruthless **Double Down (`Step 15`) / `$0` Autopilot / Sunset** call on real 30-day data (**zero fabricated stats**).
 
 ## Actions
-1. **Stage A — Day-7 Funnel, Crash & `05 · LEARN` Reel-Retention Triage:**
-   - **GA4 Funnel & Crash Check:** Inspect `app_open -> input_loaded -> core_action_completed -> export_completed` + `exception` events. Fix any mobile/WebView crash or `>50%` single-step UX drop-off immediately rather than losing 3 weeks of launch traffic.
+1. **Stage A — Day-7 Funnel, Friction, Error & `05 · LEARN` Reel-Retention Triage:**
+   - **GA4 "Studio Health" Check (`references/observability-standard.md`):** Inspect `app_open -> input_loaded -> feature_used -> output_exported` (mobile vs. desktop & WebView), `feature_error` + `exception` rates, `ui_friction` (`rage_click` / `dead_click` / `search_zero_results`), `<2%` hidden/unused `feature_name`s, and real-user `web_vital` (`LCP`/`INP`/`CLS`). Fix any mobile/WebView crash, top friction hotspot, or `>50%` single-step UX drop-off immediately rather than losing 3 weeks of launch traffic.
    - **Reel Winner-Loop Iteration (`ig-reels-scout` `05 · LEARN`):** Run `python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py own --limit 25` (plus TikTok/Shorts `3s` hold & watch-time checks) across Step 13's starter Reels -> identify the `#1` winning pinned style (`minimalistic`, `blueprint`, `bouncy`, or `tech`) & Hook Stack formula, and batch-render **3–4 fresh variations** via `workflows/build_batch.py` (`>=90/100` rubric gate) for Weeks 2–4 posting (`2–3 Reels/week`).
 2. **Stage B — Day-30 Real GA4 + GSC Portfolio Pull Audit:**
-   - **GA4 Acquisition & Retention:** Unique users, engaged sessions (`>=30s`), channel split (Google SEO vs. Reels vs. `AlternativeTo`/Communities vs. Share Loop `share_link_opened`), 7-day return %, and Crash-Free Session Rate.
-   - **Google Search Console Velocity:** Spoke URL indexing ratio (`indexed / submitted` — checking the **`>=70%` indexing gate**), impressions slope, clicks, and breakout long-tail queries.
+   - **GA4 Acquisition, Activation, Reliability & Flywheel:** Unique users (with Cloudflare Edge sanity-check for ad-block delta), engaged sessions (`>=30s`), channel split (Google SEO vs. AI search vs. Reels vs. Sibling Flywheel `sibling_link_clicked`), `input_loaded -> output_exported` completion %, 7-day return %, `feature_error` rate (`<3%`), Crash-Free Session Rate (`>=99.5%`), and real-user CWV `good` %.
+   - **Google Search Console Velocity (visible inside GA4):** Spoke URL indexing ratio (`indexed / submitted` — checking the **`>=70%` indexing gate**), impressions slope, clicks, and breakout long-tail queries.
 3. **Ruthless Mid/High Traffic Portfolio Verdict ("Kill `<3k PV` Renewal Drag; Double Down on `30k–1M+ PV` All-Browser Hits"):**
    - Benchmark trajectory directly against our **All-Browser Traffic Portfolio Tiers**:
      - **DOUBLE DOWN (`Advance to Step 15` — Mid `30k–60k+` PVs/mo or Breakout `200k–1M+` PVs/mo Trajectory):** GSC impressions climbing steeply, `>=70%` spoke indexing, strong repeat visits / PVs per session (`>=1.8–3+`), or breakout Reel/share velocity -> scale pSEO spokes, Reels, and **header-bidding ad networks (`$5–$12+` RPM)**.
