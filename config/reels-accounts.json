@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Non-secret multi-product social publishing & analytics routing config. Actual tokens live strictly in reels-factory/.env or GitHub Secrets.",
+  "defaults": {
+    "nativeOnly": true,
+    "defaultTrial": true,
+    "graduationStrategy": "SS_PERFORMANCE",
+    "minGapHours": 24,
+    "postingHoursUtc": [16, 19, 22],
+    "igUserIdEnv": "IG_USER_ID",
+    "igAccessTokenEnv": "IG_ACCESS_TOKEN",
+    "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN",
+    "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN"
+  },
+  "accounts": {
+    "safezonecrop": {
+      "product": "safezonecrop",
+      "canonicalDomain": "safezonecrop.com",
+      "nativeOnly": true,
+      "defaultTrial": true,
+      "igUserIdEnv": "IG_USER_ID_SAFEZONECROP",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_SAFEZONECROP",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_SAFEZONECROP",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_SAFEZONECROP",
+      "notes": "Flip nativeOnly -> false once IG Creator/Business account is warmed (5-7 days native activity)."
+    },
+    "splithue": {
+      "product": "splithue",
+      "canonicalDomain": "splithue.com",
+      "nativeOnly": true,
+      "defaultTrial": true,
+      "igUserIdEnv": "IG_USER_ID_SPLITHUE",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_SPLITHUE",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_SPLITHUE",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_SPLITHUE"
+    },
+    "cleanpdf": {
+      "product": "cleanpdf",
+      "canonicalDomain": "scrubpagepdf.com",
+      "nativeOnly": true,
+      "defaultTrial": true,
+      "igUserIdEnv": "IG_USER_ID_CLEANPDF",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_CLEANPDF",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_CLEANPDF",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_CLEANPDF"
+    },
+    "zonescrub": {
+      "product": "zonescrub",
+      "canonicalDomain": "zonescrub.com",
+      "nativeOnly": true,
+      "defaultTrial": true,
+      "igUserIdEnv": "IG_USER_ID_ZONESCRUB",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_ZONESCRUB",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_ZONESCRUB",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_ZONESCRUB"
+    },
+    "swifttabs": {
+      "product": "swifttabs",
+      "canonicalDomain": "swifttabs.com",
+      "nativeOnly": true,
+      "defaultTrial": true,
+      "igUserIdEnv": "IG_USER_ID_SWIFTTABS",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_SWIFTTABS",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_SWIFTTABS",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_SWIFTTABS"
+    }
+  }
+}

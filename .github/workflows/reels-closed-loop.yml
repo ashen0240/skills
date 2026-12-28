@@ -1,0 +1,97 @@
+name: ReelFactory Closed-Loop Automation
+
+on:
+  schedule:
+    # Run due scheduled posts every 30 minutes
+    - cron: '*/30 * * * *'
+    # Daily cohort snapshot & learning-loop sync (14:00 UTC)
+    - cron: '0 14 * * *'
+    # Weekly token refresh & Explore+Exploit digest (Mondays 15:00 UTC)
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Loop mode to execute'
+        required: true
+        default: 'daily-track'
+        type: choice
+        options:
+          - publish-due
+          - daily-track
+          - weekly-refresh
+      dry_run:
+        description: 'Run without live external API writes'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  run-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout skills repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Determine loop mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run_mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "dry_flag=$([ '${{ inputs.dry_run }}' = 'true' ] && echo '--dry-run' || echo '')" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 15 * * 1" ]; then
+            echo "run_mode=weekly-refresh" >> "$GITHUB_OUTPUT"
+            echo "dry_flag=" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 14 * * *" ]; then
+            echo "run_mode=daily-track" >> "$GITHUB_OUTPUT"
+            echo "dry_flag=" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_mode=publish-due" >> "$GITHUB_OUTPUT"
+            echo "dry_flag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Execute ReelFactory Closed-Loop Runner
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_USER_ID_SAFEZONECROP: ${{ secrets.IG_USER_ID_SAFEZONECROP }}
+          IG_ACCESS_TOKEN_SAFEZONECROP: ${{ secrets.IG_ACCESS_TOKEN_SAFEZONECROP }}
+          IG_USER_ID_SPLITHUE: ${{ secrets.IG_USER_ID_SPLITHUE }}
+          IG_ACCESS_TOKEN_SPLITHUE: ${{ secrets.IG_ACCESS_TOKEN_SPLITHUE }}
+          IG_USER_ID_CLEANPDF: ${{ secrets.IG_USER_ID_CLEANPDF }}
+          IG_ACCESS_TOKEN_CLEANPDF: ${{ secrets.IG_ACCESS_TOKEN_CLEANPDF }}
+          IG_USER_ID_ZONESCRUB: ${{ secrets.IG_USER_ID_ZONESCRUB }}
+          IG_ACCESS_TOKEN_ZONESCRUB: ${{ secrets.IG_ACCESS_TOKEN_ZONESCRUB }}
+          IG_USER_ID_SWIFTTABS: ${{ secrets.IG_USER_ID_SWIFTTABS }}
+          IG_ACCESS_TOKEN_SWIFTTABS: ${{ secrets.IG_ACCESS_TOKEN_SWIFTTABS }}
+        run: |
+          node scripts/run-reels-loop.mjs --mode=${{ steps.mode.outputs.run_mode }} ${{ steps.mode.outputs.dry_flag }}
+
+      - name: Commit updated ledger, queue, benchmarks & digest
+        run: |
+          git config user.name "reelfactory-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f reels-factory/out/reel-ledger.json \
+                     reels-factory/out/next-batch-recommendations.json \
+                     reels-factory/out/weekly-learn-report.md \
+                     references/benchmarks/reels/active-benchmarks.json || true
+          [ -f reels-factory/out/publish-queue.json ] && git add -f reels-factory/out/publish-queue.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(reels): auto-sync ${{ steps.mode.outputs.run_mode }} ledger & learning loop"
+            git pull --rebase origin main
+            git push origin main
+          fi

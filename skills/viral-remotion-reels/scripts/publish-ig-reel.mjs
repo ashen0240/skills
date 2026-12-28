@@ -18,7 +18,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +26,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const skillsRepo = resolve(__dirname, '..', '..', '..');
 const reelsRoot = resolve(skillsRepo, 'reels-factory');
 const queuePath = resolve(reelsRoot, 'out', 'publish-queue.json');
+const accountsConfigPath = resolve(skillsRepo, 'config', 'reels-accounts.json');
 const ledgerScript = resolve(__dirname, 'reel_ledger.py');
 
 const BANNED_COPY_RE =
@@ -46,6 +47,36 @@ function loadEnv() {
   }
 }
 
+function loadAccountsConfig() {
+  if (!existsSync(accountsConfigPath)) return { defaults: {}, accounts: {} };
+  try {
+    return JSON.parse(readFileSync(accountsConfigPath, 'utf8'));
+  } catch {
+    return { defaults: {}, accounts: {} };
+  }
+}
+
+function resolveAccountContext(opts) {
+  const cfg = loadAccountsConfig();
+  const defaults = cfg.defaults || {};
+  const { product } = inferSlugAndProduct(opts);
+  const acctKey = (opts.account || product || '').replace(/-rf$/i, '').toLowerCase();
+  const acct = (cfg.accounts || {})[acctKey] || {};
+  const igUserIdEnv = acct.igUserIdEnv || defaults.igUserIdEnv || 'IG_USER_ID';
+  const igAccessTokenEnv = acct.igAccessTokenEnv || defaults.igAccessTokenEnv || 'IG_ACCESS_TOKEN';
+  return {
+    accountKey: acctKey || 'default',
+    nativeOnly: acct.nativeOnly !== undefined ? acct.nativeOnly : Boolean(defaults.nativeOnly),
+    defaultTrial: acct.defaultTrial !== undefined ? acct.defaultTrial : (defaults.defaultTrial !== false),
+    postingHoursUtc: acct.postingHoursUtc || defaults.postingHoursUtc || [16, 19, 22],
+    minGapHours: acct.minGapHours || defaults.minGapHours || 24,
+    igUserIdEnv,
+    igAccessTokenEnv,
+    igUserId: process.env[igUserIdEnv] || process.env.IG_USER_ID || '',
+    igAccessToken: process.env[igAccessTokenEnv] || process.env.IG_ACCESS_TOKEN || '',
+  };
+}
+
 function parseArgs(argv) {
   const opts = {
     mp4: '',
@@ -53,6 +84,7 @@ function parseArgs(argv) {
     caption: '',
     slug: '',
     product: '',
+    account: '',
     videoUrl: '',
     coverUrl: '',
     thumbOffsetMs: 0,
@@ -60,8 +92,12 @@ function parseArgs(argv) {
     graduation: 'SS_PERFORMANCE',
     shareToFeed: true,
     dryRun: false,
+    forceApi: false,
     scheduleIso: '',
     runDue: false,
+    queueBatchDir: '',
+    spacingHours: 36,
+    refreshTokens: false,
     recordManual: false,
     mediaId: '',
     permalink: '',
@@ -79,6 +115,7 @@ function parseArgs(argv) {
     else if (a === '--caption') opts.caption = argv[++i] || '';
     else if (a === '--slug') opts.slug = argv[++i] || '';
     else if (a === '--product') opts.product = argv[++i] || '';
+    else if (a === '--account') opts.account = argv[++i] || '';
     else if (a === '--video-url') opts.videoUrl = argv[++i] || '';
     else if (a === '--cover-url') opts.coverUrl = argv[++i] || '';
     else if (a === '--thumb-offset-ms') opts.thumbOffsetMs = Number(argv[++i] || 0);
@@ -86,8 +123,12 @@ function parseArgs(argv) {
     else if (a === '--graduation') opts.graduation = argv[++i] || 'SS_PERFORMANCE';
     else if (a === '--no-feed') opts.shareToFeed = false;
     else if (a === '--dry-run') opts.dryRun = true;
+    else if (a === '--force-api') opts.forceApi = true;
     else if (a === '--schedule') opts.scheduleIso = argv[++i] || '';
     else if (a === '--run-due') opts.runDue = true;
+    else if (a === '--queue-batch') opts.queueBatchDir = argv[++i] || '';
+    else if (a === '--spacing-hours') opts.spacingHours = Math.max(1, Number(argv[++i] || 36));
+    else if (a === '--refresh-tokens') opts.refreshTokens = true;
     else if (a === '--record-manual') opts.recordManual = true;
     else if (a === '--media-id') opts.mediaId = argv[++i] || '';
     else if (a === '--permalink') opts.permalink = argv[++i] || '';
@@ -111,6 +152,7 @@ function stampLedgerPublish({ opts, mediaId, containerId = '', mode = 'STANDARD_
   if (!existsSync(ledgerScript)) return;
   const { slug, product } = inferSlugAndProduct(opts);
   if (!slug || !mediaId) return;
+  const acctCtx = resolveAccountContext(opts);
   const args = [
     ledgerScript,
     'record-publish',
@@ -120,7 +162,7 @@ function stampLedgerPublish({ opts, mediaId, containerId = '', mode = 'STANDARD_
     '--mode', mode,
   ];
   if (product && product !== 'out') args.push('--product', product);
-  if (process.env.IG_USER_ID) args.push('--account-id', process.env.IG_USER_ID);
+  if (acctCtx.igUserId) args.push('--account-id', acctCtx.igUserId);
   if (containerId) args.push('--container-id', String(containerId));
   if (opts.trial && opts.graduation) args.push('--graduation', opts.graduation);
   if (opts.caption) args.push('--caption', opts.caption);
@@ -311,9 +353,98 @@ function saveQueue(items) {
   writeFileSync(queuePath, JSON.stringify(items, null, 2));
 }
 
+async function refreshMetaTokens(dryRun = false) {
+  const appId = process.env.META_APP_ID || '';
+  const appSecret = process.env.META_APP_SECRET || '';
+  const cfg = loadAccountsConfig();
+  const tokenEnvNames = new Set(['IG_ACCESS_TOKEN']);
+  for (const acct of Object.values(cfg.accounts || {})) {
+    if (acct.igAccessTokenEnv) tokenEnvNames.add(acct.igAccessTokenEnv);
+  }
+  const report = [];
+  for (const envName of tokenEnvNames) {
+    const curTok = process.env[envName];
+    if (!curTok) continue;
+    if (dryRun || !appId || !appSecret) {
+      report.push({
+        envVar: envName,
+        status: dryRun ? 'DRY_RUN_READY' : 'SKIPPED_MISSING_META_APP_CREDENTIALS',
+      });
+      continue;
+    }
+    const url =
+      `https://graph.facebook.com/v21.0/oauth/access_token?grant_type=fb_exchange_token` +
+      `&client_id=${encodeURIComponent(appId)}&client_secret=${encodeURIComponent(appSecret)}` +
+      `&fb_exchange_token=${encodeURIComponent(curTok)}`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      report.push({ envVar: envName, status: 'ERROR', httpStatus: res.status });
+      continue;
+    }
+    const data = await res.json();
+    report.push({
+      envVar: envName,
+      status: 'REFRESHED',
+      expiresInDays: data.expires_in ? Math.round(data.expires_in / 86400) : 60,
+    });
+  }
+  return report;
+}
+
 async function main() {
   loadEnv();
   const opts = parseArgs(process.argv);
+
+  if (opts.refreshTokens) {
+    const report = await refreshMetaTokens(opts.dryRun);
+    console.log(JSON.stringify({ action: 'REFRESH_META_TOKENS', dryRun: opts.dryRun, report }, null, 2));
+    return;
+  }
+
+  if (opts.queueBatchDir) {
+    const absDir = resolve(process.cwd(), opts.queueBatchDir);
+    if (!existsSync(absDir)) throw new Error(`Batch directory not found: ${absDir}`);
+    const mp4s = readdirSync(absDir)
+      .filter((f) => f.toLowerCase().endsWith('.mp4'))
+      .sort();
+    const acctCtx = resolveAccountContext({ ...opts, product: opts.product || basename(absDir) });
+    const queue = loadQueue();
+    const queued = [];
+    let cursorMs = Date.now() + 30 * 60 * 1000;
+    for (let i = 0; i < mp4s.length; i++) {
+      const mp4Path = resolve(absDir, mp4s[i]);
+      const slug = mp4s[i].replace(/\.mp4$/i, '');
+      const coverCand = resolve(absDir, 'storyboards', `${slug}-Cover.png`);
+      const itemOpts = {
+        ...opts,
+        mp4: mp4Path,
+        cover: existsSync(coverCand) ? coverCand : '',
+        slug,
+        product: opts.product || basename(absDir),
+        account: opts.account || acctCtx.accountKey,
+        trial: opts.trial || acctCtx.defaultTrial,
+      };
+      const pf = preflightValidate(itemOpts);
+      const schedDate = new Date(cursorMs);
+      const preferredHour = acctCtx.postingHoursUtc[i % acctCtx.postingHoursUtc.length];
+      schedDate.setUTCHours(preferredHour, 0, 0, 0);
+      if (schedDate.getTime() < cursorMs) schedDate.setTime(schedDate.getTime() + 24 * 3600 * 1000);
+      const entry = {
+        id: `q-${Date.now()}-${i}`,
+        status: 'PENDING',
+        createdAt: new Date().toISOString(),
+        ...itemOpts,
+        scheduleIso: schedDate.toISOString(),
+        mp4: pf.absMp4,
+      };
+      if (!opts.dryRun) queue.push(entry);
+      queued.push({ slug, scheduleIso: entry.scheduleIso, trial: entry.trial, checks: pf.checks });
+      cursorMs = schedDate.getTime() + Math.max(opts.spacingHours, acctCtx.minGapHours) * 3600 * 1000;
+    }
+    if (!opts.dryRun) saveQueue(queue);
+    console.log(JSON.stringify({ status: opts.dryRun ? 'DRY_RUN_QUEUE_BATCH' : 'BATCH_QUEUED', count: queued.length, queued }, null, 2));
+    return;
+  }
 
   if (opts.recordManual) {
     if (!opts.mediaId || (!opts.slug && !opts.mp4)) {
@@ -333,6 +464,10 @@ async function main() {
     for (const item of queue) {
       if (item.status === 'PENDING' && Date.parse(item.scheduleIso) <= now) {
         const pf = preflightValidate(item);
+        if (opts.dryRun) {
+          results.push({ id: item.id, slug: item.slug, status: 'DRY_RUN_DUE', checks: pf.checks });
+          continue;
+        }
         const pub = await publishToInstagramGraph(item, pf);
         item.status = 'PUBLISHED';
         item.publishedAt = new Date().toISOString();
@@ -347,8 +482,8 @@ async function main() {
         results.push({ id: item.id, ...pub });
       }
     }
-    saveQueue(queue);
-    console.log(JSON.stringify({ ranAt: new Date().toISOString(), publishedCount: results.length, results }, null, 2));
+    if (!opts.dryRun) saveQueue(queue);
+    console.log(JSON.stringify({ ranAt: new Date().toISOString(), dryRun: opts.dryRun, publishedCount: results.length, results }, null, 2));
     return;
   }
 

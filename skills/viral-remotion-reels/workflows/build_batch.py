@@ -635,13 +635,57 @@ rotating_fmts = [
     and (f.get("ownAccountPerformance") or {}).get("transferStatus") != "UNDERPERFORMING_ON_OWN"
 ] or all_rotating_fmts
 golden_fmts = active_benchmarks.get("goldenFormats", [])
-default_slots = [
-    ("SOFT_SELL", "MECHANISM_CURIOSITY", rotating_fmts[3]["id"] if len(rotating_fmts) > 3 else "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity"),
-    ("MEDIUM_SELL", "BLIND_AB_MYSTERY", golden_fmts[1]["id"] if len(golden_fmts) > 1 else "golden-02-reelfactory-blueprint-schematic"),
-    ("MEDIUM_SELL", "LIVE_TEARDOWN_REWRITE", rotating_fmts[2]["id"] if len(rotating_fmts) > 2 else "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson"),
-    ("HARD_SELL", "PAIN_TO_PRODUCT_DEMO", rotating_fmts[0]["id"] if len(rotating_fmts) > 0 else "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature"),
-    ("MEDIUM_SELL", "INTERACTIVE_EYE_TEST", rotating_fmts[1]["id"] if len(rotating_fmts) > 1 else "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas"),
+self_golden_fmts = active_benchmarks.get("selfGoldenFormats", [])
+
+# True 70/30 Exploit + Explore dynamic slot allocator (100% Explore on Day-1 cold start)
+tracked_published = int(next_batch_recs.get("trackedPublishedReels", 0) or 0)
+exploit_targets = (next_batch_recs.get("batchBlueprint") or {}).get("exploitTargets") or {}
+exploit_styles = exploit_targets.get("styles") or []
+exploit_archs = exploit_targets.get("storyArchetypes") or []
+exploit_tiers = exploit_targets.get("sellTiers") or []
+
+fallback_explore_slots = [
+    ("SOFT_SELL", "MECHANISM_CURIOSITY", rotating_fmts[3]["id"] if len(rotating_fmts) > 3 else "w52-soft-ig-DegBX3qB-FP-app-engineering-mechanism-curiosity", "minimalistic"),
+    ("MEDIUM_SELL", "BLIND_AB_MYSTERY", golden_fmts[1]["id"] if len(golden_fmts) > 1 else "golden-02-reelfactory-blueprint-schematic", "blueprint"),
+    ("MEDIUM_SELL", "LIVE_TEARDOWN_REWRITE", rotating_fmts[2]["id"] if len(rotating_fmts) > 2 else "w52-medium-b-ig-DhVXhMmqV9E-post2all-live-rewrite-lesson", "bouncy"),
+    ("HARD_SELL", "PAIN_TO_PRODUCT_DEMO", rotating_fmts[0]["id"] if len(rotating_fmts) > 0 else "w52-hard-ig-DYSC48Xo9Dy-noahmgfx-saas-pain-to-feature", "tech"),
+    ("MEDIUM_SELL", "INTERACTIVE_EYE_TEST", rotating_fmts[1]["id"] if len(rotating_fmts) > 1 else "w52-medium-a-ig-DfrvfEtHP8j-post2all-85pct-value-15pct-saas", "minimalistic"),
 ]
+
+n_reels = len(reel_specs)
+exploit_quota = int(round(n_reels * 0.65)) if (tracked_published >= 3 and (self_golden_fmts or exploit_archs)) else 0
+default_slots = []
+for slot_i in range(n_reels):
+    if slot_i < exploit_quota:
+        if slot_i < len(self_golden_fmts):
+            sg = self_golden_fmts[-(slot_i + 1)]
+            default_slots.append((
+                sg.get("sellIntensity") or "MEDIUM_SELL",
+                sg.get("storyArchetype") or "MECHANISM_CURIOSITY",
+                sg.get("id"),
+                sg.get("styleId") or "minimalistic",
+            ))
+        else:
+            fb = fallback_explore_slots[slot_i % len(fallback_explore_slots)]
+            default_slots.append((
+                exploit_tiers[slot_i % len(exploit_tiers)] if exploit_tiers else fb[0],
+                exploit_archs[slot_i % len(exploit_archs)] if exploit_archs else fb[1],
+                fb[2],
+                exploit_styles[slot_i % len(exploit_styles)] if exploit_styles else fb[3],
+            ))
+    else:
+        exp_idx = slot_i - exploit_quota
+        if exp_idx < len(rotating_fmts):
+            rf = rotating_fmts[exp_idx]
+            default_slots.append((
+                rf.get("sellIntensity") or "MEDIUM_SELL",
+                rf.get("storyArchetype") or "INTERACTIVE_EYE_TEST",
+                rf.get("id"),
+                rf.get("styleId") or "minimalistic",
+            ))
+        else:
+            default_slots.append(fallback_explore_slots[slot_i % len(fallback_explore_slots)])
+
 used_voices = set()
 
 jobs = []
@@ -649,13 +693,13 @@ for idx, sp in enumerate(reel_specs):
     prod = sp["product"]
     cid = sp["compId"]
     slg = sp["slug"]
-    sty = sp.get("styleId", "minimalistic")
+    def_sell, def_arch, def_fmt, def_style = default_slots[idx % len(default_slots)]
+    sty = sp.get("styleId") or def_style
     raw_voice = sp.get("voice", "").lower()
     if not raw_voice or raw_voice in used_voices:
         raw_voice = next((v for v in DISTINCT_VOICE_POOL if v not in used_voices), DISTINCT_VOICE_POOL[idx % len(DISTINCT_VOICE_POOL)])
     used_voices.add(raw_voice)
     voice = raw_voice
-    def_sell, def_arch, def_fmt = default_slots[idx % len(default_slots)]
     sell_tier = sp.get("sellIntensity") or def_sell
     story_arch = sp.get("storyArchetype") or def_arch
     fmt_src = sp.get("formatSourceId") or def_fmt
