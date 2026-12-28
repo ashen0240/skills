@@ -1,8 +1,8 @@
 # Weekly Studio Hygiene Rulebook (`HYGIENE.md`)
 
 Canonical rulebook governing the two weekly Antigravity background automations:
-1. **`Weekly Skills Drift & Streamlining`** (`weekly-skills-hygiene`) — Sundays at 9:00 AM `America/Los_Angeles`
-2. **`Weekly Drive & GitHub Hygiene`** (`weekly-drive-github-hygiene`) — Sundays at 9:30 AM `America/Los_Angeles`
+1. **`Weekly Skills Drift & Streamlining`** (`weekly-skills-hygiene`) — Mondays, Wednesdays, and Fridays at 9:00 AM `America/Los_Angeles`
+2. **`Weekly Drive & GitHub Hygiene`** (`weekly-drive-github-hygiene`) — Mondays, Wednesdays, and Fridays at 9:30 AM `America/Los_Angeles`
 
 Edit this file anytime to tighten naming conventions, protect folders/repos, or adjust cleanup thresholds without editing cron configs.
 
