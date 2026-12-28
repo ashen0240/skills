@@ -605,7 +605,7 @@ function tightenInterSentencePauses(mp3Path, alignment, targetGapSec = 0.165, ma
   writeFileSync(wavOutPath, Buffer.concat([hdr, Buffer.from(outSamples.buffer, outSamples.byteOffset, pcmByteLen)]));
   execFileSync(
     ffBin,
-    ['-y', '-i', wavOutPath, '-c:a', 'libmp3lame', '-b:a', '192k', tmpOut],
+    [...ffPrefix, '-y', '-i', wavOutPath, '-c:a', 'libmp3lame', '-b:a', '192k', tmpOut],
     { env: ffEnv, stdio: 'pipe' },
   );
   writeFileSync(mp3Path, readFileSync(tmpOut));

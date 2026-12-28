@@ -96,12 +96,15 @@ def find_ffmpeg(env):
         run_env = dict(env)
         run_env["PATH"] = f"{wrapper_dir}:/usr/local/bin:/opt/homebrew/bin:" + run_env.get("PATH", "/usr/bin:/bin")
         return str(wrapper_ffmpeg), str(wrapper_dir), run_env
-    remotion_dir = Path.home() / "repos" / "reels-factory" / "node_modules" / "@remotion" / "compositor-darwin-arm64"
-    remotion_ffmpeg = remotion_dir / "ffmpeg"
-    if remotion_ffmpeg.exists():
-        run_env = dict(env)
-        run_env["DYLD_LIBRARY_PATH"] = str(remotion_dir)
-        return str(remotion_ffmpeg), str(remotion_dir), run_env
+    remotion_base = Path.home() / "repos" / "reels-factory" / "node_modules" / "@remotion"
+    if remotion_base.exists():
+        for remotion_dir in sorted(remotion_base.glob("compositor-*")):
+            remotion_ffmpeg = remotion_dir / "ffmpeg"
+            if remotion_ffmpeg.exists():
+                run_env = dict(env)
+                run_env["DYLD_LIBRARY_PATH"] = str(remotion_dir)
+                run_env["LD_LIBRARY_PATH"] = f"{remotion_dir}:{run_env['LD_LIBRARY_PATH']}" if run_env.get("LD_LIBRARY_PATH") else str(remotion_dir)
+                return str(remotion_ffmpeg), str(remotion_dir), run_env
     return "ffmpeg", None, dict(env)
 
 
