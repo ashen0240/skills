@@ -1,8 +1,9 @@
 # Weekly Studio Hygiene Rulebook (`HYGIENE.md`)
 
-Canonical rulebook governing the two weekly Antigravity background automations:
+Canonical rulebook governing the three recurring Antigravity background automations:
 1. **`Weekly Skills Drift & Streamlining`** (`weekly-skills-hygiene`) — Mondays, Wednesdays, and Fridays at 9:00 AM `America/Los_Angeles`
 2. **`Weekly Drive & GitHub Hygiene`** (`weekly-drive-github-hygiene`) — Mondays, Wednesdays, and Fridays at 9:30 AM `America/Los_Angeles`
+3. **`Weekly Fleet Patch`** (`weekly-fleet-patch`) — Mondays at 10:00 AM `America/Los_Angeles` (PR-first; zero-op exit when all apps pass)
 
 Edit this file anytime to tighten naming conventions, protect folders/repos, or adjust cleanup thresholds without editing cron configs.
 
@@ -108,3 +109,15 @@ Edit this file anytime to tighten naming conventions, protect folders/repos, or 
      - **Tracked Junk & Formatting**: Remove `.DS_Store` files in `/Users/andy/repos`, check for tracked `.DS_Store` / build artifacts / missing `.gitignore` rules or malformed `README.md` headers in active repos, and open a `chore/repo-hygiene-YYYY-MM-DD` PR when fixes are needed.
      - **Branch, PR & CI Health**: Check open PRs, stale merged remote branches, and recent failed GitHub Actions workflows across active repos; prune already-merged `chore/*-hygiene-*` branches and summarize open items.
      - **Local vs. Remote Sync**: Report any local repo in `/Users/andy/repos` that has uncommitted changes, unpushed commits, missing `.git`, or a remote URL that doesn't resolve on GitHub (e.g. renamed or uncreated remote).
+
+---
+
+## Automation 3: `Weekly Fleet Patch` (`weekly-fleet-patch`)
+
+- **Schedule:** Mondays at 10:00 AM `America/Los_Angeles` (right after `weekly-skills-hygiene`).
+- **Procedure:** Follow `skills/studio-pipeline/steps/fleet-patch.md`:
+  1. Pull latest `ashen0240/skills` and `ashen0240/web-apps` via `sync-from-github.sh`.
+  2. Run `node ~/repos/skills/scripts/fleet-audit.mjs --source-only --json`. If all apps pass, exit immediately and report `"Fleet 100% clean — no PR needed."`
+  3. If any apps fail, check for an existing open `chore/fleet-patch-*` PR in `ashen0240/web-apps` (update/supersede cleanly rather than duplicating), branch `chore/fleet-patch-YYYY-MM-DD`, patch **only** failing apps in parallel, and run the **2-Tier Fleet QA Gate** (Tier 1 deterministic build/lint/test/gate; Tier 2 adds `vite preview` desktop `1440x900` + mobile `390x844` zero-console-error / zero-overflow / `#agent-live-status` / `__AGENT_TOOLS__` smoke check for any UI/DOM edit).
+  4. Apply the **Safety Cap**: if an app requires a large/risky refactor instead of a surgical fix, skip it and document it in the PR body.
+  5. Open a single Pull Request in `ashen0240/web-apps` with before/after audit results and Tier 1/2 QA summary. Never push straight to `main` or live `.com` unattended.

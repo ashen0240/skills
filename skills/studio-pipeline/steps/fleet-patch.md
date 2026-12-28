@@ -30,19 +30,28 @@ Use this lightweight mode instead of rerunning `studio-pipeline` Steps `00–15`
 - Skip the source app where the fix was already made and skip any app that already passes the target check.
 - List the exact target slugs (e.g., `safezonecrop`, `splithue`, `swifttabs`, `zonescrub`) and the exact 1–3 items each app needs.
 
-### 3. Apply Surgical Patches in Parallel
+### 3. Apply Surgical Patches in Parallel + 2-Tier Fleet QA Gate
 - For 2+ affected apps, spawn **parallel subagents** (one per app slug in `apps/<slug>/`) with a tight, scoped brief:
   - Edit **only** files inside `apps/<slug>/` needed for the specific delta.
   - Preserve each app's unique visual identity, copy, and architecture (never homogenize apps or introduce cross-app coupling).
-  - Run the app's full verification suite:
-    ```bash
-    npm --prefix apps/<slug> run lint && npm --prefix apps/<slug> run typecheck && npm --prefix apps/<slug> test && npm --prefix apps/<slug> run build
-    node ~/repos/skills/scripts/verify-repo-gates.mjs apps/<slug> --stage=prod
-    ```
+  - **Safety Cap:** If an app needs a large/risky architectural refactor rather than a surgical fix, skip patching that app automatically and flag it in the PR summary instead of forcing regressions.
+  - **Run the 2-Tier QA Gate based on files touched:**
+    - **Tier 1 (Non-UI patches — telemetry, `/llms.txt`, meta/CSP, configs, scripts):**
+      ```bash
+      npm --prefix apps/<slug> run lint && npm --prefix apps/<slug> run typecheck && npm --prefix apps/<slug> test && npm --prefix apps/<slug> run build
+      node ~/repos/skills/scripts/verify-repo-gates.mjs apps/<slug> --stage=prod
+      ```
+    - **Tier 2 (Any UI, CSS, DOM, or `__AGENT_TOOLS__` patch):** Everything in Tier 1 **plus** a fast local `vite preview` browser smoke check on each patched app:
+      - Desktop (`1440x900`) and mobile (`390x844`) render with **zero console/page errors** and **zero horizontal overflow**.
+      - Verify `#agent-live-status` is screen-reader-only (`sr-only`) and `window.__AGENT_TOOLS__` responds cleanly.
+      - Visual sanity check on the touched screen/component only (no full 4-agent critic PDFs).
 - If only 1 app needs a tiny edit, patch it directly without spawning subagents.
 
-### 4. Re-Audit, Push Once, and Deploy Only Changed Apps
+### 4. Re-Audit, Ship Safely (PR-First for Scheduled Runs), and Deploy Only Changed Apps
 1. Run `node ~/repos/skills/scripts/fleet-audit.mjs --only=<patched-slugs> --stage=prod` and confirm 100% PASS for every patched app.
-2. In `ashen0240/web-apps`, commit with a clear message (e.g. `fix(fleet): propagate <rule-or-fix> across <slugs>`), `git pull --rebase origin main`, and push to `origin/main`.
-3. If `ashen0240/skills` was also updated (e.g. new rule in `verify-repo-gates.mjs`), run `./scripts/sync-skills-remote.sh "<commit message>"`.
-4. Deploy **only the modified apps** to Cloudflare Pages via `pack-pages-deploy.mjs` (if the user requested live deploy; otherwise push to `main` and let CI verify).
+2. **Scheduled / Automated Weekly Runs (`weekly-fleet-patch`):**
+   - Always work on branch `chore/fleet-patch-YYYY-MM-DD` in `ashen0240/web-apps`, open a single Pull Request with the before/after `fleet-audit.mjs` output + Tier 1/2 QA results, and **never** push directly to `main` or live `.com` unattended.
+3. **Interactive User-Requested Runs:**
+   - Commit with a clear message (e.g. `fix(fleet): propagate <rule-or-fix> across <slugs>`), `git pull --rebase origin main`, and push to `origin/main`.
+   - Deploy **only the modified apps** to Cloudflare Pages via `pack-pages-deploy.mjs` when requested.
+4. If `ashen0240/skills` was also updated (e.g. new rule in `verify-repo-gates.mjs`), run `./scripts/sync-skills-remote.sh "<commit message>"`.
