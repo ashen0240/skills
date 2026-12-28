@@ -2,27 +2,23 @@
 
 Single-repo portable setup containing **all 4 Antigravity studio skills**, **100% pure-AI `@reelfactory.dev` golden benchmarks**, and the **49-component React/Remotion + ElevenLabs Motion-UI Video Engine (`reels-factory/`)** so any laptop is ready in one command.
 
-## 1-Command Setup on Any Laptop (macOS / Linux)
+## 1-Command Setup on Any Laptop or Remote Cloud Agent (macOS / Linux)
 
 ```bash
 mkdir -p ~/repos
-git clone git@github.com:ashen0240/skills.git ~/repos/skills
+git clone https://github.com/ashen0240/skills.git ~/repos/skills   # or git@github.com:ashen0240/skills.git
 ~/repos/skills/install.sh
 ```
 
-Add your ElevenLabs API key (plus optional ScrapeCreators/Apify key for `ig-reels-scout` broad IG scraping and Meta Graph API credentials for `04 · POST` / `05 · LEARN`) to `~/repos/reels-factory/.env`:
-```bash
-ELEVENLABS_API_KEY=sk_...
-SCRAPECREATORS_API_KEY=...   # or APIFY_API_TOKEN=... for broad IG Reels scraping
-IG_USER_ID=...
-IG_ACCESS_TOKEN=...
-```
-
-What `./install.sh` sets up automatically:
-1. Symlinks all 4 skills (`studio-pipeline`, `viral-remotion-reels`, `ig-reels-scout`, `impeccable-ui`) into `~/.gemini/config/skills/`.
+What `./install.sh` sets up automatically (zero manual secret wrangling!):
+1. Symlinks all 4 skills (`studio-pipeline`, `viral-remotion-reels`, `ig-reels-scout`, `impeccable-ui`) into `~/.gemini/config/skills/` and registers `plugins/` (`deadlock-guard`, `skills-auto-sync`).
 2. Links `~/repos/reels-factory -> ~/repos/skills/reels-factory`.
-3. Runs `npm install`, synthesizes tactile studio foley WAVs (`node scripts/generate-sfx.mjs`), and verifies `npx tsc --noEmit`.
-4. Configures architecture-portable `bin/ffmpeg` and `bin/ffprobe` wrappers.
+3. Runs `npm install`, synthesizes tactile studio foley WAVs + 3 music beds (`node scripts/generate-sfx.mjs`), and ensures a headless Chrome/Chromium binary is available on Linux or macOS.
+4. Auto-hydrates `reels-factory/.env` (from cloud env vars OR private owner-only `My Drive > work > _Secrets/reels-factory.env`) and downloads the flagship golden benchmark `.mp4` from Google Drive (`node scripts/hydrate-remote.mjs`).
+5. Runs `node scripts/doctor-remote.mjs` to verify both the Website workflow (PDF export, Drive CLI) and Reels workflow (FFmpeg, ElevenLabs secrets, golden MP4, SFX/beds, TypeScript) end-to-end.
+
+> **Rotating secrets:** Update `~/repos/reels-factory/.env` locally, then run `node ~/repos/skills/scripts/hydrate-remote.mjs --push-secrets` to sync the private Google Drive vault (never committed to GitHub).
+> **Uploading artifacts to Google Drive:** Use `node ~/repos/skills/scripts/upload-drive-safe.mjs` for website PDFs/QA reports and `node ~/repos/skills/scripts/sync-artifacts-drive.mjs reels <outDir> <driveReelsFolderId>` for Reels MP4s + `Storyboards/`.
 
 ---
 

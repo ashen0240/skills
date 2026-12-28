@@ -6,7 +6,7 @@ SKILLS_TARGET_DIR="${HOME}/.gemini/config/skills"
 PLUGINS_CONFIG_JSON="${HOME}/.gemini/config/plugins.json"
 REPOS_DIR="${HOME}/repos"
 
-echo "==> [1/4] Symlinking Antigravity skills & registering plugins in ~/.gemini/config ..."
+echo "==> [1/5] Symlinking Antigravity skills & registering plugins in ~/.gemini/config ..."
 mkdir -p "${SKILLS_TARGET_DIR}" "${HOME}/.gemini/config"
 for skill_dir in "${REPO_ROOT}/skills/"*; do
   if [ -d "${skill_dir}" ]; then
@@ -35,7 +35,7 @@ with open(cfg_path, "w", encoding="utf-8") as f:
 print(f"    Registered plugins directory {plugins_dir} in {cfg_path}")
 PY
 
-echo "==> [2/4] Linking ~/repos/reels-factory -> ${REPO_ROOT}/reels-factory ..."
+echo "==> [2/5] Linking ~/repos/reels-factory -> ${REPO_ROOT}/reels-factory ..."
 mkdir -p "${REPOS_DIR}"
 if [ ! -e "${REPOS_DIR}/reels-factory" ] || [ -L "${REPOS_DIR}/reels-factory" ]; then
   ln -sfn "${REPO_ROOT}/reels-factory" "${REPOS_DIR}/reels-factory"
@@ -44,19 +44,27 @@ else
   echo "    NOTE: ${REPOS_DIR}/reels-factory already exists as a real directory; leaving intact."
 fi
 
-echo "==> [3/4] Installing Remotion & 49-Component Motion-UI dependencies ..."
+echo "==> [3/5] Installing Remotion & 49-Component Motion-UI dependencies ..."
 cd "${REPO_ROOT}/reels-factory"
-if [ ! -f ".env" ] && [ -f ".env.example" ]; then
-  cp .env.example .env
-  echo "    Created reels-factory/.env from .env.example (add ELEVENLABS_API_KEY to synthesize VO)."
-fi
 npm install
 node scripts/generate-sfx.mjs
-npx tsc --noEmit
+# Ensure headless browser exists on Linux cloud agents where system Chrome may be absent
+if ! node -e "import('./../scripts/lib/runtime-bins.mjs').then(m => process.exit(m.findChromeBinary([process.cwd()]) ? 0 : 1))" 2>/dev/null; then
+  echo "    No system Chrome/Chromium detected; installing Remotion headless browser..."
+  npx remotion browser ensure
+fi
 
-echo "==> [4/4] Making portable bin/ffmpeg, bin/ffprobe & sync-skills-remote.sh executable ..."
-chmod +x "${REPO_ROOT}/bin/ffmpeg" "${REPO_ROOT}/bin/ffprobe" "${REPO_ROOT}/scripts/sync-skills-remote.sh"
+echo "==> [4/5] Making portable bin & sync/hydrate scripts executable ..."
+chmod +x "${REPO_ROOT}/bin/ffmpeg" "${REPO_ROOT}/bin/ffprobe" \
+  "${REPO_ROOT}/scripts/sync-skills-remote.sh" \
+  "${REPO_ROOT}/scripts/hydrate-remote.mjs" \
+  "${REPO_ROOT}/scripts/sync-artifacts-drive.mjs" \
+  "${REPO_ROOT}/scripts/doctor-remote.mjs" \
+  "${REPO_ROOT}/scripts/upload-drive-safe.mjs"
+
+echo "==> [5/5] Auto-hydrating secrets & golden benchmarks from Google Drive + running doctor ..."
+node "${REPO_ROOT}/scripts/hydrate-remote.mjs" || true
+node "${REPO_ROOT}/scripts/doctor-remote.mjs"
 
 echo ""
-echo "Done! All 4 skills + the 49-component ReelFactory v5.0 engine (100% ElevenLabs) are ready."
-echo "Only remaining secret on a brand-new laptop: set ELEVENLABS_API_KEY in ${REPO_ROOT}/reels-factory/.env"
+echo "Done! Website + ReelFactory v5.0 workflows are ready on $(uname -s)/$(uname -m)."
