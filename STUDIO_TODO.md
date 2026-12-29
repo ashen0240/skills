@@ -12,6 +12,7 @@
 - [ ] `[splithue]` **2-Click Bing Webmaster Tools Import (20 sec, currently 0 Bing indexed):** Open https://www.bing.com/webmasters → sign in as `ashen0246@gmail.com` → **Import from Google Search Console** → import `splithue.com` + `sitemap.xml` (all 13 URLs; covers Bing, Yahoo, DuckDuckGo, Ecosia, Copilot, ChatGPT Search).
 - [ ] `[splithue]` **Optional: Request Indexing on SplitHue's 7 remaining unindexed spoke URLs in GSC UI** *(6/13 already indexed including `/pdf-colorblind-checker/`)*: `/colorblind-palette-checker/`, `/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`.
 - [ ] `[ops]` **Paste Studio Core Principles + Ops Map into Global Rules (15 sec, local desktop):** Open **Antigravity Desktop App → Plugins → Skills & Rules → Global Rules** (or `~/.gemini/GEMINI.md`) and paste **Section 0** and **Section 4** from `ashen0240/skills/AGENTS.md`.
+- [ ] `[ops]` **Connect Antigravity Quota Sync on laptop (10 sec):** Run `git -C ~/repos/skills pull --rebase && ~/repos/skills/scripts/install-agy-usage-sync.sh` to stream live 5-hour & weekly model quota bars every 5 min to `web-studio-operations.pages.dev`.
 - [ ] `[ops]` **(Optional 1-time unlock) Add `GITHUB_TODO_TOKEN` to `web-studio-operations` Pages secrets** *(fine-grained PAT scoped ONLY to `ashen0240/skills` Contents Read & Write)* so checking off or adding tasks on your phone commits directly to `STUDIO_TODO.md`.
 
 ---
