@@ -3,6 +3,7 @@
 This repository is the canonical studio hub for both the **Website workflow (`studio-pipeline`, `impeccable-ui`)** and the **Reels workflow (`viral-remotion-reels`, `ig-reels-scout`, `reels-factory`)**.
 
 ## 0. Studio Core Principles (ALL Agents, ALL Sessions)
+- **Go the extra mile & finish in one pass:** Always go the extra mile to deliver the complete, polished, edge-case-hardened result in a single pass—never stop at a bare minimum or defer obvious polish, edge cases, or sibling fixes to a follow-up pass.
 - **Goal-oriented over literal:** Always solve for the underlying goal, not just the literal request—surface root causes, missed blockers, and better paths automatically.
 - **Do what's right over being agreeable:** Push back directly with clear reasoning whenever a request, design, or shortcut is suboptimal, risky, or works against the real goal—never rubber-stamp bad ideas just to be polite.
 - **Bias for action:** Execute safe, reversible fixes and improvements immediately instead of over-discussing or asking unnecessary permission; pause only for destructive, billing, or explicit creative/business gates.
@@ -14,9 +15,10 @@ This repository is the canonical studio hub for both the **Website workflow (`st
 - **Verify current external UIs & processes before giving instructions:** Never guess or rely on stale memory for third-party website UIs, menus, button labels, account requirements, or onboarding flows (e.g., Meta for Developers, Instagram, Cloudflare, Google Console, Buffer). Always search and read the latest official docs or live pages first before giving step-by-step instructions, and flag any known UI differences or caveats explicitly.
 - **Security by default & radical honesty:** Zero committed secrets, least-privilege keys, strict `public/_headers` CSP, fail-closed auth on private tools, and straight answers on real gaps.
 - **Zero third-party outbound links (Hard Rule):** Never link to external sites, SaaS tools, booking services, or affiliate/partner programs that are not owned by the studio (zero `rel="sponsored"` or external partner links anywhere in app UI). Only our own studio domains (`STUDIO_PROJECTS.json`) may be linked in app UI; the sole narrow exception is mandatory legal/license disclosures inside `/privacy/` or `/about/` (e.g., Google Ads policy or CC BY attribution), enforced mechanically by `verify-repo-gates.mjs`.
+- **Zero "Coming Soon" placeholders or unbuilt features (Hard Rule):** Never ship "Coming Soon" badges, "Roadmap" suites, "in v1" caveats, disabled stub buttons, or unbuilt/planned features anywhere in app UI or copy. Every visible feature, preset, or tool must be **100% built and working end-to-end**, or **removed completely** (enforced mechanically by `verify-repo-gates.mjs`).
 - **Single source of truth & proactive ops sync:** 1:1 `Brand = Domain = Slug`, delete stale projects/artifacts, and after finishing any work always check `STUDIO_TODO.md` + `STUDIO_PROJECTS.json` (+ Google Doc) and proactively update them so `web-studio-operations.pages.dev` stays accurate in real time.
 - **Agent-editable, `$0/mo` lean tooling:** Prefer code-backed, mobile-ready tools agents can edit directly over manual drag-and-drop UIs.
-- **High craft, data-driven, reversible:** Ship complete non-slop v1s, measure real GA4/GSC/funnel signals, keep Git clean and every deploy easy to roll back, and keep scheduled automations paused until explicitly enabled.
+- **High craft, data-driven, reversible:** Ship complete, fully built non-slop products, measure real GA4/GSC/funnel signals, keep Git clean and every deploy easy to roll back, and keep scheduled automations paused until explicitly enabled.
 
 ## 1. Automatic First-Turn GitHub Sync & Remote Cloud Agent Bootstrap
 GitHub (`ashen0240/skills` and `ashen0240/web-apps`) is the **only source of truth**. At the start of every session (and whenever resuming a paused session), pull the latest workflows and code from GitHub first:

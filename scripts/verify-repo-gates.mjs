@@ -66,6 +66,8 @@ let hasSelfClosingAgentLiveStatus = false;
 
 const FAUX_ICON_GLYPH_RE = /[✦⏳★↺⌖]|['"`]✓\s+|[>}][\s]*✓\s+[A-Za-z0-9]/;
 const NUMBERED_EYEBROW_RE = /[>}][\s]*[1-9]\s*·\s*[A-Z]{3,}/;
+const UNBUILT_PLACEHOLDER_RE =
+  /\b(coming soon|under construction|not yet implemented|stay tuned|roadmap suites|planned capabilities|launching soon|available soon|beta soon|in v1)\b/i;
 
 // Hard Rule: Zero third-party outbound links — load owned studio domains dynamically.
 const ownedStudioDomains = new Set([
@@ -98,6 +100,7 @@ try {
   // ignore
 }
 let uiThirdPartyLinks = 0;
+let unbuiltPlaceholderLeaks = 0;
 
 for (const file of srcFiles) {
   const text = readFileSync(file, 'utf8');
@@ -116,6 +119,13 @@ for (const file of srcFiles) {
   if (!file.endsWith('.test.ts') && /\b(TODO|FIXME|HACK)\b/.test(text)) {
     todoMarkers++;
     fail(`Leftover TODO/FIXME/HACK marker in ${file} (Codebase-as-a-Garden rule).`);
+  }
+  if (!file.endsWith('.test.ts') && !file.endsWith('.test.tsx') && UNBUILT_PLACEHOLDER_RE.test(text)) {
+    const m = text.match(UNBUILT_PLACEHOLDER_RE);
+    unbuiltPlaceholderLeaks++;
+    fail(
+      `Forbidden coming-soon / unbuilt placeholder ("${m?.[0]}") found in ${file}. Every visible feature must be 100% built and working end-to-end, or removed completely.`,
+    );
   }
   const isUiView =
     (file.includes('/src/components/') || file.endsWith('/src/App.tsx')) && !file.endsWith('.test.tsx');
@@ -163,7 +173,21 @@ for (const file of srcFiles) {
     }
   }
 }
+const seoRoutesPathForStubScan = join(repoDir, 'seo-routes.json');
+if (existsSync(seoRoutesPathForStubScan)) {
+  const seoRaw = readFileSync(seoRoutesPathForStubScan, 'utf8');
+  if (UNBUILT_PLACEHOLDER_RE.test(seoRaw)) {
+    const m = seoRaw.match(UNBUILT_PLACEHOLDER_RE);
+    unbuiltPlaceholderLeaks++;
+    fail(
+      `Forbidden coming-soon / unbuilt placeholder ("${m?.[0]}") found in ${seoRoutesPathForStubScan}. Remove all "in v1" / "coming soon" / roadmap placeholder copy.`,
+    );
+  }
+}
 if (todoMarkers === 0) pass('Zero TODO/FIXME/HACK debt markers in src/');
+if (unbuiltPlaceholderLeaks === 0) {
+  pass('Zero "Coming Soon" / "Roadmap" / "in v1" unbuilt feature placeholders in src/ and seo-routes.json');
+}
 if (rawViewUseEffects === 0) pass('Zero raw useEffect() calls in UI views (src/components/** & App.tsx)');
 if (uiThirdPartyLinks === 0) {
   pass('Zero third-party outbound / affiliate links in UI views (owned studio domains only)');
