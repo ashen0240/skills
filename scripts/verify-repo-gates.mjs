@@ -763,10 +763,18 @@ if (stage === 'prod') {
     }
 
     const expectedFeedback = `mailto:hello@${currentHost}`;
+    const hasFeedbackInUi = srcFiles.some(
+      (f) =>
+        (f.includes('/src/components/') || f.endsWith('/src/App.tsx')) &&
+        !f.endsWith('.test.tsx') &&
+        readFileSync(f, 'utf8').includes(expectedFeedback),
+    );
     if (currentHost && !indexHtml.includes(expectedFeedback)) {
       fail(`v7.14 Trust & Feedback Gate: dist/index.html missing feedback email link (${expectedFeedback}).`);
+    } else if (currentHost && !hasFeedbackInUi) {
+      fail(`v7.14 Trust & Feedback Gate: React app UI (src/components/** or src/App.tsx) missing visible above-the-fold feedback email link (${expectedFeedback}). Never bury help/feedback email only in the prerendered SEO footer.`);
     } else if (currentHost) {
-      pass(`v7.14 Trust & Feedback Gate: Feedback email (${expectedFeedback}) verified on dist/index.html`);
+      pass(`v7.14 Trust & Feedback Gate: Visible feedback email (${expectedFeedback}) verified in React UI & dist/index.html`);
     }
 
     // Hard Rule: Zero third-party outbound / affiliate links in seo-routes.json
