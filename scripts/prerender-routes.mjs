@@ -126,14 +126,43 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang) {
   graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
 
   if (normPath === '/') {
+    const defaultSameAs = [
+      'https://www.instagram.com/crispwebtools/',
+      'https://crispwebtools.com/',
+      'https://splithue.com/',
+      'https://cleanpagepdf.com/',
+      'https://safezonecrop.com/',
+      'https://timezonebar.com/',
+    ].filter((u) => !u.startsWith(`${siteUrl}/`));
+    const sameAs = Array.from(new Set([...(Array.isArray(config.sameAs) ? config.sameAs : []), ...defaultSameAs]));
+    const orgNode = {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: `${brandName} (CrispWebTools Studio)`,
+      url: `${siteUrl}/`,
+      sameAs,
+    };
+    graph.push(orgNode);
     graph.push({
       '@type': 'WebSite',
       name: brandName,
       url: `${siteUrl}/`,
       inLanguage: routeLang,
-      ...(Array.isArray(config.sameAs) && config.sameAs.length > 0
-        ? { publisher: { '@type': 'Organization', name: brandName, url: `${siteUrl}/`, sameAs: config.sameAs } }
-        : {}),
+      dateModified: route.dateModified || today,
+      publisher: { '@id': `${siteUrl}/#organization` },
+    });
+  }
+  if (Array.isArray(route.howToSteps) && route.howToSteps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      name: route.howToTitle || `How to use ${route.h1 || brandName}`,
+      description: route.description,
+      step: route.howToSteps.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: typeof s === 'string' ? s : s.name,
+        text: typeof s === 'string' ? s : s.text,
+      })),
     });
   }
   if (Array.isArray(route.faqs) && route.faqs.length > 0) {
@@ -159,6 +188,8 @@ function loadLiveStudioSiblings(currentSiteUrl) {
   }
   const candidates = [
     process.env.STUDIO_PRODUCTS_JSON,
+    resolve(cwd, '../web-studio-operations/src/config/products.json'),
+    resolve(cwd, '../../apps/web-studio-operations/src/config/products.json'),
     resolve(cwd, '../web-tool-metrics/src/config/products.json'),
     resolve(cwd, '../../apps/web-tool-metrics/src/config/products.json'),
   ].filter(Boolean);
@@ -337,12 +368,37 @@ for (const route of config.routes || []) {
             .join('')}</ul></nav>`
         : '';
 
+    const tabItems = [
+      '<a href="#seo-overview" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Overview</a>',
+    ];
+    if (specTableBlock) {
+      tabItems.push(
+        '<a href="#seo-specs" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Specs &amp; Comparison</a>',
+      );
+    }
+    if (faqDl) {
+      tabItems.push(
+        '<a href="#frequently-asked-questions" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">FAQ</a>',
+      );
+    }
+    if (relatedNav) {
+      tabItems.push(
+        '<a href="#seo-related-tools" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Related Tools</a>',
+      );
+    }
+    const sectionTabsNav = `<nav id="seo-section-tabs" aria-label="Page sections" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px">${tabItems.join('')}</nav>`;
+    const breadcrumbHtml =
+      normPath !== '/'
+        ? `<nav aria-label="Breadcrumb" style="font-size:0.82rem;opacity:0.75;margin:0 0 10px"><a href="/" style="color:inherit;text-decoration:underline">${escHtml(brandName)}</a> &rsaquo; <span>${escHtml(route.breadcrumbName || route.h1 || route.title)}</span></nav>`
+        : '';
+    const wrappedSpecTable = specTableBlock ? `<div id="seo-specs">${specTableBlock}</div>` : '';
     const customEditorial = route.editorialHtml || '';
     const editorialSection =
-      `<section id="seo-editorial" aria-label="Methodology, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
-      `<h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
+      `<section id="seo-editorial" aria-label="Overview, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
+      `${breadcrumbHtml}${sectionTabsNav}` +
+      `<div id="seo-overview"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${whyBlock}${specTableBlock}${customEditorial}${faqDl}${relatedNav}${studioSiblingsNav}</section>`;
+      `${whyBlock}</div>${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${studioSiblingsNav}</section>`;
     html = html.replace('</body>', `  ${editorialSection}\n</body>`);
   }
 

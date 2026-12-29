@@ -485,6 +485,54 @@ if (!existsSync(secHeadersPath)) {
   }
 }
 
+// 3b. v7.12 On-Site SEO Depth Gate (Comparison/Alternative spoke, /about/ E-E-A-T, Organization JSON-LD, Overview/FAQ tabs, Sibling Mesh)
+if (stage === 'prod') {
+  const seoRoutesFile = join(repoDir, 'seo-routes.json');
+  const distIndexFile = join(repoDir, 'dist', 'index.html');
+  if (existsSync(seoRoutesFile) && existsSync(distIndexFile)) {
+    const seoCfg = JSON.parse(readFileSync(seoRoutesFile, 'utf8'));
+    const routes = seoCfg.routes || [];
+    const hasComparisonSpoke = routes.some((r) => /(-alternative|-vs-)/i.test(String(r.path || '')));
+    if (!hasComparisonSpoke) {
+      fail('v7.12 SEO Depth Gate: seo-routes.json must include at least 1 competitor-alternative or comparison spoke (e.g. /-alternative/ or /-vs-/).');
+    } else {
+      pass('v7.12 SEO Depth Gate: Competitor-alternative / comparison spoke present in seo-routes.json');
+    }
+
+    const hasAboutRoute = routes.some((r) => /^\/about\/?$/i.test(String(r.path || '')));
+    if (!hasAboutRoute) {
+      fail('v7.12 SEO Depth Gate: seo-routes.json must include an /about/ E-E-A-T & methodology route.');
+    } else {
+      pass('v7.12 SEO Depth Gate: /about/ E-E-A-T & methodology route present');
+    }
+
+    const indexHtml = readFileSync(distIndexFile, 'utf8');
+    if (!indexHtml.includes('"@type":"Organization"') && !indexHtml.includes('"@type": "Organization"')) {
+      fail('v7.12 SEO Depth Gate: dist/index.html missing Organization JSON-LD with studio entity graph.');
+    } else {
+      pass('v7.12 SEO Depth Gate: Organization JSON-LD verified on dist/index.html');
+    }
+
+    const hasSectionTabs = indexHtml.includes('id="seo-section-tabs"') || (indexHtml.includes('id="seo-overview"') && indexHtml.includes('id="frequently-asked-questions"'));
+    if (!hasSectionTabs) {
+      fail('v7.12 SEO Depth Gate: dist/index.html missing Overview & FAQ section navigation tabs (upgrade scripts/prerender-routes.mjs to v7.12).');
+    } else {
+      pass('v7.12 SEO Depth Gate: Overview & FAQ section navigation tabs verified on dist/index.html');
+    }
+
+    const currentHost = (() => {
+      try { return new URL(seoCfg.siteUrl).host.replace(/^www\./, '').toLowerCase(); } catch { return ''; }
+    })();
+    const knownSiblings = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'crispwebtools.com', 'timezonebar.com'].filter((d) => d !== currentHost);
+    const linkedSiblings = knownSiblings.filter((d) => indexHtml.includes(`https://${d}`));
+    if (linkedSiblings.length < 2) {
+      fail(`v7.12 SEO Depth Gate: dist/index.html only links to ${linkedSiblings.length} sibling studio domain(s) (require >=2 live studio cross-links via prerender-routes.mjs v7.12).`);
+    } else {
+      pass(`v7.12 SEO Depth Gate: Cross-site sibling mesh verified (${linkedSiblings.length} live studio domains linked)`);
+    }
+  }
+}
+
 // 4. Git Remote Hygiene Check (ensures code is never stranded local-only without a GitHub remote)
 try {
   const originUrl = execFileSync('git', ['remote', 'get-url', 'origin'], {
