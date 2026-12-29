@@ -19,7 +19,7 @@
       "splithue.com",
       "cleanpagepdf.com",
       "cleanpdf.com",
-      "zonescrub.com"
+      "timezonebar.com"
     ]
   },
   "safezonecrop-rf": {
@@ -42,7 +42,7 @@
       "splithue.com",
       "cleanpagepdf.com",
       "cleanpdf.com",
-      "zonescrub.com"
+      "timezonebar.com"
     ]
   },
   "splithue": {
@@ -62,7 +62,7 @@
       "safezonecrop.com",
       "safecropzone.com",
       "cleanpagepdf.com",
-      "zonescrub.com"
+      "timezonebar.com"
     ]
   },
   "splithue-rf": {
@@ -82,29 +82,7 @@
       "safezonecrop.com",
       "safecropzone.com",
       "cleanpagepdf.com",
-      "zonescrub.com"
-    ]
-  },
-  "zonescrub": {
-    "canonicalBrand": "TimezoneBar",
-    "canonicalDomain": "timezonebar.com",
-    "spokenDomainPhrase": "time zone bar dot com",
-    "spokenWordSequence": [
-      "time",
-      "zone",
-      "bar",
-      "dot",
-      "com"
-    ],
-    "compactDomainToken": "timezonebar.com",
-    "forbiddenTokens": [
-      "zonescrub",
-      "zonescrub.com",
-      "scrubzone",
-      "scrubzone.com",
-      "safezonecrop.com",
-      "splithue.com",
-      "cleanpagepdf.com"
+      "timezonebar.com"
     ]
   },
   "timezonebar": {
@@ -122,8 +100,7 @@
     "forbiddenTokens": [
       "zonescrub",
       "zonescrub.com",
-      "scrubzone",
-      "scrubzone.com",
+      "bartimezone.com",
       "safezonecrop.com",
       "splithue.com",
       "cleanpagepdf.com"
@@ -145,25 +122,8 @@
       "cutframe.com",
       "safezonecrop.com",
       "splithue.com",
-      "cleanpagepdf.com"
-    ]
-  },
-  "swifttabs": {
-    "canonicalBrand": "SwiftTabs",
-    "canonicalDomain": "swifttabs.com",
-    "spokenDomainPhrase": "swift tabs dot com",
-    "spokenWordSequence": [
-      "swift",
-      "tabs",
-      "dot",
-      "com"
-    ],
-    "compactDomainToken": "swifttabs.com",
-    "forbiddenTokens": [
-      "tabsswift",
-      "tabsswift.com",
-      "tabswift.com",
-      "cleanpagepdf.com"
+      "cleanpagepdf.com",
+      "timezonebar.com"
     ]
   },
   "cleanpagepdf": {
@@ -187,7 +147,29 @@
       "cleanpdf.com",
       "scrubpagepdf.com",
       "safezonecrop.com",
-      "splithue.com"
+      "splithue.com",
+      "timezonebar.com"
+    ]
+  },
+  "crispwebtools": {
+    "canonicalBrand": "CrispWebTools",
+    "canonicalDomain": "crispwebtools.com",
+    "spokenDomainPhrase": "crisp web tools dot com",
+    "spokenWordSequence": [
+      "crisp",
+      "web",
+      "tools",
+      "dot",
+      "com"
+    ],
+    "compactDomainToken": "crispwebtools.com",
+    "forbiddenTokens": [
+      "swifttabs",
+      "swifttabs.com",
+      "webtoolscrisp.com",
+      "safezonecrop.com",
+      "splithue.com",
+      "cleanpagepdf.com"
     ]
   }
 }

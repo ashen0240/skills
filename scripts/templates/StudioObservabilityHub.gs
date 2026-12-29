@@ -29,7 +29,7 @@ var STUDIO_KNOWN_SITES = [
   { product: 'TimezoneBar', domain: 'timezonebar.com', cfZoneId: '' },
   { product: 'SafeZoneCrop', domain: 'safezonecrop.com', cfZoneId: '' },
   { product: 'SplitHue', domain: 'splithue.com', cfZoneId: '34d82c26ca29eada9a41b26685339e4d' },
-  { product: 'SwiftTabs', domain: 'swifttabs.com', cfZoneId: '' },
+  { product: 'CrispWebTools', domain: 'crispwebtools.com', cfZoneId: '' },
 ];
 
 var CANONICAL_CUSTOM_DIMENSIONS = [

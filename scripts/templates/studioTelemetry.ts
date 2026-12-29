@@ -69,7 +69,7 @@ const STUDIO_SIBLING_DOMAINS = new Set<string>([
   'timezonebar.com',
   'safezonecrop.com',
   'splithue.com',
-  'swifttabs.com',
+  'crispwebtools.com',
 ]);
 
 const SAFE_TOKEN_RE = /^[a-z0-9][a-z0-9_.-]{0,47}$/i;

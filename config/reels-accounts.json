@@ -54,15 +54,15 @@
       "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_TIMEZONEBAR",
       "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_TIMEZONEBAR"
     },
-    "swifttabs": {
-      "product": "swifttabs",
-      "canonicalDomain": "swifttabs.com",
+    "crispwebtools": {
+      "product": "crispwebtools",
+      "canonicalDomain": "crispwebtools.com",
       "nativeOnly": true,
       "defaultTrial": true,
-      "igUserIdEnv": "IG_USER_ID_SWIFTTABS",
-      "igAccessTokenEnv": "IG_ACCESS_TOKEN_SWIFTTABS",
-      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_SWIFTTABS",
-      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_SWIFTTABS"
+      "igUserIdEnv": "IG_USER_ID_CRISPWEBTOOLS",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_CRISPWEBTOOLS",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_CRISPWEBTOOLS",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_CRISPWEBTOOLS"
     }
   }
 }

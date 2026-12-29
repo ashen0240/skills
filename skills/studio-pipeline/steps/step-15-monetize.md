@@ -11,7 +11,7 @@
    - Keep **100% of core tool workflows free with zero `Pro` buttons, zero paywall modals, and zero paid entitlement `/functions` endpoints** (maintaining `$0/mo` static Cloudflare Pages marginal cost).
    - Optionally pair display ads with **1 clearly disclosed, non-gating contextual partner/affiliate link** where genuinely useful to the workflow.
 3. **Scale Both Organic Growth Engines (`15 -> 100+` pSEO Spokes & `20-Reel` Batch):**
-   - **Programmatic SEO Scale (Only if Step 14 GSC Indexing `>=70%`):** Expand `seo-routes.json` + `prerender-routes.mjs` to **50–150+ pre-rendered, preset-configured Hub-and-Spoke URLs** on the product's standalone `.com` + refresh cross-portfolio footer links and `SwiftTabs` directory listings.
+   - **Programmatic SEO Scale (Only if Step 14 GSC Indexing `>=70%`):** Expand `seo-routes.json` + `prerender-routes.mjs` to **50–150+ pre-rendered, preset-configured Hub-and-Spoke URLs** on the product's standalone `.com` + refresh cross-portfolio footer links and `CrispWebTools` directory listings.
    - **20-Reel Matrix Scale:** Batch-render **15–20 fresh variations** of Step 14's highest-retention pinned style & hook formula via `workflows/build_batch.py` (`1.0x` ElevenLabs single-take VO + `-14 LUFS` master + `0.5s` `audit-reel.mjs` + `>=90/100` blind pairwise rubric gate) and upload final `.mp4`s to `<reelsReviewFolderId>`.
 4. **Re-Run Live `.com` 2-Agent Browser QA (`references/two-agent-browser-qa.md`):**
    - Verify live header-bidding ads + CMP + expanded pSEO spokes + zero paywall/copy-law regressions pass with **`0` console errors**, **`0px` mobile overflow**, **`CLS <= 0.1`**, **`INP <= 200ms`**, **`OBVIOUSLY_AI_UI: NO`**, **`MATCHES_BENCHMARK_QUALITY: YES`**, and **`AGENT_USABILITY_PASS: YES`**.

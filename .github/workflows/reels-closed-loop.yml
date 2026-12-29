@@ -74,10 +74,10 @@ jobs:
           IG_ACCESS_TOKEN_SPLITHUE: ${{ secrets.IG_ACCESS_TOKEN_SPLITHUE }}
           IG_USER_ID_CLEANPAGEPDF: ${{ secrets.IG_USER_ID_CLEANPAGEPDF }}
           IG_ACCESS_TOKEN_CLEANPAGEPDF: ${{ secrets.IG_ACCESS_TOKEN_CLEANPAGEPDF }}
-          IG_USER_ID_ZONESCRUB: ${{ secrets.IG_USER_ID_ZONESCRUB }}
-          IG_ACCESS_TOKEN_ZONESCRUB: ${{ secrets.IG_ACCESS_TOKEN_ZONESCRUB }}
-          IG_USER_ID_SWIFTTABS: ${{ secrets.IG_USER_ID_SWIFTTABS }}
-          IG_ACCESS_TOKEN_SWIFTTABS: ${{ secrets.IG_ACCESS_TOKEN_SWIFTTABS }}
+          IG_USER_ID_TIMEZONEBAR: ${{ secrets.IG_USER_ID_TIMEZONEBAR }}
+          IG_ACCESS_TOKEN_TIMEZONEBAR: ${{ secrets.IG_ACCESS_TOKEN_TIMEZONEBAR }}
+          IG_USER_ID_CRISPWEBTOOLS: ${{ secrets.IG_USER_ID_CRISPWEBTOOLS }}
+          IG_ACCESS_TOKEN_CRISPWEBTOOLS: ${{ secrets.IG_ACCESS_TOKEN_CRISPWEBTOOLS }}
         run: |
           node scripts/run-reels-loop.mjs --mode=${{ steps.mode.outputs.run_mode }} ${{ steps.mode.outputs.dry_flag }}
 

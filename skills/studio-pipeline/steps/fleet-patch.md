@@ -28,7 +28,7 @@ Use this lightweight mode instead of rerunning `studio-pipeline` Steps `00–15`
 
 ### 2. Filter to Only Affected Apps
 - Skip the source app where the fix was already made and skip any app that already passes the target check.
-- List the exact target slugs (e.g., `safezonecrop`, `splithue`, `swifttabs`, `zonescrub`) and the exact 1–3 items each app needs.
+- List the exact target slugs (e.g., `safezonecrop`, `splithue`, `crispwebtools`, `timezonebar`) and the exact 1–3 items each app needs.
 
 ### 3. Apply Surgical Patches in Parallel + 2-Tier Fleet QA Gate
 - For 2+ affected apps, spawn **parallel subagents** (one per app slug in `apps/<slug>/`) with a tight, scoped brief:
