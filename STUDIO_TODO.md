@@ -7,12 +7,14 @@
 
 ---
 
-## Do Immediately (Tonight's Manual Queue)
-- [x] `[ops]` **Lock `web-studio-operations.pages.dev` behind Cloudflare Zero Trust Access (30 sec, `$0/mo`):** Open https://one.dash.cloudflare.com/da317bf0f09554a6e1d17b319533608f/access/apps → **Add an application → Self-hosted** → Domain `web-studio-operations.pages.dev` → Policy **Allow → Emails → `ashen0246@gmail.com`** → **Save**, then tell the agent **"Access saved"**.
-- [x] `[splithue]` **2-Click Bing Webmaster Tools Import (20 sec, currently 0 Bing indexed):** Open https://www.bing.com/webmasters → sign in as `ashen0246@gmail.com` → **Import from Google Search Console** → import `splithue.com` + `sitemap.xml` (all 13 URLs; covers Bing, Yahoo, DuckDuckGo, Ecosia, Copilot, ChatGPT Search).
-- [x] `[ops]` **Paste Studio Core Principles + Ops Map into Global Rules (15 sec, local desktop):** Open **Antigravity Desktop App → Plugins → Skills & Rules → Global Rules** (or `~/.gemini/GEMINI.md`) and paste **Section 0** and **Section 4** from `ashen0240/skills/AGENTS.md`.
-- [x] `[ops]` **Connect Antigravity Quota Sync on laptop (10 sec):** Run `git -C ~/repos/skills pull --rebase && ~/repos/skills/scripts/install-agy-usage-sync.sh` to stream live 5-hour & weekly model quota bars every 5 min to `web-studio-operations.pages.dev`.
-- [x] `[ops]` **(Optional 1-time unlock) Add `GITHUB_TODO_TOKEN` to `web-studio-operations` Pages secrets** *(fine-grained PAT scoped ONLY to `ashen0240/skills` Contents Read & Write)* so checking off or adding tasks on your phone commits directly to `STUDIO_TODO.md`.
+## Do Immediately (Active Queue)
+- [ ] `[crispwebtools]` **Finish `@crispwebtools` Instagram Creator profile:** Upload generated CrispWebTools avatar, paste bio + UTM bio links (`splithue.com` + `crispwebtools.pages.dev`), confirm email, enable 2FA, keep Public + Reels sharing on.
+- [ ] `[ops]` **Migrate studio accounts to dedicated business `@gmail.com`** *(deferred until ready)*: Cloudflare profile email, GitHub primary email, GSC Owner, GA4 Admin, GCP Owner, Drive sharing, Cloudflare Access policy, and Instagram email.
+- [x] `[ops]` Lock `web-studio-operations.pages.dev` behind Cloudflare Zero Trust Access (`ashen0246@gmail.com`) + activate fail-closed `REQUIRE_CF_ACCESS=true` in production.
+- [x] `[splithue]` Verify `splithue.com` in Bing Webmaster Tools + submit `sitemap.xml` & all 13 URLs via Bing API (`$BING_WEBMASTER_API_KEY`).
+- [x] `[ops]` Sync Studio Core Principles + Ops Map into local Global Rules (`~/.gemini/GEMINI.md`) and add mandatory end-of-work dashboard sync rule to `AGENTS.md`.
+- [x] `[ops]` Connect Antigravity Quota Sync on laptop (direct Google Sheets push so Cloudflare Access never blocks 5-min updates).
+- [x] `[ops]` Add `GITHUB_TODO_TOKEN` to `web-studio-operations` Pages secrets and redeploy for live 2-way dashboard task sync.
 
 ---
 
@@ -22,15 +24,17 @@
 - [ ] `[ops]` **Update `StudioObservabilityHub.gs`** in Google Sheets (**Extensions → Apps Script**) with the upgraded 15-dim template from `ashen0240/skills/scripts/templates/StudioObservabilityHub.gs`.
 - [x] `[ops]` Add strict security headers (`public/_headers`) + `no-store` API cache + fail-closed `REQUIRE_CF_ACCESS` support to `apps/web-studio-operations`.
 - [x] `[ops]` Add mechanical Security-by-Default & v7.10 telemetry gates to `ashen0240/skills/scripts/verify-repo-gates.mjs` and `studio-pipeline/SKILL.md`.
+- [x] `[ops]` Automate Bing Webmaster Tools verification (`AddSite` + Cloudflare CNAME + `VerifySite` + `SubmitFeed` + `SubmitUrlBatch`) inside `ashen0240/skills/scripts/sync-seo-google.mjs`.
 
 ---
 
 ## P1 — SplitHue (`splithue.com`) Growth & SEO
 - [x] `[splithue]` Verify `splithue.com` in Google Search Console via Site Verification API + Cloudflare DNS TXT.
-- [x] `[splithue]` Submit `https://splithue.com/sitemap.xml` (13 URLs) to GSC + dual IndexNow (`HTTP 200`).
+- [x] `[splithue]` Submit `https://splithue.com/sitemap.xml` (13 URLs) to GSC + Bing Webmaster API + dual IndexNow (`HTTP 200`).
 - [x] `[splithue]` Add static HTML internal `<a href>` spoke links + static `#root` `<h1>` + `www` → apex 301 + 6 workflow-intent spokes (`/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`).
 - [x] `[splithue]` Provision all 15 canonical GA4 Custom Dimensions + 3 Custom Metrics + `output_exported` Key Event on GA4 Property `569802707`.
-- [ ] `[splithue]` **Seed Initial Backlinks & Launch Distribution for `splithue.com`** (#1 ranking lever for Google + Bing/Yahoo/DDG/ChatGPT): Reddit (`r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`), Show HN, Product Hunt, AlternativeTo, GitHub awesome-a11y lists, and short-form Reels/TikTok/Shorts.
+- [ ] `[splithue]` **Seed Initial Backlinks & Launch Distribution for `splithue.com`** (#1 ranking lever for Google + Bing/Yahoo/DDG/ChatGPT): Reddit (`r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`), Show HN, Product Hunt, AlternativeTo, and GitHub `awesome-a11y` lists.
+- [ ] `[splithue]` **Render & publish first SplitHue Reels via ReelFactory** on `@crispwebtools` (+ TikTok / YouTube Shorts).
 
 ---
 
