@@ -1,0 +1,37 @@
+name: API Key Expiry Watchdog
+
+on:
+  schedule:
+    # Every Monday at 7:00 AM PT (15:00 UTC) — exits non-zero when any key is within 30d of expiry,
+    # triggering GitHub's native workflow-failure email notification automatically.
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      warn_days:
+        description: 'Optional warning threshold in days (default: registry per-key setting, 30d)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check-key-expiry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check API key & token expiration dates
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GITHUB_TODO_TOKEN: ${{ secrets.GITHUB_TODO_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.warn_days }}" ]; then
+            node scripts/check-key-expiry.mjs --warn-days="${{ inputs.warn_days }}"
+          else
+            node scripts/check-key-expiry.mjs
+          fi

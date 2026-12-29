@@ -28,6 +28,7 @@
 - [ ] `[ops]` **Create dedicated read-only Service Account for `web-studio-operations`** *(defense in depth)*: Create `web-studio-ops-reader@web-tool-automation.iam.gserviceaccount.com` (GA4 Viewer + GSC Restricted only) and swap it into Cloudflare Pages `GOOGLE_SA_JSON`, keeping `studio-seo-bot@...` strictly for CLI/agent automation.
 - [ ] `[ops]` **Update `StudioObservabilityHub.gs`** in Google Sheets (**Extensions → Apps Script**) with the upgraded 15-dim template from `ashen0240/skills/scripts/templates/StudioObservabilityHub.gs`.
 - [x] `[ops]` Add strict security headers (`public/_headers`) + `no-store` API cache + fail-closed `REQUIRE_CF_ACCESS` support to `apps/web-studio-operations`.
+- [x] `[ops]` **API Key & Token Expiry Watchdog:** Added `config/key-registry.json`, `scripts/check-key-expiry.mjs`, active weekly GitHub Actions email watchdog (`.github/workflows/key-expiry-watchdog.yml`, Mon 7 AM PT), and live **Keys & Expiry** panel (`/api/keys`) on `web-studio-operations.pages.dev`.
 - [x] `[ops]` Add mechanical Security-by-Default & v7.10 telemetry gates to `ashen0240/skills/scripts/verify-repo-gates.mjs` and `studio-pipeline/SKILL.md`.
 - [x] `[ops]` Automate Bing Webmaster Tools verification (`AddSite` + Cloudflare CNAME + `VerifySite` + `SubmitFeed` + `SubmitUrlBatch`) inside `ashen0240/skills/scripts/sync-seo-google.mjs`.
 
