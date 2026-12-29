@@ -3,7 +3,13 @@
     "canonicalBrand": "SafeZoneCrop",
     "canonicalDomain": "safezonecrop.com",
     "spokenDomainPhrase": "safe zone crop dot com",
-    "spokenWordSequence": ["safe", "zone", "crop", "dot", "com"],
+    "spokenWordSequence": [
+      "safe",
+      "zone",
+      "crop",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "safezonecrop.com",
     "forbiddenTokens": [
       "safecropzone",
@@ -11,7 +17,7 @@
       "zonesafecrop",
       "cropsafezone",
       "splithue.com",
-      "cleanpage.com",
+      "cleanpagepdf.com",
       "cleanpdf.com",
       "zonescrub.com"
     ]
@@ -20,7 +26,13 @@
     "canonicalBrand": "SafeZoneCrop",
     "canonicalDomain": "safezonecrop.com",
     "spokenDomainPhrase": "safe zone crop dot com",
-    "spokenWordSequence": ["safe", "zone", "crop", "dot", "com"],
+    "spokenWordSequence": [
+      "safe",
+      "zone",
+      "crop",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "safezonecrop.com",
     "forbiddenTokens": [
       "safecropzone",
@@ -28,7 +40,7 @@
       "zonesafecrop",
       "cropsafezone",
       "splithue.com",
-      "cleanpage.com",
+      "cleanpagepdf.com",
       "cleanpdf.com",
       "zonescrub.com"
     ]
@@ -37,14 +49,19 @@
     "canonicalBrand": "SplitHue",
     "canonicalDomain": "splithue.com",
     "spokenDomainPhrase": "split hue dot com",
-    "spokenWordSequence": ["split", "hue", "dot", "com"],
+    "spokenWordSequence": [
+      "split",
+      "hue",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "splithue.com",
     "forbiddenTokens": [
       "huesplit",
       "huesplit.com",
       "safezonecrop.com",
       "safecropzone.com",
-      "cleanpage.com",
+      "cleanpagepdf.com",
       "zonescrub.com"
     ]
   },
@@ -52,35 +69,33 @@
     "canonicalBrand": "SplitHue",
     "canonicalDomain": "splithue.com",
     "spokenDomainPhrase": "split hue dot com",
-    "spokenWordSequence": ["split", "hue", "dot", "com"],
+    "spokenWordSequence": [
+      "split",
+      "hue",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "splithue.com",
     "forbiddenTokens": [
       "huesplit",
       "huesplit.com",
       "safezonecrop.com",
       "safecropzone.com",
-      "cleanpage.com",
+      "cleanpagepdf.com",
       "zonescrub.com"
-    ]
-  },
-  "cleanpage": {
-    "canonicalBrand": "CleanPage",
-    "canonicalDomain": "cleanpage.com",
-    "spokenDomainPhrase": "clean page dot com",
-    "spokenWordSequence": ["clean", "page", "dot", "com"],
-    "compactDomainToken": "cleanpage.com",
-    "forbiddenTokens": [
-      "pageclean",
-      "pageclean.com",
-      "safezonecrop.com",
-      "splithue.com"
     ]
   },
   "zonescrub": {
     "canonicalBrand": "TimezoneBar",
     "canonicalDomain": "timezonebar.com",
     "spokenDomainPhrase": "time zone bar dot com",
-    "spokenWordSequence": ["time", "zone", "bar", "dot", "com"],
+    "spokenWordSequence": [
+      "time",
+      "zone",
+      "bar",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "timezonebar.com",
     "forbiddenTokens": [
       "zonescrub",
@@ -88,14 +103,21 @@
       "scrubzone",
       "scrubzone.com",
       "safezonecrop.com",
-      "splithue.com"
+      "splithue.com",
+      "cleanpagepdf.com"
     ]
   },
   "timezonebar": {
     "canonicalBrand": "TimezoneBar",
     "canonicalDomain": "timezonebar.com",
     "spokenDomainPhrase": "time zone bar dot com",
-    "spokenWordSequence": ["time", "zone", "bar", "dot", "com"],
+    "spokenWordSequence": [
+      "time",
+      "zone",
+      "bar",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "timezonebar.com",
     "forbiddenTokens": [
       "zonescrub",
@@ -103,32 +125,69 @@
       "scrubzone",
       "scrubzone.com",
       "safezonecrop.com",
-      "splithue.com"
+      "splithue.com",
+      "cleanpagepdf.com"
     ]
   },
   "framecut": {
     "canonicalBrand": "FrameCut",
     "canonicalDomain": "framecut.com",
     "spokenDomainPhrase": "frame cut dot com",
-    "spokenWordSequence": ["frame", "cut", "dot", "com"],
+    "spokenWordSequence": [
+      "frame",
+      "cut",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "framecut.com",
     "forbiddenTokens": [
       "cutframe",
       "cutframe.com",
       "safezonecrop.com",
-      "splithue.com"
+      "splithue.com",
+      "cleanpagepdf.com"
     ]
   },
   "swifttabs": {
     "canonicalBrand": "SwiftTabs",
     "canonicalDomain": "swifttabs.com",
     "spokenDomainPhrase": "swift tabs dot com",
-    "spokenWordSequence": ["swift", "tabs", "dot", "com"],
+    "spokenWordSequence": [
+      "swift",
+      "tabs",
+      "dot",
+      "com"
+    ],
     "compactDomainToken": "swifttabs.com",
     "forbiddenTokens": [
       "tabsswift",
       "tabsswift.com",
-      "tabswift.com"
+      "tabswift.com",
+      "cleanpagepdf.com"
+    ]
+  },
+  "cleanpagepdf": {
+    "canonicalBrand": "CleanPage PDF",
+    "canonicalDomain": "cleanpagepdf.com",
+    "spokenDomainPhrase": "clean page p d f dot com",
+    "spokenWordSequence": [
+      "clean",
+      "page",
+      "p",
+      "d",
+      "f",
+      "dot",
+      "com"
+    ],
+    "compactDomainToken": "cleanpagepdf.com",
+    "forbiddenTokens": [
+      "pageclean",
+      "pageclean.com",
+      "cleanpage.com",
+      "cleanpdf.com",
+      "scrubpagepdf.com",
+      "safezonecrop.com",
+      "splithue.com"
     ]
   }
 }

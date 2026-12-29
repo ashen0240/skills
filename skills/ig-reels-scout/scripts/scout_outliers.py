@@ -1590,7 +1590,7 @@ def run_self_test():
                     "like_count": 14200,
                     "comment_count": 1850,
                     "user": {"username": "new_saas_motion_lab"},
-                    "caption": {"text": "I built a free web tool that cleans PDFs in 2s. Comment \"PDF\" and I'll send you the link to cleanpage.com"},
+                    "caption": {"text": "I built a free web tool that cleans PDFs in 2s. Comment \"PDF\" and I'll send you the link to cleanpagepdf.com"},
                     "video_versions": [{"url": "https://cdn.example.com/v.mp4"}],
                 }
             }

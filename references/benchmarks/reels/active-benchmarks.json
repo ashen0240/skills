@@ -22,7 +22,7 @@
     {
       "id": "ui-02-notion-workspace",
       "name": "Notion In-App Document, Table & Calm Workspace",
-      "appliesTo": "Document, PDF, data, table, matrix & scheduling utilities (e.g., ScrubPage PDF, TimezoneBar)",
+      "appliesTo": "Document, PDF, data, table, matrix & scheduling utilities (e.g., CleanPage PDF, TimezoneBar)",
       "keyRules": [
         "Warm paper/stone neutrals (#FFFFFF / #F7F7F5) instead of sterile default gray/blue",
         "Extreme border restraint — clean flat rows & whitespace instead of boxes-inside-boxes",

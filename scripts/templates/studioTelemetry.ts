@@ -65,7 +65,7 @@ declare global {
 }
 
 const STUDIO_SIBLING_DOMAINS = new Set<string>([
-  'scrubpagepdf.com',
+  'cleanpagepdf.com',
   'timezonebar.com',
   'safezonecrop.com',
   'splithue.com',

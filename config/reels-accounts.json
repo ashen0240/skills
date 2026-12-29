@@ -34,15 +34,15 @@
       "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_SPLITHUE",
       "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_SPLITHUE"
     },
-    "cleanpdf": {
-      "product": "cleanpdf",
-      "canonicalDomain": "scrubpagepdf.com",
+    "cleanpagepdf": {
+      "product": "cleanpagepdf",
+      "canonicalDomain": "cleanpagepdf.com",
       "nativeOnly": true,
       "defaultTrial": true,
-      "igUserIdEnv": "IG_USER_ID_CLEANPDF",
-      "igAccessTokenEnv": "IG_ACCESS_TOKEN_CLEANPDF",
-      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_CLEANPDF",
-      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_CLEANPDF"
+      "igUserIdEnv": "IG_USER_ID_CLEANPAGEPDF",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_CLEANPAGEPDF",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_CLEANPAGEPDF",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_CLEANPAGEPDF"
     },
     "timezonebar": {
       "product": "timezonebar",

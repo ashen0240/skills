@@ -39,7 +39,7 @@ export interface ClipManifestEntry {
   id: string;
   text: string;
   highlightWords?: string[];
-  audioFile: string; // path relative to public/, e.g. "audio/cleanpdf/speedrun-01.mp3"
+  audioFile: string; // path relative to public/, e.g. "audio/cleanpagepdf/speedrun-01.mp3"
   rawDurationSec: number;
   playbackRate: number;
   startFrame: number;
