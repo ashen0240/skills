@@ -1324,55 +1324,74 @@ def rank_mimic_survivors(candidates):
     return ranked_list
 
 
-def select_balanced_portfolio(ranked_survivors, portfolio_mix=None, total_limit=6):
+def _normalize_channel_key(cand, fallback_id=""):
+    raw = (
+        cand.get("raw_handle")
+        or cand.get("instagram_handle")
+        or cand.get("account_label")
+        or fallback_id
+        or ""
+    )
+    return str(raw).strip().lstrip("@").lower()
+
+
+def select_balanced_portfolio(ranked_survivors, portfolio_mix=None, total_limit=6, max_per_channel=1):
     """
     Selects a balanced weekly benchmark portfolio across sell-intensity tiers
-    (defaulting to `1 HARD_SELL + 2 MEDIUM_SELL + 1 SOFT_SELL`), enforcing BOTH distinct creators
-    AND distinct `story_archetype`s first so weekly storylines never collapse into clones.
+    (defaulting to `1 HARD_SELL + 2 MEDIUM_SELL + 1 SOFT_SELL`), enforcing BOTH:
+      - STRICT channel uniqueness (`max_per_channel=1` — never repeat the same channel twice, even in backfill)
+      - Distinct `story_archetype`s first so weekly storylines never collapse into clones.
     """
     mix = portfolio_mix or {"HARD_SELL": 1, "MEDIUM_SELL": 2, "SOFT_SELL": 1}
     selected = []
     selected_ids = set()
-    seen_creators = set()
+    channel_counts = {}
     seen_archetypes = set()
+
+    def _channel_allowed(ckey):
+        return channel_counts.get(ckey, 0) < max_per_channel
+
+    def _add(cand, cid, ckey, arch):
+        selected.append(cand)
+        selected_ids.add(cid)
+        channel_counts[ckey] = channel_counts.get(ckey, 0) + 1
+        if arch:
+            seen_archetypes.add(arch)
 
     for tier in ("HARD_SELL", "MEDIUM_SELL", "SOFT_SELL"):
         quota = int(mix.get(tier, 0))
         if quota <= 0:
             continue
         tier_count = 0
-        # Pass 1: distinct creator AND distinct storyline archetype
+        # Pass 1: distinct channel AND distinct storyline archetype
         for require_unique_arch in (True, False):
             if tier_count >= quota or len(selected) >= total_limit:
                 break
             for cand in ranked_survivors:
                 cid = cand.get("candidate_id") or cand.get("id")
-                ckey = (cand.get("raw_handle") or cand.get("account_label") or cid).lower()
+                ckey = _normalize_channel_key(cand, cid)
                 arch = cand.get("story_archetype") or (cand.get("mimic_gate") or {}).get("storyArchetype") or ""
                 if cid in selected_ids or cand.get("sell_intensity") != tier:
                     continue
-                if ckey in seen_creators:
+                if not _channel_allowed(ckey):
                     continue
                 if require_unique_arch and arch and arch in seen_archetypes:
                     continue
-                selected.append(cand)
-                selected_ids.add(cid)
-                seen_creators.add(ckey)
-                if arch:
-                    seen_archetypes.add(arch)
+                _add(cand, cid, ckey, arch)
                 tier_count += 1
                 if tier_count >= quota or len(selected) >= total_limit:
                     break
 
-    # Backfill remaining slots up to total_limit from highest-ranked remaining survivors
+    # Backfill remaining slots up to total_limit from highest-ranked remaining survivors (STILL enforcing unique channels!)
     for cand in ranked_survivors:
         if len(selected) >= total_limit:
             break
         cid = cand.get("candidate_id") or cand.get("id")
-        if cid in selected_ids:
+        ckey = _normalize_channel_key(cand, cid)
+        arch = cand.get("story_archetype") or (cand.get("mimic_gate") or {}).get("storyArchetype") or ""
+        if cid in selected_ids or not _channel_allowed(ckey):
             continue
-        selected.append(cand)
-        selected_ids.add(cid)
+        _add(cand, cid, ckey, arch)
 
     return selected
 

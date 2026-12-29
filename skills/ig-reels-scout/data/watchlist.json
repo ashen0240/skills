@@ -61,10 +61,13 @@
     "minWeeklyBenchmarkRubricScore": 85.0
   },
   "outlierThresholds": {
-    "minColdAudienceViews": 2500,
+    "minColdAudienceViews": 25000,
+    "minWeeklyBenchmarkViews": 25000,
+    "preferredWeeklyBenchmarkViews": 50000,
     "minAccountMedianViews": 1000,
-    "minOutlierMultiple": 1.5,
+    "minOutlierMultiple": 2.0,
     "preferredOutlierMultiple": 3.0,
+    "maxReelsPerChannel": 1,
     "minSpokenWords": 32,
     "minWpm": 105,
     "maxWpm": 235,

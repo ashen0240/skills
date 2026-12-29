@@ -68,8 +68,10 @@ python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py filter-
      --component-idea "Optional new Remotion motion/UI primitive to build" \
      --notes "Style + COMPONENT_CATALOG mapping"
    ```
-   - **Auto-Snowball:** Any newly discovered creator scoring `>= 80/100` with `M1–M5 == pass` is **automatically added to `data/watchlist.json`** (`bucket: "snowballed_product_motion"`).
-   - **Weekly Benchmark & Creative Brief Sync (`>= 85/100`):** Auto-populates `weeklyRotatingFormats[]` AND `weeklyCreativeBrief` (`viralTakeaways`, `experimentsToTry`, `newComponentIdeas`) in `active-benchmarks.json`. Upload the top 3–4 verified survivors (`.mp4`, `-Contact-Sheet.png`, Landscape Format Card PDFs) paced (`1.5s`) to `My Drive > work > Reels > 01-Weekly-Rotating/YYYY-Www/` (`19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`).
+   - **Strict Unique-Channel Rule (`maxReelsPerChannel: 1`):** Never repeat the same channel/creator twice in a weekly batch (enforced across both Pass 1 and backfill in `select_balanced_portfolio()`).
+   - **Dual Outlier + Overall High-Performer Floor:** Weekly Rotating winners MUST be **both** an outlier for their own account (`>= 2.0x` account median, preferred `>= 3.0x`) **AND** an overall high performer (`>= 25,000` raw views, preferred `>= 50,000` views). Low-view account outliers (e.g., 4k–6k views) stay out of `weeklyRotatingFormats[]` even if their craft is strong.
+   - **Auto-Snowball:** Any newly discovered creator scoring `>= 80/100` with `M1–M5 == pass` and `>= 25,000` views is **automatically added to `data/watchlist.json`** (`bucket: "snowballed_product_motion"`).
+   - **Weekly Benchmark, Creative Brief & Drive Stats Report (`>= 85/100`):** Auto-populates `weeklyRotatingFormats[]` AND `weeklyCreativeBrief` (`viralTakeaways`, `experimentsToTry`, `newComponentIdeas`) in `active-benchmarks.json`. Upload the top verified survivors (`.mp4`, `-Contact-Sheet.png`) **PLUS `Weekly-Scout-Report-<YYYY-Www>.md` & `.pdf`** (containing the full Channel, Discovery Source, Views, Account Median, Outlier Multiple, Likes/%, Comments/%, Rubric Score, 3 Viral Takeaways, Experiment to Try, and New Component Ideas) to `My Drive > work > Reels > 01-Weekly-Rotating/<YYYY-Www>/` (`19sob_4vY-4AqjiUPvsXig7LU9ltrGG8B`).
 
 ---
 

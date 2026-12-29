@@ -1372,10 +1372,19 @@ def cmd_record_rubric(args):
         gates.get(k, {}).get("passed", True)
         for k in ("M1_facelessMotionUi", "M2_sellsOrDemosProduct", "M3_voicedHookProofCta", "M4_replicableInRemotion", "M5_craftFloor")
     )
+    ot = cfg.get("outlierThresholds") or {}
+    min_weekly_views = int(ot.get("minWeeklyBenchmarkViews", 25000))
+    min_outlier_mult = float(ot.get("minOutlierMultiple", 2.0))
+    max_per_channel = int(ot.get("maxReelsPerChannel", 1))
+    cand_views = int(matched.get("views") or 0)
+    cand_outlier = float((matched.get("performance_ranking") or {}).get("outlierMultiple") or matched.get("outlier_multiple") or 0.0)
+    meets_high_performer_bar = bool(cand_views >= min_weekly_views and cand_outlier >= min_outlier_mult)
+
     gate["mimicEligible"] = all_m_pass
     gate["eligibleForMultimodalRubric"] = all_m_pass
-    gate["snowballAccountReady"] = bool(all_m_pass and args.rubric_score >= min_snowball)
-    gate["weeklyBenchmarkReady"] = bool(all_m_pass and args.rubric_score >= min_weekly)
+    gate["meetsHighPerformerBar"] = meets_high_performer_bar
+    gate["snowballAccountReady"] = bool(all_m_pass and args.rubric_score >= min_snowball and cand_views >= min_weekly_views)
+    gate["weeklyBenchmarkReady"] = bool(all_m_pass and args.rubric_score >= min_weekly and meets_high_performer_bar)
 
     snowballed = None
     ig_h = clean_handle(matched.get("instagram_handle") or "")
@@ -1399,12 +1408,12 @@ def cmd_record_rubric(args):
     manifest["mimic_eligible_survivors_count"] = len(reranked)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Auto-sync `weeklyRotatingFormats` (including extracted `storyArchetype` + `narrativeSkeleton` + open-ended `viralTakeaways`) into `active-benchmarks.json`
+    # Auto-sync `weeklyRotatingFormats` (strict unique-channel max_per_channel=1 + dual outlier/high-views bar + open-ended `viralTakeaways`) into `active-benchmarks.json`
     active_bench_path = BENCHMARKS_ROOT / "active-benchmarks.json"
     weekly_ready = [c for c in reranked if (c.get("mimic_gate") or {}).get("weeklyBenchmarkReady")]
     if active_bench_path.exists() and len(weekly_ready) >= 3:
         ab = json.loads(active_bench_path.read_text(encoding="utf-8"))
-        chosen = analyze_accounts.select_balanced_portfolio(weekly_ready, total_limit=4)
+        chosen = analyze_accounts.select_balanced_portfolio(weekly_ready, total_limit=4, max_per_channel=max_per_channel)
         slot_names = [
             "Rotating-01-Hard-Sell",
             "Rotating-02-Medium-Sell-A",
