@@ -18,6 +18,7 @@
 ---
 
 ## P0 — Security & Infrastructure Projects
+- [ ] `[ops]` **Upgrade Secret Management (centralized vault + rotation):** Replace ad-hoc Google Drive `_Secrets` files with a proper zero-trust secrets manager (e.g. **GCP Secret Manager** or **Doppler / Infisical** free tier) with least-privilege IAM, access audit logs, and automated key rotation across local machines, remote agents, and Cloudflare Pages.
 - [ ] `[ops]` **Create dedicated read-only Service Account for `web-studio-operations`** *(defense in depth)*: Create `web-studio-ops-reader@web-tool-automation.iam.gserviceaccount.com` (GA4 Viewer + GSC Restricted only) and swap it into Cloudflare Pages `GOOGLE_SA_JSON`, keeping `studio-seo-bot@...` strictly for CLI/agent automation.
 - [ ] `[ops]` **Update `StudioObservabilityHub.gs`** in Google Sheets (**Extensions → Apps Script**) with the upgraded 15-dim template from `ashen0240/skills/scripts/templates/StudioObservabilityHub.gs`.
 - [x] `[ops]` Add strict security headers (`public/_headers`) + `no-store` API cache + fail-closed `REQUIRE_CF_ACCESS` support to `apps/web-studio-operations`.
