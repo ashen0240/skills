@@ -109,12 +109,25 @@ async function main() {
   const args = process.argv.slice(2);
   const allowUnpushed = args.includes('--allow-unpushed');
   const jwtIdx = args.indexOf('--upload-with-jwt');
-  const jwt = jwtIdx !== -1 ? args[jwtIdx + 1] : null;
-  const positional = args.filter(
-    (a, i) => a !== '--allow-unpushed' && i !== jwtIdx && (jwtIdx === -1 || i !== jwtIdx + 1),
-  );
+  let jwt = jwtIdx !== -1 ? args[jwtIdx + 1] : null;
+  const deployIdx = args.indexOf('--deploy');
+  const deployProject = deployIdx !== -1 ? args[deployIdx + 1] : null;
+  const accountIdx = args.indexOf('--account-id');
+  const accountId =
+    (accountIdx !== -1 ? args[accountIdx + 1] : null) ||
+    process.env.CLOUDFLARE_ACCOUNT_ID ||
+    'da317bf0f09554a6e1d17b319533608f';
 
-  const [distArg = 'dist', outArg = '/tmp/pages-manifest.json'] = positional;
+  const skipIndices = new Set();
+  for (const idx of [jwtIdx, deployIdx, accountIdx]) {
+    if (idx !== -1) {
+      skipIndices.add(idx);
+      skipIndices.add(idx + 1);
+    }
+  }
+  const positional = args.filter((a, i) => a !== '--allow-unpushed' && !skipIndices.has(i));
+
+  const [distArg = 'dist', outArg = `/tmp/${deployProject || 'pages'}-manifest.json`] = positional;
   const distDir = resolve(process.cwd(), distArg);
   if (!existsSync(distDir)) {
     console.error(`Missing dist directory: ${distDir}`);
@@ -125,12 +138,35 @@ async function main() {
     assertGitSynced(distDir);
   }
 
+  const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
+  if (deployProject && !jwt) {
+    if (!cfToken) {
+      throw new Error('Missing CLOUDFLARE_API_TOKEN environment variable required for --deploy');
+    }
+    const tokRes = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects/${deployProject}/upload-token`,
+      { headers: { Authorization: `Bearer ${cfToken}` } },
+    );
+    const tokJson = await tokRes.json();
+    if (!tokRes.ok || !tokJson.success || !tokJson.result?.jwt) {
+      throw new Error(`Failed to fetch upload-token for ${deployProject} (${tokRes.status}): ${JSON.stringify(tokJson)}`);
+    }
+    jwt = tokJson.result.jwt;
+  }
+
   const manifest = {};
   const assetMap = new Map();
 
   for (const file of walk(distDir)) {
     const relPosix = '/' + relative(distDir, file).split('\\').join(posix.sep);
-    if (relPosix === '/_headers' || relPosix === '/_redirects' || relPosix === '/_routes.json') continue;
+    if (
+      relPosix === '/_headers' ||
+      relPosix === '/_redirects' ||
+      relPosix === '/_routes.json' ||
+      relPosix === '/_worker.js'
+    ) {
+      continue;
+    }
 
     const buf = readFileSync(file);
     const b64 = buf.toString('base64');
@@ -206,24 +242,100 @@ async function main() {
 
   const headersPath = join(distDir, '_headers');
   const redirectsPath = join(distDir, '_redirects');
+  const routesJsonPath = join(distDir, '_routes.json');
+  const workerJsPath = join(distDir, '_worker.js');
 
-  // When --upload-with-jwt is used, write ONLY the lightweight manifest + headers (saves ~400k tokens!)
+  const headersText = existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null;
+  const redirectsText = existsSync(redirectsPath) ? readFileSync(redirectsPath, 'utf8') : null;
+  const routesJsonText = existsSync(routesJsonPath) ? readFileSync(routesJsonPath, 'utf8') : null;
+  const workerJsText = existsSync(workerJsPath) ? readFileSync(workerJsPath, 'utf8') : null;
+
+  // When --upload-with-jwt or --deploy is used, write ONLY the lightweight manifest + headers (saves ~400k tokens!)
   const outPayload = jwt
     ? {
         manifest,
-        headersText: existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null,
-        redirectsText: existsSync(redirectsPath) ? readFileSync(redirectsPath, 'utf8') : null,
+        headersText,
+        redirectsText,
       }
     : {
         manifest,
         assets,
         hashes,
-        headersText: existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null,
-        redirectsText: existsSync(redirectsPath) ? readFileSync(redirectsPath, 'utf8') : null,
+        headersText,
+        redirectsText,
       };
 
   writeFileSync(resolve(outArg), JSON.stringify(outPayload, null, 2));
   console.log(`[pack-pages-deploy] Wrote ${Object.keys(manifest).length}-route deployment manifest -> ${resolve(outArg)}`);
+
+  if (deployProject) {
+    const buildDeployForm = async (useWorkerBundle) => {
+      const form = new FormData();
+      form.append('manifest', JSON.stringify(manifest));
+      if (headersText) {
+        form.append('_headers', new Blob([headersText], { type: 'text/plain' }), '_headers');
+      }
+      if (redirectsText) {
+        form.append('_redirects', new Blob([redirectsText], { type: 'text/plain' }), '_redirects');
+      }
+      if (routesJsonText) {
+        form.append('_routes.json', new Blob([routesJsonText], { type: 'application/json' }), '_routes.json');
+      }
+      if (workerJsText) {
+        if (useWorkerBundle) {
+          const workerForm = new FormData();
+          workerForm.append(
+            'metadata',
+            new Blob([JSON.stringify({ main_module: '_worker.js' })], { type: 'application/json' }),
+            'metadata.json',
+          );
+          workerForm.append(
+            '_worker.js',
+            new Blob([workerJsText], { type: 'application/javascript+module' }),
+            '_worker.js',
+          );
+          const bundleResp = new Response(workerForm);
+          const bundleContentType = bundleResp.headers.get('Content-Type') || 'multipart/form-data';
+          const bundleBuf = await bundleResp.arrayBuffer();
+          form.append('_worker.bundle', new Blob([bundleBuf], { type: bundleContentType }), '_worker.bundle');
+        } else {
+          form.append('_worker.js', new Blob([workerJsText], { type: 'application/javascript+module' }), '_worker.js');
+        }
+      }
+      return form;
+    };
+
+    let depRes = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects/${deployProject}/deployments`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${cfToken}` },
+        body: await buildDeployForm(true),
+      },
+    );
+    let depJson = await depRes.json();
+
+    if ((!depRes.ok || !depJson.success) && workerJsText) {
+      depRes = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects/${deployProject}/deployments`,
+        {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${cfToken}` },
+          body: await buildDeployForm(false),
+        },
+      );
+      depJson = await depRes.json();
+    }
+
+    if (!depRes.ok || !depJson.success) {
+      throw new Error(`Deployment to ${deployProject} failed (${depRes.status}): ${JSON.stringify(depJson)}`);
+    }
+
+    const dep = depJson.result;
+    console.log(
+      `[pack-pages-deploy] Deployed ${deployProject} (${dep.id}) -> ${dep.url} (environment: ${dep.environment})`,
+    );
+  }
 }
 
 main().catch((err) => {
