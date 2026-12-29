@@ -75,6 +75,8 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
   - `node ~/repos/skills/scripts/fleet-audit.mjs [webAppsDir] [--stage=core|ui|prod] [--only=slug1,slug2] [--json]` (runs `verify-repo-gates.mjs` across all apps in `web-apps/apps/*` and reports only drift/failures)
   - `~/repos/skills/scripts/prerender-routes.mjs` (pre-renders static SEO routes + `hreflang` + `#seo-editorial` Why/Table/FAQs + `/llms.txt` + `/llms-full.txt` + `/.well-known/agent.json` + `IndexNow` key + Bing/AI `robots.txt`)
   - `node ~/repos/skills/scripts/ping-indexnow.mjs <repoDir>` (pushes all Hub/spoke URLs to Bing, DuckDuckGo, Yahoo, Ecosia, Copilot & Yandex via IndexNow)
+  - `node ~/repos/skills/scripts/setup-seo-dns.mjs <appDir> [--gsc-token "..."]` (upserts Cloudflare `google-site-verification` TXT, verifies live SEO endpoints, and pushes IndexNow)
+  - `node ~/repos/skills/scripts/check-seo-health.mjs <appDir|--all>` (audits live SEO endpoints, Cloudflare GSC TXT, and non-blank Studio Observability Hub `Sites` wiring)
   - `node ~/repos/skills/scripts/export-step-pdf.mjs <in.md> <out.pdf> "<Title>" [--landscape]`
   - `node ~/repos/skills/scripts/upload-drive-safe.mjs <mkdir|upload|upload-many|update|ls|trash> ...`
   - `node ~/repos/skills/scripts/pack-pages-deploy.mjs dist /tmp/<project>-manifest.json --upload-with-jwt "<JWT>"`

@@ -25,12 +25,18 @@
 var LOOKBACK_DAYS = 7;
 
 var STUDIO_KNOWN_SITES = [
-  { product: 'CleanPage PDF', domain: 'cleanpagepdf.com', cfZoneId: '' },
-  { product: 'TimezoneBar', domain: 'timezonebar.com', cfZoneId: '' },
-  { product: 'SafeZoneCrop', domain: 'safezonecrop.com', cfZoneId: '' },
-  { product: 'SplitHue', domain: 'splithue.com', cfZoneId: '34d82c26ca29eada9a41b26685339e4d' },
-  { product: 'CrispWebTools', domain: 'crispwebtools.com', cfZoneId: '' },
+  { product: 'CleanPage PDF', domain: 'cleanpagepdf.com', cfZoneId: '', ga4MeasurementId: '' },
+  { product: 'TimezoneBar', domain: 'timezonebar.com', cfZoneId: '', ga4MeasurementId: '' },
+  { product: 'SafeZoneCrop', domain: 'safezonecrop.com', cfZoneId: '', ga4MeasurementId: '' },
+  { product: 'SplitHue', domain: 'splithue.com', cfZoneId: '34d82c26ca29eada9a41b26685339e4d', ga4MeasurementId: 'G-4XLMYBS9DC' },
+  { product: 'CrispWebTools', domain: 'crispwebtools.com', cfZoneId: '', ga4MeasurementId: '' },
 ];
+
+var LEGACY_BRAND_REMAP = {
+  'scrubpagepdf.com': { product: 'CleanPage PDF', domain: 'cleanpagepdf.com' },
+  'zonescrub.com': { product: 'TimezoneBar', domain: 'timezonebar.com' },
+  'swifttabs.com': { product: 'CrispWebTools', domain: 'crispwebtools.com' },
+};
 
 var CANONICAL_CUSTOM_DIMENSIONS = [
   { parameterName: 'feature_name', displayName: 'Feature Name' },
@@ -51,6 +57,7 @@ function onOpen() {
     .addItem('1. Setup Tabs & Auto-Discover GA4 Properties', 'setupStudioObservabilityHub')
     .addItem('2. Auto-Register 10 GA4 Custom Dimensions (All Sites)', 'provisionAllGa4CustomDimensions')
     .addItem('3. Sync All Sites Now (7-Day GA4 + GSC + CF)', 'syncAllSitesTelemetry')
+    .addItem('4. Submit All Sitemaps to Google Search Console', 'submitAllSitemapsToGsc')
     .addToUi();
 }
 
@@ -92,11 +99,15 @@ function setupStudioObservabilityHub() {
     'Product', 'Domain', 'GA4_Property_ID', 'GSC_Site_URL', 'Cloudflare_Zone_ID', 'Active',
   ]);
 
-  // Auto-discover GA4 properties under the signed-in Google account
-  var discovered = discoverGa4PropertiesMap_();
+  // Auto-discover GA4 properties (including Measurement IDs via DataStreams)
+  var discoveryResult = discoverGa4PropertiesMap_();
+  var discovered = discoveryResult.properties;
+  var matchedCount = 0;
+
   if (sitesSheet.getLastRow() <= 1) {
     var rows = STUDIO_KNOWN_SITES.map(function (site) {
-      var match = findMatchingProperty_(discovered, site.product, site.domain);
+      var match = findMatchingProperty_(discovered, site.product, site.domain, site.ga4MeasurementId);
+      if (match) matchedCount++;
       return [
         site.product,
         site.domain,
@@ -117,15 +128,30 @@ function setupStudioObservabilityHub() {
       sitesSheet.getRange(2, 1, rows.length, 6).setValues(rows);
     }
   } else {
-    // Fill any blank GA4_Property_ID cells on existing rows
     var existingRange = sitesSheet.getRange(2, 1, sitesSheet.getLastRow() - 1, 6);
     var existingValues = existingRange.getValues();
     var updated = false;
     for (var i = 0; i < existingValues.length; i++) {
+      var domKey = String(existingValues[i][1]).trim().toLowerCase();
+      if (LEGACY_BRAND_REMAP[domKey]) {
+        existingValues[i][0] = LEGACY_BRAND_REMAP[domKey].product;
+        existingValues[i][1] = LEGACY_BRAND_REMAP[domKey].domain;
+        existingValues[i][3] = 'sc-domain:' + LEGACY_BRAND_REMAP[domKey].domain;
+        updated = true;
+      }
       if (!String(existingValues[i][2]).trim()) {
-        var m = findMatchingProperty_(discovered, String(existingValues[i][0]), String(existingValues[i][1]));
+        var knownSite = STUDIO_KNOWN_SITES.filter(function (s) {
+          return s.domain === String(existingValues[i][1]).trim().toLowerCase();
+        })[0];
+        var m = findMatchingProperty_(
+          discovered,
+          String(existingValues[i][0]),
+          String(existingValues[i][1]),
+          knownSite ? knownSite.ga4MeasurementId : ''
+        );
         if (m) {
           existingValues[i][2] = m.propertyId;
+          matchedCount++;
           updated = true;
         }
       }
@@ -140,7 +166,12 @@ function setupStudioObservabilityHub() {
     ScriptApp.newTrigger('syncAllSitesTelemetry').timeBased().everyDays(1).atHour(7).create();
   }
 
-  Logger.log('Studio Observability Hub setup complete. Discovered ' + discovered.length + ' GA4 properties.');
+  var msg = 'Setup complete.\n' +
+    '- Discovered GA4 properties: ' + discovered.length + '\n' +
+    '- Auto-matched to Sites tab: ' + matchedCount + '\n' +
+    (discoveryResult.error ? ('- Discovery warning: ' + discoveryResult.error + '\n  (Make sure "Google Analytics Admin API" is added under Extensions -> Apps Script -> Services +)') : '');
+  Logger.log(msg);
+  notifyUi_('Studio Observability Setup', msg);
 }
 
 /**
@@ -152,7 +183,10 @@ function provisionAllGa4CustomDimensions() {
   var summary = [];
 
   sites.forEach(function (site) {
-    if (!site.ga4PropertyId) return;
+    if (!site.ga4PropertyId) {
+      summary.push(site.product + ': SKIPPED (blank GA4_Property_ID in Sites tab)');
+      return;
+    }
     var parent = 'properties/' + site.ga4PropertyId;
 
     // 1. Existing custom dimensions
@@ -163,7 +197,7 @@ function provisionAllGa4CustomDimensions() {
         existingParams[cd.parameterName] = true;
       });
     } catch (e) {
-      summary.push(site.product + ': failed listing dimensions (' + e.message + ')');
+      summary.push(site.product + ': ERROR listing dimensions (' + e.message + ')');
       return;
     }
 
@@ -192,7 +226,6 @@ function provisionAllGa4CustomDimensions() {
         parent
       );
     } catch (e) {
-      // Already exists or API version uses conversionEvents
       try {
         AnalyticsAdmin.Properties.ConversionEvents.create(
           { eventName: 'output_exported' },
@@ -203,10 +236,12 @@ function provisionAllGa4CustomDimensions() {
       }
     }
 
-    summary.push(site.product + ': +' + createdCount + ' dimensions provisioned');
+    summary.push(site.product + ' (' + site.ga4PropertyId + '): +' + createdCount + ' dimensions provisioned');
   });
 
-  Logger.log(summary.join('\n'));
+  var msg = summary.length > 0 ? summary.join('\n') : 'No active sites found in Sites tab.';
+  Logger.log(msg);
+  notifyUi_('GA4 Custom Dimensions', msg);
 }
 
 /**
@@ -222,6 +257,7 @@ function syncAllSitesTelemetry() {
   var frictionRows = [];
   var vitalRows = [];
   var seoRows = [];
+  var statusLines = [];
 
   var cfToken = PropertiesService.getScriptProperties().getProperty('CLOUDFLARE_ANALYTICS_TOKEN') || '';
 
@@ -236,10 +272,21 @@ function syncAllSitesTelemetry() {
     var crashFree = ga.sessions > 0 ? round2_(Math.max(0, 100 - (ga.exceptions / ga.sessions) * 100)) : 100;
 
     var health = 'HEALTHY';
-    if (crashFree < 99.0 || errorRate > 5) health = 'FIX_ERRORS';
+    if (!site.ga4PropertyId) health = 'MISSING_GA4_ID';
+    else if (ga.error && gsc.error) health = 'SYNC_ERROR';
+    else if (ga.error) health = 'GA4_SYNC_ERROR';
+    else if (gsc.error) health = 'GSC_SYNC_ERROR';
+    else if (crashFree < 99.0 || errorRate > 5) health = 'FIX_ERRORS';
     else if (ga.appOpen >= 20 && loadRate < 20) health = 'FIX_HERO_DROP';
     else if (ga.inputLoaded >= 20 && exportRate < 30) health = 'FIX_EXPORT_DROP';
     else if (ga.uiFriction >= 10) health = 'CHECK_FRICTION';
+
+    statusLines.push(
+      site.product + ': ' + health +
+      ' (GA4 users=' + ga.users + ', GSC imp=' + gsc.impressions + ')' +
+      (ga.error ? ' [GA4: ' + ga.error + ']' : '') +
+      (gsc.error ? ' [GSC: ' + gsc.error + ']' : '')
+    );
 
     overviewRows.push([
       syncedAt, site.product, site.domain, LOOKBACK_DAYS,
@@ -278,7 +325,9 @@ function syncAllSitesTelemetry() {
   writeTabRows_(ss.getSheetByName('Web_Vitals'), vitalRows);
   writeTabRows_(ss.getSheetByName('SEO_Opportunities'), seoRows);
 
-  Logger.log('Synced ' + sites.length + ' sites at ' + syncedAt);
+  var msg = 'Synced ' + sites.length + ' sites at ' + syncedAt + '\n\n' + statusLines.join('\n');
+  Logger.log(msg);
+  notifyUi_('Studio Observability Sync', msg);
 }
 
 /* ==================== GA4 DATA API HELPERS ==================== */
@@ -301,6 +350,7 @@ function fetchGa4SiteMetrics_(propertyId, days) {
       out.pageviews = Number(mv[2].value || 0);
     }
   } catch (e) {
+    out.error = e.message;
     Logger.log('GA4 traffic error (' + propertyId + '): ' + e.message);
   }
 
@@ -455,7 +505,10 @@ function fetchGscSiteMetrics_(siteUrl, days) {
         rowLimit: 25,
       }),
     });
-    if (resp.getResponseCode() !== 200) return out;
+    if (resp.getResponseCode() !== 200) {
+      out.error = 'HTTP ' + resp.getResponseCode() + ' (' + String(resp.getContentText() || '').slice(0, 120) + ')';
+      return out;
+    }
     var data = JSON.parse(resp.getContentText());
     var rows = data.rows || [];
     var posWeighted = 0;
@@ -477,9 +530,52 @@ function fetchGscSiteMetrics_(siteUrl, days) {
     out.ctrPct = out.impressions > 0 ? round1_((out.clicks / out.impressions) * 100) : 0;
     out.avgPosition = out.impressions > 0 ? round1_(posWeighted / out.impressions) : 0;
   } catch (e) {
+    out.error = e.message;
     Logger.log('GSC error (' + siteUrl + '): ' + e.message);
   }
   return out;
+}
+
+/**
+ * Submits https://<domain>/sitemap.xml to Google Search Console for every active site in `Sites`.
+ * Requires Search Console write scope (https://www.googleapis.com/auth/webmasters) in appsscript.json
+ * if not already granted.
+ */
+function submitAllSitemapsToGsc() {
+  var sites = readActiveSites_();
+  var summary = [];
+
+  sites.forEach(function (site) {
+    if (!site.gscSiteUrl || !site.domain) {
+      summary.push(site.product + ': SKIPPED (missing GSC_Site_URL or Domain)');
+      return;
+    }
+    var sitemapUrl = 'https://' + site.domain + '/sitemap.xml';
+    var endpoint =
+      'https://www.googleapis.com/webmasters/v3/sites/' +
+      encodeURIComponent(site.gscSiteUrl) +
+      '/sitemaps/' +
+      encodeURIComponent(sitemapUrl);
+    try {
+      var resp = UrlFetchApp.fetch(endpoint, {
+        method: 'put',
+        headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+        muteHttpExceptions: true,
+      });
+      var code = resp.getResponseCode();
+      if (code === 200 || code === 204) {
+        summary.push(site.product + ': OK (submitted ' + sitemapUrl + ')');
+      } else {
+        summary.push(site.product + ': HTTP ' + code + ' — ' + String(resp.getContentText() || '').slice(0, 120));
+      }
+    } catch (e) {
+      summary.push(site.product + ': ERROR — ' + e.message);
+    }
+  });
+
+  var msg = summary.length > 0 ? summary.join('\n') : 'No active sites found in Sites tab.';
+  Logger.log(msg);
+  notifyUi_('GSC Sitemap Submission', msg);
 }
 
 /* ==================== OPTIONAL CLOUDFLARE EDGE HELPER ==================== */
@@ -518,21 +614,47 @@ function fetchCloudflareEdge_(token, zoneId, days) {
 
 function discoverGa4PropertiesMap_() {
   var list = [];
+  var error = '';
   try {
     var res = AnalyticsAdmin.AccountSummaries.list();
     (res.accountSummaries || []).forEach(function (acc) {
       (acc.propertySummaries || []).forEach(function (prop) {
         var id = String(prop.property || '').replace(/^properties\//, '');
-        if (id) list.push({ propertyId: id, displayName: String(prop.displayName || '') });
+        if (!id) return;
+        var measurementIds = [];
+        try {
+          var ds = AnalyticsAdmin.Properties.DataStreams.list('properties/' + id);
+          (ds.dataStreams || []).forEach(function (stream) {
+            if (stream.webStreamData && stream.webStreamData.measurementId) {
+              measurementIds.push(String(stream.webStreamData.measurementId).toUpperCase());
+            }
+          });
+        } catch (_dsErr) {
+          // Non-fatal: fall back to displayName matching
+        }
+        list.push({
+          propertyId: id,
+          displayName: String(prop.displayName || ''),
+          measurementIds: measurementIds,
+        });
       });
     });
   } catch (e) {
+    error = e.message;
     Logger.log('AccountSummaries discovery skipped: ' + e.message);
   }
-  return list;
+  return { properties: list, error: error };
 }
 
-function findMatchingProperty_(discovered, product, domain) {
+function findMatchingProperty_(discovered, product, domain, measurementId) {
+  var targetMid = String(measurementId || '').trim().toUpperCase();
+  if (targetMid) {
+    for (var m = 0; m < discovered.length; m++) {
+      if ((discovered[m].measurementIds || []).indexOf(targetMid) !== -1) {
+        return discovered[m];
+      }
+    }
+  }
   var slug = domain.replace(/\.com$/i, '').toLowerCase();
   var prod = product.toLowerCase().replace(/\s+/g, '');
   for (var i = 0; i < discovered.length; i++) {
@@ -540,6 +662,14 @@ function findMatchingProperty_(discovered, product, domain) {
     if (name.indexOf(slug) !== -1 || name.indexOf(prod) !== -1) return discovered[i];
   }
   return null;
+}
+
+function notifyUi_(title, message) {
+  try {
+    SpreadsheetApp.getUi().alert(title, message, SpreadsheetApp.getUi().ButtonSet.OK);
+  } catch (_headless) {
+    // Safe no-op when invoked by a time-driven trigger
+  }
 }
 
 function readActiveSites_() {
@@ -584,11 +714,12 @@ function emptyGa4Metrics_() {
     appOpen: 0, inputLoaded: 0, featureUsed: 0, outputExported: 0,
     featureErrors: 0, exceptions: 0, uiFriction: 0, siblingClicks: 0,
     features: [], frictionAndErrors: [], webVitals: [],
+    error: '',
   };
 }
 
 function emptyGscMetrics_() {
-  return { impressions: 0, clicks: 0, ctrPct: 0, avgPosition: 0, topQueries: [] };
+  return { impressions: 0, clicks: 0, ctrPct: 0, avgPosition: 0, topQueries: [], error: '' };
 }
 
 function round1_(n) { return Math.round(n * 10) / 10; }
