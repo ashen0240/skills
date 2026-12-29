@@ -251,6 +251,67 @@ if (!hasAgentLiveStatusDom) {
   pass('Semantic `#agent-live-status` (`textContent` + `data-agent-state`) live state mirror wired in src/');
 }
 
+// 1d. Cross-Browser & All-Device Native Compatibility Gate (Chrome, Safari/iOS WebKit, Firefox, Edge, WebViews)
+if (existsSync(indexHtmlPath)) {
+  const htmlRaw = readFileSync(indexHtmlPath, 'utf8');
+  if (!/<meta[^>]+name=["']viewport["'][^>]+width=device-width/i.test(htmlRaw)) {
+    fail('Cross-Browser Gate: index.html missing responsive <meta name="viewport" content="width=device-width, initial-scale=1.0">.');
+  } else {
+    pass('Cross-Browser Gate: responsive mobile viewport meta tag verified');
+  }
+}
+
+const allSrcText = srcFiles.map((f) => ({ file: relative(repoDir, f), text: readFileSync(f, 'utf8') }));
+const unguardedFsPicker = allSrcText.filter(
+  ({ text }) =>
+    /\bshow(?:Open|Save|Directory)FilePicker\s*\(/.test(text) &&
+    !/['"]show(?:Open|Save|Directory)FilePicker['"]\s+in\s+window|typeof\s+(?:window\.)?show(?:Open|Save|Directory)FilePicker/.test(text),
+);
+if (unguardedFsPicker.length > 0) {
+  fail(
+    `Cross-Browser Gate: Chromium-only File System Access API used without feature-detection fallback in ${unguardedFsPicker.map((x) => x.file).join(', ')} (breaks Safari & Firefox).`,
+  );
+}
+
+const unguardedOffscreen = allSrcText.filter(
+  ({ text }) =>
+    /\bnew\s+OffscreenCanvas\s*\(/.test(text) &&
+    !/typeof\s+OffscreenCanvas\s*!==\s*['"]undefined['"]/.test(text),
+);
+if (unguardedOffscreen.length > 0) {
+  fail(
+    `Cross-Browser Gate: OffscreenCanvas used without typeof feature-detection fallback in ${unguardedOffscreen.map((x) => x.file).join(', ')} (breaks older Safari / restricted WebViews).`,
+  );
+}
+
+const webglFiles = allSrcText.filter(({ text }) =>
+  /\bnew\s+THREE\.WebGLRenderer\s*\(|\.getContext\(\s*['"]webgl2?['"]/.test(text),
+);
+if (webglFiles.length > 0) {
+  const brittlePreserve = webglFiles.filter(({ text }) =>
+    /WebGLRenderer\s*\(\s*\{[^}]*preserveDrawingBuffer\s*:\s*true/s.test(text),
+  );
+  if (brittlePreserve.length > 0) {
+    fail(
+      `Cross-Browser Gate: WebGLRenderer uses preserveDrawingBuffer: true in ${brittlePreserve.map((x) => x.file).join(', ')} — causes context-creation failures on Safari/iOS WebViews.`,
+    );
+  }
+  const combinedAllSrc = allSrcText.map((x) => x.text).join('\n');
+  const hasLowReqRetry = /failIfMajorPerformanceCaveat\s*:\s*false/.test(combinedAllSrc);
+  const hasSoftware2dFallback =
+    /mountSoftware|Fallback|2d/i.test(webglFiles.map((x) => x.text).join('\n')) &&
+    /\.getContext\(\s*['"]2d['"]\s*\)/.test(combinedAllSrc);
+  if (!hasLowReqRetry || !hasSoftware2dFallback) {
+    fail(
+      'Cross-Browser Gate: WebGL/Three.js detected without BOTH a low-requirement WebGL retry (`failIfMajorPerformanceCaveat: false`) AND a working pure-2D-Canvas software fallback (never ship a dead "WebGL unavailable" error screen for Safari Lockdown Mode / disabled-GPU browsers).',
+    );
+  } else {
+    pass('Cross-Browser Gate: WebGL progressive retry + zero-WebGL 2D Canvas software fallback verified');
+  }
+} else {
+  pass('Cross-Browser Gate: zero unguarded Chromium-only APIs or brittle WebGL dependencies');
+}
+
 // 2. Brand, PWA & Open Graph Exact Dimension Checks (`Step 06+`)
 const distDir = join(repoDir, 'dist');
 if (!existsSync(distDir)) {
