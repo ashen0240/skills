@@ -530,6 +530,53 @@ if (stage === 'prod') {
     } else {
       pass(`v7.12 SEO Depth Gate: Cross-site sibling mesh verified (${linkedSiblings.length} live studio domains linked)`);
     }
+
+    // #5 Dedicated Reference / Cheat-Sheet Linkable Asset spoke
+    const hasRefAsset = routes.some((r) => /(-cheat-sheet|-guide|-calendar|-reference)/i.test(String(r.path || '')));
+    if (!hasRefAsset) {
+      fail('v7.13 SEO Depth Gate (#5): seo-routes.json must include at least 1 reference/cheat-sheet linkable asset spoke (e.g. /-cheat-sheet/, /-guide/, /-calendar/).');
+    } else {
+      pass('v7.13 SEO Depth Gate (#5): Reference / cheat-sheet linkable asset spoke present');
+    }
+
+    // #7 Richer Structured Data (ItemList + HowTo on homepage)
+    const hasItemList = indexHtml.includes('"@type":"ItemList"') || indexHtml.includes('"@type": "ItemList"');
+    const hasHowTo = indexHtml.includes('"@type":"HowTo"') || indexHtml.includes('"@type": "HowTo"');
+    if (!hasItemList || !hasHowTo) {
+      fail(`v7.13 SEO Depth Gate (#7): dist/index.html missing structured data (${[!hasItemList && 'ItemList', !hasHowTo && 'HowTo'].filter(Boolean).join(', ')}).`);
+    } else {
+      pass('v7.13 SEO Depth Gate (#7): Organization + ItemList + HowTo JSON-LD verified on dist/index.html');
+    }
+
+    // #8 Keyword Cannibalization Check + Branded 404.html
+    const seenTitles = new Map();
+    const dupTitles = [];
+    for (const r of routes) {
+      if (r.noindex === true || !r.title) continue;
+      const key = String(r.title).trim().toLowerCase();
+      if (seenTitles.has(key)) dupTitles.push(`${r.path} == ${seenTitles.get(key)}`);
+      else seenTitles.set(key, r.path);
+    }
+    if (dupTitles.length > 0) {
+      fail(`v7.13 SEO Depth Gate (#8): Duplicate <title> cannibalization detected: ${dupTitles.join(', ')}`);
+    } else {
+      pass('v7.13 SEO Depth Gate (#8): Zero duplicate <title> keyword cannibalization across routes');
+    }
+
+    if (!existsSync(join(repoDir, 'dist', '404.html'))) {
+      fail('v7.13 SEO Depth Gate (#8): Missing branded dist/404.html (upgrade scripts/prerender-routes.mjs to v7.13).');
+    } else {
+      pass('v7.13 SEO Depth Gate (#8): Branded dist/404.html present');
+    }
+
+    // #9 International SEO (hreflang + >=2 localized routes)
+    const hasHreflang = indexHtml.includes('hreflang="x-default"') || indexHtml.includes("hreflang='x-default'");
+    const localizedRoutes = routes.filter((r) => /^\/(es|de|pt|fr|ja)\//i.test(String(r.path || '')));
+    if (!hasHreflang || localizedRoutes.length < 2) {
+      fail(`v7.13 SEO Depth Gate (#9): Missing hreflang="x-default" or >=2 localized routes (found ${localizedRoutes.length}).`);
+    } else {
+      pass(`v7.13 SEO Depth Gate (#9): International hreflang + ${localizedRoutes.length} localized routes verified`);
+    }
   }
 }
 
