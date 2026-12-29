@@ -22,23 +22,14 @@
 - [x] `[ops]` Add strict security headers (`public/_headers`) + `no-store` API cache + fail-closed `REQUIRE_CF_ACCESS` support to `apps/web-studio-operations`.
 - [x] `[ops]` Add mechanical Security-by-Default & v7.10 telemetry gates to `ashen0240/skills/scripts/verify-repo-gates.mjs` and `studio-pipeline/SKILL.md`.
 
-* \[x\] Verify `splithue.com` in Google Search Console via Site Verification API + Cloudflare DNS TXT.
-* \[x\] Submit `https://splithue.com/sitemap.xml` to GSC (5/7 URLs now indexed: `/`, `/deuteranopia-simulator/`, `/protanopia-simulator/`, `/tritanopia-simulator/`, `/achromatopsia-simulator/`) + push all 7 URLs to IndexNow (`HTTP 200`).
-* \[x\] Add **static HTML internal** **`<a href>`** **spoke links** on `splithue.com/` (and into canonical `prerender-routes.mjs` + `check-seo-health.mjs` for all future apps).
-* \[x\] Provision all 15 canonical GA4 Custom Dimensions + 3 Custom Metrics + `output_exported` Key Event on GA4 Property `569802707`.
-* \[x\] Upgrade `prerender-routes.mjs` + `check-seo-health.mjs` + `ping-indexnow.mjs` (`v7.11`) for static `#root <h1>` (HTML-only AI crawlers), `dateModified` JSON-LD, `www -> apex` 301 `_redirects`, `GPTBot`/`BraveBot`/`YandexBot`/`Meta-ExternalAgent` in `robots.txt`, dual `api.indexnow.org` + `www.bing.com` IndexNow pings, and live 6-crawler UA gate; add `splithue.com` to public `ashen0240/skills/README.md` + update `step-11-live-ga4-gsc.md` & `step-12-launch.md` with Day-1 long-tail spoke & Bing GSC import rules.
-* \[x\] **Rebuild & redeploy** **`apps/splithue`** **(in** **`ashen0240/web-apps`****) with upgraded** **`prerender-routes.mjs`** **+ 6 zero-competition long-tail spokes (13 total sitemap URLs):**
-    * Fixed live static `<h1>` on all 13 pages, `www.splithue.com -> splithue.com` HTTP `301`, `GPTBot`/`BraveBot`/`YandexBot`/`Meta-ExternalAgent` in `robots.txt`, and verified `check-seo-health.mjs` exit `0` + dual IndexNow HTTP `200` + GSC sitemap resubmission.
-    * Added 6 workflow-intent spokes: `/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`.
-* \[ \] **20-Second Bing Webmaster Tools GSC Import** *(only remaining non-account-gated manual step — currently **0 URLs indexed in Bing**, which blocks Bing, Yahoo, DuckDuckGo, Ecosia, Copilot, AND ChatGPT Search)*:
-    * Open https://www.bing.com/webmasters → sign in as `ashen0246@gmail.com` → **Import from Google Search Console** → import `splithue.com` + `sitemap.xml` (all 13 URLs).
-* \[ \] **Optional: Request Indexing on SplitHue's 7 remaining unindexed spoke URLs in GSC UI** *(6/13 already indexed including `/pdf-colorblind-checker/`; 13-URL sitemap already resubmitted via API)*:
-    * `/colorblind-palette-checker/`, `/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`.
-* \[ \] **Seed Initial Backlinks & Launch Distribution for** **`splithue.com`** (\#1 ranking lever for Google + Bing/Yahoo/DDG/ChatGPT — account-gated channels deferred until ready):
-    * Reddit launch posts: `r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`
-    * Developer/Maker directories: Show HN (`news.ycombinator.com`), Product Hunt, AlternativeTo, GitHub awesome-a11y lists
-    * Short-form video links: SplitHue Reels / TikTok / YouTube Shorts linking to `splithue.com`
-* \[ \] **Update** **`StudioObservabilityHub.gs`** in Google Sheets (**Extensions → Apps Script**) with the upgraded template from `ashen0240/skills/scripts/templates/StudioObservabilityHub.gs`.
+---
+
+## P1 — SplitHue (`splithue.com`) Growth & SEO
+- [x] `[splithue]` Verify `splithue.com` in Google Search Console via Site Verification API + Cloudflare DNS TXT.
+- [x] `[splithue]` Submit `https://splithue.com/sitemap.xml` (13 URLs) to GSC + dual IndexNow (`HTTP 200`).
+- [x] `[splithue]` Add static HTML internal `<a href>` spoke links + static `#root` `<h1>` + `www` → apex 301 + 6 workflow-intent spokes (`/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`).
+- [x] `[splithue]` Provision all 15 canonical GA4 Custom Dimensions + 3 Custom Metrics + `output_exported` Key Event on GA4 Property `569802707`.
+- [ ] `[splithue]` **Seed Initial Backlinks & Launch Distribution for `splithue.com`** (#1 ranking lever for Google + Bing/Yahoo/DDG/ChatGPT): Reddit (`r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`), Show HN, Product Hunt, AlternativeTo, GitHub awesome-a11y lists, and short-form Reels/TikTok/Shorts.
 
 ---
 
