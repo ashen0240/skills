@@ -1,0 +1,380 @@
+#!/usr/bin/env node
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getGoogleSaToken } from './lib/google-sa-auth.mjs';
+
+/**
+ * Zero-Click Google Search Console + GA4 + Observability Hub Sync (`studio-pipeline` v7.9).
+ *
+ * Uses the studio Service Account (`studio-seo-sa.json`, hydrated from private Drive `_Secrets`)
+ * + `$CLOUDFLARE_API_TOKEN` to automate Step 11 end-to-end with zero manual clicks:
+ *   1. GSC Domain auto-verification via Site Verification API + Cloudflare DNS TXT (if unverified)
+ *   2. GSC Sitemap submission (`PUT /webmasters/v3/sites/sc-domain:<domain>/sitemaps/...`)
+ *   3. GSC URL Inspection across `/` and all SEO spokes (reports exact indexing/crawl state)
+ *   4. GA4 Property auto-discovery by Measurement ID (`G-...`), 10 canonical Custom Dimensions +
+ *      `output_exported` Key Event provisioning, and 7-day GA4 Data API check
+ *   5. Studio Observability Hub Google Sheet `Sites` tab auto-upsert (Sheets API)
+ *
+ * Usage:
+ *   node ~/repos/skills/scripts/sync-seo-google.mjs <appDir> [--inspect-only] [--no-inspect] [--json]
+ */
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '..');
+const HUBS = JSON.parse(readFileSync(join(REPO_ROOT, 'config', 'remote-hubs.json'), 'utf8'));
+const OBS_SHEET_ID = process.env.OBS_HUB_SHEET_ID || HUBS.googleDrive?.observabilityHubSheetId || '1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA';
+
+const SCOPES = [
+  'https://www.googleapis.com/auth/webmasters',
+  'https://www.googleapis.com/auth/siteverification',
+  'https://www.googleapis.com/auth/analytics.edit',
+  'https://www.googleapis.com/auth/analytics.readonly',
+  'https://www.googleapis.com/auth/spreadsheets',
+];
+
+const CANONICAL_CUSTOM_DIMENSIONS = [
+  { parameterName: 'feature_name', displayName: 'Feature Name' },
+  { parameterName: 'input_source', displayName: 'Input Source' },
+  { parameterName: 'output_format', displayName: 'Output Format' },
+  { parameterName: 'error_code', displayName: 'Error Code' },
+  { parameterName: 'error_source', displayName: 'Error Source' },
+  { parameterName: 'friction_kind', displayName: 'Friction Kind' },
+  { parameterName: 'target_id', displayName: 'Target ID' },
+  { parameterName: 'metric_name', displayName: 'Web Vital Metric' },
+  { parameterName: 'metric_rating', displayName: 'Web Vital Rating' },
+  { parameterName: 'target_domain', displayName: 'Sibling Target Domain' },
+];
+
+const args = process.argv.slice(2);
+const asJson = args.includes('--json');
+const inspectOnly = args.includes('--inspect-only');
+const noInspect = args.includes('--no-inspect');
+const appDirArg = args.find((a) => !a.startsWith('--')) || '.';
+const appDir = resolve(process.cwd(), appDirArg);
+const seoRoutesPath = resolve(appDir, 'seo-routes.json');
+
+if (!existsSync(seoRoutesPath)) {
+  console.error(`[sync-seo-google] Missing ${seoRoutesPath}`);
+  process.exit(1);
+}
+
+const seoConfig = JSON.parse(readFileSync(seoRoutesPath, 'utf8'));
+const siteUrl = (process.env.VITE_SITE_URL || seoConfig.siteUrl || '').replace(/\/+$/, '');
+const domain = new URL(siteUrl).host.replace(/^www\./, '').toLowerCase();
+const brandName = seoConfig.brandName || domain;
+const gscSiteUrl = `sc-domain:${domain}`;
+const indexHtmlPath = resolve(appDir, 'index.html');
+const gaMatch = existsSync(indexHtmlPath)
+  ? readFileSync(indexHtmlPath, 'utf8').match(/data-ga-id="(G-[A-Z0-9]+)"/i)
+  : null;
+const measurementId = gaMatch ? gaMatch[1].toUpperCase() : '';
+const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
+
+async function gFetch(token, url, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { raw: text };
+  }
+  return { ok: res.ok, status: res.status, json, text };
+}
+
+async function resolveCfZoneId() {
+  if (!cfToken) return '';
+  const res = await fetch(`https://api.cloudflare.com/client/v4/zones?name=${encodeURIComponent(domain)}`, {
+    headers: { Authorization: `Bearer ${cfToken}` },
+  });
+  const json = await res.json();
+  return json.result?.[0]?.id || '';
+}
+
+async function ensureCloudflareTxt(zoneId, content) {
+  const listRes = await fetch(
+    `https://api.cloudflare.com/client/v4/zones/${zoneId}/dns_records?type=TXT&name=${encodeURIComponent(domain)}`,
+    { headers: { Authorization: `Bearer ${cfToken}` } },
+  );
+  const listJson = await listRes.json();
+  const exists = (listJson.result || []).some((r) => String(r.content || '').replace(/^"|"$/g, '') === content);
+  if (exists) return { created: false };
+  const addRes = await fetch(`https://api.cloudflare.com/client/v4/zones/${zoneId}/dns_records`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'TXT', name: domain, content, ttl: 1 }),
+  });
+  const addJson = await addRes.json();
+  if (!addRes.ok || !addJson.success) {
+    throw new Error(`Cloudflare TXT create failed: ${JSON.stringify(addJson.errors || addJson)}`);
+  }
+  return { created: true, id: addJson.result.id };
+}
+
+async function ensureGscVerifiedAndSitemap(token, zoneId) {
+  const out = { siteUrl: gscSiteUrl, verified: false, sitemapSubmitted: false, notes: [] };
+  const check = await gFetch(token, `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSiteUrl)}`);
+  if (check.ok) {
+    out.verified = true;
+    out.permissionLevel = check.json?.permissionLevel || 'verified';
+  } else {
+    // Attempt automated Site Verification via DNS_TXT + Cloudflare API
+    const tokRes = await gFetch(token, 'https://www.googleapis.com/siteVerification/v1/token', {
+      method: 'POST',
+      body: JSON.stringify({
+        verificationMethod: 'DNS_TXT',
+        site: { type: 'INET_DOMAIN', identifier: domain },
+      }),
+    });
+    if (tokRes.ok && tokRes.json?.token && zoneId && cfToken) {
+      await ensureCloudflareTxt(zoneId, tokRes.json.token);
+      await new Promise((r) => setTimeout(r, 3000));
+      const verRes = await gFetch(
+        token,
+        'https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=DNS_TXT',
+        {
+          method: 'POST',
+          body: JSON.stringify({ site: { type: 'INET_DOMAIN', identifier: domain } }),
+        },
+      );
+      if (verRes.ok) {
+        await gFetch(token, `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSiteUrl)}`, {
+          method: 'PUT',
+        });
+        out.verified = true;
+        out.notes.push('Auto-verified domain via Site Verification API + Cloudflare DNS');
+      } else {
+        out.notes.push(`Site Verification pending/failed (${verRes.status}): ${verRes.json?.error?.message || verRes.text}`);
+      }
+    } else {
+      out.notes.push(`GSC check HTTP ${check.status}: ${check.json?.error?.message || check.text}`);
+    }
+  }
+
+  if (out.verified) {
+    const sitemapUrl = `${siteUrl}/sitemap.xml`;
+    const sub = await gFetch(
+      token,
+      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSiteUrl)}/sitemaps/${encodeURIComponent(sitemapUrl)}`,
+      { method: 'PUT' },
+    );
+    out.sitemapSubmitted = sub.ok || sub.status === 204;
+    if (!out.sitemapSubmitted) {
+      out.notes.push(`Sitemap submit HTTP ${sub.status}: ${sub.json?.error?.message || sub.text}`);
+    }
+  }
+  return out;
+}
+
+async function inspectGscUrls(token) {
+  const routes = (seoConfig.routes || []).filter((r) => r.noindex !== true);
+  const urls = routes.map((r) => {
+    const p = !r.path || r.path === '/' ? '/' : `/${r.path.replace(/^\/+|\/+$/g, '')}/`;
+    return `${siteUrl}${p}`;
+  });
+  const results = [];
+  for (const url of urls) {
+    const res = await gFetch(token, 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+      method: 'POST',
+      body: JSON.stringify({ inspectionUrl: url, siteUrl: gscSiteUrl, languageCode: 'en-US' }),
+    });
+    if (!res.ok) {
+      results.push({ url, error: `HTTP ${res.status}: ${res.json?.error?.message || res.text}` });
+    } else {
+      const idx = res.json?.inspectionResult?.indexStatusResult || {};
+      results.push({
+        url,
+        verdict: idx.verdict || 'UNKNOWN',
+        coverageState: idx.coverageState || 'UNKNOWN',
+        lastCrawlTime: idx.lastCrawlTime || null,
+        googleCanonical: idx.googleCanonical || null,
+      });
+    }
+  }
+  return results;
+}
+
+async function syncGa4(token) {
+  const out = { measurementId, propertyId: '', dimensionsCreated: 0, dimensionsTotal: 0, keyEventOk: false, users7d: 0, sessions7d: 0, pageviews7d: 0, notes: [] };
+  const accRes = await gFetch(token, 'https://analyticsadmin.googleapis.com/v1beta/accountSummaries');
+  if (!accRes.ok) {
+    out.notes.push(`GA4 AccountSummaries HTTP ${accRes.status}: ${accRes.json?.error?.message || accRes.text}`);
+    return out;
+  }
+
+  const props = [];
+  for (const acc of accRes.json?.accountSummaries || []) {
+    for (const p of acc.propertySummaries || []) {
+      const id = String(p.property || '').replace(/^properties\//, '');
+      if (id) props.push({ id, displayName: p.displayName || '' });
+    }
+  }
+
+  // Match by Measurement ID first, then displayName
+  for (const p of props) {
+    if (measurementId) {
+      const dsRes = await gFetch(token, `https://analyticsadmin.googleapis.com/v1beta/properties/${p.id}/dataStreams`);
+      const streams = dsRes.json?.dataStreams || [];
+      if (streams.some((s) => String(s.webStreamData?.measurementId || '').toUpperCase() === measurementId)) {
+        out.propertyId = p.id;
+        break;
+      }
+    }
+  }
+  if (!out.propertyId) {
+    const slug = domain.replace(/\.com$/i, '');
+    const match = props.find((p) => p.displayName.toLowerCase().replace(/\s+/g, '').includes(slug));
+    if (match) out.propertyId = match.id;
+  }
+  if (!out.propertyId) {
+    out.notes.push(`No GA4 property matched ${measurementId || domain} (found ${props.length} properties)`);
+    return out;
+  }
+
+  // Provision 10 canonical custom dimensions
+  const cdList = await gFetch(token, `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/customDimensions`);
+  const existingParams = new Set((cdList.json?.customDimensions || []).map((c) => c.parameterName));
+  out.dimensionsTotal = existingParams.size;
+
+  for (const dim of CANONICAL_CUSTOM_DIMENSIONS) {
+    if (existingParams.has(dim.parameterName)) continue;
+    const createRes = await gFetch(
+      token,
+      `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/customDimensions`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ parameterName: dim.parameterName, displayName: dim.displayName, scope: 'EVENT' }),
+      },
+    );
+    if (createRes.ok) {
+      out.dimensionsCreated++;
+      out.dimensionsTotal++;
+    } else {
+      out.notes.push(`Dim ${dim.parameterName} HTTP ${createRes.status}: ${createRes.json?.error?.message || ''}`);
+    }
+  }
+
+  // Mark output_exported as Key Event
+  const keRes = await gFetch(
+    token,
+    `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/keyEvents`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ eventName: 'output_exported', countingMethod: 'ONCE_PER_EVENT' }),
+    },
+  );
+  out.keyEventOk = keRes.ok || keRes.status === 409;
+
+  // Fetch 7-day GA4 Data API totals
+  const reportRes = await gFetch(
+    token,
+    `https://analyticsdata.googleapis.com/v1beta/properties/${out.propertyId}:runReport`,
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
+        metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }],
+      }),
+    },
+  );
+  if (reportRes.ok && reportRes.json?.rows?.length) {
+    const mv = reportRes.json.rows[0].metricValues || [];
+    out.users7d = Number(mv[0]?.value || 0);
+    out.sessions7d = Number(mv[1]?.value || 0);
+    out.pageviews7d = Number(mv[2]?.value || 0);
+  } else if (!reportRes.ok) {
+    out.notes.push(`GA4 runReport HTTP ${reportRes.status}: ${reportRes.json?.error?.message || ''}`);
+  }
+  return out;
+}
+
+async function upsertObservabilitySitesRow(token, ga4PropertyId, cfZoneId) {
+  const out = { updated: false, notes: [] };
+  const readRes = await gFetch(
+    token,
+    `https://sheets.googleapis.com/v4/spreadsheets/${OBS_SHEET_ID}/values/${encodeURIComponent('Sites!A2:F100')}`,
+  );
+  if (!readRes.ok) {
+    out.notes.push(`Sheets read HTTP ${readRes.status}: ${readRes.json?.error?.message || ''}`);
+    return out;
+  }
+  const rows = readRes.json?.values || [];
+  const idx = rows.findIndex((r) => String(r[1] || '').trim().toLowerCase() === domain);
+  const targetRow = [brandName, domain, ga4PropertyId || (idx >= 0 ? rows[idx][2] || '' : ''), gscSiteUrl, cfZoneId || (idx >= 0 ? rows[idx][4] || '' : ''), 'TRUE'];
+
+  if (idx >= 0) {
+    const rowNum = idx + 2;
+    const upd = await gFetch(
+      token,
+      `https://sheets.googleapis.com/v4/spreadsheets/${OBS_SHEET_ID}/values/${encodeURIComponent(`Sites!A${rowNum}:F${rowNum}`)}?valueInputOption=USER_ENTERED`,
+      { method: 'PUT', body: JSON.stringify({ values: [targetRow] }) },
+    );
+    out.updated = upd.ok;
+    if (!upd.ok) out.notes.push(`Sheets update HTTP ${upd.status}: ${upd.json?.error?.message || ''}`);
+  } else {
+    const app = await gFetch(
+      token,
+      `https://sheets.googleapis.com/v4/spreadsheets/${OBS_SHEET_ID}/values/${encodeURIComponent('Sites!A:F')}:append?valueInputOption=USER_ENTERED`,
+      { method: 'POST', body: JSON.stringify({ values: [targetRow] }) },
+    );
+    out.updated = app.ok;
+    if (!app.ok) out.notes.push(`Sheets append HTTP ${app.status}: ${app.json?.error?.message || ''}`);
+  }
+  return out;
+}
+
+async function main() {
+  const token = await getGoogleSaToken(SCOPES);
+  const cfZoneId = await resolveCfZoneId();
+
+  const report = { brand: brandName, domain, siteUrl, cfZoneId };
+
+  if (!inspectOnly) {
+    report.gsc = await ensureGscVerifiedAndSitemap(token, cfZoneId);
+    report.ga4 = await syncGa4(token);
+    report.sheet = await upsertObservabilitySitesRow(token, report.ga4.propertyId, cfZoneId);
+  }
+  if (!noInspect) {
+    report.urlInspection = await inspectGscUrls(token);
+  }
+
+  if (asJson) {
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  console.log(`\n=== Zero-Click Google Sync: ${brandName} (${domain}) ===`);
+  if (report.gsc) {
+    console.log(`  GSC Verified: ${report.gsc.verified ? 'YES' : 'NO'} | Sitemap Submitted: ${report.gsc.sitemapSubmitted ? 'YES' : 'NO'}`);
+    for (const n of report.gsc.notes) console.log(`    - ${n}`);
+  }
+  if (report.ga4) {
+    console.log(`  GA4 Property: ${report.ga4.propertyId || 'NOT FOUND'} (${measurementId}) | Dims: ${report.ga4.dimensionsTotal} (+${report.ga4.dimensionsCreated} new) | KeyEvent: ${report.ga4.keyEventOk ? 'OK' : 'NO'}`);
+    console.log(`  GA4 7-Day: users=${report.ga4.users7d}, sessions=${report.ga4.sessions7d}, pageviews=${report.ga4.pageviews7d}`);
+    for (const n of report.ga4.notes) console.log(`    - ${n}`);
+  }
+  if (report.sheet) {
+    console.log(`  Observability Hub Sites Tab: ${report.sheet.updated ? 'UPDATED' : 'FAILED'}`);
+    for (const n of report.sheet.notes) console.log(`    - ${n}`);
+  }
+  if (report.urlInspection) {
+    console.log(`  GSC URL Inspection (${report.urlInspection.length} URLs):`);
+    for (const u of report.urlInspection) {
+      if (u.error) console.log(`    - ${u.url}: ERROR (${u.error})`);
+      else console.log(`    - ${u.url}: ${u.verdict} — ${u.coverageState}${u.lastCrawlTime ? ` (last crawl ${u.lastCrawlTime})` : ''}`);
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error(`[sync-seo-google] Error: ${err.message}`);
+  process.exit(1);
+});

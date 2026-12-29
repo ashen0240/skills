@@ -10,21 +10,24 @@
    - Output the exact one-time GA4 Admin checklist: register the **10 canonical Event-Scoped Custom Dimensions** (`feature_name`, `input_source`, `output_format`, `error_code`, `error_source`, `friction_kind`, `target_id`, `metric_name`, `metric_rating`, `target_domain`), mark `output_exported` as a **Key Event**, link **Google Search Console** natively inside GA4 Admin (so SEO queries live in the same GA4 sidebar), and publish the 5-report **"Studio Health"** GA4 collection.
 2. **Live `.com` GA4 Network Beacon Verification:**
    - Verify (reusing Step 10's live network trace or 1 focused `browser` beacon check) that primary action + export/share triggers `googletagmanager.com/gtag/js?id=G-...` and `google-analytics.com/g/collect` returning HTTP `200`/`204` with **0 CSP blocks and 0 PII in query params**.
-3. **Google Search Console (DNS TXT + Sitemap + Spoke Indexing), Bing Webmaster & Automated `IndexNow` Batch Push:**
-   - **1-Command DNS TXT + Endpoint + IndexNow Setup:** Run **`node ~/repos/skills/scripts/setup-seo-dns.mjs apps/<slug> [--gsc-token "google-site-verification=..."]`**. If no `google-site-verification=` TXT record exists yet in Cloudflare DNS, ask the user for the GSC Domain verification token (`Add property -> Domain -> <domain>.com`), re-run with `--gsc-token`, and confirm `dig @1.1.1.1` resolution + live HTTP `200` on `/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/<indexNowKey>.txt` + `IndexNow` HTTP `200`.
-   - **GSC Sitemap + Spoke Request Indexing:** Once DNS is verified in GSC, submit `https://<domain>.com/sitemap.xml` (either via **Studio Observability → 4. Submit All Sitemaps to Google Search Console** in the Sheet or GSC **Sitemaps**), and run **URL Inspection → Request Indexing** on `/` and every SEO spoke URL in `sitemap.xml`. Record current `site:<domain>.com` index count.
-4. **Studio Observability Hub (`1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA`) Automated Health Gate:**
-   - Run **`node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>`** to mechanically verify live SEO endpoints, Cloudflare `google-site-verification` TXT, and that the product's row in **Studio Observability Hub → `Sites`** has non-blank `GA4_Property_ID`, `GSC_Site_URL = sc-domain:<domain>.com`, and `Cloudflare_Zone_ID`.
-   - If `GA4_Property_ID` is blank (flagged as `MISSING_GA4_ID`), instruct the user to run **Studio Observability → 1. Setup Tabs & Auto-Discover GA4 Properties**, **2. Auto-Register 10 GA4 Custom Dimensions**, **3. Sync All Sites Now**, and **4. Submit All Sitemaps to Google Search Console**.
-5. **Cross-Portfolio Sibling Flywheel Reciprocal Note:**
+3. **Zero-Click Google Search Console + GA4 + Observability Hub Sync (`sync-seo-google.mjs` + `IndexNow`):**
+   - **Zero-Click Google API Sync (Service Account in Drive `_Secrets`):** Run **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`**. This automatically:
+     1. Auto-verifies `sc-domain:<domain>.com` via Google Site Verification API + Cloudflare DNS TXT (`$CLOUDFLARE_API_TOKEN`) if not yet verified.
+     2. Submits `https://<domain>.com/sitemap.xml` to Google Search Console (`PUT /webmasters/v3/sites/.../sitemaps/...`).
+     3. Inspects `/` and every SEO spoke URL via GSC URL Inspection API and prints exact `verdict` / `coverageState`.
+     4. Auto-discovers the GA4 Property ID by Measurement ID (`G-...`), provisions all **10 canonical Studio Custom Dimensions** + **`output_exported` Key Event**, and checks 7-day GA4 Data API totals.
+     5. Upserts the product's row in **Studio Observability Hub → `Sites`** (`1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA`) via Google Sheets API.
+   - **IndexNow + Live Endpoint Setup:** Run **`node ~/repos/skills/scripts/setup-seo-dns.mjs apps/<slug>`** to verify live HTTP `200` on `/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/<indexNowKey>.txt` and push all URLs to Bing/DuckDuckGo/Yahoo/Ecosia/Copilot/Yandex via `IndexNow` (`HTTP 200`).
+   - **Automated Health Gate:** Run **`node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>`** and confirm exit `0`.
+4. **Cross-Portfolio Sibling Flywheel Reciprocal Note:**
    - Identify 1–2 existing live sibling studio sites in `Accounts -> Products Registry` where adding a contextual footer link to `https://<domain>.com` will pass immediate `DR 20+` studio authority to this brand-new `DR 0` domain.
 
 ## Mandatory Step PDF & Blind Adversarial `QA/Step-11-Live-GA4-and-GSC/Turn-N` Bot Reports
 1. Upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (blind critics) to `QA/Step-11-Live-GA4-and-GSC/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`.
-2. Render `11-Live-GA4-and-GSC.pdf` (AARRR + HEART Data Dictionary, GA4 Admin setup table, live `/g/collect` network proof, `setup-seo-dns.mjs` & `check-seo-health.mjs` output receipts, GSC sitemap + spoke Request Indexing status, sibling backlink pairing) and upload to `<productFolderId>`.
+2. Render `11-Live-GA4-and-GSC.pdf` (AARRR + HEART Data Dictionary, GA4 Admin setup table, live `/g/collect` network proof, `sync-seo-google.mjs` & `check-seo-health.mjs` output receipts, GSC sitemap + URL inspection + `IndexNow` status, sibling backlink pairing) and upload to `<productFolderId>`.
 
 ## Automated Gate & Dual-Critic Gate (Required: >=80% from BOTH Blind Critics)
-- Live `/g/collect` returns `200`/`204` with `0` PII and `0` CSP violations; `node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>` exits `0` (DNS GSC TXT + live endpoints + non-blank Observability Hub `Sites` row); `ping-indexnow.mjs` returns `200`; `upload-drive-safe.mjs ls` confirms all PDFs; both blind critics `>=80%`.
+- Live `/g/collect` returns `200`/`204` with `0` PII and `0` CSP violations; `node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>` verifies GSC + submits sitemap + provisions 10 GA4 dims + updates Observability Hub; `node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>` exits `0`; `ping-indexnow.mjs` returns `200`; `upload-drive-safe.mjs ls` confirms all PDFs; both blind critics `>=80%`.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to `Step 12` (Grow Phase: Launch & Backlinks).

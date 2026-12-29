@@ -7,6 +7,9 @@
 **/.env.*
 !.env.example
 !**/.env.example
+.secrets/
+**/.secrets/
+*-sa.json
 __pycache__/
 **/__pycache__/
 *.pyc

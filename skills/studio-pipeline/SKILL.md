@@ -76,6 +76,7 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
   - `~/repos/skills/scripts/prerender-routes.mjs` (pre-renders static SEO routes + `hreflang` + `#seo-editorial` Why/Table/FAQs + `/llms.txt` + `/llms-full.txt` + `/.well-known/agent.json` + `IndexNow` key + Bing/AI `robots.txt`)
   - `node ~/repos/skills/scripts/ping-indexnow.mjs <repoDir>` (pushes all Hub/spoke URLs to Bing, DuckDuckGo, Yahoo, Ecosia, Copilot & Yandex via IndexNow)
   - `node ~/repos/skills/scripts/setup-seo-dns.mjs <appDir> [--gsc-token "..."]` (upserts Cloudflare `google-site-verification` TXT, verifies live SEO endpoints, and pushes IndexNow)
+  - `node ~/repos/skills/scripts/sync-seo-google.mjs <appDir>` (zero-click Service Account sync: GSC verification + sitemap submit + URL inspection + GA4 10 dims & Key Event + Observability Hub Sheets upsert)
   - `node ~/repos/skills/scripts/check-seo-health.mjs <appDir|--all>` (audits live SEO endpoints, Cloudflare GSC TXT, and non-blank Studio Observability Hub `Sites` wiring)
   - `node ~/repos/skills/scripts/export-step-pdf.mjs <in.md> <out.pdf> "<Title>" [--landscape]`
   - `node ~/repos/skills/scripts/upload-drive-safe.mjs <mkdir|upload|upload-many|update|ls|trash> ...`

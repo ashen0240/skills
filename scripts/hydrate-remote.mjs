@@ -115,6 +115,28 @@ function hydrateBenchmarks(allBenchmarks) {
   console.log(`[hydrate-remote] Golden benchmarks ready (${skipped} already cached, ${downloaded} downloaded).`);
 }
 
+function hydrateSeoServiceAccount() {
+  const fileId = HUBS.googleDrive?.seoServiceAccountFileId;
+  if (!fileId) return false;
+  const secretsDir = join(REPO_ROOT, '.secrets');
+  const dest = join(secretsDir, 'studio-seo-sa.json');
+  if (existsSync(dest) && statSync(dest).size > 200) {
+    console.log('[hydrate-remote] SEO service account already present in .secrets/studio-seo-sa.json (skipped).');
+    return true;
+  }
+  mkdirSync(secretsDir, { recursive: true });
+  chmodSync(secretsDir, 0o700);
+  console.log('[hydrate-remote] Pulling studio-seo-sa.json from private Google Drive _Secrets...');
+  const res = runUploadSafe(['download', fileId, dest]);
+  if (res.status === 0 && existsSync(dest) && statSync(dest).size > 200) {
+    chmodSync(dest, 0o600);
+    console.log('[hydrate-remote] Hydrated .secrets/studio-seo-sa.json from Google Drive (chmod 600).');
+    return true;
+  }
+  console.warn('[hydrate-remote] WARNING: Could not hydrate .secrets/studio-seo-sa.json automatically.');
+  return false;
+}
+
 function main() {
   const args = new Set(process.argv.slice(2));
   if (args.has('--push-secrets')) {
@@ -122,6 +144,7 @@ function main() {
     return;
   }
   hydrateSecrets();
+  hydrateSeoServiceAccount();
   hydrateBenchmarks(args.has('--all-benchmarks'));
 }
 
