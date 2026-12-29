@@ -106,6 +106,22 @@ for (const file of srcFiles) {
         `AI-Slop numbered ALL-CAPS kicker ("1 · SECTION") found in ${file}. Use calm sentence-case section labels.`,
       );
     }
+    const sponsoredAnchors = text.match(/<a\b[^>]*rel=["'][^"']*\bsponsored\b[^"']*["'][^>]*>/gi) || [];
+    for (const anchor of sponsoredAnchors) {
+      const hrefMatch = anchor.match(/\bhref=["'](https?:\/\/[^"']+)["']/i);
+      if (hrefMatch) {
+        try {
+          const parsed = new URL(hrefMatch[1]);
+          if ((parsed.pathname === '/' || parsed.pathname === '') && !parsed.search) {
+            fail(
+              `Placeholder bare-domain affiliate link (${hrefMatch[1]}) with rel="sponsored" found in ${file}. Never ship fake affiliate links without a real enrolled referral URL.`,
+            );
+          }
+        } catch {
+          // ignore non-URL dynamic expressions
+        }
+      }
+    }
   }
 }
 if (todoMarkers === 0) pass('Zero TODO/FIXME/HACK debt markers in src/');
