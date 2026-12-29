@@ -52,21 +52,37 @@ const payload = {
   urlList,
 };
 
+const ENDPOINTS = [
+  'https://api.indexnow.org/indexnow',
+  'https://www.bing.com/indexnow',
+];
+
 async function main() {
   if (dryRun) {
-    console.log(JSON.stringify({ status: 'DRY_RUN', endpoint: 'https://api.indexnow.org/indexnow', urlCount: urlList.length, payload }, null, 2));
+    console.log(JSON.stringify({ status: 'DRY_RUN', endpoints: ENDPOINTS, urlCount: urlList.length, payload }, null, 2));
     return;
   }
-  const res = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`IndexNow POST failed (${res.status}): ${body}`);
+  const failures = [];
+  for (const endpoint of ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const body = await res.text();
+        failures.push(`${endpoint} -> HTTP ${res.status}: ${body}`);
+      } else {
+        console.log(`[ping-indexnow] Submitted ${urlList.length} URL(s) for ${host} to ${new URL(endpoint).host} (HTTP ${res.status}).`);
+      }
+    } catch (err) {
+      failures.push(`${endpoint} -> ${err.message}`);
+    }
   }
-  console.log(`[ping-indexnow] Submitted ${urlList.length} URL(s) for ${host} to api.indexnow.org (HTTP ${res.status}).`);
+  if (failures.length > 0) {
+    throw new Error(`IndexNow submission errors:\n  - ${failures.join('\n  - ')}`);
+  }
 }
 
 main().catch((err) => {

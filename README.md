@@ -39,6 +39,11 @@ What `./install.sh` sets up automatically (zero manual secret wrangling!):
 - **`references/benchmarks/reels/golden/`** — 100% AI `@reelfactory.dev` golden `.mp4` and Contact Sheet benchmarks (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` + 4 pinned style benchmarks).
 - **`scripts/`** — `verify-repo-gates.mjs`, `export-step-pdf.mjs`, `upload-drive-safe.mjs`, `prerender-routes.mjs`, `pack-pages-deploy.mjs`.
 
+## Live Studio Products
+- **[SplitHue](https://splithue.com/)** — Scientifically accurate colorblind simulator (Machado 2009 & Brettel 1997) with side-by-side and interactive split slider views across all 8 vision types:
+  - [PDF & Slide Deck Colorblind Auditor](https://splithue.com/pdf-colorblind-checker/)
+  - [Colorblind Palette Checker & One-Click Auto-Fix](https://splithue.com/colorblind-palette-checker/)
+
 ## Central Cloud Hubs
 - **Processes Constitution Google Doc:** `1Aq354OG02pAtDycmugNkXdXoP6rTLHl3teSgciKX2F4`
 - **Accounts & Products Registry Sheet:** `1fugnBWDFktujKVozA-VFtISMV7E5-DksJXSHPd8xuyE`

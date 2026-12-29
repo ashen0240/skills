@@ -72,6 +72,8 @@ function toOgLocale(langCode = 'en') {
   return map[String(langCode).toLowerCase()] || 'en_US';
 }
 
+const today = new Date().toISOString().slice(0, 10);
+
 function buildJsonLd(route, normPath, canonicalUrl, routeLang) {
   const graph = [];
   if (route.includeAppSchema !== false) {
@@ -83,6 +85,7 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang) {
       operatingSystem: 'All (Web Browser — Windows, macOS, Linux, iOS, Android)',
       applicationCategory: route.applicationCategory || appCategory,
       isAccessibleForFree: true,
+      dateModified: route.dateModified || today,
       offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
       description: route.description,
       ...(Array.isArray(route.featureList) && route.featureList.length > 0
@@ -229,6 +232,11 @@ for (const route of config.routes || []) {
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '')
     .replace('</head>', `    ${headTags}\n  </head>`);
 
+  if (/<div\s+id=["']root["']\s*><\/div>/i.test(html)) {
+    const staticRootFallback = `<div id="root"><main style="max-width:960px;margin:0 auto;padding:24px 20px"><h1>${escHtml(route.h1 || route.title)}</h1><p>${escHtml(route.description)}</p></main></div>`;
+    html = html.replace(/<div\s+id=["']root["']\s*><\/div>/i, staticRootFallback);
+  }
+
   if (!html.includes('id="seo-editorial"') && route.injectEditorial !== false) {
     const whyBlock =
       Array.isArray(route.whyBullets) && route.whyBullets.length > 0
@@ -302,7 +310,6 @@ for (const route of config.routes || []) {
   writeFileSync(targetFile, html);
 }
 
-const today = new Date().toISOString().slice(0, 10);
 const hasXhtmlAlternates = sitemapEntries.some((e) => e.alternates);
 const sitemapXml =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -442,10 +449,19 @@ writeFileSync(
     'User-agent: DuckDuckBot',
     'Allow: /',
     '',
+    'User-agent: YandexBot',
+    'Allow: /',
+    '',
+    'User-agent: BraveBot',
+    'Allow: /',
+    '',
     'User-agent: OAI-SearchBot',
     'Allow: /',
     '',
     'User-agent: ChatGPT-User',
+    'Allow: /',
+    '',
+    'User-agent: GPTBot',
     'Allow: /',
     '',
     'User-agent: ClaudeBot',
@@ -455,6 +471,9 @@ writeFileSync(
     'Allow: /',
     '',
     'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: Meta-ExternalAgent',
     'Allow: /',
     '',
     'User-agent: Google-Extended',
@@ -470,8 +489,26 @@ writeFileSync(
   ].join('\n'),
 );
 
+// Auto-emit www -> apex 301 redirect in dist/_redirects for apex custom domains
+const siteHost = new URL(siteUrl).host.toLowerCase();
+const isApexCustomDomain =
+  siteHost &&
+  !siteHost.startsWith('www.') &&
+  !siteHost.endsWith('.pages.dev') &&
+  siteHost !== 'example.com' &&
+  siteHost !== 'localhost';
+if (isApexCustomDomain) {
+  const redirectsPath = resolve(distDir, '_redirects');
+  const wwwRule = `https://www.${siteHost}/* https://${siteHost}/:splat 301`;
+  const existing = existsSync(redirectsPath) ? readFileSync(redirectsPath, 'utf8') : '';
+  if (!existing.includes(wwwRule)) {
+    const nextRedirects = existing.trim() ? `${wwwRule}\n${existing.trim()}\n` : `${wwwRule}\n`;
+    writeFileSync(redirectsPath, nextRedirects);
+  }
+}
+
 console.log(
   `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + /llms.txt + /llms-full.txt + /.well-known/agent.json${
     indexNowKey ? ` + IndexNow key (${indexNowKey}.txt)` : ''
-  } for ${siteUrl}`,
+  }${isApexCustomDomain ? ' + www->apex 301 _redirects' : ''} for ${siteUrl}`,
 );

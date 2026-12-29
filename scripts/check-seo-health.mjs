@@ -21,8 +21,19 @@ const OBS_HUB_SHEET_ID = process.env.OBS_HUB_SHEET_ID || '1ZaocHvr3g3ux51GhtqZWr
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const checkAll = args.includes('--all');
-const pathArg = args.find((a) => !a.startsWith('--')) || '.';
+const urlFlagIdx = args.indexOf('--url');
+const directUrlArg = urlFlagIdx !== -1 ? (args[urlFlagIdx + 1] || '') : '';
+const pathArg = args.find((a, idx) => !a.startsWith('--') && idx !== urlFlagIdx + 1) || '.';
 const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
+
+const CRAWLER_UAS = [
+  { name: 'Googlebot', ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
+  { name: 'Bingbot', ua: 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' },
+  { name: 'OAI-SearchBot', ua: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot' },
+  { name: 'GPTBot', ua: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot' },
+  { name: 'PerplexityBot', ua: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot' },
+  { name: 'ClaudeBot', ua: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ClaudeBot/1.0; +claudebot@anthropic.com' },
+];
 
 function loadObservabilitySitesTab() {
   const tmpXlsx = '/tmp/check-seo-health-obs.xlsx';
@@ -77,7 +88,6 @@ with zipfile.ZipFile(${JSON.stringify(tmpXlsx)}) as z:
 }
 
 async function checkDnsGscTxt(domain) {
-  // Try Cloudflare API first if token is available
   if (cfToken) {
     try {
       const zRes = await fetch(`https://api.cloudflare.com/client/v4/zones?name=${encodeURIComponent(domain)}`, {
@@ -106,9 +116,9 @@ async function checkDnsGscTxt(domain) {
   }
 }
 
-async function fetchStatus(url) {
+async function fetchStatus(url, headers = {}) {
   try {
-    const res = await fetch(url, { redirect: 'follow' });
+    const res = await fetch(url, { redirect: 'follow', headers });
     const text = await res.text();
     return { ok: res.ok, status: res.status, text };
   } catch (err) {
@@ -116,46 +126,88 @@ async function fetchStatus(url) {
   }
 }
 
-async function auditApp(appDir, obsSites) {
-  const seoPath = resolve(appDir, 'seo-routes.json');
-  const indexHtmlPath = resolve(appDir, 'index.html');
-  const config = JSON.parse(readFileSync(seoPath, 'utf8'));
-  const siteUrl = (config.siteUrl || '').replace(/\/+$/, '');
-  const domain = new URL(siteUrl).host.replace(/^www\./, '').toLowerCase();
-  const indexNowKey = config.indexNowKey || '';
-  const gaMatch = existsSync(indexHtmlPath)
-    ? readFileSync(indexHtmlPath, 'utf8').match(/data-ga-id="(G-[A-Z0-9]+)"/i)
-    : null;
-  const gaMeasurementId = gaMatch ? gaMatch[1] : '';
+async function checkWwwRedirect(domain) {
+  try {
+    const res = await fetch(`https://www.${domain}/`, { redirect: 'manual' });
+    const location = res.headers.get('location') || '';
+    const pointsToApex =
+      location === `https://${domain}/` ||
+      location === `https://${domain}` ||
+      location.startsWith(`https://${domain}/`);
+    return {
+      ok: res.status === 301 && pointsToApex,
+      status: res.status,
+      location,
+    };
+  } catch (err) {
+    return { ok: false, status: 0, location: '', error: err.message };
+  }
+}
 
-  const [home, robots, sitemap, llms, indexNow, dns] = await Promise.all([
-    fetchStatus(`${siteUrl}/`),
-    fetchStatus(`${siteUrl}/robots.txt`),
-    fetchStatus(`${siteUrl}/sitemap.xml`),
-    fetchStatus(`${siteUrl}/llms.txt`),
-    indexNowKey ? fetchStatus(`${siteUrl}/${indexNowKey}.txt`) : Promise.resolve({ ok: false, status: 0, text: '' }),
+async function probeCrawlers(siteUrl) {
+  const results = await Promise.all(
+    CRAWLER_UAS.map(async ({ name, ua }) => {
+      try {
+        const res = await fetch(`${siteUrl}/`, {
+          redirect: 'follow',
+          headers: { 'User-Agent': ua },
+        });
+        return { name, status: res.status, ok: res.status === 200 };
+      } catch (err) {
+        return { name, status: 0, ok: false, error: err.message };
+      }
+    }),
+  );
+  return results;
+}
+
+async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], gaMeasurementId = '', requireObsHub = true }, obsSites) {
+  const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
+  const domain = new URL(cleanSiteUrl).host.replace(/^www\./, '').toLowerCase();
+
+  const [home, robots, sitemap, llms, indexNow, dns, wwwRedirect, crawlerProbes] = await Promise.all([
+    fetchStatus(`${cleanSiteUrl}/`),
+    fetchStatus(`${cleanSiteUrl}/robots.txt`),
+    fetchStatus(`${cleanSiteUrl}/sitemap.xml`),
+    fetchStatus(`${cleanSiteUrl}/llms.txt`),
+    indexNowKey ? fetchStatus(`${cleanSiteUrl}/${indexNowKey}.txt`) : Promise.resolve({ ok: true, status: 200, text: '' }),
     checkDnsGscTxt(domain),
+    checkWwwRedirect(domain),
+    probeCrawlers(cleanSiteUrl),
   ]);
 
   const sitemapUrls = (sitemap.text.match(/<loc>/g) || []).length;
+  const hasStaticH1 = home.ok && /<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(home.text);
+  const robotsHasOai = robots.ok && /User-agent:\s*OAI-SearchBot/i.test(robots.text);
+  const robotsHasGpt = robots.ok && /User-agent:\s*GPTBot/i.test(robots.text);
+  const failedCrawlers = crawlerProbes.filter((c) => !c.ok);
   const obsRow = obsSites.rows.find((r) => r.domain === domain) || null;
-  const spokePaths = (config.routes || [])
-    .filter((r) => r.noindex !== true && r.path && r.path !== '/')
-    .map((r) => `/${r.path.replace(/^\/+|\/+$/g, '')}/`);
   const missingStaticLinks = home.ok
-    ? spokePaths.filter((p) => !home.text.includes(`href="${p}"`) && !home.text.includes(`href="${siteUrl}${p}"`))
+    ? spokePaths.filter((p) => !home.text.includes(`href="${p}"`) && !home.text.includes(`href="${cleanSiteUrl}${p}"`))
     : [];
+
+  const liveGaMatch = home.ok ? home.text.match(/data-ga-id="(G-[A-Z0-9]+)"/i) : null;
+  const resolvedGaId = gaMeasurementId || (liveGaMatch ? liveGaMatch[1] : '');
 
   const issues = [];
   if (!home.ok) issues.push(`Homepage HTTP ${home.status}`);
+  if (home.ok && !hasStaticH1) issues.push('Homepage missing static HTML <h1> tag for non-JS/AI crawlers');
+  if (!wwwRedirect.ok) {
+    issues.push(`https://www.${domain}/ returned HTTP ${wwwRedirect.status} (location: ${wwwRedirect.location || 'none'}) instead of 301 -> https://${domain}/`);
+  }
   if (missingStaticLinks.length > 0) issues.push(`Homepage missing static HTML <a href> links to spokes: ${missingStaticLinks.join(', ')}`);
   if (!robots.ok) issues.push(`robots.txt HTTP ${robots.status}`);
+  if (robots.ok && !robotsHasOai) issues.push('robots.txt missing explicit User-agent: OAI-SearchBot');
+  if (robots.ok && !robotsHasGpt) issues.push('robots.txt missing explicit User-agent: GPTBot');
   if (!sitemap.ok || sitemapUrls === 0) issues.push(`sitemap.xml HTTP ${sitemap.status} (${sitemapUrls} URLs)`);
   if (!llms.ok) issues.push(`llms.txt HTTP ${llms.status}`);
-  if (!indexNowKey || !indexNow.ok) issues.push(`IndexNow key file missing/HTTP ${indexNow.status}`);
-  if (!gaMeasurementId) issues.push('Missing data-ga-id in index.html');
+  if (indexNowKey && !indexNow.ok) issues.push(`IndexNow key file missing/HTTP ${indexNow.status}`);
+  if (failedCrawlers.length > 0) {
+    issues.push(`Crawler UA probe failed: ${failedCrawlers.map((c) => `${c.name}=${c.status}`).join(', ')}`);
+  }
+  if (!resolvedGaId) issues.push('Missing data-ga-id in index.html');
   if (!dns.verified) issues.push('Missing google-site-verification TXT record in DNS');
-  if (obsSites.ok) {
+  if (requireObsHub && obsSites.ok) {
     if (!obsRow) issues.push('Domain missing from Studio Observability Hub Sites tab');
     else {
       if (!obsRow.ga4PropertyId) issues.push('Blank GA4_Property_ID in Observability Hub Sites tab');
@@ -164,11 +216,15 @@ async function auditApp(appDir, obsSites) {
   }
 
   return {
-    brand: config.brandName || domain,
+    brand: brand || domain,
     domain,
-    siteUrl,
-    gaMeasurementId: gaMeasurementId || null,
+    siteUrl: cleanSiteUrl,
+    gaMeasurementId: resolvedGaId || null,
     sitemapUrls,
+    hasStaticH1,
+    wwwRedirect,
+    robotsAiBots: { oaiSearchBot: robotsHasOai, gptBot: robotsHasGpt },
+    crawlerProbes,
     dnsGscTxt: dns.verified,
     cfZoneId: dns.zoneId || obsRow?.cfZoneId || null,
     obsHub: obsRow
@@ -183,37 +239,72 @@ async function auditApp(appDir, obsSites) {
   };
 }
 
-async function main() {
-  const targetDirs = [];
-  if (checkAll) {
-    const appsRoot = existsSync(resolve(pathArg, 'apps')) ? resolve(pathArg, 'apps') : resolve(pathArg);
-    for (const entry of readdirSync(appsRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const dir = resolve(appsRoot, entry.name);
-      if (existsSync(resolve(dir, 'seo-routes.json'))) targetDirs.push(dir);
-    }
-  } else {
-    const dir = resolve(process.cwd(), pathArg);
-    if (!existsSync(resolve(dir, 'seo-routes.json'))) {
-      console.error(`[check-seo-health] Missing seo-routes.json in ${dir}`);
-      process.exit(1);
-    }
-    targetDirs.push(dir);
-  }
+async function auditApp(appDir, obsSites) {
+  const seoPath = resolve(appDir, 'seo-routes.json');
+  const indexHtmlPath = resolve(appDir, 'index.html');
+  const config = JSON.parse(readFileSync(seoPath, 'utf8'));
+  const siteUrl = (config.siteUrl || '').replace(/\/+$/, '');
+  const indexNowKey = config.indexNowKey || '';
+  const gaMatch = existsSync(indexHtmlPath)
+    ? readFileSync(indexHtmlPath, 'utf8').match(/data-ga-id="(G-[A-Z0-9]+)"/i)
+    : null;
+  const gaMeasurementId = gaMatch ? gaMatch[1] : '';
+  const spokePaths = (config.routes || [])
+    .filter((r) => r.noindex !== true && r.path && r.path !== '/')
+    .map((r) => `/${r.path.replace(/^\/+|\/+$/g, '')}/`);
 
+  return auditSite(
+    {
+      siteUrl,
+      brand: config.brandName,
+      indexNowKey,
+      spokePaths,
+      gaMeasurementId,
+      requireObsHub: true,
+    },
+    obsSites,
+  );
+}
+
+async function main() {
   const obsSites = loadObservabilitySitesTab();
   const results = [];
-  for (const dir of targetDirs) {
-    results.push(await auditApp(dir, obsSites));
+
+  if (directUrlArg) {
+    const normalizedUrl = /^https?:\/\//i.test(directUrlArg) ? directUrlArg : `https://${directUrlArg}`;
+    results.push(await auditSite({ siteUrl: normalizedUrl, requireObsHub: false }, obsSites));
+  } else {
+    const targetDirs = [];
+    if (checkAll) {
+      const appsRoot = existsSync(resolve(pathArg, 'apps')) ? resolve(pathArg, 'apps') : resolve(pathArg);
+      for (const entry of readdirSync(appsRoot, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const dir = resolve(appsRoot, entry.name);
+        if (existsSync(resolve(dir, 'seo-routes.json'))) targetDirs.push(dir);
+      }
+    } else {
+      const dir = resolve(process.cwd(), pathArg);
+      if (!existsSync(resolve(dir, 'seo-routes.json'))) {
+        console.error(`[check-seo-health] Missing seo-routes.json in ${dir}`);
+        process.exit(1);
+      }
+      targetDirs.push(dir);
+    }
+
+    for (const dir of targetDirs) {
+      results.push(await auditApp(dir, obsSites));
+    }
   }
 
   if (asJson) {
     console.log(JSON.stringify({ obsHubReadable: obsSites.ok, results }, null, 2));
   } else {
     for (const r of results) {
+      const crawlersOk = r.crawlerProbes.filter((c) => c.ok).length;
       console.log(`\n=== ${r.brand} (${r.domain}) — ${r.pass ? 'PASS' : 'NEEDS ACTION'} ===`);
-      console.log(`  Sitemap URLs: ${r.sitemapUrls} | GA4 ID: ${r.gaMeasurementId || 'NONE'} | DNS GSC TXT: ${r.dnsGscTxt ? 'OK' : 'MISSING'}`);
-      console.log(`  Obs Hub Sites: GA4_Property_ID=${r.obsHub?.ga4PropertyId || 'BLANK'} | GSC=${r.obsHub?.gscSiteUrl || 'BLANK'}`);
+      console.log(`  Sitemap URLs: ${r.sitemapUrls} | Static <h1>: ${r.hasStaticH1 ? 'OK' : 'MISSING'} | www->apex 301: ${r.wwwRedirect.ok ? 'OK' : `HTTP ${r.wwwRedirect.status}`}`);
+      console.log(`  robots.txt AI: OAI-SearchBot=${r.robotsAiBots.oaiSearchBot ? 'OK' : 'MISSING'}, GPTBot=${r.robotsAiBots.gptBot ? 'OK' : 'MISSING'} | Crawlers: ${crawlersOk}/${r.crawlerProbes.length} HTTP 200`);
+      console.log(`  GA4 ID: ${r.gaMeasurementId || 'NONE'} | DNS GSC TXT: ${r.dnsGscTxt ? 'OK' : 'MISSING'} | Obs Hub: GA4=${r.obsHub?.ga4PropertyId || 'BLANK'}, GSC=${r.obsHub?.gscSiteUrl || 'BLANK'}`);
       if (r.issues.length > 0) {
         for (const issue of r.issues) console.log(`  - [!] ${issue}`);
       }
