@@ -46,14 +46,14 @@
       "stagingUrl": "https://cleanpagepdf.pages.dev",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1auM_K8xtjEjdlWNKf0KtfpFFrWhuYu3e",
       "status": "live",
-      "completedStep": 10,
-      "currentStageLabel": "Live · GSC + Bing Verified · 15 Spokes (Awaiting GA4)",
-      "nextStepCode": "11",
-      "nextStepTitle": "Provision GA4 property, wire G-... ID & complete Step 11 telemetry",
-      "blocker": "Needs GA4 Account Editor grant on accounts/420564469 for studio-seo-bot",
+      "completedStep": 11,
+      "currentStageLabel": "Step 11 Complete (Live · GA4 + GSC + Bing Verified · 15 Spokes)",
+      "nextStepCode": "12",
+      "nextStepTitle": "Seed initial backlinks (Reddit, Show HN, Product Hunt, AlternativeTo) & launch Reels",
+      "blocker": "Needs initial backlinks & distribution",
       "routesCount": 15,
-      "ga4MeasurementId": "",
-      "ga4PropertyId": ""
+      "ga4MeasurementId": "G-7EP1G56PJ3",
+      "ga4PropertyId": "571926077"
     },
     {
       "id": "safezonecrop",
@@ -64,14 +64,14 @@
       "stagingUrl": "https://safezonecrop.pages.dev",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1uhdsRQQ_1eiIMW-8WXpFmBvbv-B5dWV8",
       "status": "live",
-      "completedStep": 10,
-      "currentStageLabel": "Live · GSC + Bing Verified · 13 Spokes (Awaiting GA4)",
-      "nextStepCode": "11",
-      "nextStepTitle": "Provision GA4 property, wire G-... ID & complete Step 11 telemetry",
-      "blocker": "Needs GA4 Account Editor grant on accounts/420564469 for studio-seo-bot",
+      "completedStep": 11,
+      "currentStageLabel": "Step 11 Complete (Live · GA4 + GSC + Bing Verified · 13 Spokes)",
+      "nextStepCode": "12",
+      "nextStepTitle": "Seed initial backlinks (Reddit, Show HN, Product Hunt, AlternativeTo) & launch Reels",
+      "blocker": "Needs initial backlinks & distribution",
       "routesCount": 13,
-      "ga4MeasurementId": "",
-      "ga4PropertyId": ""
+      "ga4MeasurementId": "G-2B1KLFW55Y",
+      "ga4PropertyId": "571912148"
     },
     {
       "id": "crispwebtools",
@@ -82,14 +82,14 @@
       "stagingUrl": "https://crispwebtools.pages.dev",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1q0lhPnulOZRwCh2K_N446f61jFh3AVvr",
       "status": "live",
-      "completedStep": 10,
-      "currentStageLabel": "Live · GSC + Bing Verified · 21 Spokes (Awaiting GA4)",
-      "nextStepCode": "11",
-      "nextStepTitle": "Provision GA4 property, wire G-... ID & complete Step 11 telemetry",
-      "blocker": "Needs GA4 Account Editor grant on accounts/420564469 for studio-seo-bot",
+      "completedStep": 11,
+      "currentStageLabel": "Step 11 Complete (Live · GA4 + GSC + Bing Verified · 21 Spokes)",
+      "nextStepCode": "12",
+      "nextStepTitle": "Seed initial backlinks & automate @crispwebtools Reels publishing",
+      "blocker": "Needs initial backlinks & automated Reels publisher",
       "routesCount": 21,
-      "ga4MeasurementId": "",
-      "ga4PropertyId": ""
+      "ga4MeasurementId": "G-K1E3XXM4RH",
+      "ga4PropertyId": "571904934"
     },
     {
       "id": "timezonebar",
@@ -100,14 +100,14 @@
       "stagingUrl": "https://timezonebar-9x1.pages.dev",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1uFPqoc81YTQV-41L0Dd4HVj1JvkYKeAw",
       "status": "live",
-      "completedStep": 10,
-      "currentStageLabel": "Live · GSC + Bing Verified · 15 Spokes (Awaiting GA4)",
-      "nextStepCode": "11",
-      "nextStepTitle": "Provision GA4 property, wire G-... ID & complete Step 11 telemetry",
-      "blocker": "Needs GA4 Account Editor grant on accounts/420564469 for studio-seo-bot",
+      "completedStep": 11,
+      "currentStageLabel": "Step 11 Complete (Live · GA4 + GSC + Bing Verified · 15 Spokes)",
+      "nextStepCode": "12",
+      "nextStepTitle": "Seed initial backlinks (Reddit, Show HN, Product Hunt, AlternativeTo) & launch Reels",
+      "blocker": "Needs initial backlinks & distribution",
       "routesCount": 15,
-      "ga4MeasurementId": "",
-      "ga4PropertyId": ""
+      "ga4MeasurementId": "G-17S447EM6P",
+      "ga4PropertyId": "571892558"
     }
   ]
 }

@@ -8,7 +8,7 @@
 ---
 
 ## Do Immediately (Active Queue)
-- [ ] `[ops]` **Grant `studio-seo-bot@web-tool-automation.iam.gserviceaccount.com` Editor at GA4 Account level (`ashen0246` / `accounts/420564469`)** *(10-second one-time unlock)*: Enables zero-click creation of GA4 properties, Web Data Streams, 15 custom dimensions, 3 custom metrics, and `output_exported` Key Events for `cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`, and all future studio products.
+- [x] `[ops]` Grant `studio-seo-bot@web-tool-automation.iam.gserviceaccount.com` Editor at GA4 Account level (`ashen0246` / `accounts/420564469`) — enabled zero-click GA4 property/stream/dimension provisioning for all studio apps.
 - [ ] `[crispwebtools]` **Set up automated Instagram Reels publisher (`publish-ig-reel.mjs` + peak-hour cron + Trial Reels flag):** Create Meta Developer App (Instagram API with Instagram Login), generate 60-day token, wire queue + auto-refresh, and flip `trial_params` on at 200+ followers.
 - [x] `[crispwebtools]` Finish `@crispwebtools` Instagram Creator profile (avatar, bio + UTM links, email, 2FA, Public + Reels sharing).
 - [ ] `[ops]` **Migrate studio accounts to dedicated business `@gmail.com`** *(deferred until ready)*: Cloudflare profile email, GitHub primary email, GSC Owner, GA4 Admin, GCP Owner, Drive sharing, Cloudflare Access policy, and Instagram email.
@@ -52,5 +52,5 @@
 - [x] `[safezonecrop]` **SafeZoneCrop (`safezonecrop.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 13 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[crispwebtools]` **CrispWebTools (`crispwebtools.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + all sibling links upgraded to `.com` + GSC & Bing verified + 21 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[timezonebar]` **TimezoneBar (`timezonebar.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
-- [ ] `[ops]` **Wire GA4 Measurement IDs (`G-...`) & 15 custom dims across all 4 newly launched domains** *(blocked only on GA4 Account Editor grant for `studio-seo-bot@web-tool-automation.iam.gserviceaccount.com`)*.
+- [x] `[ops]` Wire GA4 Measurement IDs (`G-7EP1G56PJ3`, `G-2B1KLFW55Y`, `G-K1E3XXM4RH`, `G-17S447EM6P`) + 15 custom dims + 3 custom metrics + `output_exported` Key Events across all 4 newly launched domains & redeploy `web-studio-operations`.
 
