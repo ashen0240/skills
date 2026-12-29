@@ -150,6 +150,40 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
+function loadLiveStudioSiblings(currentSiteUrl) {
+  let currentHost = '';
+  try {
+    currentHost = new URL(currentSiteUrl).host.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return [];
+  }
+  const candidates = [
+    process.env.STUDIO_PRODUCTS_JSON,
+    resolve(cwd, '../web-tool-metrics/src/config/products.json'),
+    resolve(cwd, '../../apps/web-tool-metrics/src/config/products.json'),
+  ].filter(Boolean);
+  const productsPath = candidates.find((p) => existsSync(p));
+  if (!productsPath) return [];
+  try {
+    const raw = JSON.parse(readFileSync(productsPath, 'utf8'));
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw.products) ? raw.products : [];
+    return list
+      .filter((p) => {
+        if (!p || p.live !== true || !p.domain || !p.name) return false;
+        const dom = String(p.domain).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase();
+        return dom && dom !== currentHost && !dom.endsWith('.pages.dev') && dom !== 'example.com' && dom !== 'localhost';
+      })
+      .slice(0, 8)
+      .map((p) => ({
+        name: String(p.name).trim(),
+        domain: String(p.domain).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase(),
+      }));
+  } catch {
+    return [];
+  }
+}
+
+const liveStudioSiblings = loadLiveStudioSiblings(siteUrl);
 const sitemapEntries = [];
 const publicToolRoutes = [];
 
@@ -293,12 +327,22 @@ for (const route of config.routes || []) {
             .join('')}</ul></nav>`
         : '';
 
+    const studioSiblingsNav =
+      liveStudioSiblings.length > 0
+        ? `<nav id="seo-studio-siblings" aria-label="More Studio Tools" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.14)"><h3 style="font-size:0.85rem;font-weight:700;margin:0 0 8px;opacity:0.82">More Studio Tools</h3><ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.88rem">${liveStudioSiblings
+            .map(
+              (s) =>
+                `<li><a href="https://${escHtml(s.domain)}/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(s.name)}</a></li>`,
+            )
+            .join('')}</ul></nav>`
+        : '';
+
     const customEditorial = route.editorialHtml || '';
     const editorialSection =
       `<section id="seo-editorial" aria-label="Methodology, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
       `<h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${whyBlock}${specTableBlock}${customEditorial}${faqDl}${relatedNav}</section>`;
+      `${whyBlock}${specTableBlock}${customEditorial}${faqDl}${relatedNav}${studioSiblingsNav}</section>`;
     html = html.replace('</body>', `  ${editorialSection}\n</body>`);
   }
 
@@ -510,5 +554,7 @@ if (isApexCustomDomain) {
 console.log(
   `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + /llms.txt + /llms-full.txt + /.well-known/agent.json${
     indexNowKey ? ` + IndexNow key (${indexNowKey}.txt)` : ''
-  }${isApexCustomDomain ? ' + www->apex 301 _redirects' : ''} for ${siteUrl}`,
+  }${isApexCustomDomain ? ' + www->apex 301 _redirects' : ''}${
+    liveStudioSiblings.length > 0 ? ` + ${liveStudioSiblings.length} live studio sibling link(s)` : ''
+  } for ${siteUrl}`,
 );
