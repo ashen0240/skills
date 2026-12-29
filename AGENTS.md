@@ -11,7 +11,7 @@ This repository is the canonical studio hub for both the **Website workflow (`st
 - **Compound workflows over one-off fixes:** Whenever you catch a gap or repeated step, bake the fix into `ashen0240/skills` scripts/rules so every future app inherits it.
 - **Verify mechanically, never assume:** Fail loudly on broken gates (`verify-repo-gates.mjs`, `check-seo-health.mjs`, `curl`/`dig`, live API checks)—never report `HEALTHY` on silent `0`s.
 - **Security by default & radical honesty:** Zero committed secrets, least-privilege keys, strict `public/_headers` CSP, fail-closed auth on private tools, and straight answers on real gaps.
-- **Single source of truth & clean naming:** 1:1 `Brand = Domain = Slug`, delete stale projects/artifacts, keep `STUDIO_TODO.md` + Google Doc synced.
+- **Single source of truth & proactive ops sync:** 1:1 `Brand = Domain = Slug`, delete stale projects/artifacts, and after finishing any work always check `STUDIO_TODO.md` + `STUDIO_PROJECTS.json` (+ Google Doc) and proactively update them so `web-studio-operations.pages.dev` stays accurate in real time.
 - **Agent-editable, `$0/mo` lean tooling:** Prefer code-backed, mobile-ready tools agents can edit directly over manual drag-and-drop UIs.
 - **High craft, data-driven, reversible:** Ship complete non-slop v1s, measure real GA4/GSC/funnel signals, keep Git clean and every deploy easy to roll back, and keep scheduled automations paused until explicitly enabled.
 
