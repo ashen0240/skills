@@ -34,6 +34,7 @@ Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/
 *(Matches the rigor of `references/two-agent-browser-qa.md` on local `vite preview` whenever UI, CSS, components, or routes changed):*
 - Desktop (`1440×900`) and mobile (`390×844`) render cleanly with **0 console errors**, **0 uncaught page errors**, **0 failed network requests**, and **0 horizontal overflow**.
 - **Post-hydration heading check:** Exactly 1 visible `<h1>` matching page intent and clean heading order (`h1 -> h2 -> h3`).
+- **Human Task-Intuitiveness Audit (`HUMAN_INTUITIVENESS_PASS: YES`):** Explicitly list the **5–7 most common things a first-time human visitor wants to accomplish** on this site, attempt each cold on desktop & mobile purely from the visible UI, and output a per-task `INTUITIVE: YES | NO` table (zero hunting, zero cryptic controls, instant landing clarity). Any common task rated `NO` fails QA.
 - **Interactive workflow smoke test:** Core tool action + export/output works end-to-end with zero broken controls.
 - **Agent-Readiness (`AGENT_USABILITY_PASS: YES`):** `window.__AGENT_TOOLS__` (`listTools()`, `getState()`, `callTool()`) + `#agent-live-status` semantic DOM mirror (`sr-only`, valid JSON) verified live.
 - **Design Craft Veto (when UI changed):** Blind Figma/Notion benchmark audit returns `OBVIOUSLY_AI_UI: NO` + `MATCHES_BENCHMARK_QUALITY: YES`.
