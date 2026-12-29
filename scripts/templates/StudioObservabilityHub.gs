@@ -26,7 +26,7 @@ var LOOKBACK_DAYS = 7;
 
 var STUDIO_KNOWN_SITES = [
   { product: 'ScrubPage PDF', domain: 'scrubpagepdf.com', cfZoneId: '' },
-  { product: 'ZoneScrub', domain: 'zonescrub.com', cfZoneId: '' },
+  { product: 'TimezoneBar', domain: 'timezonebar.com', cfZoneId: '' },
   { product: 'SafeZoneCrop', domain: 'safezonecrop.com', cfZoneId: '' },
   { product: 'SplitHue', domain: 'splithue.com', cfZoneId: '34d82c26ca29eada9a41b26685339e4d' },
   { product: 'SwiftTabs', domain: 'swifttabs.com', cfZoneId: '' },

@@ -44,15 +44,15 @@
       "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_CLEANPDF",
       "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_CLEANPDF"
     },
-    "zonescrub": {
-      "product": "zonescrub",
-      "canonicalDomain": "zonescrub.com",
+    "timezonebar": {
+      "product": "timezonebar",
+      "canonicalDomain": "timezonebar.com",
       "nativeOnly": true,
       "defaultTrial": true,
-      "igUserIdEnv": "IG_USER_ID_ZONESCRUB",
-      "igAccessTokenEnv": "IG_ACCESS_TOKEN_ZONESCRUB",
-      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_ZONESCRUB",
-      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_ZONESCRUB"
+      "igUserIdEnv": "IG_USER_ID_TIMEZONEBAR",
+      "igAccessTokenEnv": "IG_ACCESS_TOKEN_TIMEZONEBAR",
+      "youtubeRefreshTokenEnv": "YT_REFRESH_TOKEN_TIMEZONEBAR",
+      "tiktokAccessTokenEnv": "TIKTOK_ACCESS_TOKEN_TIMEZONEBAR"
     },
     "swifttabs": {
       "product": "swifttabs",

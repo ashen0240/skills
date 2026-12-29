@@ -59,7 +59,7 @@ Every UI we ship must be **10/10 operable by autonomous AI agents** (WebMCP brow
 On every UI/QA critic step (`03B`, `08`, `10`, `15`), **Critic A & Critic B** enforce two non-negotiable visual gates:
 1. **Pairwise Workspace Benchmark Gate (`MATCHES_BENCHMARK_QUALITY: YES | NO`):**
    - **Visual / Canvas / Media Utilities** (e.g., `SafeZoneCrop`, `SplitHue`, `FrameCut`) are graded against **Figma's In-App Editor & Inspector UI** (`28–32px` precision controls, `11–13px` dense labels, `1px` `#E6E6E6` hairlines, `#F5F5F5` unobstructed work stage, floating tool dock, **real photographic/authentic sample files** instead of synthetic SVG placeholder boxes).
-   - **Document / Table / Data / Scheduling Utilities** (e.g., `CleanPage PDF`, `ZoneScrub`) are graded against **Notion's In-App Document & Database UI** (warm stone `#FFFFFF` / `#F7F7F5` surfaces, extreme border restraint without boxes-inside-boxes, calm flat rows, quiet progressive disclosure).
+   - **Document / Table / Data / Scheduling Utilities** (e.g., `ScrubPage PDF`, `TimezoneBar`) are graded against **Notion's In-App Document & Database UI** (warm stone `#FFFFFF` / `#F7F7F5` surfaces, extreme border restraint without boxes-inside-boxes, calm flat rows, quiet progressive disclosure).
    - *(Never copy `.com` SaaS marketing homepages or multi-user enterprise sidebar bloat onto a single-purpose tool.)*
 2. **Blind Turing Veto (`OBVIOUSLY_AI_UI: NO`):**
    - Critic B MUST output both **`OBVIOUSLY_AI_UI: YES | NO`** and **`MATCHES_BENCHMARK_QUALITY: YES | NO`** at the top of its report.
