@@ -63,9 +63,6 @@ let hasSelfClosingAgentLiveStatus = false;
 
 const FAUX_ICON_GLYPH_RE = /[✦⏳★↺⌖]|['"`]✓\s+|[>}][\s]*✓\s+[A-Za-z0-9]/;
 const NUMBERED_EYEBROW_RE = /[>}][\s]*[1-9]\s*·\s*[A-Z]{3,}/;
-const FUTURE_LOCKING_CLAIM_RE =
-  /\b(100%\s*free|free\s+forever|always\s+free|completely\s+free|no\s+paywalls?\s+ever|unlimited\s+(?:free|usage|exports?|scans?|files?|uploads?|crops?|runs?)|100%\s*(?:browser-)?local|0\s*bytes\s*uploaded|zero\s*bytes\s*uploaded|(?:files?\s+)?never\s+leaves?\s+your\s+(?:browser|device|computer|machine)|works?\s+in\s+airplane\s+mode)\b/i;
-let futureLockingClaimLeaks = 0;
 
 for (const file of srcFiles) {
   const text = readFileSync(file, 'utf8');
@@ -106,12 +103,6 @@ for (const file of srcFiles) {
         `AI-Slop numbered ALL-CAPS kicker ("1 · SECTION") found in ${file}. Use calm sentence-case section labels.`,
       );
     }
-    if (stage !== 'core' && FUTURE_LOCKING_CLAIM_RE.test(text)) {
-      futureLockingClaimLeaks++;
-      fail(
-        `Future-locking claim ("100% free", "free forever", "unlimited ...", "100% local", "0 bytes uploaded", "never leaves your browser/device") found in ${file}. Keep monetization & cloud optionality open!`,
-      );
-    }
   }
 }
 if (todoMarkers === 0) pass('Zero TODO/FIXME/HACK debt markers in src/');
@@ -121,9 +112,6 @@ if (stage !== 'core' && uiUnicodeIconLeaks === 0) {
 }
 if (stage !== 'core' && uiNumberedEyebrowLeaks === 0) {
   pass('Zero numbered ALL-CAPS middle-dot kickers ("1 · SECTION") in UI views');
-}
-if (stage !== 'core' && futureLockingClaimLeaks === 0) {
-  pass('Zero future-locking "100% free / unlimited / 100% local / 0 bytes uploaded" claims in UI views');
 }
 
 const stepDocs = walkFiles(join(repoDir, 'docs', 'steps'), ['.md']);
@@ -350,31 +338,6 @@ if (!existsSync(seoConfigPath)) {
     const liveStatusCount = (html.match(/id=["']agent-live-status["']/g) || []).length;
     if (liveStatusCount > 1) {
       fail(`Route "${r.path}" contains ${liveStatusCount} duplicate #agent-live-status elements (strict-mode violation for Playwright/browser agents)`);
-    }
-    const lockMatch = html.match(FUTURE_LOCKING_CLAIM_RE);
-    if (lockMatch) {
-      fail(
-        `Route "${r.path}" HTML contains banned future-locking marketing claim "${lockMatch[0]}" (Monetization Optionality Rule).`,
-      );
-    }
-  }
-  for (const [label, filePath] of [
-    ['dist/llms.txt', llmsTxtPath],
-    ['dist/llms-full.txt', join(distDir, 'llms-full.txt')],
-    ['dist/.well-known/agent.json', agentJsonPath],
-    ['README.md', join(repoDir, 'README.md')],
-  ]) {
-    if (existsSync(filePath)) {
-      const lockHit = readFileSync(filePath, 'utf8').match(FUTURE_LOCKING_CLAIM_RE);
-      if (lockHit) {
-        fail(`${label} contains banned future-locking marketing claim "${lockHit[0]}" (Monetization Optionality Rule).`);
-      }
-    }
-  }
-  if (existsSync(llmsFullTxtPath)) {
-    const llmsFullLock = readFileSync(llmsFullTxtPath, 'utf8').match(FUTURE_LOCKING_CLAIM_RE);
-    if (llmsFullLock) {
-      fail(`dist/llms-full.txt contains banned future-locking marketing claim "${llmsFullLock[0]}" (Monetization Optionality Rule).`);
     }
   }
   pass(`Verified ${routes.length} pre-rendered static HTML routes (static <h1> + AEO FAQ depth + /llms.txt & /llms-full.txt + JSON-LD hygiene)`);

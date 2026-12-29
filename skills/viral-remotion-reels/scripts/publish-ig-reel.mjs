@@ -29,9 +29,6 @@ const queuePath = resolve(reelsRoot, 'out', 'publish-queue.json');
 const accountsConfigPath = resolve(skillsRepo, 'config', 'reels-accounts.json');
 const ledgerScript = resolve(__dirname, 'reel_ledger.py');
 
-const BANNED_COPY_RE =
-  /\b(100%\s*free|free\s*forever|unlimited\s*(free|exports|usage)|100%\s*local|0\s*bytes\s*uploaded|never\s*leaves\s*your\s*browser)\b/i;
-
 function loadEnv() {
   for (const p of [resolve(reelsRoot, '.env'), resolve(skillsRepo, '.env')]) {
     if (!existsSync(p)) continue;
@@ -224,9 +221,6 @@ function preflightValidate({ mp4, cover, caption }) {
     checks.push(`cover_exists=true`);
   }
 
-  if (BANNED_COPY_RE.test(caption || '')) {
-    throw new Error(`Caption violates Monetization Optionality Rule: "${caption}"`);
-  }
   if ((caption || '').length > 2200) {
     throw new Error(`Caption exceeds Instagram 2,200-character limit (${caption.length})`);
   }

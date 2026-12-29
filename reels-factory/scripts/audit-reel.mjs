@@ -194,19 +194,6 @@ function main() {
       : null;
 
     if (existsSync(prodSrcDir)) {
-      const LOCK_RE =
-        /\b(100%\s*free|free\s+forever|always\s+free|completely\s+free|no\s+paywalls?\s+ever|unlimited\s+(?:free|usage|exports?|scans?|files?|uploads?|crops?|runs?)|100%\s*local|0\s*bytes\s*uploaded|zero\s*bytes\s*uploaded|zero\s*uploads?|never\s+leaves\s+your\s+(?:browser|device|computer|machine))\b/i;
-      for (const fn of readdirSync(prodSrcDir)) {
-        if (!fn.endsWith('.tsx') && !fn.endsWith('.ts') && !fn.endsWith('.json')) continue;
-        const txt = readFileSync(resolve(prodSrcDir, fn), 'utf8');
-        const m = txt.match(LOCK_RE);
-        if (m) {
-          console.error(
-            `FAIL: Monetization Optionality violation in src/products/${productKey}/${fn} ("${m[0]}")!`,
-          );
-          process.exit(1);
-        }
-      }
 
       // Check active composition source & audio manifest for ElevenLabs-only provenance + exact Brand/Domain accuracy!
       const compTsxPath = resolve(prodSrcDir, `${compId}.tsx`);

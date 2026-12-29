@@ -94,7 +94,7 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
 3. **`<10s` Something to Wait For:** Name a count, milestone, or final payoff (*"Three numbers decide whether your CTA survives..."*, *"Watch what happens to the bottom badge..."*), plus one midway **Rehook** (*"Now look at the right edge."*).
 - **Gate 1:** Zero `hookscore.py` dealbreaker flags (`"Hey guys"`, `"Stop scrolling"`, `"In this video"`, hashtags/emojis), zero product/website in `clips[0]`, and **`>= 90.0 / 100` from BOTH `Gemini Neon (Medium)` Script Critics (`SCRIPT_RUBRIC.md`)**.
 
-### Step 2 — Script Anti-Slop, Sentence-Per-Picture & Monetization Optionality Gate
+### Step 2 — Script Anti-Slop & Sentence-Per-Picture Gate
 - Keep utility/product Reels tight (`45–95` words / `15–28s`) or 5-step deep dives (`95–150` words / `30–46s`).
 - **One visual idea per sentence** — every sentence maps to one concrete drawing or UI state transformation. End on the final visual action/URL or comment trigger with zero summary fluff.
 - **Entertainment-First, Universal Hook Rule & Strict 3-Tier Sell Rule:**
@@ -103,8 +103,7 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
   - **`SOFT_SELL`:** `100%` entertaining story/reveal from first word to final punchline — **ZERO verbal product/domain callout in audio**; place the product name/domain **subtly on screen** (tasteful watermark/instrument mark or clean cameo, no loud CTA billboard).
   - **`MEDIUM_SELL`:** `85–90%` entertaining game, dare, mystery, or roast first (`0` product/domain/`"I built"` mentions before the final sentence) — **calls out `<domain>.com` ONLY at the very end (`<= 3s`)**.
   - **`HARD_SELL`:** Hooky high-energy showcase (`<= 1` per batch) that opens with a **brand-free hook (`clips[0]`)**, then **calls out the product right after the hook (`clips[1..2]` / `>= 3s`) & throughout (`>= 2` verbal callouts + final `<domain>.com`) while giving a live step-by-step product demo**.
-- **Monetization Optionality Hard Ban (`v7.4+`):** **NEVER** say or display `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, `"0 bytes uploaded"`, or `"never leaves your browser"`.
-- **Gate 2:** Run `beats.py --reel` (`hook <= 3.5s`, `<= 18`-word breath clauses) and `detect.py --reel` (`PASS`), and regex-verify zero Monetization Optionality violations.
+- **Gate 2:** Run `beats.py --reel` (`hook <= 3.5s`, `<= 18`-word breath clauses) and `detect.py --reel` (`PASS`).
 
 ### Step 3 — 100% Real ElevenLabs `eleven_v3` Smooth Single-Take Voice, Batch Diversity Linter & Pre-Build Human Storyboard Gate
 - Run `node scripts/generate-vo.mjs <script.json> --force` (defaults to **`eleven_v3`** at brisk ReelFactory pacing — **`voiceSpeed: 1.07`**, **`~135ms` inter-sentence breath tightening**, **`outroTailFrames: 28`** — so cross-scene narration glides briskly without cue-card pauses or `atempo` pitch warble).
@@ -140,7 +139,7 @@ Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles usin
 - **Phase 1 — Fluid Kinetic Story-World Director (`agents/world-director.md`):** Builds `<CompId>.tsx` + `<CompId>Cover` in one unified brain — bold chunky vector silhouettes (`0–4` stage words `>= 26–48px`, zero `< 22px` phone micro-chrome), `1.5s–2.4s` camera scale/morph cadence (zero `> 2.5s` static outer holds), live on-camera healing with staggered follow-through physics, and progressive word-by-word `<EditorialCaptions />`.
 - **Phase 2 — H.264 Render, `3:4` Grid Cover, `-14.0 LUFS` Master & v5.0 Machine QA (`scripts/master-audio.mjs` + `scripts/audit-reel.mjs`):**
   1. **ElevenLabs-Only & Canonical Brand Gate:** Hard-fails if `ttsProvider !== "elevenlabs"`, if `<CompId>.tsx` omits `canonicalDomain` or contains any forbidden/transposed brand, or if `asrTranscript` fails ordered domain syllables.
-  2. **0.5s Motion, Contrast & IG Safe-Zone Gates:** Extracts `0.5s` (`15`-frame) stills + `*-Contact-Sheet.png`, rejecting `> 1.0s` frozen spots, full-frame thrash, blank frames, top/bottom IG HUD collisions, loudness drift outside `-14.0 LUFS`, and any `"100% free / unlimited / 100% local / 0 bytes uploaded"` claim.
+  2. **0.5s Motion, Contrast & IG Safe-Zone Gates:** Extracts `0.5s` (`15`-frame) stills + `*-Contact-Sheet.png`, rejecting `> 1.0s` frozen spots, full-frame thrash, blank frames, top/bottom IG HUD collisions, and loudness drift outside `-14.0 LUFS`.
 - **Phases 3 & 4 — True Blind `Video X vs. Video Y` `.mp4` Pairwise Double-Critic Loop (`agents/scene-reviewer.md` + `RUBRIC.md` v5.0):**
   - `Critic A` and `Critic B` watch & listen to **BOTH `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` AND the candidate `.mp4`** shuffled anonymously as `Video X` and `Video Y` (with pass cutoffs hidden).
   - Python unblinds the scores, enforces hard `<= 7.0` caps on any dimension with a logged `"major"` defect, requires `0/10` veto on any visual/verbal brand mismatch, and loops targeted voice/world fixes (`<= 4` rounds) until **BOTH** critics score `>= 90/100`, `minDimension >= 8/10`, and `<= 1.5`-pt max deficit per category vs `DhSXCN0uq96`.

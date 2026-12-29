@@ -77,7 +77,7 @@ Never grade in a vacuum. Compare every candidate script word-for-word and rhythm
   1. **`SOFT_SELL`:** **`0` verbal mentions** of the product name, `.com` domain, `"I built"`, or ANY CTA anywhere in the audio! Closes on a pure entertaining/curiosity punchline while `storyboardBeats` specifies a **subtle visible product name/domain placement** somewhere on screen.
   2. **`MEDIUM_SELL`:** **`0` product, `.com`, or `"I built"` hints anywhere in `clips[0 .. N-2]`!** Calls out `<spokenDomainPhrase>` **ONLY in the very final sentence (`clips[N-1]`, `<= 8` breezy words)** so it lands like a casual tip from a friend, not a sales pitch.
   3. **`HARD_SELL`:** Keeps `clips[0]` brand-free, then calls out `<canonicalBrand>` **right after the hook (`clips[1..2]`) AND throughout (`>= 2` clips + final `<spokenDomainPhrase>`)** while walking step-by-step through a **concrete live product demo** (`drop clip -> see red collision zones -> drag safe mask`).
-  4. **Zero Monetization Lock-In Claims:** Zero `"100% free"`, `"free forever"`, `"unlimited"`, `"100% local"`, or `"0 bytes uploaded"`.
+  4. **Truthful Value-Prop Copy:** `"100% free"` and `"100% local"` file-processing claims are allowed when accurate for the product.
 - **HARD CAP `<= 6.0` (`tierContractFollowed = false`):** Any product/website mention in `clips[0]`, tier timing violation, spoken pitch in `SOFT_SELL`, early brand leak in `MEDIUM_SELL`, or missing post-hook multi-callout live demo in `HARD_SELL`.
 - **ZERO-TOLERANCE VETO (`0.0 / 10`):** Any misspelled, transposed (`"safe crop zone"`), or hyphen-spoken (`"dash"`) brand/domain!
 

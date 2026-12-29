@@ -16,9 +16,6 @@ const skillsRepo = resolve(__dirname, '..', '..', '..');
 const reelsRoot = resolve(skillsRepo, 'reels-factory');
 const ledgerScript = resolve(__dirname, 'reel_ledger.py');
 
-const BANNED_COPY_RE =
-  /\b(100%\s*free|free\s*forever|unlimited\s*(free|exports|usage)|100%\s*local|0\s*bytes\s*uploaded|never\s*leaves\s*your\s*browser)\b/i;
-
 function loadEnv() {
   for (const p of [resolve(reelsRoot, '.env'), resolve(skillsRepo, '.env')]) {
     if (!existsSync(p)) continue;
@@ -176,9 +173,6 @@ async function main() {
 
   const absMp4 = resolve(process.cwd(), opts.mp4);
   if (!existsSync(absMp4)) throw new Error(`MP4 not found: ${absMp4}`);
-  if (BANNED_COPY_RE.test(opts.caption || '')) {
-    throw new Error('Caption violates Monetization Optionality Rule.');
-  }
   const sizeBytes = statSync(absMp4).size;
 
   if (opts.dryRun) {

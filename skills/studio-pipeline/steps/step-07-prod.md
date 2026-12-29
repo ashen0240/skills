@@ -15,7 +15,7 @@
    - Verify `CI=true npx --yes lighthouse@12 --no-enable-error-reporting` passes **SEO `>=95`**, **`LCP <= 2.5s`**, **`INP <= 200ms`**, and **`CLS <= 0.1`**, and run `node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod` (exit `0`).
 3. **OWASP ASVS L1 Security Hardening & Truthful Legal Routes:**
    - `public/_headers`: strict **CSP** (GA4 allowlisted, `font-src 'self'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
-   - Pre-render truthful, **future-proof** `/privacy/`, `/terms/`, `/about/`, `/contact/`, and `public/ads.txt` (**never** promise `"100% free forever"`, `"unlimited usage"`, or `"files never leave your device / 0 bytes uploaded"` — state cleanly that standard browser tasks execute in-session while optional cloud/batch features, usage limits, or paid plans may process data server-side and evolve over time).
+   - Pre-render truthful `/privacy/`, `/terms/`, `/about/`, `/contact/`, and `public/ads.txt` (state clearly that user files are processed **100% locally in the browser** and never uploaded to servers, while noting standard Google Analytics 4 and display-ad network scripts).
 
 ## Mandatory Step PDF & Blind Adversarial `QA/Step-07-Prod-Wiring/Turn-N` Bot Reports
 - Upload `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (`>=80%` both) to `QA/Step-07-Prod-Wiring/` and `07-Prod-and-SEO-Wiring.pdf` to `<productFolderId>`.

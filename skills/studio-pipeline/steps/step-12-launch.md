@@ -11,7 +11,7 @@
    - Generate verified `200 OK` UTM URLs (`?utm_source=alternativeto`, `utm_source=reddit`, `utm_source=hn`, `utm_source=producthunt`, `utm_source=tiktok_bio`, `utm_source=ig_bio`, `utm_source=yt_shorts`) tested against client routing and `?z=` URL-state parsers.
 3. **High-DR Directory, GitHub & Seed Backlink Packet (`5–8` Authority Listings):**
    - Add the live `.com` + top 2 spokes to the public `ashen0240/skills/README.md` (`Live Studio Products`) for an instant `DR 96` GitHub crawl signal, and verify Bing Webmaster Tools GSC import is completed so Bing/DDG/Yahoo/Ecosia/ChatGPT Search index all spokes.
-   - Package copy-paste-ready submission cards (tagline, `160`-char summary, `500`-char description, category tags, competitor tags *"Instant browser alternative to `<Step 01 Incumbents>`"* — **zero** `"100% free / unlimited / 100% local"` locks per Monetization Optionality Rule!, plus `og-image.png` + Desktop screenshot paths) for **AlternativeTo**, **Product Hunt**, **Hacker News (`Show HN`)**, **Uneed / BetaList / TinyLaunch**, and **2–3 niche curated directories / Awesome lists**.
+   - Package copy-paste-ready submission cards (tagline, `160`-char summary, `500`-char description, category tags, competitor tags *"100% free, 100% local browser alternative to `<Step 01 Incumbents>`"*, plus `og-image.png` + Desktop screenshot paths) for **AlternativeTo**, **Product Hunt**, **Hacker News (`Show HN`)**, **Uneed / BetaList / TinyLaunch**, and **2–3 niche curated directories / Awesome lists**.
 4. **Anti-Ban, Value-First Community Launch Posts (Day 1–3):**
    - Draft non-promotional, craft-first posts for **2–3 exact subreddits / X / niche forums** where Step 01 proved real user complaints exist (zero ChatGPT hype or spammy emojis).
 
@@ -20,7 +20,7 @@
 2. Render `12-Launch-and-Backlinks.pdf` and upload to `<productFolderId>`.
 
 ## Automated Gate & Dual-Critic Gate (Required: >=80% from BOTH Blind Critics)
-- `5–8` workflow-intent long-tail spokes live in `sitemap.xml` and passing `check-seo-health.mjs`; all UTM links resolve `200 OK` on live `https://<domain>.com` without breaking URL state; `5–8` directory packets + `2–3` community posts complete with `0` Monetization Optionality violations; `upload-drive-safe.mjs ls` confirms PDFs; both blind critics `>=80%`.
+- `5–8` workflow-intent long-tail spokes live in `sitemap.xml` and passing `check-seo-health.mjs`; all UTM links resolve `200 OK` on live `https://<domain>.com` without breaking URL state; `5–8` directory packets + `2–3` community posts complete; `upload-drive-safe.mjs ls` confirms PDFs; both blind critics `>=80%`.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to **`Step 13` (Pure-AI Reels Factory & Publishing)**!
