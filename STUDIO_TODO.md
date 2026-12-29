@@ -53,4 +53,5 @@
 - [x] `[crispwebtools]` **CrispWebTools (`crispwebtools.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + all sibling links upgraded to `.com` + GSC & Bing verified + 21 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[timezonebar]` **TimezoneBar (`timezonebar.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[ops]` Wire GA4 Measurement IDs (`G-7EP1G56PJ3`, `G-2B1KLFW55Y`, `G-K1E3XXM4RH`, `G-17S447EM6P`) + 15 custom dims + 3 custom metrics + `output_exported` Key Events across all 4 newly launched domains & redeploy `web-studio-operations`.
+- [ ] `[mediametascrub]` **MediaMetaScrub (`mediametascrub.com`):** Pick winning visual world at Human Gate #2 (Step 03B complete — `03B-Design-System.pdf` in Drive), then run Steps 04–08 Build & Staging QA.
 

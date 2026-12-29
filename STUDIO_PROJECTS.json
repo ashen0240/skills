@@ -108,6 +108,24 @@
       "routesCount": 15,
       "ga4MeasurementId": "G-17S447EM6P",
       "ga4PropertyId": "571892558"
+    },
+    {
+      "id": "mediametascrub",
+      "name": "MediaMetaScrub",
+      "tagline": "100% local image, video & PDF metadata inspector, scrubber & editor",
+      "domain": "mediametascrub.com",
+      "liveUrl": "https://mediametascrub.pages.dev",
+      "stagingUrl": "https://mediametascrub.pages.dev",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1RBpNVBnFY4-Z4djYTMU7sNS0701lDzgt",
+      "status": "planning",
+      "completedStep": 3,
+      "currentStageLabel": "Step 03B Complete (Human Gate #2: Pick 1 of 3 UIs)",
+      "nextStepCode": "04",
+      "nextStepTitle": "Pick winning UI world (A/B/C), then run Steps 04-08 Build & Staging QA",
+      "blocker": "Human Gate #2 — Pick winning visual world (A/B/C)",
+      "routesCount": 13,
+      "ga4MeasurementId": "",
+      "ga4PropertyId": ""
     }
   ]
 }
