@@ -44,7 +44,7 @@ Then, if `~/.gemini/config/skills/viral-remotion-reels/SKILL.md` or `reels-facto
 - **Never commit or print secrets:** `.env` files are gitignored and blocked by `sync-skills-remote.sh`. To update the private Drive secrets vault after rotating keys locally, run `node ~/repos/skills/scripts/hydrate-remote.mjs --push-secrets`.
 
 ## 4. Studio Ops & Automation Map (Quick Routing)
-- **Live Metrics Dashboard (`Web Tool Metrics`):** `ashen0240/web-apps/apps/web-tool-metrics` → `https://web-tool-metrics.pages.dev` (Grafana-style GA4 + GSC dashboard; edit code + redeploy via Cloudflare Pages).
+- **Live Metrics Dashboard (`Web Studio Operations`):** `ashen0240/web-apps/apps/web-studio-operations` → `https://web-studio-operations.pages.dev` (Grafana-style GA4 + GSC dashboard; edit code + redeploy via Cloudflare Pages).
 - **Master To-Do List (Single Source of Truth):** `ashen0240/skills/STUDIO_TODO.md` synced to Google Doc `1uWvhyjsgxbMgkUGlTz83e6bnblqGawWuXfN8Xt_-PrY` (`gdocs mutate sync`). Update **both** whenever tasks change.
 - **Zero-Click Google SEO/GA4/Sheets Sync:** `node scripts/sync-seo-google.mjs <appDir>` (auto-hydrates `studio-seo-sa.json` from Drive `_Secrets` ID `1AdP4dsLbOUfCdcbGLsUagkY5b4rqh-9P`), `setup-seo-dns.mjs`, and `check-seo-health.mjs`.
 - **Observability Hub Sheet:** `1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA` (`Sites` tab + `StudioObservabilityHub.gs`).

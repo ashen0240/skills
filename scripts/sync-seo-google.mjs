@@ -373,8 +373,8 @@ async function upsertObservabilitySitesRow(token, ga4PropertyId, cfZoneId) {
 
 function upsertWebToolMetricsRegistry(ga4PropertyId, cfZoneId) {
   const candidates = [
-    resolve(appDir, '..', 'web-tool-metrics', 'src', 'config', 'products.json'),
-    resolve(REPO_ROOT, '..', 'web-apps', 'apps', 'web-tool-metrics', 'src', 'config', 'products.json'),
+    resolve(appDir, '..', 'web-studio-operations', 'src', 'config', 'products.json'),
+    resolve(REPO_ROOT, '..', 'web-apps', 'apps', 'web-studio-operations', 'src', 'config', 'products.json'),
   ];
   const registryPath = candidates.find((p) => existsSync(p));
   if (!registryPath) return { updated: false, reason: 'products.json not found' };
@@ -458,7 +458,7 @@ async function main() {
     for (const n of report.sheet.notes) console.log(`    - ${n}`);
   }
   if (report.dashboardRegistry) {
-    console.log(`  Web Tool Metrics Registry: ${report.dashboardRegistry.updated ? 'UPDATED (products.json)' : report.dashboardRegistry.reason}`);
+    console.log(`  Web Studio Operations Registry: ${report.dashboardRegistry.updated ? 'UPDATED (products.json)' : report.dashboardRegistry.reason}`);
   }
   if (report.urlInspection) {
     console.log(`  GSC URL Inspection (${report.urlInspection.length} URLs):`);

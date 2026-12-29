@@ -1,6 +1,6 @@
 # Studio Observability Standard (`studio-pipeline` v7.10)
 
-**Single-Pane-of-Glass Principle:** Every studio product runs **100% Google Analytics 4 (`gtag.js` ONLY)** on the client (zero extra SDKs, `$0/mo`, zero PII, strict CSP) with **Google Search Console** + **GA4 Data & Realtime APIs** + **synthetic edge probes** automatically unified in **`Web Tool Metrics`** (`https://web-tool-metrics.pages.dev`, `apps/web-tool-metrics`).
+**Single-Pane-of-Glass Principle:** Every studio product runs **100% Google Analytics 4 (`gtag.js` ONLY)** on the client (zero extra SDKs, `$0/mo`, zero PII, strict CSP) with **Google Search Console** + **GA4 Data & Realtime APIs** + **synthetic edge probes** automatically unified in **`Web Studio Operations`** (`https://web-studio-operations.pages.dev`, `apps/web-studio-operations`).
 
 ---
 
@@ -47,7 +47,7 @@ Every app copies `~/repos/skills/scripts/templates/studioTelemetry.ts` to `src/l
 
 ## 3. Zero-Click GA4 Schema & Dashboard Auto-Registration (`sync-seo-google.mjs`)
 
-Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **Step 11** automatically provisions **all 15 Event-Scoped Custom Dimensions**, **all 3 Event-Scoped Custom Metrics**, **`output_exported` Key Event**, GSC verification + sitemap submission, `Studio Observability Hub` Sheet row, **AND** auto-registers the product into `apps/web-tool-metrics/src/config/products.json`:
+Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **Step 11** automatically provisions **all 15 Event-Scoped Custom Dimensions**, **all 3 Event-Scoped Custom Metrics**, **`output_exported` Key Event**, GSC verification + sitemap submission, `Studio Observability Hub` Sheet row, **AND** auto-registers the product into `apps/web-studio-operations/src/config/products.json`:
 
 ### A. 15 Canonical Event-Scoped Custom Dimensions
 1. `feature_name`
@@ -71,8 +71,8 @@ Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **S
 2. `ms_since_load` (`MILLISECONDS`)
 3. `metric_value` (`STANDARD`)
 
-### C. Live Grafana-Style Operations Dashboard (`Web Tool Metrics`)
-- **Code & Config:** `ashen0240/web-apps/apps/web-tool-metrics` (`src/config/products.json`) → `https://web-tool-metrics.pages.dev`
+### C. Live Grafana-Style Operations Dashboard (`Web Studio Operations`)
+- **Code & Config:** `ashen0240/web-apps/apps/web-studio-operations` (`src/config/products.json`) → `https://web-studio-operations.pages.dev`
 - **4 Tabs + Presets & Custom Date Ranges (`?days=N` or `?start=YYYY-MM-DD&end=YYYY-MM-DD`):**
   1. **`Overview`** — Executive KPIs (`Δ%`), 30m GA4 Realtime pulse, traffic + SEO trends, Product Portfolio table.
   2. **`Ops & Stability`** — Live synthetic canary probes (`6/6` security headers), per-feature reliability (`Uses`, `Errors`, `Success %`), zero-PII exception log, Desktop vs. Mobile Core Web Vitals (`LCP`, `INP`, `CLS`).

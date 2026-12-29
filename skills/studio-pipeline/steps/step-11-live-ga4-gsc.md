@@ -5,12 +5,12 @@
 - **Zero Code Mutation Rule:** Step 11 performs **zero HTML/JS edits** (preserving Step 10's Post-Deploy QA sign-off). It verifies live `.com` GA4 network beacons, registers the domain in Google Search Console + Bing/IndexNow so SEO indexing begins immediately, and wires reciprocal Cross-Portfolio Sibling Backlinks.
 
 ## Actions (Expert Frameworks: *Dave McClure's AARRR* + *Google's HEART UX Framework*)
-1. **Single-Pane GA4 & `Web Tool Metrics` Schema (`references/observability-standard.md` v7.10, `$0/mo`, Zero PII):**
+1. **Single-Pane GA4 & `Web Studio Operations` Schema (`references/observability-standard.md` v7.10, `$0/mo`, Zero PII):**
    - Document the live GA4 Data Dictionary covering all 10 standardized studio events (`app_open`, `input_loaded`, `feature_used`, `output_exported`, `feature_error`, `ui_friction`, `web_vital`, `sibling_link_clicked`, `consent_updated`, `exception`) plus any app-specific events (**100% GA4-only — zero Cloudflare Web Analytics JS**).
    - Confirm all **15 canonical Event-Scoped Custom Dimensions** (`feature_name`, `input_source`, `output_format`, `error_code`, `error_source`, `friction_kind`, `target_id`, `metric_name`, `metric_rating`, `target_domain`, `route`, `viewport_class`, `is_webview`, `input_mode`, `is_sample`), **3 Event-Scoped Custom Metrics** (`ms_to_first_action`, `ms_since_load`, `metric_value`), and **`output_exported` Key Event**.
 2. **Live `.com` GA4 Network Beacon Verification:**
    - Verify (reusing Step 10's live network trace or 1 focused `browser` beacon check) that boot + primary action + export/share triggers `googletagmanager.com/gtag/js?id=G-...` and `google-analytics.com/g/collect` returning HTTP `200`/`204` with `en=app_open` on boot, **0 passive `input_loaded` on auto-boot**, **0 reserved `ep.source` leaks**, **0 CSP blocks**, and **0 PII in query params**.
-3. **Zero-Click Google Search Console + GA4 + `Web Tool Metrics` Auto-Registration (`sync-seo-google.mjs` + `IndexNow`):**
+3. **Zero-Click Google Search Console + GA4 + `Web Studio Operations` Auto-Registration (`sync-seo-google.mjs` + `IndexNow`):**
    - **Zero-Click Google API Sync (Service Account in Drive `_Secrets`):** Run **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`**. This automatically:
      1. Auto-verifies `sc-domain:<domain>.com` via Google Site Verification API + Cloudflare DNS TXT (`$CLOUDFLARE_API_TOKEN`) if not yet verified.
      2. Submits `https://<domain>.com/sitemap.xml` to Google Search Console (`PUT /webmasters/v3/sites/.../sitemaps/...`).
