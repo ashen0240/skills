@@ -190,6 +190,17 @@
       "discoveredAt": "2026-12-28",
       "sampleReelUrl": "https://www.instagram.com/p/DfkLRsexpNn/",
       "notes": "Auto-snowballed on 2026-12-28 via ig-query:saas,ai tool,web app, RUBRIC 94.0/100 after passing M1-M5 Product Motion-UI Gate"
+    },
+    {
+      "bucket": "snowballed_product_motion",
+      "label": "Adilet FNDR (2M+ View Vibe-Code Liability & Motion-UI Reels)",
+      "instagram": "adilet.fndr",
+      "youtubeShorts": null,
+      "expectedTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
+      "discoveredVia": "ig-query:saas,ai tool,web app",
+      "discoveredAt": "2026-12-29",
+      "sampleReelUrl": "https://www.instagram.com/p/DdyqycEINNe/",
+      "notes": "Auto-snowballed on 2026-12-29 via ig-query:saas,ai tool,web app, RUBRIC 95.0/100 after passing M1-M5 Product Motion-UI Gate"
     }
   ]
 }
