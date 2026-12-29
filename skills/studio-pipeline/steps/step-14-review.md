@@ -26,5 +26,6 @@
 ## Automated Gate & Dual-Critic Gate (Required: >=80% from BOTH Blind Critics)
 - Cites real date-stamped **GA4** + **GSC** metrics (zero fabricated numbers, zero Cloudflare Web Analytics); `upload-drive-safe.mjs ls` confirms PDFs; both blind critics `>=80%`.
 
-## Human Gate (REQUIRED — 2 min)
-Approve the verdict: **Double Down -> Run `Step 15`**, **`$0/mo` Autopilot**, or **Sunset**.
+## Human Gate (Automated Report — Pause Only for Sunset/Kill or Pivot)
+- Deliver the Day-7 / Day-30 report (`14-Day7-and-Day30-Review.pdf` + chat summary) automatically without blocking when the verdict is **Double Down** or **`$0/mo` Autopilot**.
+- Pause for explicit human approval **only** when recommending a destructive **Clean Sunset (Kill / disable domain auto-renew)** or major **Product Pivot**.
