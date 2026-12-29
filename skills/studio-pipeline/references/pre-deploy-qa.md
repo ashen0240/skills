@@ -1,0 +1,50 @@
+# Pre-Deploy QA Agent Contract (`full` Default · `light` Expedited Mode)
+
+**Mandatory Pre-Deploy Gate:** Whenever **any** change is about to be deployed to Cloudflare Pages (new product build, feature/UI edit, SEO/copy update, or fleet patch), spawn a **fresh, isolated Pre-Deploy QA Agent** (`invoke_subagent`) **BEFORE** running `pack-pages-deploy.mjs` or `fleet-deploy-seo.mjs` (deploy phase). Defects must be caught and fixed **before** they ever reach production.
+
+---
+
+## Execution Modes
+
+| Mode | When to Use | What Runs | Verdict Format |
+|---|---|---|---|
+| **`full` (Default)** | Every deploy unless the user explicitly asks to expedite / *"run lighter validation"*. | **All 3 Tracks (A + B + C):** Full 14-point On-Site SEO/AEO/Security checklist + Full Workflow Browser/UI/Agent-Readiness QA (on local `vite preview` whenever UI/CSS/DOM/routes changed) + Build/Test/Diff Hygiene. | `PRE_DEPLOY_QA_VERDICT: PASS` or `FAIL` |
+| **`light` (Expedited)** | Only when the user explicitly requests *"expedite"*, *"run lighter validation"*, or *"light QA"*. | **Fast Diff-Scoped Audit (`<60s`):** Build + `verify-repo-gates.mjs --stage=prod` + diff-scoped review of touched files + critical invariants (title quality/length, `dist/404.html`, `dist/_worker.js`, headers/CSP/caching, zero secrets). Skips multi-viewport browser walkthrough. | `PRE_DEPLOY_QA_VERDICT: PASS (LIGHT)` or `FAIL` |
+
+---
+
+## Track A — Full 14-Point On-Site SEO, AEO & Security Audit (`references/seo-qa-checklist.md`)
+Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/prerender-routes.mjs`:
+1. Zero-drift `scripts/prerender-routes.mjs` (byte-identical to `skills/scripts/prerender-routes.mjs`).
+2. `dist/_worker.js` enforces `www -> apex 301` + `*.pages.dev` `X-Robots-Tag: noindex, nofollow`.
+3. Branded `dist/404.html` with `<meta name="robots" content="noindex, follow">` + `/` + top tool spokes.
+4. `<meta name="robots">` (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`; `noindex, follow` on `noindex: true`).
+5. SERP length & quality hygiene: unique `<title>` (`<= 62` chars, zero double-brand or dangling words), `<meta description>` (`<= 160` chars), static `<h1>` in `#root`/`#studio-root`.
+6. Honest `<lastmod>` & `dateModified` (derived from `route.dateModified` → `config.lastModified` → `git log -1`).
+7. Complete OG/Twitter metadata (`og:image`, `1200x630`, `og:image:alt`, `twitter:image:alt`, `public/og-image.png`).
+8. Complete JSON-LD (`Organization` + `logo` + `sameAs`, `WebSite`, `ItemList`, `HowTo`, `SoftwareApplication` + `image`/`screenshot`, `BreadcrumbList`, `FAQPage`; `/about/` emits `AboutPage` and omits `SoftwareApplication`; `/privacy/`, `/terms/`, `/contact/` omit `SoftwareApplication`).
+9. Clean internal linking: same-language tool spokes only in `#seo-related-tools`, separate `#seo-locale-switcher`, `#seo-legal-links` (all 4 trust routes), `#seo-studio-siblings` (`>= 2` live siblings), contextual inline `[anchor](/spoke/)` links.
+10. Editorial depth: comparison spoke w/ `specTable`, reference/cheat-sheet spoke, `ads.txt`, `#seo-section-tabs`, FAQs (`>= 6`/`>= 4`), lazy `#seo-editorial-visual`.
+11. International SEO: `<html lang>`, `og:locale`, `hreflang="x-default"` + `>= 2` localized routes in HTML & `sitemap.xml`.
+12. AEO & Agent discovery: `dist/llms.txt`, `dist/llms-full.txt`, `dist/.well-known/agent.json`, `dist/<indexNowKey>.txt`, and `dist/robots.txt` (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `LLMs-Txt:`).
+13. Headers & performance: CSP, HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, immutable `/assets/*` & `/fonts/*`, `ACAO: *` + `Cache-Control` on `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `content-visibility: auto`, GTM `preconnect`.
+14. `node ~/repos/skills/scripts/verify-repo-gates.mjs apps/<slug> --stage=prod` exits `0`.
+
+## Track B — Thorough Functional, UI Craft & Agent-Readiness Audit (`full` Mode)
+*(Matches the rigor of `references/two-agent-browser-qa.md` on local `vite preview` whenever UI, CSS, components, or routes changed):*
+- Desktop (`1440×900`) and mobile (`390×844`) render cleanly with **0 console errors**, **0 uncaught page errors**, **0 failed network requests**, and **0 horizontal overflow**.
+- **Post-hydration heading check:** Exactly 1 visible `<h1>` matching page intent and clean heading order (`h1 -> h2 -> h3`).
+- **Interactive workflow smoke test:** Core tool action + export/output works end-to-end with zero broken controls.
+- **Agent-Readiness (`AGENT_USABILITY_PASS: YES`):** `window.__AGENT_TOOLS__` (`listTools()`, `getState()`, `callTool()`) + `#agent-live-status` semantic DOM mirror (`sr-only`, valid JSON) verified live.
+- **Design Craft Veto (when UI changed):** Blind Figma/Notion benchmark audit returns `OBVIOUSLY_AI_UI: NO` + `MATCHES_BENCHMARK_QUALITY: YES`.
+
+## Track C — Build, Tests & Git Diff Hygiene (`full` & `light`)
+- `npm run lint && npm run typecheck && npm test && npm run build` pass cleanly for every changed app.
+- `git diff` reviewed for unintended edits, mangled copy, or committed secrets.
+
+---
+
+## Adversarial Prompt Rules & Blocking Contract
+- Every Pre-Deploy QA Agent prompt MUST open adversarially: *"You are an independent adversarial Pre-Deploy QA Auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
+- On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the Pre-Deploy QA Agent until `PASS` (or `PASS (LIGHT)` if expedited).
+- After deploy succeeds, run `check-seo-health.mjs` for live endpoint verification (fast `<5s` live smoke check).

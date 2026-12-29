@@ -47,11 +47,12 @@ Use this lightweight mode instead of rerunning `studio-pipeline` Steps `00–15`
       - Visual sanity check on the touched screen/component only (no full 4-agent critic PDFs).
 - If only 1 app needs a tiny edit, patch it directly without spawning subagents.
 
-### 4. Re-Audit, Ship Safely (PR-First for Scheduled Runs), and Deploy Only Changed Apps
+### 4. Mandatory Pre-Deploy QA Agent, Ship Safely & Deploy Only Changed Apps
 1. Run `node ~/repos/skills/scripts/fleet-audit.mjs --only=<patched-slugs> --stage=prod` and confirm 100% PASS for every patched app.
-2. **Scheduled / Automated Weekly Runs (`weekly-fleet-patch`):**
-   - Always work on branch `chore/fleet-patch-YYYY-MM-DD` in `ashen0240/web-apps`, open a single Pull Request with the before/after `fleet-audit.mjs` output + Tier 1/2 QA results, and **never** push directly to `main` or live `.com` unattended.
-3. **Interactive User-Requested Runs:**
+2. **Mandatory Pre-Deploy QA Agent (`references/pre-deploy-qa.md`):** Before deploying any changed app(s), spawn a fresh isolated **Pre-Deploy QA Agent** (`invoke_subagent`) in **`full` mode (default)** — auditing Track A (14-point SEO/AEO/security checklist), Track B (local `vite preview` browser/UI/agent-readiness check when UI/routes changed), and Track C (build/tests/diff hygiene) — OR **`light` mode** only when the user explicitly asks to expedite / *"run lighter validation"*. Deployment is **hard-blocked** until `PRE_DEPLOY_QA_VERDICT: PASS` (or `PASS (LIGHT)`).
+3. **Scheduled / Automated Weekly Runs (`weekly-fleet-patch`):**
+   - Always work on branch `chore/fleet-patch-YYYY-MM-DD` in `ashen0240/web-apps`, open a single Pull Request with the before/after `fleet-audit.mjs` output + Pre-Deploy QA verdict, and **never** push directly to `main` or live `.com` unattended.
+4. **Interactive User-Requested Runs:**
    - Commit with a clear message (e.g. `fix(fleet): propagate <rule-or-fix> across <slugs>`), `git pull --rebase origin main`, and push to `origin/main`.
-   - Deploy **only the modified apps** to Cloudflare Pages via `pack-pages-deploy.mjs` when requested.
-4. If `ashen0240/skills` was also updated (e.g. new rule in `verify-repo-gates.mjs`), run `./scripts/sync-skills-remote.sh "<commit message>"`.
+   - Deploy **only the modified apps** to Cloudflare Pages via `pack-pages-deploy.mjs` / `fleet-deploy-seo.mjs` after Pre-Deploy QA passes.
+5. If `ashen0240/skills` was also updated (e.g. new rule in `verify-repo-gates.mjs`), run `./scripts/sync-skills-remote.sh "<commit message>"`.

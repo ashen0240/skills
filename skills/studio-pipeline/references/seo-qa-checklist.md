@@ -1,6 +1,6 @@
-# On-Site SEO & Technical QA Checklist + Post-SEO QA Agent Contract (`v7.14`)
+# On-Site SEO & Technical QA Checklist (`v7.14` — Track A of Pre-Deploy QA Agent)
 
-Whenever an SEO step finishes (**`Step 07`**, **`Step 11`**, or any **Fleet SEO Patch**), spawn a **fresh, isolated Post-SEO QA Agent** (`invoke_subagent`) to independently audit **every single item below** against the actual built files (`dist/`, `public/`, `seo-routes.json`, `scripts/prerender-routes.mjs`) and live URLs. **Zero rubber-stamping:** every item MUST be verified mechanically with a `PASS` / `FAIL` + file/command evidence.
+Executed automatically **before any deploy** by the isolated **Pre-Deploy QA Agent** (`references/pre-deploy-qa.md` — `full` mode by default, or `light` mode when the user asks to expedite / *"run lighter validation"*). Every item below MUST be verified mechanically with `PASS` / `FAIL` + file/command evidence (**zero rubber-stamping**).
 
 ---
 

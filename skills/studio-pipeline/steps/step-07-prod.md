@@ -24,11 +24,11 @@
 3. **OWASP ASVS L1 Security Hardening, Caching & Truthful Legal Routes:**
    - `public/_headers`: strict **CSP** (GA4 allowlisted, `font-src 'self'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, immutable `Cache-Control` on `/assets/*` & `/fonts/*`, and `Access-Control-Allow-Origin: *` + `Cache-Control` on `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`.
    - Pre-render truthful `/privacy/`, `/terms/`, `/about/`, `/contact/`, and `public/ads.txt` (state clearly that user files are processed **100% locally in the browser** and never uploaded to servers, while noting standard Google Analytics 4 and display-ad network scripts).
-4. **Mandatory Post-SEO QA Agent (`references/seo-qa-checklist.md`):**
-   - After `verify-repo-gates.mjs --stage=prod` exits `0`, spawn a fresh isolated **Post-SEO QA Agent** (`invoke_subagent`) to audit every item `#1–#14` in `references/seo-qa-checklist.md` and return `SEO_QA_VERDICT: PASS` before advancing to `Step 08`.
+4. **Mandatory Pre-Deploy QA Agent (`references/pre-deploy-qa.md` — `full` default · `light` expedited):**
+   - After `verify-repo-gates.mjs --stage=prod` exits `0` and **before deploying**, spawn a fresh isolated **Pre-Deploy QA Agent** (`invoke_subagent`) auditing Tracks A + B + C (`references/pre-deploy-qa.md` + `references/seo-qa-checklist.md`) and returning `PRE_DEPLOY_QA_VERDICT: PASS` (or `PASS (LIGHT)` if the user requested expedited/lighter validation).
 
 ## Mandatory Step PDF & Blind Adversarial `QA/Step-07-Prod-Wiring/Turn-N` Bot Reports
-- Upload `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (`>=80%` both) + Post-SEO QA Checklist receipt (`SEO_QA_VERDICT: PASS`) to `QA/Step-07-Prod-Wiring/` and `07-Prod-and-SEO-Wiring.pdf` to `<productFolderId>`.
+- Upload `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (`>=80%` both) + Pre-Deploy QA receipt (`PRE_DEPLOY_QA_VERDICT: PASS`) to `QA/Step-07-Prod-Wiring/` and `07-Prod-and-SEO-Wiring.pdf` to `<productFolderId>`.
 
 ## Human Gate
 **NONE for Free launches (100% Automated).**
