@@ -81,6 +81,7 @@ const gaMatch = existsSync(indexHtmlPath)
   : null;
 const measurementId = gaMatch ? gaMatch[1].toUpperCase() : '';
 const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
+const bingApiKey = (process.env.BING_WEBMASTER_API_KEY || '').trim();
 
 async function gFetch(token, url, options = {}) {
   const res = await fetch(url, {
@@ -128,6 +129,129 @@ async function ensureCloudflareTxt(zoneId, content) {
     throw new Error(`Cloudflare TXT create failed: ${JSON.stringify(addJson.errors || addJson)}`);
   }
   return { created: true, id: addJson.result.id };
+}
+
+async function ensureCloudflareCname(zoneId, recordName, target) {
+  const listRes = await fetch(
+    `https://api.cloudflare.com/client/v4/zones/${zoneId}/dns_records?type=CNAME&name=${encodeURIComponent(recordName)}`,
+    { headers: { Authorization: `Bearer ${cfToken}` } },
+  );
+  const listJson = await listRes.json();
+  const exists = (listJson.result || []).some(
+    (r) => String(r.content || '').toLowerCase().replace(/\.$/, '') === target.toLowerCase().replace(/\.$/, ''),
+  );
+  if (exists) return { created: false };
+  const addRes = await fetch(`https://api.cloudflare.com/client/v4/zones/${zoneId}/dns_records`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'CNAME', name: recordName, content: target, proxied: false, ttl: 1 }),
+  });
+  const addJson = await addRes.json();
+  if (!addRes.ok || !addJson.success) {
+    throw new Error(`Cloudflare CNAME create failed: ${JSON.stringify(addJson.errors || addJson)}`);
+  }
+  return { created: true, id: addJson.result.id };
+}
+
+async function bingFetch(method, params = '', body = null) {
+  const qs = params ? `${params}&apikey=${encodeURIComponent(bingApiKey)}` : `apikey=${encodeURIComponent(bingApiKey)}`;
+  const res = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/${method}?${qs}`, {
+    method: body ? 'POST' : 'GET',
+    headers: body ? { 'Content-Type': 'application/json; charset=utf-8' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { raw: text };
+  }
+  return { ok: res.ok, status: res.status, json, text };
+}
+
+async function ensureBingVerifiedAndSitemap(zoneId) {
+  const bingSiteUrl = `${siteUrl}/`;
+  const out = {
+    siteUrl: bingSiteUrl,
+    skipped: false,
+    verified: false,
+    sitemapSubmitted: false,
+    urlsSubmitted: 0,
+    notes: [],
+  };
+  if (!bingApiKey) {
+    out.skipped = true;
+    out.notes.push('Skipped (BING_WEBMASTER_API_KEY not set)');
+    return out;
+  }
+
+  const findSite = async () => {
+    const res = await bingFetch('GetUserSites');
+    if (!res.ok) throw new Error(`Bing GetUserSites HTTP ${res.status}`);
+    const sites = Array.isArray(res.json?.d) ? res.json.d : [];
+    return sites.find((s) => String(s.Url || '').toLowerCase().replace(/\/+$/, '') === siteUrl.toLowerCase());
+  };
+
+  let entry = await findSite();
+  if (!entry) {
+    const addRes = await bingFetch('AddSite', '', { siteUrl: bingSiteUrl });
+    if (!addRes.ok) {
+      out.notes.push(`Bing AddSite failed (HTTP ${addRes.status}): ${addRes.text.slice(0, 160)}`);
+      return out;
+    }
+    out.notes.push(`Added ${bingSiteUrl} to Bing Webmaster Tools.`);
+    entry = await findSite();
+  }
+
+  if (entry && !entry.IsVerified && entry.DnsVerificationCode && zoneId && cfToken) {
+    const cname = await ensureCloudflareCname(zoneId, entry.DnsVerificationCode, 'verify.bing.com');
+    if (cname.created) {
+      out.notes.push(`Created Cloudflare CNAME ${entry.DnsVerificationCode} -> verify.bing.com.`);
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+    const verRes = await bingFetch('VerifySite', '', { siteUrl: bingSiteUrl });
+    if (verRes.ok) {
+      entry = await findSite();
+    } else {
+      out.notes.push(`Bing VerifySite pending (HTTP ${verRes.status}); DNS propagation may take ~60s.`);
+    }
+  }
+
+  out.verified = Boolean(entry?.IsVerified);
+  if (!out.verified) {
+    out.notes.push('Bing site not yet verified.');
+    return out;
+  }
+
+  const sitemapUrl = `${siteUrl}/sitemap.xml`;
+  const feedsRes = await bingFetch('GetFeeds', `siteUrl=${encodeURIComponent(bingSiteUrl)}`);
+  const feeds = Array.isArray(feedsRes.json?.d) ? feedsRes.json.d : [];
+  const hasFeed = feeds.some((f) => String(f.Url || '').toLowerCase() === sitemapUrl.toLowerCase());
+  if (hasFeed) {
+    out.sitemapSubmitted = true;
+  } else {
+    const subRes = await bingFetch('SubmitFeed', '', { siteUrl: bingSiteUrl, feedUrl: sitemapUrl });
+    out.sitemapSubmitted = subRes.ok;
+    if (subRes.ok) out.notes.push(`Submitted ${sitemapUrl} to Bing.`);
+    else out.notes.push(`Bing SubmitFeed failed (HTTP ${subRes.status}).`);
+  }
+
+  try {
+    const smRes = await fetch(sitemapUrl);
+    if (smRes.ok) {
+      const xml = await smRes.text();
+      const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1].trim()).filter(Boolean).slice(0, 100);
+      if (urls.length > 0) {
+        const batchRes = await bingFetch('SubmitUrlBatch', '', { siteUrl: bingSiteUrl, urlList: urls });
+        if (batchRes.ok) out.urlsSubmitted = urls.length;
+      }
+    }
+  } catch (err) {
+    out.notes.push(`Bing SubmitUrlBatch skipped: ${err.message}`);
+  }
+
+  return out;
 }
 
 async function ensureGscVerifiedAndSitemap(token, zoneId) {
@@ -430,6 +554,7 @@ async function main() {
 
   if (!inspectOnly) {
     report.gsc = await ensureGscVerifiedAndSitemap(token, cfZoneId);
+    report.bing = await ensureBingVerifiedAndSitemap(cfZoneId);
     report.ga4 = await syncGa4(token);
     report.sheet = await upsertObservabilitySitesRow(token, report.ga4.propertyId, cfZoneId);
     report.dashboardRegistry = upsertWebToolMetricsRegistry(report.ga4.propertyId, cfZoneId);
@@ -443,10 +568,18 @@ async function main() {
     return;
   }
 
-  console.log(`\n=== Zero-Click Google Sync: ${brandName} (${domain}) ===`);
+  console.log(`\n=== Zero-Click Google + Bing Sync: ${brandName} (${domain}) ===`);
   if (report.gsc) {
     console.log(`  GSC Verified: ${report.gsc.verified ? 'YES' : 'NO'} | Sitemap Submitted: ${report.gsc.sitemapSubmitted ? 'YES' : 'NO'}`);
     for (const n of report.gsc.notes) console.log(`    - ${n}`);
+  }
+  if (report.bing) {
+    if (report.bing.skipped) {
+      console.log(`  Bing Webmaster: SKIPPED (set BING_WEBMASTER_API_KEY to automate)`);
+    } else {
+      console.log(`  Bing Verified: ${report.bing.verified ? 'YES' : 'NO'} | Sitemap Submitted: ${report.bing.sitemapSubmitted ? 'YES' : 'NO'} | URLs Submitted: ${report.bing.urlsSubmitted}`);
+      for (const n of report.bing.notes) console.log(`    - ${n}`);
+    }
   }
   if (report.ga4) {
     console.log(`  GA4 Property: ${report.ga4.propertyId || 'NOT FOUND'} (${measurementId}) | Dims: ${report.ga4.dimensionsTotal} (+${report.ga4.dimensionsCreated} new) | Metrics: ${report.ga4.metricsTotal || 0} (+${report.ga4.metricsCreated || 0} new) | KeyEvent: ${report.ga4.keyEventOk ? 'OK' : 'NO'}`);
