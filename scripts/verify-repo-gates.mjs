@@ -344,6 +344,9 @@ if (!existsSync(seoConfigPath)) {
         );
       }
     }
+    if (r.noindex !== true && !/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html)) {
+      fail(`Route "${r.path}" is missing a static HTML <h1> tag for non-JS/AI crawlers (upgrade scripts/prerender-routes.mjs to v7.11)`);
+    }
     const liveStatusCount = (html.match(/id=["']agent-live-status["']/g) || []).length;
     if (liveStatusCount > 1) {
       fail(`Route "${r.path}" contains ${liveStatusCount} duplicate #agent-live-status elements (strict-mode violation for Playwright/browser agents)`);
@@ -374,7 +377,37 @@ if (!existsSync(seoConfigPath)) {
       fail(`dist/llms-full.txt contains banned future-locking marketing claim "${llmsFullLock[0]}" (Monetization Optionality Rule).`);
     }
   }
-  pass(`Verified ${routes.length} pre-rendered static HTML routes + AEO FAQ depth + /llms.txt & /llms-full.txt + JSON-LD hygiene`);
+  pass(`Verified ${routes.length} pre-rendered static HTML routes (static <h1> + AEO FAQ depth + /llms.txt & /llms-full.txt + JSON-LD hygiene)`);
+
+  // Verify www -> apex 301 redirect (+ pages.dev noindex when using Cloudflare Pages _worker.js Advanced Mode)
+  const rawSiteUrl = (seo.siteUrl || '').replace(/\/+$/, '');
+  if (rawSiteUrl) {
+    try {
+      const host = new URL(rawSiteUrl).host.toLowerCase();
+      const isApexCustom =
+        host && !host.startsWith('www.') && !host.endsWith('.pages.dev') && host !== 'example.com' && host !== 'localhost';
+      if (isApexCustom) {
+        const workerPath = join(distDir, '_worker.js');
+        const redirectsPath = join(distDir, '_redirects');
+        if (existsSync(workerPath)) {
+          const workerCode = readFileSync(workerPath, 'utf8');
+          if (!workerCode.includes(`www.${host}`)) {
+            fail(`dist/_worker.js (Cloudflare Pages Advanced Mode ignores _redirects) must handle https://www.${host} -> https://${host} 301 redirect`);
+          } else if (!workerCode.includes('X-Robots-Tag') || !workerCode.includes('pages.dev')) {
+            fail('dist/_worker.js must set X-Robots-Tag: noindex, nofollow on *.pages.dev hostnames to prevent duplicate indexing');
+          } else {
+            pass(`dist/_worker.js enforces www.${host} -> ${host} 301 redirect + *.pages.dev X-Robots-Tag noindex`);
+          }
+        } else if (!existsSync(redirectsPath) || !readFileSync(redirectsPath, 'utf8').includes(`https://www.${host}/* https://${host}/:splat 301`)) {
+          fail(`dist/_redirects missing "https://www.${host}/* https://${host}/:splat 301" (upgrade scripts/prerender-routes.mjs to v7.11)`);
+        } else {
+          pass(`dist/_redirects enforces www.${host} -> ${host} 301 redirect`);
+        }
+      }
+    } catch {
+      // Ignore invalid siteUrl (caught elsewhere)
+    }
+  }
 }
 
 if (!existsSync(join(distDir, 'sitemap.xml'))) fail('Missing dist/sitemap.xml');
@@ -383,10 +416,12 @@ if (!existsSync(robotsPath)) {
   fail('Missing dist/robots.txt');
 } else {
   const rb = readFileSync(robotsPath, 'utf8');
-  if (!rb.includes('LLMs-Txt:') || !rb.includes('ClaudeBot') || !rb.includes('ChatGPT-User')) {
-    fail('dist/robots.txt missing AI-agent discovery directives (ChatGPT-User, ClaudeBot, LLMs-Txt)');
+  const requiredBots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'BraveBot', 'YandexBot', 'Meta-ExternalAgent', 'LLMs-Txt:'];
+  const missingBots = requiredBots.filter((b) => !rb.includes(b));
+  if (missingBots.length > 0) {
+    fail(`dist/robots.txt missing AI/search discovery directives: ${missingBots.join(', ')}`);
   } else {
-    pass('dist/robots.txt explicitly welcomes AI search & browser agents + points to /llms.txt');
+    pass('dist/robots.txt explicitly welcomes AI search & crawler agents (OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, BraveBot, YandexBot, Meta-ExternalAgent) + points to /llms.txt');
   }
 }
 

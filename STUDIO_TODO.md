@@ -34,9 +34,9 @@
     * Fixed live static `<h1>` on all 13 pages, `www.splithue.com -> splithue.com` HTTP `301`, `GPTBot`/`BraveBot`/`YandexBot`/`Meta-ExternalAgent` in `robots.txt`, and verified `check-seo-health.mjs` exit `0` + dual IndexNow HTTP `200` + GSC sitemap resubmission.
     * Added 6 workflow-intent spokes: `/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`.
 * \[ \] **20-Second Bing Webmaster Tools GSC Import** *(only remaining non-account-gated manual step — currently **0 URLs indexed in Bing**, which blocks Bing, Yahoo, DuckDuckGo, Ecosia, Copilot, AND ChatGPT Search)*:
-    * Open https://www.bing.com/webmasters → sign in as `ashen0246@gmail.com` → **Import from Google Search Console** → import `splithue.com` + `sitemap.xml`.
-* \[ \] **Request Indexing on SplitHue's unindexed spoke URLs in GSC UI** *(sitemap with all 13 URLs already resubmitted via API)*:
-    * `/colorblind-palette-checker/`, `/pdf-colorblind-checker/`, and the 6 new workflow spokes.
+    * Open https://www.bing.com/webmasters → sign in as `ashen0246@gmail.com` → **Import from Google Search Console** → import `splithue.com` + `sitemap.xml` (all 13 URLs).
+* \[ \] **Optional: Request Indexing on SplitHue's 7 remaining unindexed spoke URLs in GSC UI** *(6/13 already indexed including `/pdf-colorblind-checker/`; 13-URL sitemap already resubmitted via API)*:
+    * `/colorblind-palette-checker/`, `/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`.
 * \[ \] **Seed Initial Backlinks & Launch Distribution for** **`splithue.com`** (\#1 ranking lever for Google + Bing/Yahoo/DDG/ChatGPT — account-gated channels deferred until ready):
     * Reddit launch posts: `r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`
     * Developer/Maker directories: Show HN (`news.ycombinator.com`), Product Hunt, AlternativeTo, GitHub awesome-a11y lists
