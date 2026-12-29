@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-28T18:21:58Z",
+  "generatedAt": "2026-12-29T20:59:19Z",
   "trackedPublishedReels": 0,
   "selfGoldenPromoted": [],
   "dnaBreakdowns": {},
@@ -15,28 +15,36 @@
     },
     "exploreFormats": [
       {
-        "id": "2026-w53-candidate-02-stef-builds-comment-scan-and-i-ll-send-you",
+        "id": "w53-stef-builds-dfklrsexpnn",
         "styleId": "bouncy",
-        "sellIntensity": "SOFT_SELL",
-        "storyArchetype": "MECHANISM_CURIOSITY",
+        "sellIntensity": "MEDIUM_SELL",
+        "storyArchetype": "LIVE_TEARDOWN_REWRITE",
         "transferStatus": "UNTESTED",
         "sourceAccount": "@stef__builds"
       },
       {
-        "id": "2026-w53-candidate-14-reelfactory-dev-comment-app-and-i-ll-send-",
+        "id": "w53-adilet-fndr-ddyqyc-einne",
         "styleId": "minimalistic",
         "sellIntensity": "SOFT_SELL",
-        "storyArchetype": "INTERACTIVE_EYE_TEST",
+        "storyArchetype": "LOSS_ESCALATION_TICKER",
         "transferStatus": "UNTESTED",
-        "sourceAccount": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)"
+        "sourceAccount": "@adilet.fndr"
       },
       {
-        "id": "2026-w53-candidate-16-reelfactory-dev-comment-app-and-i-ll-send-",
-        "styleId": "minimalistic",
+        "id": "w53-app-engineering-degbx3qb-fp",
+        "styleId": "tech",
         "sellIntensity": "SOFT_SELL",
-        "storyArchetype": "VALUE_STACK_BLUEPRINT",
+        "storyArchetype": "MECHANISM_CURIOSITY",
         "transferStatus": "UNTESTED",
-        "sourceAccount": "ReelFactory (Flagship Code-Rendered Product Motion-UI Reels)"
+        "sourceAccount": "@app.engineering"
+      },
+      {
+        "id": "w53-divyansh-fx-da0dayipsie",
+        "styleId": "minimalistic",
+        "sellIntensity": "MEDIUM_SELL",
+        "storyArchetype": "CLARITY_CONTRAST_PILLS",
+        "transferStatus": "UNTESTED",
+        "sourceAccount": "@divyansh.fx_"
       }
     ],
     "retiredFormatIds": []
@@ -47,5 +55,5 @@
     "topSellTiers": [],
     "topStoryArchetypes": []
   },
-  "scripterMemoryBlock": "## Live Account Performance & Scraped Format Memory (Auto-Synced)\n- **Active Scraped Explore Formats (from `ig-reels-scout`):** 2026-w53-candidate-02-stef-builds-comment-scan-and-i-ll-send-you (UNTESTED), 2026-w53-candidate-14-reelfactory-dev-comment-app-and-i-ll-send- (UNTESTED), 2026-w53-candidate-16-reelfactory-dev-comment-app-and-i-ll-send- (UNTESTED)"
+  "scripterMemoryBlock": "## Live Account Performance & Scraped Format Memory (Auto-Synced)\n- **Active Scraped Explore Formats (from `ig-reels-scout`):** w53-stef-builds-dfklrsexpnn (UNTESTED), w53-adilet-fndr-ddyqyc-einne (UNTESTED), w53-app-engineering-degbx3qb-fp (UNTESTED), w53-divyansh-fx-da0dayipsie (UNTESTED)"
 }
