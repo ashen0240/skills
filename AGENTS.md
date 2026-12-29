@@ -46,7 +46,7 @@ Then, if `~/.gemini/config/skills/viral-remotion-reels/SKILL.md` or `reels-facto
 
 ## 4. Studio Ops & Automation Map (Quick Routing)
 - **Live Metrics Dashboard (`Web Studio Operations`):** `ashen0240/web-apps/apps/web-studio-operations` → `https://web-studio-operations.pages.dev` (Grafana-style GA4 + GSC dashboard; edit code + redeploy via Cloudflare Pages).
-- **Master To-Do List (Single Source of Truth):** `ashen0240/skills/STUDIO_TODO.md` synced to Google Doc `1uWvhyjsgxbMgkUGlTz83e6bnblqGawWuXfN8Xt_-PrY` (`gdocs mutate sync`). Update **both** whenever tasks change.
+- **Master To-Do List & Project Tracker (Single Source of Truth):** `ashen0240/skills/STUDIO_TODO.md` + `ashen0240/skills/STUDIO_PROJECTS.json` (which directly power `web-studio-operations.pages.dev`), synced to Google Doc `1uWvhyjsgxbMgkUGlTz83e6bnblqGawWuXfN8Xt_-PrY` (`gdocs mutate sync`). Proactively update **all three** whenever tasks, blockers, or product stages change—never wait to be asked.
 - **Zero-Click Google SEO/GA4/Sheets Sync:** `node scripts/sync-seo-google.mjs <appDir>` (auto-hydrates `studio-seo-sa.json` from Drive `_Secrets` ID `1AdP4dsLbOUfCdcbGLsUagkY5b4rqh-9P`), `setup-seo-dns.mjs`, and `check-seo-health.mjs`.
 - **Observability Hub Sheet:** `1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA` (`Sites` tab + `StudioObservabilityHub.gs`).
 - **Weekly Security & SEO Bots:** Staged & paused in Antigravity triggers + `web-apps/.github/workflows/weekly-{security,seo}-bot.yml` (do not enable until requested).
