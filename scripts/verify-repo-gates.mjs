@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __scriptsDir = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.6).
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.14).
  * Enforces mechanically BEFORE LLM Critics run:
  *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
  *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
@@ -577,6 +580,99 @@ if (stage === 'prod') {
     } else {
       pass(`v7.13 SEO Depth Gate (#9): International hreflang + ${localizedRoutes.length} localized routes verified`);
     }
+
+    // #10 v7.14 Zero-Drift Prerenderer Gate (prevents per-app script drift from skills/scripts/prerender-routes.mjs)
+    const canonicalPrerenderPath = join(__scriptsDir, 'prerender-routes.mjs');
+    const appPrerenderPath = join(repoDir, 'scripts', 'prerender-routes.mjs');
+    if (existsSync(canonicalPrerenderPath) && existsSync(appPrerenderPath)) {
+      if (readFileSync(canonicalPrerenderPath, 'utf8') !== readFileSync(appPrerenderPath, 'utf8')) {
+        fail('v7.14 Zero-Drift Gate: scripts/prerender-routes.mjs has drifted from skills/scripts/prerender-routes.mjs — copy canonical version and rebuild.');
+      } else {
+        pass('v7.14 Zero-Drift Gate: scripts/prerender-routes.mjs is 100% synced with skills/scripts/prerender-routes.mjs');
+      }
+    }
+
+    // #11 v7.14 Mandatory _worker.js (www->apex 301 + *.pages.dev X-Robots-Tag noindex) & ads.txt
+    if (currentHost && !currentHost.endsWith('.pages.dev') && currentHost !== 'example.com' && currentHost !== 'localhost') {
+      const distWorkerPath = join(repoDir, 'dist', '_worker.js');
+      if (!existsSync(distWorkerPath)) {
+        fail(`v7.14 SEO Gate: Missing dist/_worker.js for ${currentHost} (must enforce www->apex 301 and *.pages.dev X-Robots-Tag: noindex, nofollow).`);
+      } else {
+        pass('v7.14 SEO Gate: dist/_worker.js present for www->apex 301 + *.pages.dev noindex');
+      }
+    }
+    if (!existsSync(join(repoDir, 'public', 'ads.txt')) && !existsSync(join(repoDir, 'dist', 'ads.txt'))) {
+      fail('v7.14 SEO/Monetization Gate: Missing public/ads.txt.');
+    } else {
+      pass('v7.14 SEO/Monetization Gate: ads.txt present');
+    }
+
+    // #12 v7.14 Asset Caching & AEO CORS in public/_headers
+    if (existsSync(secHeadersPath)) {
+      const hdrText = readFileSync(secHeadersPath, 'utf8');
+      const missingCacheRules = [];
+      if (!/\/fonts\/\*[\s\S]*?immutable/i.test(hdrText)) missingCacheRules.push('/fonts/* immutable');
+      if (!/\/assets\/\*[\s\S]*?immutable/i.test(hdrText)) missingCacheRules.push('/assets/* immutable');
+      if (!/\/llms\.txt[\s\S]*?Access-Control-Allow-Origin:\s*\*/i.test(hdrText)) missingCacheRules.push('/llms.txt CORS');
+      if (!/\/\.well-known\/agent\.json[\s\S]*?Access-Control-Allow-Origin:\s*\*/i.test(hdrText)) missingCacheRules.push('/.well-known/agent.json CORS');
+      if (missingCacheRules.length > 0) {
+        fail(`v7.14 Caching/AEO Header Gate: public/_headers missing ${missingCacheRules.join(', ')}`);
+      } else {
+        pass('v7.14 Caching/AEO Header Gate: /fonts/* & /assets/* immutable caching + /llms.txt & agent.json CORS verified');
+      }
+    }
+
+    // #13 v7.14 SERP Title (<=62) & Meta Description (<=160) Length Gate
+    const longTitles = routes
+      .filter((r) => r.noindex !== true && String(r.title || '').length > 62)
+      .map((r) => `${r.path}(${String(r.title).length})`);
+    const longDescs = routes
+      .filter((r) => r.noindex !== true && String(r.description || '').length > 160)
+      .map((r) => `${r.path}(${String(r.description).length})`);
+    if (longTitles.length > 0) {
+      fail(`v7.14 SERP Length Gate: ${longTitles.length} route title(s) exceed 62 chars: ${longTitles.slice(0, 6).join(', ')}`);
+    } else {
+      pass('v7.14 SERP Length Gate: All indexable route <title> tags <= 62 chars');
+    }
+    if (longDescs.length > 0) {
+      fail(`v7.14 SERP Length Gate: ${longDescs.length} route description(s) exceed 160 chars: ${longDescs.slice(0, 6).join(', ')}`);
+    } else {
+      pass('v7.14 SERP Length Gate: All indexable route meta descriptions <= 160 chars');
+    }
+
+    // #14 v7.14 Head, Schema, Visual & IA Quality Checks
+    const v714Missing = [];
+    if (!indexHtml.includes('max-image-preview:large')) v714Missing.push('meta robots max-image-preview:large');
+    if (!indexHtml.includes('property="og:image:width"')) v714Missing.push('og:image:width');
+    if (!indexHtml.includes('property="og:image:alt"')) v714Missing.push('og:image:alt');
+    if (!indexHtml.includes('name="twitter:image:alt"')) v714Missing.push('twitter:image:alt');
+    if (!indexHtml.includes('rel="preconnect" href="https://www.googletagmanager.com"')) v714Missing.push('GTM preconnect');
+    if (!indexHtml.includes('"logo":{"@type":"ImageObject"')) v714Missing.push('Organization.logo');
+    if (!indexHtml.includes('"screenshot":"')) v714Missing.push('SoftwareApplication.screenshot');
+    if (!indexHtml.includes('content-visibility:auto')) v714Missing.push('#seo-editorial content-visibility:auto');
+    if (!indexHtml.includes('id="seo-editorial-visual"')) v714Missing.push('#seo-editorial-visual lazy image');
+    if (v714Missing.length > 0) {
+      fail(`v7.14 On-Site SEO Quality Gate: dist/index.html missing ${v714Missing.join(', ')}`);
+    } else {
+      pass('v7.14 On-Site SEO Quality Gate: robots max-image-preview, OG dims/alt, GTM preconnect, Org.logo, App.screenshot, content-visibility & lazy visual verified');
+    }
+
+    const relatedMatch = indexHtml.match(/<nav id="seo-related-tools"[\s\S]*?<\/nav>/i);
+    if (relatedMatch && /href="\/(?:privacy|terms|contact|es|de|pt|fr|ja)\//i.test(relatedMatch[0])) {
+      fail('v7.14 IA Gate: #seo-related-tools leaks legal or cross-locale links (must stay in #seo-legal-links and #seo-locale-switcher).');
+    } else {
+      pass('v7.14 IA Gate: #seo-related-tools cleanly scoped to same-language tool spokes');
+    }
+
+    const aboutHtmlPath = join(repoDir, 'dist', 'about', 'index.html');
+    if (existsSync(aboutHtmlPath)) {
+      const aboutHtml = readFileSync(aboutHtmlPath, 'utf8');
+      if (!aboutHtml.includes('"@type":"AboutPage"') || aboutHtml.includes('"@type":"SoftwareApplication"')) {
+        fail('v7.14 Schema Gate: dist/about/index.html must emit AboutPage JSON-LD and omit SoftwareApplication.');
+      } else {
+        pass('v7.14 Schema Gate: /about/ emits AboutPage JSON-LD with zero SoftwareApplication leakage');
+      }
+    }
   }
 }
 
@@ -599,7 +695,7 @@ try {
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.6 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.14 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);

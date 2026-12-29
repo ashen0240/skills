@@ -17,15 +17,18 @@
    - **(#5) Reference / Cheat-Sheet Linkable Asset Spoke:** Include `>= 1` evergreen reference guide (`-cheat-sheet`, `-guide`, `-calendar`, or `-reference`) designed for organic citations & AI Overviews.
    - **(#6) Core Web Vitals & Code-Splitting:** Split heavy vendor engines (`pdfjs-dist`, `pdf-lib`, etc.) via Vite `manualChunks` / dynamic imports, self-host fonts with `font-display: swap`, and verify **SEO `>=95`**, **`LCP <= 2.5s`**, **`INP <= 200ms`**, **`CLS <= 0.1`**.
    - **(#7) Richer Structured Data & Jump-Tabs:** Emit `Organization` (`sameAs` studio entity graph) + `WebSite` (`dateModified`) + `SoftwareApplication` (`UseAction`) + `ItemList` + `HowTo` + `BreadcrumbList` + `FAQPage` JSON-LD (zero fake `aggregateRating`), plus visible **Overview / Specs & Comparison / FAQ / Related Tools** jump-tabs (`#seo-section-tabs`) in `#seo-editorial`.
-   - **(#8) Internal Linking, Zero Cannibalization & Branded `404.html`:** Visible breadcrumbs + related spokes nav, zero duplicate `<title>`/`<h1>` across routes, and auto-generated branded `dist/404.html`.
+   - **(#8) Internal Linking, Zero Cannibalization & Branded `404.html`:** Visible breadcrumbs, same-language-only `#seo-related-tools`, separate `#seo-locale-switcher` and `#seo-legal-links`, contextual inline `[anchor](/spoke/)` links in `whyBullets`/`faqs`, zero duplicate `<title>`/`<h1>`, SERP length budgets (`<title>` `<= 62`, `<meta description>` `<= 160`), and auto-generated branded `dist/404.html`.
    - **(#9) International SEO (`hreflang`):** Wire `hreflang="x-default"` + `>= 2` localized top landing pages (`/es/`, `/de/`, etc.) in `seo-routes.json` (`alternates`) and `sitemap.xml`.
+   - **(#10) Complete Technical Polish (`v7.14`):** `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">` (`noindex, follow` on `noindex: true`), honest git/config `<lastmod>`/`dateModified`, `og:image:width`/`height`/`alt` + `twitter:image:alt`, `Organization.logo` + `SoftwareApplication.screenshot` + `AboutPage` on `/about/` (no `SoftwareApplication` on legal routes), lazy `#seo-editorial-visual`, `content-visibility: auto`, GTM `preconnect`, and `dist/_worker.js` (`www -> apex 301` + `*.pages.dev` `X-Robots-Tag: noindex, nofollow`).
    - Verify `dist/llms.txt`, `dist/llms-full.txt`, `dist/.well-known/agent.json`, `dist/<indexNowKey>.txt`, `dist/sitemap.xml`, AI-welcoming `dist/robots.txt`, and `node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod` (exit `0`).
-3. **OWASP ASVS L1 Security Hardening & Truthful Legal Routes:**
-   - `public/_headers`: strict **CSP** (GA4 allowlisted, `font-src 'self'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
+3. **OWASP ASVS L1 Security Hardening, Caching & Truthful Legal Routes:**
+   - `public/_headers`: strict **CSP** (GA4 allowlisted, `font-src 'self'`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, immutable `Cache-Control` on `/assets/*` & `/fonts/*`, and `Access-Control-Allow-Origin: *` + `Cache-Control` on `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`.
    - Pre-render truthful `/privacy/`, `/terms/`, `/about/`, `/contact/`, and `public/ads.txt` (state clearly that user files are processed **100% locally in the browser** and never uploaded to servers, while noting standard Google Analytics 4 and display-ad network scripts).
+4. **Mandatory Post-SEO QA Agent (`references/seo-qa-checklist.md`):**
+   - After `verify-repo-gates.mjs --stage=prod` exits `0`, spawn a fresh isolated **Post-SEO QA Agent** (`invoke_subagent`) to audit every item `#1–#14` in `references/seo-qa-checklist.md` and return `SEO_QA_VERDICT: PASS` before advancing to `Step 08`.
 
 ## Mandatory Step PDF & Blind Adversarial `QA/Step-07-Prod-Wiring/Turn-N` Bot Reports
-- Upload `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (`>=80%` both) to `QA/Step-07-Prod-Wiring/` and `07-Prod-and-SEO-Wiring.pdf` to `<productFolderId>`.
+- Upload `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (`>=80%` both) + Post-SEO QA Checklist receipt (`SEO_QA_VERDICT: PASS`) to `QA/Step-07-Prod-Wiring/` and `07-Prod-and-SEO-Wiring.pdf` to `<productFolderId>`.
 
 ## Human Gate
 **NONE for Free launches (100% Automated).**
