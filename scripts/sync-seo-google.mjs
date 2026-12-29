@@ -294,6 +294,26 @@ async function ensureGscVerifiedAndSitemap(token, zoneId) {
     }
   }
 
+  // Always ensure the human studio owner email is delegated as a verified GSC co-owner
+  const humanOwnerEmail = (process.env.STUDIO_OWNER_EMAIL || 'ashen0246@gmail.com').trim().toLowerCase();
+  if (out.verified && humanOwnerEmail) {
+    const resId = encodeURIComponent(`dns://${domain}`);
+    const getRes = await gFetch(token, `https://www.googleapis.com/siteVerification/v1/webResource/${resId}`);
+    if (getRes.ok && getRes.json) {
+      const owners = Array.isArray(getRes.json.owners) ? [...getRes.json.owners] : [];
+      if (!owners.some((o) => String(o).toLowerCase() === humanOwnerEmail)) {
+        owners.push(humanOwnerEmail);
+        const upd = await gFetch(token, `https://www.googleapis.com/siteVerification/v1/webResource/${resId}`, {
+          method: 'PUT',
+          body: JSON.stringify({ id: getRes.json.id, site: getRes.json.site, owners }),
+        });
+        if (upd.ok) {
+          out.notes.push(`Delegated GSC Owner access to ${humanOwnerEmail}`);
+        }
+      }
+    }
+  }
+
   if (out.verified) {
     const sitemapUrl = `${siteUrl}/sitemap.xml`;
     const sub = await gFetch(
