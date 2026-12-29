@@ -23,7 +23,7 @@ const asJson = args.includes('--json');
 const checkAll = args.includes('--all');
 const urlFlagIdx = args.indexOf('--url');
 const directUrlArg = urlFlagIdx !== -1 ? (args[urlFlagIdx + 1] || '') : '';
-const pathArg = args.find((a, idx) => !a.startsWith('--') && idx !== urlFlagIdx + 1) || '.';
+const pathArg = args.find((a, idx) => !a.startsWith('--') && (urlFlagIdx === -1 || idx !== urlFlagIdx + 1)) || '.';
 const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
 
 const CRAWLER_UAS = [
