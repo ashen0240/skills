@@ -1596,7 +1596,7 @@ def run_self_test():
     webtool_transcript = (
         "Stop uploading sensitive tax PDFs to sketchy converter sites that store your files. "
         "I built a free web tool that deletes messy pages right inside your browser in two seconds. "
-        "Just drop your file into cleanpage dot com, toggle the pages you want gone, and export a clean PDF. "
+        "Just drop your file into cleanpagepdf dot com, toggle the pages you want gone, and export a clean PDF. "
         "Try it right now at cleanpagepdf.com."
     )
     wt_check = evaluate_mimic_gate(
