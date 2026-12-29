@@ -23,6 +23,19 @@
 
 ---
 
+## Performance Percentiles (Overall & Per-Category)
+
+*Percentiles below show **Views Percentile across all 20 inspected Reels (`Views vs 20`)** plus **per-category percentiles across the 4 fully-deconstructed `M1–M5` machine survivors** (using standard mid-rank percentiles `0–100%`). Starting with the next weekly scrape (`schema_version: 4.1`), `scout_outliers.py` automatically computes and stores these exact overall + per-category percentiles across **100% of all scraped Reels (`scraped_pool_percentiles`)** in `scout-manifest.json`.*
+
+| Channel / Handle | Reel | Views %ile (vs 20 Inspected) | Overall %ile (Survivors) | Views %ile | Outlier %ile | Likes %ile | Like Rate %ile | Comments %ile | Comment Rate %ile | Within Discovery Category %ile |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`@stef__builds`** | [DfkLRsexpNn](https://www.instagram.com/p/DfkLRsexpNn/) | **62.5th** | **62.5th** | **87.5th** | **87.5th** | 62.5th | 12.5th | **87.5th** | 37.5th | 25.0th (`broad_discovery`) |
+| **`@reelfactory.dev`** | [DhfZhHRCFnx](https://www.instagram.com/p/DhfZhHRCFnx/) | 17.5th | 12.5th | 37.5th | 37.5th | 37.5th | 37.5th | 12.5th | 62.5th | 25.0th (`watchlist`) |
+| **`@reelfactory.dev`** | [DhcZRtyvuRY](https://www.instagram.com/p/DhcZRtyvuRY/) | 12.5th | 37.5th | 12.5th | 12.5th | 12.5th | 62.5th | 37.5th | **87.5th** | 75.0th (`watchlist`) |
+| **`@kuldeep.mp4`** *(Rejected `M4`)* | [DNMHK85z74D](https://www.instagram.com/p/DNMHK85z74D/) | 42.5th | 87.5th | 62.5th | 62.5th | **87.5th** | **87.5th** | 62.5th | 12.5th | 75.0th (`broad_discovery`) |
+
+---
+
 ## Viral Creative Teardowns (3 Things Each Reel Did Well)
 
 ### 1. `@stef__builds` — **94 / 100** *(183,613 views · 216.5x outlier · 478 comments)*

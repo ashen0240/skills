@@ -1324,6 +1324,129 @@ def rank_mimic_survivors(candidates):
     return ranked_list
 
 
+def _percentile_rank(value, sorted_vals):
+    """Mid-rank percentile (0.0 - 100.0) of `value` inside `sorted_vals`."""
+    n = len(sorted_vals)
+    if n == 0:
+        return None
+    if n == 1:
+        return 100.0
+    below = sum(1 for x in sorted_vals if x < value)
+    equal = sum(1 for x in sorted_vals if x == value)
+    return round(((below + 0.5 * equal) / n) * 100.0, 1)
+
+
+def _quantile(sorted_vals, q):
+    if not sorted_vals:
+        return None
+    idx = min(len(sorted_vals) - 1, max(0, int(round((len(sorted_vals) - 1) * q))))
+    return round(float(sorted_vals[idx]), 2)
+
+
+def compute_performance_percentiles(target_items, reference_pool=None):
+    """
+    Computes overall AND per-category performance percentiles (0-100) for every Reel
+    in `target_items` against `reference_pool` (all scraped Reels in the batch):
+      - Overall composite `performanceScore` percentile (`overallPct`)
+      - Per-metric category percentiles: `viewsPct`, `outlierMultiplePct`, `likesPct`,
+        `likeRatePctile`, `commentsPct`, `commentRatePctile`
+      - Within-group category percentiles: `withinDiscoveryCategoryPct` (`watchlist` vs
+        `broad_discovery`), `withinSellTierPct` (`HARD_SELL`/`MEDIUM_SELL`/`SOFT_SELL`),
+        and `withinArchetypePct` (`story_archetype`).
+    Returns `(enriched_items, pool_summary)`.
+    """
+    pool = reference_pool if reference_pool is not None else target_items
+    if not pool:
+        return list(target_items), {"poolSize": 0}
+
+    pool_perfs = []
+    for item in pool:
+        perf = item.get("performance_ranking") or compute_performance_score(item)
+        bucket = item.get("bucket") or ("watchlist" if item.get("is_watchlist_account") else "broad_discovery")
+        sell_tier = item.get("sell_intensity") or (item.get("mimic_gate") or {}).get("sellIntensity")
+        arch = item.get("story_archetype") or (item.get("mimic_gate") or {}).get("storyArchetype")
+        pool_perfs.append({
+            "perf": perf,
+            "bucket": bucket,
+            "sell_tier": sell_tier,
+            "arch": arch,
+        })
+
+    def _sorted_metric(key, subset=None):
+        src = subset if subset is not None else pool_perfs
+        return sorted(float(p["perf"].get(key) or 0.0) for p in src)
+
+    all_overall = _sorted_metric("performanceScore")
+    all_views = _sorted_metric("views")
+    all_outlier = _sorted_metric("outlierMultiple")
+    all_likes = _sorted_metric("likes")
+    all_like_rate = _sorted_metric("likeRatePct")
+    all_comments = _sorted_metric("comments")
+    all_comment_rate = _sorted_metric("commentRatePct")
+
+    by_bucket = {}
+    by_sell = {}
+    by_arch = {}
+    for p in pool_perfs:
+        by_bucket.setdefault(p["bucket"], []).append(p)
+        if p["sell_tier"]:
+            by_sell.setdefault(p["sell_tier"], []).append(p)
+        if p["arch"]:
+            by_arch.setdefault(p["arch"], []).append(p)
+
+    enriched = []
+    for item in target_items:
+        perf = item.get("performance_ranking") or compute_performance_score(item)
+        bucket = item.get("bucket") or ("watchlist" if item.get("is_watchlist_account") else "broad_discovery")
+        sell_tier = item.get("sell_intensity") or (item.get("mimic_gate") or {}).get("sellIntensity")
+        arch = item.get("story_archetype") or (item.get("mimic_gate") or {}).get("storyArchetype")
+
+        pcts = {
+            "poolSize": len(pool_perfs),
+            "overallPct": _percentile_rank(float(perf.get("performanceScore") or 0.0), all_overall),
+            "viewsPct": _percentile_rank(float(perf.get("views") or 0.0), all_views),
+            "outlierMultiplePct": _percentile_rank(float(perf.get("outlierMultiple") or 0.0), all_outlier),
+            "likesPct": _percentile_rank(float(perf.get("likes") or 0.0), all_likes),
+            "likeRatePctile": _percentile_rank(float(perf.get("likeRatePct") or 0.0), all_like_rate),
+            "commentsPct": _percentile_rank(float(perf.get("comments") or 0.0), all_comments),
+            "commentRatePctile": _percentile_rank(float(perf.get("commentRatePct") or 0.0), all_comment_rate),
+            "discoveryCategory": bucket,
+            "withinDiscoveryCategoryPct": _percentile_rank(
+                float(perf.get("performanceScore") or 0.0),
+                _sorted_metric("performanceScore", by_bucket.get(bucket, [])),
+            ),
+        }
+        if sell_tier and sell_tier in by_sell:
+            pcts["sellTierCategory"] = sell_tier
+            pcts["withinSellTierPct"] = _percentile_rank(
+                float(perf.get("performanceScore") or 0.0),
+                _sorted_metric("performanceScore", by_sell[sell_tier]),
+            )
+        if arch and arch in by_arch:
+            pcts["archetypeCategory"] = arch
+            pcts["withinArchetypePct"] = _percentile_rank(
+                float(perf.get("performanceScore") or 0.0),
+                _sorted_metric("performanceScore", by_arch[arch]),
+            )
+
+        enriched.append({**item, "performance_percentiles": pcts})
+
+    pool_summary = {
+        "poolSize": len(pool_perfs),
+        "metrics": {
+            "overallScore": {"p25": _quantile(all_overall, 0.25), "p50": _quantile(all_overall, 0.50), "p75": _quantile(all_overall, 0.75), "p90": _quantile(all_overall, 0.90), "max": _quantile(all_overall, 1.0)},
+            "views": {"p25": _quantile(all_views, 0.25), "p50": _quantile(all_views, 0.50), "p75": _quantile(all_views, 0.75), "p90": _quantile(all_views, 0.90), "max": _quantile(all_views, 1.0)},
+            "outlierMultiple": {"p25": _quantile(all_outlier, 0.25), "p50": _quantile(all_outlier, 0.50), "p75": _quantile(all_outlier, 0.75), "p90": _quantile(all_outlier, 0.90), "max": _quantile(all_outlier, 1.0)},
+            "likes": {"p25": _quantile(all_likes, 0.25), "p50": _quantile(all_likes, 0.50), "p75": _quantile(all_likes, 0.75), "p90": _quantile(all_likes, 0.90), "max": _quantile(all_likes, 1.0)},
+            "likeRatePct": {"p25": _quantile(all_like_rate, 0.25), "p50": _quantile(all_like_rate, 0.50), "p75": _quantile(all_like_rate, 0.75), "p90": _quantile(all_like_rate, 0.90), "max": _quantile(all_like_rate, 1.0)},
+            "comments": {"p25": _quantile(all_comments, 0.25), "p50": _quantile(all_comments, 0.50), "p75": _quantile(all_comments, 0.75), "p90": _quantile(all_comments, 0.90), "max": _quantile(all_comments, 1.0)},
+            "commentRatePct": {"p25": _quantile(all_comment_rate, 0.25), "p50": _quantile(all_comment_rate, 0.50), "p75": _quantile(all_comment_rate, 0.75), "p90": _quantile(all_comment_rate, 0.90), "max": _quantile(all_comment_rate, 1.0)},
+        },
+        "discoveryCategoryCounts": {k: len(v) for k, v in by_bucket.items()},
+    }
+    return enriched, pool_summary
+
+
 def _normalize_channel_key(cand, fallback_id=""):
     raw = (
         cand.get("raw_handle")

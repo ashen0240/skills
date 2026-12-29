@@ -1295,21 +1295,48 @@ def cmd_scout(args):
     if adapter == "apify":
         apify_budget_end = check_apify_free_tier_budget(env["APIFY_API_TOKEN"])
 
+    # Compute overall + per-category performance percentiles across ALL scraped Reels
+    pool_with_pcts, pool_summary = analyze_accounts.compute_performance_percentiles(raw_pool, reference_pool=raw_pool)
+    pct_by_url = {p.get("url"): p.get("performance_percentiles") for p in pool_with_pcts if p.get("url")}
+    final_top_with_pcts, _ = analyze_accounts.compute_performance_percentiles(final_top, reference_pool=raw_pool)
+    for row in final_top_with_pcts:
+        if row.get("url") in pct_by_url and not row.get("performance_percentiles"):
+            row["performance_percentiles"] = pct_by_url[row["url"]]
+    final_top = final_top_with_pcts
+
+    scraped_pool_percentiles = [
+        {
+            "handle": p.get("instagram_handle") or (f"@{p.get('raw_handle')}" if p.get("raw_handle") else p.get("account_label")),
+            "url": p.get("url"),
+            "discovered_via": p.get("discovered_via"),
+            "bucket": p.get("bucket"),
+            "views": p.get("views", 0),
+            "account_median_views": p.get("account_median_views"),
+            "outlier_multiple": p.get("outlier_multiple"),
+            "likes": p.get("likes", 0),
+            "comments": p.get("comments", 0),
+            "performance_percentiles": p.get("performance_percentiles"),
+        }
+        for p in sorted(pool_with_pcts, key=lambda x: -((x.get("performance_percentiles") or {}).get("overallPct") or 0.0))
+    ]
+
     manifest = {
-        "schema_version": "4.0",
+        "schema_version": "4.1",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "week": week_tag,
         "adapter": adapter,
         "apify_free_tier_budget": {"start": apify_budget_start, "end": apify_budget_end} if adapter == "apify" else None,
-        "pipeline_order": "Stage-1 M1-M5 Mimic-Eligibility Gate FIRST -> Stage-2 Outlier/Views/Likes/Comments Ranking SECOND",
+        "pipeline_order": "Stage-1 M1-M5 Mimic-Eligibility Gate FIRST -> Stage-2 Outlier/Views/Likes/Comments Ranking & Percentiles SECOND",
         "total_posts_collected": len(raw_pool),
         "broad_discovery_posts": broad_hits,
         "candidates_inspected": len(inspection_queue),
         "mimic_eligible_survivors_count": len(final_top),
         "accounts_scanned": len(account_summaries),
+        "scraped_pool_summary": pool_summary,
         "account_summaries": account_summaries,
         "ranked_mimic_survivors": final_top,
         "deconstructed_candidates": final_top,
+        "scraped_pool_percentiles": scraped_pool_percentiles,
         "snowball_candidates": snowball_candidates,
         "auto_snowballed_accounts": snowballed_now,
         "rejected_candidates_log": rejected_log,
@@ -1455,6 +1482,8 @@ def cmd_record_rubric(args):
                 "contactSheetPng": png_rel,
                 "referenceMp4": mp4_rel,
             }
+            if cand.get("performance_percentiles"):
+                entry["performancePercentiles"] = cand["performance_percentiles"]
             if cand_takeaways:
                 entry["viralTakeaways"] = cand_takeaways
                 for t in cand_takeaways:
