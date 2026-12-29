@@ -85,7 +85,7 @@
       "completedStep": 8,
       "currentStageLabel": "Step 08 Complete (Staging QA Passed)",
       "nextStepCode": "09",
-      "nextStepTitle": "Finish @crispwebtools IG Creator profile, buy crispwebtools.com, wire GA4 ID & run Step 09 Go-Live",
+      "nextStepTitle": "Buy crispwebtools.com, wire GA4 ID & run Step 09 Go-Live",
       "blocker": "Domain purchase & GA4 property setup",
       "routesCount": 21,
       "ga4MeasurementId": "",
