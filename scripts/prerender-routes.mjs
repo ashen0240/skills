@@ -556,12 +556,29 @@ for (const route of config.routes || []) {
     const feedbackEmail = `hello@${new URL(siteUrl).host.replace(/^www\./, '').toLowerCase()}`;
     const feedbackBar = `<p id="seo-feedback-contact" style="margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.86rem;opacity:0.82">Questions, bug reports, or feedback? Email <a href="mailto:${escHtml(feedbackEmail)}" style="color:inherit;text-decoration:underline">${escHtml(feedbackEmail)}</a>.</p>`;
     const customEditorial = route.editorialHtml || '';
+    const leadBlock =
+      route.lead && route.lead !== route.description
+        ? `<p style="margin:0 0 16px;opacity:0.92;font-weight:500">${escHtml(route.lead)}</p>`
+        : '';
+    const sectionsBlock =
+      Array.isArray(route.sections) && route.sections.length > 0
+        ? route.sections
+            .map((sec) => {
+              const paras = Array.isArray(sec.paragraphs)
+                ? sec.paragraphs
+                    .map((p) => `<p style="margin:0 0 12px;opacity:0.9">${p}</p>`)
+                    .join('')
+                : '';
+              return `<article style="margin:20px 0 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(sec.heading || '')}</h3>${paras}</article>`;
+            })
+            .join('')
+        : '';
     const editorialSection =
       `<section id="seo-editorial" aria-label="Overview, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6;content-visibility:auto;contain-intrinsic-size:auto 900px">` +
       `${breadcrumbHtml}${sectionTabsNav}` +
       `<div id="seo-overview"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${whyBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
+      `${leadBlock}${whyBlock}${sectionsBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
     if (emptyEditorialRe.test(html)) {
       html = html.replace(emptyEditorialRe, editorialSection);
     } else {
