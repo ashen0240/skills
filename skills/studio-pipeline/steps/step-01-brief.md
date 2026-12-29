@@ -16,7 +16,9 @@
    - Lock the **Exact Primary Search Query** (for `<title>`, `<h1>`, TopBar subtitle) PLUS **5–15 Long-Tail Sub-Intent Queries** (e.g., `/deuteranopia-simulator/`, `/strip-pdf-metadata/`) so Steps 02 & 03A architect the right features and pre-rendered static HTML routes from Day 1.
 7. **Early Legal, Regulatory, AdSense-Eligibility & Trademark Pre-Gate (Kill Blockers Before Coding!):**
    - **Regulatory & Policy Screen:** Verify ZERO DMCA/ToS-violating scraping/ripping, ZERO COPPA under-13 data collection, ZERO regulated YMYL medical/legal/financial-advice liability (or specify required non-diagnostic disclaimer framing upfront), and **100% compliance with Google AdSense / Header-Bidding Ad Network Acceptable Use Policies**.
-   - **Top 5 Standalone `.com` Name Candidates + USPTO / Brand Conflict Check:** Verify standalone `.com` availability via `perl -e 'alarm 4; exec @ARGV' whois -h whois.verisign-grs.com <name>.com | grep -iE "No match|Domain Name:"` AND search USPTO Class 9/42 + Google/App Store to guarantee zero active software trademark conflicts.
+   - **Top 5 Standalone `.com` Name Candidates + Literal SEO Naming Rule + USPTO / Brand Conflict Check:**
+     - **Founder Naming Preference (Literal SEO-First):** Strongly prefer clear, literal, keyword-rich `.com` names that immediately signal the exact tool/query to cold Google searchers and AI agents (e.g., `TimezoneBar` / `timezonebar.com`, `SafeZoneCrop` / `safezonecrop.com`, `ScrubPage PDF` / `scrubpagepdf.com`) over abstract, metaphorical, or ambiguous names. Never repeat the same verb/modifier across unrelated portfolio products.
+     - Verify standalone `.com` availability via Verisign RDAP (`https://rdap.verisign.com/com/v1/domain/<name>.com` -> HTTP `404`) or WHOIS (`perl -e 'alarm 4; exec @ARGV' whois -h whois.verisign-grs.com <name>.com | grep -iE "No match|Domain Name:"`) AND search USPTO Class 9/42 + Google/App Store to guarantee zero active software trademark conflicts.
 8. **60-Day Pre-Mortem (*Shreyas Doshi*):** Top 3 failure modes + fastest falsifiable risk test.
 
 ## Mandatory Drive Bootstrap, Step PDF & `QA/Step-01-Brief/Turn-N` Bot Reports
