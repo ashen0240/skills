@@ -8,8 +8,9 @@
 ---
 
 ## Do Immediately (Active Queue)
-- [x] `[crispwebtools]` Finish `@crispwebtools` Instagram Creator profile (avatar, bio + UTM links, email, 2FA, Public + Reels sharing).
+- [ ] `[ops]` **Grant `studio-seo-bot@web-tool-automation.iam.gserviceaccount.com` Editor at GA4 Account level (`ashen0246` / `accounts/420564469`)** *(10-second one-time unlock)*: Enables zero-click creation of GA4 properties, Web Data Streams, 15 custom dimensions, 3 custom metrics, and `output_exported` Key Events for `cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`, and all future studio products.
 - [ ] `[crispwebtools]` **Set up automated Instagram Reels publisher (`publish-ig-reel.mjs` + peak-hour cron + Trial Reels flag):** Create Meta Developer App (Instagram API with Instagram Login), generate 60-day token, wire queue + auto-refresh, and flip `trial_params` on at 200+ followers.
+- [x] `[crispwebtools]` Finish `@crispwebtools` Instagram Creator profile (avatar, bio + UTM links, email, 2FA, Public + Reels sharing).
 - [ ] `[ops]` **Migrate studio accounts to dedicated business `@gmail.com`** *(deferred until ready)*: Cloudflare profile email, GitHub primary email, GSC Owner, GA4 Admin, GCP Owner, Drive sharing, Cloudflare Access policy, and Instagram email.
 - [x] `[ops]` Lock `web-studio-operations.pages.dev` behind Cloudflare Zero Trust Access (`ashen0246@gmail.com`) + activate fail-closed `REQUIRE_CF_ACCESS=true` in production.
 - [x] `[splithue]` Verify `splithue.com` in Bing Webmaster Tools + submit `sitemap.xml` & all 13 URLs via Bing API (`$BING_WEBMASTER_API_KEY`).
@@ -46,8 +47,10 @@
 
 ---
 
-## P3 — Remaining Studio Portfolio Launches
-- [ ] `[cleanpagepdf]` **CleanPage PDF (`cleanpagepdf.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-studio-operations`.
-- [ ] `[timezonebar]` **TimezoneBar (`timezonebar.com`):** Run Step 08 Staging QA, purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-studio-operations`.
-- [ ] `[safezonecrop]` **SafeZoneCrop (`safezonecrop.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-studio-operations`.
-- [ ] `[crispwebtools]` **CrispWebTools (`crispwebtools.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-studio-operations`.
+## P3 — Portfolio Launches (`cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`)
+- [x] `[cleanpagepdf]` **CleanPage PDF (`cleanpagepdf.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
+- [x] `[safezonecrop]` **SafeZoneCrop (`safezonecrop.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 13 URLs submitted + Observability Hub & Ops Dashboard synced.
+- [x] `[crispwebtools]` **CrispWebTools (`crispwebtools.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + all sibling links upgraded to `.com` + GSC & Bing verified + 21 URLs submitted + Observability Hub & Ops Dashboard synced.
+- [x] `[timezonebar]` **TimezoneBar (`timezonebar.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
+- [ ] `[ops]` **Wire GA4 Measurement IDs (`G-...`) & 15 custom dims across all 4 newly launched domains** *(blocked only on GA4 Account Editor grant for `studio-seo-bot@web-tool-automation.iam.gserviceaccount.com`)*.
+
