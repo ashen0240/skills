@@ -673,6 +673,13 @@ if (stage === 'prod') {
         pass('v7.14 Schema Gate: /about/ emits AboutPage JSON-LD with zero SoftwareApplication leakage');
       }
     }
+
+    const expectedFeedback = `mailto:hello@${currentHost}`;
+    if (currentHost && !indexHtml.includes(expectedFeedback)) {
+      fail(`v7.14 Trust & Feedback Gate: dist/index.html missing feedback email link (${expectedFeedback}).`);
+    } else if (currentHost) {
+      pass(`v7.14 Trust & Feedback Gate: Feedback email (${expectedFeedback}) verified on dist/index.html`);
+    }
   }
 }
 

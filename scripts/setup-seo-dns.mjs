@@ -121,6 +121,21 @@ async function main() {
       } else {
         console.warn(`[setup-seo-dns] NO google-site-verification TXT record found on ${domain}. Pass --gsc-token "google-site-verification=..." to add it.`);
       }
+
+      // Ensure _dmarc.<domain> TXT record exists (prevents spoofing & supports hello@<domain> Email Routing)
+      const dmarcHost = `_dmarc.${domain}`;
+      const existingDmarc = await cfRequest(`/zones/${zone.id}/dns_records?type=TXT&name=${encodeURIComponent(dmarcHost)}`);
+      if (existingDmarc.length > 0) {
+        console.log(`[setup-seo-dns] Existing DMARC TXT found: ${existingDmarc[0].content}`);
+      } else if (dryRun) {
+        console.log(`[setup-seo-dns] DRY RUN: would add TXT ${dmarcHost} -> v=DMARC1; p=none; rua=mailto:hello@${domain}`);
+      } else {
+        await cfRequest(`/zones/${zone.id}/dns_records`, {
+          method: 'POST',
+          body: JSON.stringify({ type: 'TXT', name: dmarcHost, content: `v=DMARC1; p=none; rua=mailto:hello@${domain}`, ttl: 1 }),
+        });
+        console.log(`[setup-seo-dns] Added Cloudflare DMARC TXT record: ${dmarcHost}`);
+      }
     }
   }
 

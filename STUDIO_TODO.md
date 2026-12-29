@@ -8,6 +8,9 @@
 ---
 
 ## Do Immediately (Active Queue)
+- [ ] `[ops]` **Set up Ahrefs Free (`ahrefs.com/webmaster-tools`, `$0` forever):** Sign in and 1-click import all 5 GSC-verified domains (`splithue.com`, `cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`) to track Domain Rating (DR), dofollow/nofollow backlinks, and new/lost links.
+- [ ] `[ops]` **Enable Cloudflare Email Routing (`hello@<domain>` → `ashen0246@gmail.com`) on the 4 new domains** (`cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`) — `_dmarc` TXT + on-page `hello@<domain>` feedback links are already live. *(Or add `Zone:Email Routing Rules:Edit` to `$CLOUDFLARE_API_TOKEN` for zero-click automation.)*
+- [ ] `[ops]` **Link GA4 ↔ Google Search Console** in GA4 Admin (**Product links → Search Console links**) for all 5 properties *(Google Analytics Admin API has no create endpoint — 404)*.
 - [x] `[ops]` Grant `studio-seo-bot@web-tool-automation.iam.gserviceaccount.com` Editor at GA4 Account level (`ashen0246` / `accounts/420564469`) — enabled zero-click GA4 property/stream/dimension provisioning for all studio apps.
 - [ ] `[crispwebtools]` **Set up automated Instagram Reels publisher (`publish-ig-reel.mjs` + peak-hour cron + Trial Reels flag):** Create Meta Developer App (Instagram API with Instagram Login), generate 60-day token, wire queue + auto-refresh, and flip `trial_params` on at 200+ followers.
 - [x] `[crispwebtools]` Finish `@crispwebtools` Instagram Creator profile (avatar, bio + UTM links, email, 2FA, Public + Reels sharing).

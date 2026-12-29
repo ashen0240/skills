@@ -145,6 +145,7 @@ async function main() {
       console.error(`\n[fleet-deploy-seo] ${failures} deploy failure(s).`);
       process.exit(1);
     }
+    await new Promise((r) => setTimeout(r, 6000));
   }
 
   // Phase 3: Full-parallel SEO Resubmit & Live Health Check
