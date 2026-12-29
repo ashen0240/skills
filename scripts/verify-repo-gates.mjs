@@ -382,7 +382,7 @@ if (!existsSync(robotsPath)) {
   fail('Missing dist/robots.txt');
 } else {
   const rb = readFileSync(robotsPath, 'utf8');
-  const requiredBots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'BraveBot', 'YandexBot', 'Meta-ExternalAgent', 'LLMs-Txt:'];
+  const requiredBots = ['Googlebot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'BraveBot', 'YandexBot', 'Meta-ExternalAgent', 'LLMs-Txt:'];
   const missingBots = requiredBots.filter((b) => !rb.includes(b));
   if (missingBots.length > 0) {
     fail(`dist/robots.txt missing AI/search discovery directives: ${missingBots.join(', ')}`);
@@ -566,10 +566,25 @@ if (stage === 'prod') {
       pass('v7.13 SEO Depth Gate (#8): Zero duplicate <title> keyword cannibalization across routes');
     }
 
-    if (!existsSync(join(repoDir, 'dist', '404.html'))) {
-      fail('v7.13 SEO Depth Gate (#8): Missing branded dist/404.html (upgrade scripts/prerender-routes.mjs to v7.13).');
+    const notFoundFile = join(repoDir, 'dist', '404.html');
+    if (!existsSync(notFoundFile)) {
+      fail('v7.13 SEO Depth Gate (#8): Missing branded dist/404.html (upgrade scripts/prerender-routes.mjs to v7.14).');
     } else {
-      pass('v7.13 SEO Depth Gate (#8): Branded dist/404.html present');
+      const nfHtml = readFileSync(notFoundFile, 'utf8');
+      if (!/noindex,\s*follow/i.test(nfHtml) || !/<ul\b[\s\S]*?<a href="\//i.test(nfHtml)) {
+        fail('v7.14 SEO Gate (#3): dist/404.html must include <meta name="robots" content="noindex, follow"> and links to top spokes (remove stale public/404.html).');
+      } else {
+        pass('v7.14 SEO Gate (#3): Branded dist/404.html verified (noindex, follow + spoke links)');
+      }
+    }
+
+    const requiredLegalPaths = ['/about/', '/privacy/', '/terms/', '/contact/'];
+    const presentPaths = new Set(routes.map((r) => (r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`).toLowerCase()));
+    const missingLegal = requiredLegalPaths.filter((p) => !presentPaths.has(p));
+    if (missingLegal.length > 0) {
+      fail(`v7.14 E-E-A-T Legal Gate: seo-routes.json missing required trust route(s): ${missingLegal.join(', ')}`);
+    } else {
+      pass('v7.14 E-E-A-T Legal Gate: All 4 trust routes (/about/, /privacy/, /terms/, /contact/) present');
     }
 
     // #9 International SEO (hreflang + >=2 localized routes)
@@ -622,10 +637,20 @@ if (stage === 'prod') {
       }
     }
 
-    // #13 v7.14 SERP Title (<=62) & Meta Description (<=160) Length Gate
+    // #13 v7.14 SERP Title (<=62), Title Quality & Meta Description (<=160) Gate
     const longTitles = routes
       .filter((r) => r.noindex !== true && String(r.title || '').length > 62)
       .map((r) => `${r.path}(${String(r.title).length})`);
+    const brandEsc = String(seoCfg.brandName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const badTitles = routes
+      .filter((r) => {
+        if (r.noindex === true) return false;
+        const t = String(r.title || '').trim();
+        const brandCount = brandEsc ? (t.match(new RegExp(brandEsc, 'gi')) || []).length : 0;
+        const dangling = /\b(?:from|with|for|and|&|of|to|in|on)\s*[—–|-]\s*[^—–|-]+$/i.test(t);
+        return brandCount > 1 || dangling;
+      })
+      .map((r) => `${r.path}("${r.title}")`);
     const longDescs = routes
       .filter((r) => r.noindex !== true && String(r.description || '').length > 160)
       .map((r) => `${r.path}(${String(r.description).length})`);
@@ -633,6 +658,11 @@ if (stage === 'prod') {
       fail(`v7.14 SERP Length Gate: ${longTitles.length} route title(s) exceed 62 chars: ${longTitles.slice(0, 6).join(', ')}`);
     } else {
       pass('v7.14 SERP Length Gate: All indexable route <title> tags <= 62 chars');
+    }
+    if (badTitles.length > 0) {
+      fail(`v7.14 SERP Title Quality Gate: Double-brand or dangling-word title(s) detected: ${badTitles.slice(0, 6).join(', ')}`);
+    } else {
+      pass('v7.14 SERP Title Quality Gate: Zero double-brand or dangling-word titles');
     }
     if (longDescs.length > 0) {
       fail(`v7.14 SERP Length Gate: ${longDescs.length} route description(s) exceed 160 chars: ${longDescs.slice(0, 6).join(', ')}`);

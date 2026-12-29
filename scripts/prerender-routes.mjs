@@ -710,6 +710,9 @@ writeFileSync(
     'User-agent: *',
     'Allow: /',
     '',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
     'User-agent: Bingbot',
     'Allow: /',
     '',
@@ -798,19 +801,17 @@ if (isApexCustomDomain) {
   }
 }
 
-// Auto-emit branded 404.html with links back to homepage & top spokes
+// Always emit branded 404.html with noindex, follow + links back to homepage & top tool spokes
 const notFoundPath = resolve(distDir, '404.html');
-if (!existsSync(notFoundPath)) {
-  const topLinks = (config.routes || [])
-    .filter((r) => r.noindex !== true && normalizePath(r.path) !== '/')
-    .slice(0, 8)
-    .map((r) => `<li><a href="${escHtml(normalizePath(r.path))}" style="color:inherit;text-decoration:underline">${escHtml(r.h1 || r.title)}</a></li>`)
-    .join('');
-  writeFileSync(
-    notFoundPath,
-    `<!doctype html><html lang="${escHtml(defaultLang)}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><title>Page Not Found — ${escHtml(brandName)}</title></head><body style="font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:64px auto;padding:0 20px;line-height:1.6"><h1>404 — Page Not Found</h1><p>The page you requested on <strong>${escHtml(brandName)}</strong> could not be found. Jump back into the live workspace or explore our guides below:</p><p><a href="/" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-weight:600">Open ${escHtml(brandName)}</a></p>${topLinks ? `<h2>Popular Tools &amp; Guides</h2><ul style="display:grid;gap:8px;padding-left:20px">${topLinks}</ul>` : ''}</body></html>\n`,
-  );
-}
+const topLinks = (config.routes || [])
+  .filter((r) => r.noindex !== true && normalizePath(r.path) !== '/' && !isLegalOrInfoRoute(normalizePath(r.path)) && (r.lang || defaultLang) === defaultLang)
+  .slice(0, 8)
+  .map((r) => `<li><a href="${escHtml(normalizePath(r.path))}" style="color:inherit;text-decoration:underline">${escHtml(r.h1 || r.title)}</a></li>`)
+  .join('');
+writeFileSync(
+  notFoundPath,
+  `<!doctype html><html lang="${escHtml(defaultLang)}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><title>Page Not Found — ${escHtml(brandName)}</title></head><body style="font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:64px auto;padding:0 20px;line-height:1.6"><h1>404 — Page Not Found</h1><p>The page you requested on <strong>${escHtml(brandName)}</strong> could not be found. Jump back into the live workspace or explore our guides below:</p><p><a href="/" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-weight:600">Open ${escHtml(brandName)}</a></p>${topLinks ? `<h2>Popular Tools &amp; Guides</h2><ul style="display:grid;gap:8px;padding-left:20px">${topLinks}</ul>` : ''}</body></html>\n`,
+);
 
 console.log(
   `[prerender-routes] Pre-rendered ${(config.routes || []).length} static SEO routes + /llms.txt + /llms-full.txt + /.well-known/agent.json${

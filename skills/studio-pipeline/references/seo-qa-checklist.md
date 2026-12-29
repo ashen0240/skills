@@ -7,7 +7,7 @@ Whenever an SEO step finishes (**`Step 07`**, **`Step 11`**, or any **Fleet SEO 
 ## Mandatory 14-Point On-Site SEO Checklist
 
 1. **Zero-Drift Prerenderer Sync:** `apps/<slug>/scripts/prerender-routes.mjs` is byte-identical to `skills/scripts/prerender-routes.mjs` (`v7.14+`).
-2. **Canonical Apex, `www -> apex 301` & `*.pages.dev` Noindex:** `public/_worker.js` + `dist/_worker.js` redirect `www.<domain>` -> `<domain>` (`301`) AND emit `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`.
+2. **Canonical Apex, `www -> apex 301` & `*.pages.dev` Noindex:** `dist/_worker.js` (generated via `public/_worker.js` or `scripts/build-worker.mjs`) redirects `www.<domain>` -> `<domain>` (`301`) AND emits `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`.
 3. **Branded `404.html` (Zero Soft-404s):** `dist/404.html` exists with `<meta name="robots" content="noindex, follow">` and links back to `/` and top spokes.
 4. **Robots Meta Directives:** Every indexable route emits `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`; any `noindex: true` route emits `<meta name="robots" content="noindex, follow" />` and is omitted from `sitemap.xml`.
 5. **SERP Length Hygiene & Zero Cannibalization:** Every indexable route has a unique `<title>` (`<= 62` chars) and unique `<meta name="description">` (`<= 160` chars), plus static `<h1>` in `#root`.
