@@ -136,6 +136,51 @@ async function main() {
         });
         console.log(`[setup-seo-dns] Added Cloudflare DMARC TXT record: ${dmarcHost}`);
       }
+
+      // Ensure hello@<domain> -> STUDIO_OWNER_EMAIL Cloudflare Email Routing rule exists
+      const destEmail = (process.env.STUDIO_OWNER_EMAIL || 'ashen0246@gmail.com').trim().toLowerCase();
+      const helloAddr = `hello@${domain}`;
+      if (!dryRun) {
+        try {
+          // Best-effort enable Email Routing DNS + zone flag (requires Zone Settings:Edit)
+          await fetch(`https://api.cloudflare.com/client/v4/zones/${zone.id}/email/routing/dns`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+          });
+          await fetch(`https://api.cloudflare.com/client/v4/zones/${zone.id}/email/routing/enable`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+          });
+          const rulesRes = await fetch(`https://api.cloudflare.com/client/v4/zones/${zone.id}/email/routing/rules`, {
+            headers: { Authorization: `Bearer ${cfToken}` },
+          });
+          if (rulesRes.ok) {
+            const rulesJson = await rulesRes.json();
+            const hasHello = (rulesJson.result || []).some((r) =>
+              (r.matchers || []).some((m) => String(m.value || '').toLowerCase() === helloAddr),
+            );
+            if (hasHello) {
+              console.log(`[setup-seo-dns] Email Routing rule already exists: ${helloAddr} -> ${destEmail}`);
+            } else {
+              const createRes = await fetch(`https://api.cloudflare.com/client/v4/zones/${zone.id}/email/routing/rules`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  name: `Forward ${helloAddr} to studio inbox`,
+                  enabled: true,
+                  matchers: [{ type: 'literal', field: 'to', value: helloAddr }],
+                  actions: [{ type: 'forward', value: [destEmail] }],
+                }),
+              });
+              if (createRes.ok) {
+                console.log(`[setup-seo-dns] Created Cloudflare Email Routing rule: ${helloAddr} -> ${destEmail}`);
+              }
+            }
+          }
+        } catch (err) {
+          console.warn(`[setup-seo-dns] Email Routing check skipped: ${err.message}`);
+        }
+      }
     }
   }
 
