@@ -26,11 +26,11 @@
 - [x] Verify `splithue.com` in Google Search Console via Site Verification API + Cloudflare DNS TXT.
 - [x] Submit `https://splithue.com/sitemap.xml` to GSC + push all 7 URLs to IndexNow (`HTTP 200`).
 - [x] Add **static HTML internal `<a href>` spoke links** on `splithue.com/` (and into canonical `prerender-routes.mjs` + `check-seo-health.mjs` for all future apps).
-- [x] Provision all 10 canonical GA4 Custom Dimensions + `output_exported` Key Event on GA4 Property `569802707`.
+- [x] Provision all 15 canonical GA4 Custom Dimensions + 3 Custom Metrics + `output_exported` Key Event on GA4 Property `569802707`.
 - [ ] **2-Click Bing Webmaster Tools Import** (covers Bing, Yahoo, DuckDuckGo, Ecosia, Copilot, ChatGPT Search):
   - Open https://www.bing.com/webmasters → sign in as `ashen0246@gmail.com` → **Import from Google Search Console** → import `splithue.com` + `sitemap.xml`.
-- [ ] **Request Indexing on SplitHue's 6 spoke URLs in GSC UI** (currently `Discovered - currently not indexed`):
-  - `/deuteranopia-simulator/`, `/protanopia-simulator/`, `/tritanopia-simulator/`, `/achromatopsia-simulator/`, `/colorblind-palette-checker/`, `/pdf-colorblind-checker/`
+- [ ] **Request Indexing on SplitHue's 2 remaining unindexed spoke URLs in GSC UI** *(5/7 already indexed: `/`, `/deuteranopia-simulator/`, `/protanopia-simulator/`, `/tritanopia-simulator/`, `/achromatopsia-simulator/`)*:
+  - `/colorblind-palette-checker/`, `/pdf-colorblind-checker/`
 - [ ] **Seed Initial Backlinks & Launch Distribution for `splithue.com`** (#1 ranking lever for Google + Bing/Yahoo/DDG):
   - Reddit launch posts: `r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`
   - Developer/Maker directories: Show HN (`news.ycombinator.com`), Product Hunt, GitHub awesome-a11y lists
@@ -39,7 +39,8 @@
 
 ---
 
-## P2 — Automated Weekly Bots (Currently Paused — Resume When Ready)
+## P2 — Product, Observability & Automated Weekly Bots
+- [ ] **Adblock detection** — add lightweight adblock detection to studio web tools (and/or grant Cloudflare `Zone:Analytics:Read` so `web-tool-metrics` automatically measures GA4 vs. Cloudflare Edge ad-block delta %).
 - [ ] **Enable Weekly Automated Security Bot** *(already staged & paused — Monday 8:00 AM PT)*:
   - Antigravity scheduled task (`paused`) + `.github/workflows/weekly-security-bot.yml` (`schedule` commented out).
   - Audits hardcoded secrets, `public/_headers`, `npm audit --omit=dev --audit-level=high`, Worker SSRF/auth, and live HTTP security headers across all apps.
@@ -50,7 +51,12 @@
 ---
 
 ## P3 — Remaining Studio Portfolio Launches
-- [ ] **CleanPage PDF (`cleanpagepdf.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, add to `apps/web-tool-metrics/src/config/products.ts` (`live: true`).
-- [ ] **TimezoneBar (`timezonebar.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, add to `web-tool-metrics`.
-- [ ] **SafeZoneCrop (`safezonecrop.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, add to `web-tool-metrics`.
-- [ ] **CrispWebTools (`crispwebtools.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, add to `web-tool-metrics`.
+- [ ] **CleanPage PDF (`cleanpagepdf.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-tool-metrics`.
+- [ ] **TimezoneBar (`timezonebar.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-tool-metrics`.
+- [ ] **SafeZoneCrop (`safezonecrop.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-tool-metrics`.
+- [ ] **CrispWebTools (`crispwebtools.com`):** Purchase `.com`, wire GA4 ID + Cloudflare Pages custom domain, run `sync-seo-google.mjs`, redeploy `web-tool-metrics`.
+
+---
+
+## Personal
+- [ ] **Walk the dog**
