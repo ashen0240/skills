@@ -29,10 +29,10 @@
       "driveFolderUrl": "https://drive.google.com/drive/folders/1G-5J1qA-y79ssgM8Lh44AuC43l8SBzvh",
       "status": "live",
       "completedStep": 11,
-      "currentStageLabel": "Step 11 Complete (Live · 13 SEO Spokes)",
+      "currentStageLabel": "Step 11 Complete (Live · GSC + Bing Verified · 13 Spokes)",
       "nextStepCode": "12",
-      "nextStepTitle": "Bing 2-click GSC import, request 7 new spokes in GSC & seed backlinks",
-      "blocker": "0 Bing indexed + needs initial backlinks",
+      "nextStepTitle": "Seed initial backlinks (Reddit, Show HN, Product Hunt, AlternativeTo) & launch Reels",
+      "blocker": "Needs initial backlinks + first Reels distribution",
       "routesCount": 13,
       "ga4MeasurementId": "G-4XLMYBS9DC",
       "ga4PropertyId": "569802707"
