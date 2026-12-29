@@ -67,6 +67,38 @@ let hasSelfClosingAgentLiveStatus = false;
 const FAUX_ICON_GLYPH_RE = /[✦⏳★↺⌖]|['"`]✓\s+|[>}][\s]*✓\s+[A-Za-z0-9]/;
 const NUMBERED_EYEBROW_RE = /[>}][\s]*[1-9]\s*·\s*[A-Z]{3,}/;
 
+// Hard Rule: Zero third-party outbound links — load owned studio domains dynamically.
+const ownedStudioDomains = new Set([
+  'cleanpagepdf.com',
+  'timezonebar.com',
+  'safezonecrop.com',
+  'splithue.com',
+  'crispwebtools.com',
+]);
+try {
+  const studioProjectsPath = join(__scriptsDir, '..', 'STUDIO_PROJECTS.json');
+  if (existsSync(studioProjectsPath)) {
+    const sp = JSON.parse(readFileSync(studioProjectsPath, 'utf8'));
+    for (const proj of sp.projects || []) {
+      if (proj?.domain) ownedStudioDomains.add(String(proj.domain).replace(/^www\./i, '').toLowerCase());
+    }
+  }
+} catch {
+  // fallback to static core studio domains
+}
+try {
+  const localSeoPath = join(repoDir, 'seo-routes.json');
+  if (existsSync(localSeoPath)) {
+    const localSeo = JSON.parse(readFileSync(localSeoPath, 'utf8'));
+    if (localSeo?.siteUrl) {
+      ownedStudioDomains.add(new URL(localSeo.siteUrl).hostname.replace(/^www\./i, '').toLowerCase());
+    }
+  }
+} catch {
+  // ignore
+}
+let uiThirdPartyLinks = 0;
+
 for (const file of srcFiles) {
   const text = readFileSync(file, 'utf8');
   if (text.includes('__AGENT_TOOLS__') && text.includes('modelContext')) {
@@ -106,19 +138,26 @@ for (const file of srcFiles) {
         `AI-Slop numbered ALL-CAPS kicker ("1 · SECTION") found in ${file}. Use calm sentence-case section labels.`,
       );
     }
-    const sponsoredAnchors = text.match(/<a\b[^>]*rel=["'][^"']*\bsponsored\b[^"']*["'][^>]*>/gi) || [];
-    for (const anchor of sponsoredAnchors) {
+    if (/\brel=["'][^"']*\bsponsored\b/i.test(text)) {
+      uiThirdPartyLinks++;
+      fail(
+        `Forbidden rel="sponsored" / affiliate link found in ${file}. Studio apps must NEVER include affiliate or third-party promotional links.`,
+      );
+    }
+    const externalAnchors = text.match(/<a\b[^>]*\bhref=["'](https?:\/\/[^"']+)["'][^>]*>/gi) || [];
+    for (const anchor of externalAnchors) {
       const hrefMatch = anchor.match(/\bhref=["'](https?:\/\/[^"']+)["']/i);
       if (hrefMatch) {
         try {
-          const parsed = new URL(hrefMatch[1]);
-          if ((parsed.pathname === '/' || parsed.pathname === '') && !parsed.search) {
+          const host = new URL(hrefMatch[1]).hostname.replace(/^www\./i, '').toLowerCase();
+          if (!ownedStudioDomains.has(host)) {
+            uiThirdPartyLinks++;
             fail(
-              `Placeholder bare-domain affiliate link (${hrefMatch[1]}) with rel="sponsored" found in ${file}. Never ship fake affiliate links without a real enrolled referral URL.`,
+              `Forbidden third-party outbound link (${hrefMatch[1]}) in ${file}. Studio app UI must NEVER link to external sites we do not own (allowed: ${[...ownedStudioDomains].join(', ')}).`,
             );
           }
         } catch {
-          // ignore non-URL dynamic expressions
+          // ignore non-URL expressions
         }
       }
     }
@@ -126,6 +165,9 @@ for (const file of srcFiles) {
 }
 if (todoMarkers === 0) pass('Zero TODO/FIXME/HACK debt markers in src/');
 if (rawViewUseEffects === 0) pass('Zero raw useEffect() calls in UI views (src/components/** & App.tsx)');
+if (uiThirdPartyLinks === 0) {
+  pass('Zero third-party outbound / affiliate links in UI views (owned studio domains only)');
+}
 if (stage !== 'core' && uiUnicodeIconLeaks === 0) {
   pass('Zero Unicode faux-icon glyphs ("✓ ", ✦, ⏳, ★, ↺, ⌖) in UI views');
 }
@@ -725,6 +767,36 @@ if (stage === 'prod') {
       fail(`v7.14 Trust & Feedback Gate: dist/index.html missing feedback email link (${expectedFeedback}).`);
     } else if (currentHost) {
       pass(`v7.14 Trust & Feedback Gate: Feedback email (${expectedFeedback}) verified on dist/index.html`);
+    }
+
+    // Hard Rule: Zero third-party outbound / affiliate links in seo-routes.json
+    const legalAllowedHosts = new Set(['policies.google.com', 'geonames.org']);
+    const badSeoLinks = [];
+    for (const r of routes) {
+      const routePath = String(r.path || '');
+      const isLegalRoute = routePath === '/privacy/' || routePath === '/about/';
+      const htmlBlob = [r.editorialHtml, ...(r.faqs || []).map((f) => f.a)].filter(Boolean).join('\n');
+      if (/\brel=["'][^"']*\bsponsored\b/i.test(htmlBlob)) {
+        badSeoLinks.push(`${routePath}(rel="sponsored")`);
+      }
+      const hrefs = htmlBlob.match(/\bhref=["'](https?:\/\/[^"']+)["']/gi) || [];
+      for (const m of hrefs) {
+        const urlMatch = m.match(/href=["'](https?:\/\/[^"']+)["']/i);
+        if (!urlMatch) continue;
+        try {
+          const host = new URL(urlMatch[1]).hostname.replace(/^www\./i, '').toLowerCase();
+          if (ownedStudioDomains.has(host)) continue;
+          if (isLegalRoute && legalAllowedHosts.has(host)) continue;
+          badSeoLinks.push(`${routePath}(${urlMatch[1]})`);
+        } catch {
+          // ignore
+        }
+      }
+    }
+    if (badSeoLinks.length > 0) {
+      fail(`Hard Rule (Zero Third-Party Links): Forbidden outbound/affiliate link(s) in seo-routes.json: ${badSeoLinks.join(', ')}`);
+    } else {
+      pass('Hard Rule (Zero Third-Party Links): Zero third-party/affiliate links in seo-routes.json');
     }
   }
 }
