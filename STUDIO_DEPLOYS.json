@@ -1,29 +1,29 @@
 {
-  "fetchedAt": "2026-12-29T16:33:17.333Z",
+  "fetchedAt": "2026-12-29T16:42:46.874Z",
   "source": "synced_snapshot",
-  "snapshotUpdatedAt": "2026-12-29T16:33:17.333Z",
+  "snapshotUpdatedAt": "2026-12-29T16:42:46.874Z",
   "sourceNote": "Synced snapshot from Cloudflare Pages API.",
   "summary": {
     "totalSites": 7,
-    "totalDeploysTracked": 143,
-    "recentDeploysReturned": 88,
+    "totalDeploysTracked": 154,
+    "recentDeploysReturned": 94,
     "failedRecentCount": 0,
-    "mostRecentDeployAt": "2026-12-29T16:24:10.29717Z",
-    "mostRecentSiteName": "SplitHue"
+    "mostRecentDeployAt": "2026-12-29T16:42:29.497168Z",
+    "mostRecentSiteName": "Web Studio Operations"
   },
   "sites": [
     {
-      "project": "splithue",
-      "siteName": "SplitHue",
-      "domain": "splithue.com",
-      "liveUrl": "https://splithue.com",
+      "project": "web-studio-operations",
+      "siteName": "Web Studio Operations",
+      "domain": "web-studio-operations.pages.dev",
+      "liveUrl": "https://web-studio-operations.pages.dev",
       "accent": "#10b981",
-      "lastUpdatedAt": "2026-12-29T16:24:10.29717Z",
+      "lastUpdatedAt": "2026-12-29T16:42:29.497168Z",
       "lastStatus": "success",
-      "latestDeployId": "9deaeaa8-53dc-464d-9e25-b4f3b1267c7f",
-      "latestShortId": "9deaeaa8",
-      "latestDeployUrl": "https://9deaeaa8.splithue.pages.dev",
-      "totalDeploys": 52,
+      "latestDeployId": "3c23fd6a-b5fb-4160-8141-2049f89eb1a4",
+      "latestShortId": "3c23fd6a",
+      "latestDeployUrl": "https://3c23fd6a.web-studio-operations.pages.dev",
+      "totalDeploys": 26,
       "recentSuccessCount": 15,
       "recentFailureCount": 0
     },
@@ -33,42 +33,27 @@
       "domain": "crispwebtools.com",
       "liveUrl": "https://crispwebtools.com",
       "accent": "#8b5cf6",
-      "lastUpdatedAt": "2026-12-29T16:24:09.673519Z",
+      "lastUpdatedAt": "2026-12-29T16:38:31.243339Z",
       "lastStatus": "success",
-      "latestDeployId": "09ab223f-f920-4ec1-b811-72e40c386ff0",
-      "latestShortId": "09ab223f",
-      "latestDeployUrl": "https://09ab223f.crispwebtools.pages.dev",
-      "totalDeploys": 11,
-      "recentSuccessCount": 11,
+      "latestDeployId": "26f75e39-f272-4f02-b8f8-5df3383889e4",
+      "latestShortId": "26f75e39",
+      "latestDeployUrl": "https://26f75e39.crispwebtools.pages.dev",
+      "totalDeploys": 13,
+      "recentSuccessCount": 13,
       "recentFailureCount": 0
     },
     {
-      "project": "timezonebar",
-      "siteName": "TimezoneBar",
-      "domain": "timezonebar.com",
-      "liveUrl": "https://timezonebar.com",
-      "accent": "#f59e0b",
-      "lastUpdatedAt": "2026-12-29T16:24:09.397388Z",
-      "lastStatus": "success",
-      "latestDeployId": "22540dc8-bb48-4e9e-b5f7-66b18b5c4842",
-      "latestShortId": "22540dc8",
-      "latestDeployUrl": "https://22540dc8.timezonebar-9x1.pages.dev",
-      "totalDeploys": 12,
-      "recentSuccessCount": 12,
-      "recentFailureCount": 0
-    },
-    {
-      "project": "web-studio-operations",
-      "siteName": "Web Studio Operations",
-      "domain": "web-studio-operations.pages.dev",
-      "liveUrl": "https://web-studio-operations.pages.dev",
+      "project": "splithue",
+      "siteName": "SplitHue",
+      "domain": "splithue.com",
+      "liveUrl": "https://splithue.com",
       "accent": "#10b981",
-      "lastUpdatedAt": "2026-12-29T16:19:31.655042Z",
+      "lastUpdatedAt": "2026-12-29T16:38:31.159952Z",
       "lastStatus": "success",
-      "latestDeployId": "1383b96c-49bd-4f56-a488-dab887559e67",
-      "latestShortId": "1383b96c",
-      "latestDeployUrl": "https://1383b96c.web-studio-operations.pages.dev",
-      "totalDeploys": 25,
+      "latestDeployId": "ac1df281-661a-4a82-93da-57e817d67671",
+      "latestShortId": "ac1df281",
+      "latestDeployUrl": "https://ac1df281.splithue.pages.dev",
+      "totalDeploys": 54,
       "recentSuccessCount": 15,
       "recentFailureCount": 0
     },
@@ -78,13 +63,28 @@
       "domain": "safezonecrop.com",
       "liveUrl": "https://safezonecrop.com",
       "accent": "#ec4899",
-      "lastUpdatedAt": "2026-12-29T16:14:06.265842Z",
+      "lastUpdatedAt": "2026-12-29T16:38:30.150359Z",
       "lastStatus": "success",
-      "latestDeployId": "267733cf-9231-473f-a5b1-64ee4aeaa825",
-      "latestShortId": "267733cf",
-      "latestDeployUrl": "https://267733cf.safezonecrop.pages.dev",
-      "totalDeploys": 23,
+      "latestDeployId": "1b3c092e-ab38-44db-a98d-58e2e2c752f7",
+      "latestShortId": "1b3c092e",
+      "latestDeployUrl": "https://1b3c092e.safezonecrop.pages.dev",
+      "totalDeploys": 25,
       "recentSuccessCount": 15,
+      "recentFailureCount": 0
+    },
+    {
+      "project": "timezonebar",
+      "siteName": "TimezoneBar",
+      "domain": "timezonebar.com",
+      "liveUrl": "https://timezonebar.com",
+      "accent": "#f59e0b",
+      "lastUpdatedAt": "2026-12-29T16:38:30.063156Z",
+      "lastStatus": "success",
+      "latestDeployId": "7f5abaeb-d50e-4578-8229-a2d6be830616",
+      "latestShortId": "7f5abaeb",
+      "latestDeployUrl": "https://7f5abaeb.timezonebar-9x1.pages.dev",
+      "totalDeploys": 14,
+      "recentSuccessCount": 14,
       "recentFailureCount": 0
     },
     {
@@ -93,13 +93,13 @@
       "domain": "cleanpagepdf.com",
       "liveUrl": "https://cleanpagepdf.com",
       "accent": "#3b82f6",
-      "lastUpdatedAt": "2026-12-29T16:12:42.322527Z",
+      "lastUpdatedAt": "2026-12-29T16:38:29.997964Z",
       "lastStatus": "success",
-      "latestDeployId": "0a75404c-4531-4b24-83cd-38ef0f980dd9",
-      "latestShortId": "0a75404c",
-      "latestDeployUrl": "https://0a75404c.cleanpagepdf.pages.dev",
-      "totalDeploys": 11,
-      "recentSuccessCount": 11,
+      "latestDeployId": "0c100877-fe06-4644-abe7-8820aa13e416",
+      "latestShortId": "0c100877",
+      "latestDeployUrl": "https://0c100877.cleanpagepdf.pages.dev",
+      "totalDeploys": 13,
+      "recentSuccessCount": 13,
       "recentFailureCount": 0
     },
     {
@@ -120,6 +120,241 @@
   ],
   "deployments": [
     {
+      "id": "3c23fd6a-b5fb-4160-8141-2049f89eb1a4",
+      "shortId": "3c23fd6a",
+      "project": "web-studio-operations",
+      "siteName": "Web Studio Operations",
+      "domain": "web-studio-operations.pages.dev",
+      "accent": "#10b981",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:42:29.497168Z",
+      "modifiedOn": "2026-12-29T16:42:31.592186Z",
+      "url": "https://3c23fd6a.web-studio-operations.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
+    },
+    {
+      "id": "26f75e39-f272-4f02-b8f8-5df3383889e4",
+      "shortId": "26f75e39",
+      "project": "crispwebtools",
+      "siteName": "CrispWebTools",
+      "domain": "crispwebtools.com",
+      "accent": "#8b5cf6",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:38:31.243339Z",
+      "modifiedOn": "2026-12-29T16:38:33.517467Z",
+      "url": "https://26f75e39.crispwebtools.pages.dev",
+      "aliases": [
+        "https://crispwebtools.com",
+        "https://www.crispwebtools.com"
+      ],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
+    },
+    {
+      "id": "ac1df281-661a-4a82-93da-57e817d67671",
+      "shortId": "ac1df281",
+      "project": "splithue",
+      "siteName": "SplitHue",
+      "domain": "splithue.com",
+      "accent": "#10b981",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:38:31.159952Z",
+      "modifiedOn": "2026-12-29T16:38:33.000582Z",
+      "url": "https://ac1df281.splithue.pages.dev",
+      "aliases": [
+        "https://splithue.com",
+        "https://www.splithue.com"
+      ],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
+    },
+    {
+      "id": "1b3c092e-ab38-44db-a98d-58e2e2c752f7",
+      "shortId": "1b3c092e",
+      "project": "safezonecrop",
+      "siteName": "SafeZoneCrop",
+      "domain": "safezonecrop.com",
+      "accent": "#ec4899",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:38:30.150359Z",
+      "modifiedOn": "2026-12-29T16:38:32.184218Z",
+      "url": "https://1b3c092e.safezonecrop.pages.dev",
+      "aliases": [
+        "https://safezonecrop.com",
+        "https://www.safezonecrop.com"
+      ],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
+    },
+    {
+      "id": "7f5abaeb-d50e-4578-8229-a2d6be830616",
+      "shortId": "7f5abaeb",
+      "project": "timezonebar",
+      "siteName": "TimezoneBar",
+      "domain": "timezonebar.com",
+      "accent": "#f59e0b",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:38:30.063156Z",
+      "modifiedOn": "2026-12-29T16:38:31.972809Z",
+      "url": "https://7f5abaeb.timezonebar-9x1.pages.dev",
+      "aliases": [
+        "https://timezonebar.com",
+        "https://www.timezonebar.com"
+      ],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
+    },
+    {
+      "id": "0c100877-fe06-4644-abe7-8820aa13e416",
+      "shortId": "0c100877",
+      "project": "cleanpagepdf",
+      "siteName": "CleanPage PDF",
+      "domain": "cleanpagepdf.com",
+      "accent": "#3b82f6",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:38:29.997964Z",
+      "modifiedOn": "2026-12-29T16:38:32.392988Z",
+      "url": "https://0c100877.cleanpagepdf.pages.dev",
+      "aliases": [
+        "https://cleanpagepdf.com",
+        "https://www.cleanpagepdf.com"
+      ],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
+    },
+    {
+      "id": "84344391-d8ee-462c-ae9c-2807dcc311ab",
+      "shortId": "84344391",
+      "project": "timezonebar",
+      "siteName": "TimezoneBar",
+      "domain": "timezonebar.com",
+      "accent": "#f59e0b",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:37:01.69533Z",
+      "modifiedOn": "2026-12-29T16:37:03.958566Z",
+      "url": "https://84344391.timezonebar-9x1.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
+    },
+    {
+      "id": "889556a4-0c0a-4a95-a777-bcb711bb2072",
+      "shortId": "889556a4",
+      "project": "splithue",
+      "siteName": "SplitHue",
+      "domain": "splithue.com",
+      "accent": "#10b981",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:37:01.079949Z",
+      "modifiedOn": "2026-12-29T16:37:02.874809Z",
+      "url": "https://889556a4.splithue.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
+    },
+    {
+      "id": "4f164945-40f4-4715-9cdb-11027bca659e",
+      "shortId": "4f164945",
+      "project": "cleanpagepdf",
+      "siteName": "CleanPage PDF",
+      "domain": "cleanpagepdf.com",
+      "accent": "#3b82f6",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:37:00.640278Z",
+      "modifiedOn": "2026-12-29T16:37:02.550254Z",
+      "url": "https://4f164945.cleanpagepdf.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
+    },
+    {
+      "id": "567b4422-5cc9-4411-91d3-a22438e4c100",
+      "shortId": "567b4422",
+      "project": "safezonecrop",
+      "siteName": "SafeZoneCrop",
+      "domain": "safezonecrop.com",
+      "accent": "#ec4899",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:37:00.339879Z",
+      "modifiedOn": "2026-12-29T16:37:02.961152Z",
+      "url": "https://567b4422.safezonecrop.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
+    },
+    {
+      "id": "6e5102e8-beb8-4180-a591-789a3b738ada",
+      "shortId": "6e5102e8",
+      "project": "crispwebtools",
+      "siteName": "CrispWebTools",
+      "domain": "crispwebtools.com",
+      "accent": "#8b5cf6",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-29T16:36:59.891628Z",
+      "modifiedOn": "2026-12-29T16:37:02.133838Z",
+      "url": "https://6e5102e8.crispwebtools.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
+    },
+    {
       "id": "9deaeaa8-53dc-464d-9e25-b4f3b1267c7f",
       "shortId": "9deaeaa8",
       "project": "splithue",
@@ -131,16 +366,13 @@
       "createdOn": "2026-12-29T16:24:10.29717Z",
       "modifiedOn": "2026-12-29T16:24:12.316661Z",
       "url": "https://9deaeaa8.splithue.pages.dev",
-      "aliases": [
-        "https://splithue.com",
-        "https://www.splithue.com"
-      ],
+      "aliases": [],
       "triggerType": "ad_hoc",
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "09ab223f-f920-4ec1-b811-72e40c386ff0",
@@ -154,16 +386,13 @@
       "createdOn": "2026-12-29T16:24:09.673519Z",
       "modifiedOn": "2026-12-29T16:24:11.27596Z",
       "url": "https://09ab223f.crispwebtools.pages.dev",
-      "aliases": [
-        "https://crispwebtools.com",
-        "https://www.crispwebtools.com"
-      ],
+      "aliases": [],
       "triggerType": "ad_hoc",
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "22540dc8-bb48-4e9e-b5f7-66b18b5c4842",
@@ -177,16 +406,13 @@
       "createdOn": "2026-12-29T16:24:09.397388Z",
       "modifiedOn": "2026-12-29T16:24:11.420484Z",
       "url": "https://22540dc8.timezonebar-9x1.pages.dev",
-      "aliases": [
-        "https://timezonebar.com",
-        "https://www.timezonebar.com"
-      ],
+      "aliases": [],
       "triggerType": "ad_hoc",
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "1383b96c-49bd-4f56-a488-dab887559e67",
@@ -205,8 +431,8 @@
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "267733cf-9231-473f-a5b1-64ee4aeaa825",
@@ -220,16 +446,13 @@
       "createdOn": "2026-12-29T16:14:06.265842Z",
       "modifiedOn": "2026-12-29T16:14:08.189872Z",
       "url": "https://267733cf.safezonecrop.pages.dev",
-      "aliases": [
-        "https://safezonecrop.com",
-        "https://www.safezonecrop.com"
-      ],
+      "aliases": [],
       "triggerType": "ad_hoc",
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "cca8f38c-f02f-453f-bf40-4e41fb87b297",
@@ -249,7 +472,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "0a75404c-4531-4b24-83cd-38ef0f980dd9",
@@ -263,16 +486,13 @@
       "createdOn": "2026-12-29T16:12:42.322527Z",
       "modifiedOn": "2026-12-29T16:12:44.241284Z",
       "url": "https://0a75404c.cleanpagepdf.pages.dev",
-      "aliases": [
-        "https://cleanpagepdf.com",
-        "https://www.cleanpagepdf.com"
-      ],
+      "aliases": [],
       "triggerType": "ad_hoc",
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "e94d76c4-9321-47fc-9988-0cbe87621b46",
@@ -292,7 +512,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "4d30bb2f-f2a0-4de0-8ee0-b889e74f95dc",
@@ -312,7 +532,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "4b2e4069-428a-45ed-b6b9-a8f562612e5e",
@@ -332,7 +552,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "dae656cd-4dda-4d59-b9f2-0fc9c968f30e",
@@ -352,7 +572,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "a896a953-be78-4b0b-b92d-65394f57d591",
@@ -372,7 +592,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "eb08d194-8ac6-49af-9537-994f16a09251",
@@ -392,7 +612,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "7d1a2eeb-bbcf-4804-91cf-b9817a55a903",
@@ -412,7 +632,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "1ab1003c-3bf1-4644-8888-afd047445956",
@@ -432,7 +652,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "93b838d8-df35-4fbc-947e-07d700d09448",
@@ -452,7 +672,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "a20d80eb-fab6-4116-9c8c-5fce4924f2d2",
@@ -472,7 +692,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "a8d6404d-e390-4384-b04c-209770f03161",
@@ -492,7 +712,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "6b68a0bf-30e1-4b05-af84-6428a5ec853f",
@@ -512,7 +732,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "5d7284fe-a636-4fcd-a149-6a22e96c4453",
@@ -532,7 +752,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "07389685-3d31-49da-9c52-a82b8fddb28a",
@@ -552,7 +772,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "eb47c999-ab13-4232-9665-701b412b533b",
@@ -572,7 +792,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "fab021cc-b0c0-4fae-b9df-9a0805bb0415",
@@ -592,7 +812,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "23414d60-9b78-4740-a53d-bfec3f139afc",
@@ -612,7 +832,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "f26a8e66-b560-4faf-813e-99c64ab845a7",
@@ -632,7 +852,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "40527330-d190-4e4a-806b-f2e4416e6676",
@@ -652,7 +872,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "1dfbb887-b356-4bec-aa30-b13c0601c817",
@@ -672,7 +892,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "2d388555-4d80-46f8-9dbf-e3f741282e5e",
@@ -692,7 +912,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "48a9bcc1-9b9c-48c0-ae73-f55b3564b4e0",
@@ -712,7 +932,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "3759cd59-d1f3-496f-b9ba-7d14d6bda204",
@@ -732,7 +952,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "a212c4d0-d5b4-4fa4-9499-cf001d413a40",
@@ -752,7 +972,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "fd32fce9-a557-4bbd-a8c4-b896ea8332f9",
@@ -772,7 +992,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "357089f2-d475-4173-b288-1cde8ac9472c",
@@ -792,7 +1012,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "611cd73d-34fa-4581-b729-0086078e8ac5",
@@ -812,7 +1032,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "67fc3102-dd30-4fa5-b77b-dae515789a30",
@@ -832,7 +1052,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "123f273a-faa3-421b-b2ce-39e5aacb55d8",
@@ -852,7 +1072,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "bbeb2866-281b-4f9a-b619-f983974cc423",
@@ -872,7 +1092,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "887b81c0-22aa-43b8-8ba7-8c9a3a6ec9b8",
@@ -892,7 +1112,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "a0e88d14-4985-43b4-bb00-6317a70ddab1",
@@ -912,7 +1132,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "a8343fb8-ff4d-49e8-8da5-2d31388ea24d",
@@ -932,7 +1152,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "bf2e71ee-c050-473d-8993-5d7979ed0acd",
@@ -952,7 +1172,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "2ee5a0b1-9339-464b-8beb-5ed6c332e82e",
@@ -972,7 +1192,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "4a3a4c9f-3fc0-4963-b773-3f24caf2b7a9",
@@ -992,7 +1212,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "a8bc1214-da46-4622-b4bc-9cb091cee09a",
@@ -1012,7 +1232,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:42:29.497168Z"
     },
     {
       "id": "eb7345d4-18a7-42b2-9285-15f9d64d2439",
@@ -1032,7 +1252,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "b7232c19-207d-437b-8d3e-31fb81cef287",
@@ -1052,7 +1272,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "5349e9ff-9ac2-4c13-a5fc-a8301a720e0a",
@@ -1072,7 +1292,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "bd862482-7bd0-4887-a1f3-1ce2889c325b",
@@ -1092,7 +1312,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "82f75e2b-62f1-4719-bcef-6c1f12e78b71",
@@ -1112,27 +1332,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
-    },
-    {
-      "id": "1ae167cf-91c0-4ef3-97b5-0d4616f6a8cf",
-      "shortId": "1ae167cf",
-      "project": "web-studio-operations",
-      "siteName": "Web Studio Operations",
-      "domain": "web-studio-operations.pages.dev",
-      "accent": "#10b981",
-      "environment": "production",
-      "status": "success",
-      "createdOn": "2026-12-29T12:42:13.18665Z",
-      "modifiedOn": "2026-12-29T12:42:15.148743Z",
-      "url": "https://1ae167cf.web-studio-operations.pages.dev",
-      "aliases": [],
-      "triggerType": "ad_hoc",
-      "commitHash": null,
-      "commitMessage": null,
-      "branch": "main",
-      "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:19:31.655042Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "073c0fba-bfa8-4d07-8eff-b633173f2a9a",
@@ -1152,7 +1352,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "087705cb-74ae-4311-86de-498c7897aa8f",
@@ -1172,7 +1372,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "5f1412ab-c1c3-4074-a05f-89c81f35c47b",
@@ -1192,7 +1392,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "4a046806-c886-4576-886a-a0aaef32efa6",
@@ -1212,7 +1412,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "3d2c46f3-a49d-4431-8b93-5818214f2906",
@@ -1232,7 +1432,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "52a030a7-b380-44c2-9489-c21e3ece2451",
@@ -1252,7 +1452,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "565aa98f-cc06-4c1a-bfcd-683fee65257c",
@@ -1272,7 +1472,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "3acb41b1-984f-45e0-85ec-7a2889abe0d1",
@@ -1292,7 +1492,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "6a963e95-759c-4875-9fd7-6a8446e02bf0",
@@ -1312,7 +1512,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "35a8f665-9b76-4783-84c5-7b313b9d1411",
@@ -1332,7 +1532,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "cce6daa4-fcae-4ae0-9c11-421cae9b0354",
@@ -1352,7 +1552,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "f7fba017-8ae4-4556-aebf-c4386e20a413",
@@ -1372,7 +1572,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "ade4b491-7cfc-493e-ab67-dd640c04fb82",
@@ -1392,7 +1592,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "05bed362-d59d-49a9-aacb-f2e81cae438a",
@@ -1412,7 +1612,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "3055ddef-8a11-486e-a955-63839f30496b",
@@ -1432,7 +1632,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "c4eb4b28-7b4e-4567-a13a-9035521bdf52",
@@ -1452,7 +1652,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "f5a5e3f4-6010-44b1-b949-879dc9f6d707",
@@ -1472,7 +1672,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "7a54dcc5-fccd-4087-bd64-ffa1a38e1107",
@@ -1492,7 +1692,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "8d576c3e-fae9-45b7-80a6-d2602259829c",
@@ -1512,7 +1712,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.397388Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.063156Z"
     },
     {
       "id": "7a616d5d-ee30-4fa9-bf7b-74334bccd85b",
@@ -1532,7 +1732,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:09.673519Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.243339Z"
     },
     {
       "id": "e4308689-6251-4b67-a885-70722846fa6f",
@@ -1552,7 +1752,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:31.159952Z"
     },
     {
       "id": "8b392b7d-e60e-43af-b2bd-4377da08ea49",
@@ -1572,47 +1772,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:12:42.322527Z"
-    },
-    {
-      "id": "ee8ccd3b-d426-4288-86f3-1eb971957ef6",
-      "shortId": "ee8ccd3b",
-      "project": "splithue",
-      "siteName": "SplitHue",
-      "domain": "splithue.com",
-      "accent": "#10b981",
-      "environment": "production",
-      "status": "success",
-      "createdOn": "2026-12-28T18:15:45.510482Z",
-      "modifiedOn": "2026-12-28T18:15:48.042486Z",
-      "url": "https://ee8ccd3b.splithue.pages.dev",
-      "aliases": [],
-      "triggerType": "ad_hoc",
-      "commitHash": null,
-      "commitMessage": null,
-      "branch": "main",
-      "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
-    },
-    {
-      "id": "451e3a4c-261c-4c69-a3ed-03ee4846b73f",
-      "shortId": "451e3a4c",
-      "project": "splithue",
-      "siteName": "SplitHue",
-      "domain": "splithue.com",
-      "accent": "#10b981",
-      "environment": "production",
-      "status": "success",
-      "createdOn": "2026-12-28T18:06:10.828957Z",
-      "modifiedOn": "2026-12-28T18:06:12.510968Z",
-      "url": "https://451e3a4c.splithue.pages.dev",
-      "aliases": [],
-      "triggerType": "ad_hoc",
-      "commitHash": null,
-      "commitMessage": null,
-      "branch": "main",
-      "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:24:10.29717Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:29.997964Z"
     },
     {
       "id": "cbcdca02-c5b8-428d-94f4-a770deff5e26",
@@ -1674,7 +1834,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "e70ccc2d-06c7-40c4-87d7-e5c52f8dbfd5",
@@ -1694,7 +1854,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "075c8115-9dd9-4f3a-9c4e-3f4a0f34f655",
@@ -1714,47 +1874,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
-    },
-    {
-      "id": "7784d8dc-4338-48d9-b07f-b34c9e9835b0",
-      "shortId": "7784d8dc",
-      "project": "safezonecrop",
-      "siteName": "SafeZoneCrop",
-      "domain": "safezonecrop.com",
-      "accent": "#ec4899",
-      "environment": "production",
-      "status": "success",
-      "createdOn": "2026-12-22T03:17:12.365008Z",
-      "modifiedOn": "2026-12-22T03:17:13.627253Z",
-      "url": "https://7784d8dc.safezonecrop.pages.dev",
-      "aliases": [],
-      "triggerType": "ad_hoc",
-      "commitHash": null,
-      "commitMessage": null,
-      "branch": "main",
-      "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
-    },
-    {
-      "id": "97894bd7-939c-44f0-be5a-c33441981190",
-      "shortId": "97894bd7",
-      "project": "safezonecrop",
-      "siteName": "SafeZoneCrop",
-      "domain": "safezonecrop.com",
-      "accent": "#ec4899",
-      "environment": "production",
-      "status": "success",
-      "createdOn": "2026-12-22T01:58:20.594803Z",
-      "modifiedOn": "2026-12-22T01:58:22.058218Z",
-      "url": "https://97894bd7.safezonecrop.pages.dev",
-      "aliases": [],
-      "triggerType": "ad_hoc",
-      "commitHash": null,
-      "commitMessage": null,
-      "branch": "main",
-      "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-29T16:14:06.265842Z"
+      "siteLastUpdatedAt": "2026-12-29T16:38:30.150359Z"
     },
     {
       "id": "a6e2fedb-d28f-42d4-8744-b4333ec71ae9",
