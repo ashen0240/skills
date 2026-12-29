@@ -5,11 +5,15 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { dirname, extname, join, posix, relative, resolve } from 'node:path';
 
 /**
- * Zero-Token-Bloat Cloudflare Pages Direct Upload Packer & Asset Uploader (`v7.2`).
+ * Zero-Token-Bloat Cloudflare Pages Direct Upload Packer & Asset Uploader (`v7.3`).
  *
- * Mechanical Git-Sync Gate:
- *   Refuses to pack/deploy `dist/` unless the enclosing git repo has a clean working tree
- *   and `HEAD` is already pushed to `origin/main` (override only for emergency debugging via `--allow-unpushed`).
+ * Mechanical Git-Sync & Build-Freshness Gates (B1 Cross-Chat Guardrails):
+ *   1. Clean working tree (`git status --porcelain` empty).
+ *   2. Exact live remote parity (`HEAD === live origin/main` via lock-free `git ls-remote`,
+ *      checked both before upload and immediately before creating the Pages deployment).
+ *   3. Fresh `dist/` build (every tracked file in the app directory must be older than `dist/`,
+ *      blocking stale builds after an edit or `git pull --rebase`).
+ *   Override only for emergency debugging via `--allow-unpushed`.
  *
  * Workflow:
  * 1. Fetch short-lived upload JWT (200 bytes) via `cloudflare_cloudflare` MCP `execute` or `$CLOUDFLARE_API_TOKEN`:
@@ -19,14 +23,106 @@ import { dirname, extname, join, posix, relative, resolve } from 'node:path';
  * 3. Create final Pages deployment passing only the tiny 2 KB `manifest` (+ `_headers` / `_redirects`).
  */
 
+function runGit(repoCwd, gitArgs) {
+  return execFileSync('git', gitArgs, {
+    cwd: repoCwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+}
+
+function assertLiveOriginMainParity(repoCwd, originUrl, phaseLabel = 'pre-upload') {
+  const localHead = runGit(repoCwd, ['rev-parse', 'HEAD']);
+  let remoteLine = '';
+  try {
+    remoteLine = runGit(repoCwd, ['ls-remote', 'origin', 'refs/heads/main']);
+  } catch (err) {
+    console.error(
+      `❌ GIT SYNC GATE FAILED (${phaseLabel}): Could not query live origin/main from ${originUrl}.\n` +
+        `   ${err?.message || err}\n` +
+        `   Ensure network/GitHub auth is active before deploying to Cloudflare Pages.`,
+    );
+    process.exit(1);
+  }
+
+  const remoteMainSha = remoteLine.split(/\s+/)[0] || '';
+  if (!remoteMainSha) {
+    console.error(
+      `❌ GIT SYNC GATE FAILED (${phaseLabel}): Remote branch 'refs/heads/main' not found on ${originUrl}.\n` +
+        `   Run 'git push -u origin main' BEFORE deploying to Cloudflare Pages.`,
+    );
+    process.exit(1);
+  }
+
+  if (localHead !== remoteMainSha) {
+    let localAhead = '?';
+    try {
+      localAhead = runGit(repoCwd, ['rev-list', '--count', 'origin/main..HEAD']);
+    } catch {
+      // ignore if local tracking ref is missing
+    }
+    console.error(
+      `❌ GIT SYNC GATE FAILED (${phaseLabel}): Local HEAD (${localHead.slice(0, 7)}) != live origin/main (${remoteMainSha.slice(0, 7)}) on ${originUrl} (local ahead of cached origin/main: ${localAhead}).\n` +
+        `   Another chat/agent pushed newer commits to main, or your local commits are not pushed yet.\n` +
+        `   Required recovery before deploying:\n` +
+        `     1. git pull --rebase origin main\n` +
+        `     2. Rebuild (npm run build) + re-run tests & Pre-Deploy QA on the merged tree\n` +
+        `     3. git push origin main\n` +
+        `     4. Re-run pack-pages-deploy.mjs`,
+    );
+    process.exit(1);
+  }
+}
+
+function assertDistFresh(appDir, distDir) {
+  const distFiles = walk(distDir);
+  if (distFiles.length === 0) {
+    console.error(`❌ STALE BUILD GATE FAILED: ${distDir} contains no files. Run 'npm run build' first.`);
+    process.exit(1);
+  }
+
+  let distNewestMs = 0;
+  for (const f of distFiles) {
+    const m = statSync(f).mtimeMs;
+    if (m > distNewestMs) distNewestMs = m;
+  }
+
+  const trackedRaw = execFileSync('git', ['ls-files', '-z'], {
+    cwd: appDir,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const trackedFiles = trackedRaw.split('\0').filter(Boolean);
+
+  const staleSources = [];
+  for (const rel of trackedFiles) {
+    if (rel === 'dist' || rel.startsWith('dist/')) continue;
+    const full = join(appDir, rel);
+    if (!existsSync(full)) continue;
+    const m = statSync(full).mtimeMs;
+    if (m > distNewestMs + 1000) {
+      staleSources.push(rel);
+    }
+  }
+
+  if (staleSources.length > 0) {
+    const preview = staleSources.slice(0, 5).join(', ') + (staleSources.length > 5 ? ` (+${staleSources.length - 5} more)` : '');
+    console.error(
+      `❌ STALE BUILD GATE FAILED: Tracked source file(s) in ${appDir} were modified AFTER dist/ was built:\n` +
+        `   ${preview}\n` +
+        `   This typically happens after editing files or running 'git pull --rebase origin main' without rebuilding.\n` +
+        `   Rebuild ('npm run build'), re-run Pre-Deploy QA on the merged tree, and re-deploy.`,
+    );
+    process.exit(1);
+  }
+}
+
 function assertGitSynced(distDir) {
   const repoCwd = dirname(distDir);
-  const runGit = (gitArgs) =>
-    execFileSync('git', gitArgs, { cwd: repoCwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
   let topLevel;
   try {
-    topLevel = runGit(['rev-parse', '--show-toplevel']);
+    topLevel = runGit(repoCwd, ['rev-parse', '--show-toplevel']);
   } catch {
     console.error(
       `❌ GIT SYNC GATE FAILED: ${repoCwd} is not inside a git repository.\n` +
@@ -37,7 +133,7 @@ function assertGitSynced(distDir) {
 
   let originUrl = '';
   try {
-    originUrl = runGit(['remote', 'get-url', 'origin']);
+    originUrl = runGit(repoCwd, ['remote', 'get-url', 'origin']);
   } catch {
     console.error(
       `❌ GIT SYNC GATE FAILED: Repo ${topLevel} has no 'origin' remote configured.\n` +
@@ -46,7 +142,7 @@ function assertGitSynced(distDir) {
     process.exit(1);
   }
 
-  const dirty = runGit(['status', '--porcelain']);
+  const dirty = runGit(repoCwd, ['status', '--porcelain']);
   if (dirty) {
     console.error(
       `❌ GIT SYNC GATE FAILED: Uncommitted changes detected in ${topLevel}:\n${dirty}\n` +
@@ -55,24 +151,10 @@ function assertGitSynced(distDir) {
     process.exit(1);
   }
 
-  let unpushed = '';
-  try {
-    unpushed = runGit(['rev-list', '--count', 'origin/main..HEAD']);
-  } catch {
-    console.error(
-      `❌ GIT SYNC GATE FAILED: Remote tracking branch 'origin/main' not found for ${originUrl}.\n` +
-        `   Run 'git push -u origin main' BEFORE deploying to Cloudflare Pages.`,
-    );
-    process.exit(1);
-  }
+  assertLiveOriginMainParity(repoCwd, originUrl, 'pre-upload');
+  assertDistFresh(repoCwd, distDir);
 
-  if (Number(unpushed) > 0) {
-    console.error(
-      `❌ GIT SYNC GATE FAILED: ${unpushed} local commit(s) in ${topLevel} have NOT been pushed to origin/main (${originUrl}).\n` +
-        `   Run 'git pull --rebase origin main && git push origin main' BEFORE deploying to Cloudflare Pages.`,
-    );
-    process.exit(1);
-  }
+  return { repoCwd, originUrl };
 }
 
 const MIME_BY_EXT = {
@@ -134,8 +216,9 @@ async function main() {
     process.exit(1);
   }
 
+  let gitMeta = null;
   if (!allowUnpushed) {
-    assertGitSynced(distDir);
+    gitMeta = assertGitSynced(distDir);
   }
 
   const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
@@ -269,6 +352,9 @@ async function main() {
   console.log(`[pack-pages-deploy] Wrote ${Object.keys(manifest).length}-route deployment manifest -> ${resolve(outArg)}`);
 
   if (deployProject) {
+    if (gitMeta) {
+      assertLiveOriginMainParity(gitMeta.repoCwd, gitMeta.originUrl, 'pre-deploy-flip');
+    }
     const buildDeployForm = async (useWorkerBundle) => {
       const form = new FormData();
       form.append('manifest', JSON.stringify(manifest));

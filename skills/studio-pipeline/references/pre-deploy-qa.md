@@ -48,4 +48,8 @@ Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/
 ## Adversarial Prompt Rules & Blocking Contract
 - Every Pre-Deploy QA Agent prompt MUST open adversarially: *"You are an independent adversarial Pre-Deploy QA Auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
 - On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the Pre-Deploy QA Agent until `PASS` (or `PASS (LIGHT)` if expedited).
+- **Concurrent-Agent & Post-Rebase Rule (B1 Cross-Chat Guardrail):**
+  - `pack-pages-deploy.mjs` mechanically enforces `HEAD === live origin/main` (both pre-upload and pre-deploy-flip) and requires `dist/` to be newer than every tracked file in `apps/<slug>/`.
+  - If `git push` or `pack-pages-deploy.mjs` is rejected because another chat/agent pushed newer commits to `origin/main`, you MUST `git pull --rebase origin main`. If any incoming commit touched the same `apps/<slug>/`, you MUST rebuild (`npm run build`), re-run tests, and **re-run the Pre-Deploy QA Agent on the merged tree** before pushing and deploying—never deploy a pre-rebase build or unverified merge.
+  - Within a single chat, if parallel subagents edit the same app, integrate all changes through one coordinator and run one combined build + Pre-Deploy QA pass on the merged tree before deploying.
 - After deploy succeeds, run `check-seo-health.mjs` for live endpoint verification (fast `<5s` live smoke check).
