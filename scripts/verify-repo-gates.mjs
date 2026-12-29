@@ -67,7 +67,7 @@ let hasSelfClosingAgentLiveStatus = false;
 const FAUX_ICON_GLYPH_RE = /[✦⏳★↺⌖]|['"`]✓\s+|[>}][\s]*✓\s+[A-Za-z0-9]/;
 const NUMBERED_EYEBROW_RE = /[>}][\s]*[1-9]\s*·\s*[A-Z]{3,}/;
 const UNBUILT_PLACEHOLDER_RE =
-  /\b(coming soon|under construction|not yet implemented|stay tuned|roadmap suites|planned capabilities|launching soon|available soon|beta soon|in v1)\b/i;
+  /\b(coming soon|under construction|not yet implemented|stay tuned|roadmap suites|planned capabilities|expanding suite|launching soon|available soon|beta soon|in v1)\b/i;
 
 // Hard Rule: Zero third-party outbound links — load owned studio domains dynamically.
 const ownedStudioDomains = new Set([
