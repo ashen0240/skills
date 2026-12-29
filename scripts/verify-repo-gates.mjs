@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 /**
  * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.6).
@@ -390,7 +390,7 @@ if (!existsSync(robotsPath)) {
   }
 }
 
-// 3b. Standardized Studio GA4 Observability Gate (`studio-pipeline` v7.9)
+// 3b. Standardized Studio GA4 Observability Gate (`studio-pipeline` v7.10)
 const studioTelemetryPath = join(repoDir, 'src', 'lib', 'studioTelemetry.ts');
 if (!existsSync(studioTelemetryPath)) {
   fail(
@@ -414,8 +414,76 @@ if (!existsSync(studioTelemetryPath)) {
     fail(`src/lib/studioTelemetry.ts missing canonical studio event(s): ${missingTokens.join(', ')}`);
   } else if (!/dataLayer\??\.push\(arguments\)/.test(st)) {
     fail('src/lib/studioTelemetry.ts must push `arguments` (not a plain Array) to window.dataLayer for gtag.js compatibility!');
+  } else if (!st.includes('getAttributionSafePageLocation')) {
+    fail(
+      'src/lib/studioTelemetry.ts is older than v7.10 (missing getAttributionSafePageLocation + script[data-ga-id] fallback) — refresh from ~/repos/skills/scripts/templates/studioTelemetry.ts!',
+    );
   } else {
-    pass('src/lib/studioTelemetry.ts verified with all 9 canonical studio observability signals + gtag arguments hygiene');
+    pass('src/lib/studioTelemetry.ts verified (v7.10: 9 canonical observability signals + attribution-safe page_location + gtag arguments hygiene)');
+  }
+}
+
+const RESERVED_GA4_SOURCE_PARAM_RE =
+  /\b(?:trackEvent|sendStudioEvent)\s*\(\s*['"`][^'"`]+['"`]\s*,\s*\{[^{}]*\bsource\s*:|\bgtag\s*\(\s*['"`]event['"`]\s*,\s*['"`][^'"`]+['"`]\s*,\s*\{[^{}]*\bsource\s*:/s;
+let reservedGa4SourceLeaks = 0;
+for (const file of srcFiles) {
+  if (file.endsWith('.test.ts') || file.endsWith('.test.tsx')) continue;
+  const text = readFileSync(file, 'utf8');
+  if (RESERVED_GA4_SOURCE_PARAM_RE.test(text)) {
+    reservedGa4SourceLeaks++;
+    fail(
+      `Reserved GA4 parameter \`source\` passed in event payload in ${relative(repoDir, file)} — rename to \`input_source\` or \`error_source\` so GA4 campaign attribution is not corrupted into "Unassigned"!`,
+    );
+  }
+}
+if (reservedGa4SourceLeaks === 0) {
+  pass('Zero reserved GA4 `source` parameter collisions in telemetry event payloads');
+}
+
+// 3c. Security-by-Default Mechanical Gate (Zero Committed Secrets + Mandatory Security Headers)
+const SECRET_PATTERNS = [
+  { name: 'Private Key Block', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+  { name: 'Google API Key', re: /\bAIzaSy[0-9A-Za-z_-]{30,}\b/ },
+  { name: 'GitHub PAT', re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b/ },
+  { name: 'Stripe/ElevenLabs Secret Key', re: /\bsk_(?:live|test)_[0-9A-Za-z]{20,}\b/ },
+];
+const scanRoots = ['src', 'functions', 'public', 'scripts']
+  .map((d) => join(repoDir, d))
+  .filter((d) => existsSync(d));
+const secretHits = [];
+for (const root of scanRoots) {
+  for (const file of walkFiles(root)) {
+    if (/\.(png|jpe?g|webp|ico|woff2?|ttf|pdf|mp4|zip)$/i.test(file)) continue;
+    const txt = readFileSync(file, 'utf8');
+    for (const pat of SECRET_PATTERNS) {
+      if (pat.re.test(txt)) {
+        secretHits.push(`${relative(repoDir, file)} (${pat.name})`);
+      }
+    }
+  }
+}
+if (secretHits.length > 0) {
+  fail(`Hardcoded secret(s) detected: ${secretHits.join(', ')}`);
+} else {
+  pass('Security secret scanner passed (0 private keys / API tokens in src, functions, public, scripts)');
+}
+
+const secHeadersPath = join(repoDir, 'public', '_headers');
+if (!existsSync(secHeadersPath)) {
+  fail('Missing public/_headers — every Cloudflare Pages app must ship strict CSP, X-Frame-Options, X-Content-Type-Options, and Referrer-Policy headers.');
+} else {
+  const hdrs = readFileSync(secHeadersPath, 'utf8');
+  const reqHeaders = [
+    'Content-Security-Policy:',
+    'X-Frame-Options:',
+    'X-Content-Type-Options:',
+    'Referrer-Policy:',
+  ];
+  const missingHdrs = reqHeaders.filter((h) => !hdrs.includes(h));
+  if (missingHdrs.length > 0) {
+    fail(`public/_headers missing required security header(s): ${missingHdrs.join(', ')}`);
+  } else {
+    pass('public/_headers verified with CSP, X-Frame-Options, X-Content-Type-Options, and Referrer-Policy');
   }
 }
 

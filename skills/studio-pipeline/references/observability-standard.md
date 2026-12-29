@@ -1,29 +1,37 @@
-# Studio Observability Standard (`studio-pipeline` v7.9)
+# Studio Observability Standard (`studio-pipeline` v7.10)
 
-**Single-Pane-of-Glass Principle:** Every studio product runs **100% Google Analytics 4 (`gtag.js` ONLY)** on the client (zero extra SDKs, `$0/mo`, zero PII, strict CSP) with **Google Search Console linked natively into GA4** so all daily product health lives in **one GA4 sidebar** (and optionally rolls up across all sites in **Google Looker Studio**).
-
----
-
-## 1. The 9 Post-Launch Questions Every Site Must Answer
-
-| # | Question | GA4 Event / Metric | What "Good" vs "Action Needed" Looks Like |
-|---|---|---|---|
-| **1** | **Traffic & Acquisition:** How many users arrive, and from which channels (Google, Bing/AI search, Reels, sibling sites, direct)? | Sessions / Users + native **GSC link** inside GA4 (sanity-check ad-block delta ~15–25% in Cloudflare Edge Traffic) | Steady organic/AI referral climb; >70% spoke URLs indexed |
-| **2** | **Landing & SEO/AEO Fit:** Are visitors landing on the right spoke pages and engaging instead of bouncing? | `app_open` grouped by `route` vs. `input_loaded` conversion | High traffic + `<10%` `input_loaded` on a spoke = copy/UX mismatch |
-| **3** | **Activation & Value Delivery:** Do visitors actually finish the core job, and how fast? | Funnel: `app_open` → `input_loaded` → `feature_used` → `output_exported` + `ms_to_first_action` / `ms_since_load` | `>35%` `input_loaded → output_exported`; `<15s` time to first action |
-| **4** | **Feature Engagement:** Which specific features are loved vs. ignored? | `feature_used` grouped by `feature_name` (+ `is_sample`) | Features with `<2%` adoption among active users are either hidden or unnecessary |
-| **5** | **Feature Discovery & UX Friction:** Are there features users *can't find* or controls that confuse them? | `ui_friction` (`rage_click`, `dead_click`, `panel_abandoned`, `search_zero_results`) grouped by `target_id` | Any `target_id` with repeated `rage_click` or `dead_click` needs immediate affordance/label fix |
-| **6** | **Reliability & Errors (Handled + Uncaught):** Are users hitting tool errors or JS crashes? | `feature_error` (`feature_name`, `error_code`, `recoverable`) + `exception` (`error_source`, `error_code`, `fatal`) | Crash-free rate `>=99.5%`; `feature_error` rate `<3%` of `input_loaded` |
-| **7** | **Real-User Speed (CWV):** Is the app fast on real phones & desktops? | `web_vital` (`metric_name`: `LCP`, `INP`, `CLS` + `metric_rating` + `viewport_class`) | `>=75%` `good` rating on both mobile and desktop |
-| **8** | **Device, Browser & WebView Readiness:** Is mobile or an in-app WebView (Instagram/TikTok/iOS) breaking activation? | Funnel & `feature_error` segmented by `viewport_class`, `is_webview`, Browser/OS | Mobile activation within 15 pts of desktop; zero iOS Safari export spikes |
-| **9** | **Retention, Flywheel & Ad/Consent Readiness:** Do users return, click sibling studio tools, and accept consent? | 7-day Return %, `sibling_link_clicked` (`target_domain`), `consent_updated` (`consent_choice`) | Repeat visitors climbing; sibling clicks flowing across portfolio |
+**Single-Pane-of-Glass Principle:** Every studio product runs **100% Google Analytics 4 (`gtag.js` ONLY)** on the client (zero extra SDKs, `$0/mo`, zero PII, strict CSP) with **Google Search Console** + **GA4 Data & Realtime APIs** + **synthetic edge probes** automatically unified in **`Web Tool Metrics`** (`https://web-tool-metrics.pages.dev`, `apps/web-tool-metrics`).
 
 ---
 
-## 2. Standardized Studio Event Contract (`scripts/templates/studioTelemetry.ts`)
+## 1. The 3 Dashboard Lenses & 10 Post-Launch Questions Every Site Must Answer
 
-Every app copies/uses `studioTelemetry.ts` (zero-PII, fixes `dataLayer.push(arguments)`, strips query strings, installs global crash + rage/dead-click + Core Web Vitals + sibling-link observers automatically):
+| Lens | # | Question | GA4 / GSC / Probe Signal | Healthy Target |
+|---|---|---|---|---|
+| **Ops & Stability** | **1** | **Live Uptime & Security Headers:** Is every site returning `HTTP 200` fast with strict OWASP headers? | Live edge canary probe (`status`, `latencyMs`, `6/6` CSP/HSTS/XFO/nosniff/Referrer/Permissions) | `100%` HTTP 200, `<400ms`, `6/6` headers |
+| **Ops & Stability** | **2** | **Per-Feature Reliability & Crash-Free Rate:** Is every individual feature succeeding without tool errors or JS crashes? | `feature_used` vs. `feature_error` (`feature_name`, `error_code`, `recoverable`) + `exception` (`error_source`, `error_code`, `fatal`) | Crash-free `>=99.5%`; per-feature success `>=97%` |
+| **Ops & Stability** | **3** | **Real-User Speed (CWV):** Is the app fast on real phones & desktops? | `web_vital` (`metric_name`: `LCP`, `INP`, `CLS` + `metric_value` + `metric_rating` + `viewport_class`) | `>=75%` `good` rating (`LCP <=2.5s`, `INP <=200ms`, `CLS <=0.1`) |
+| **Product & Features** | **4** | **True Customer Value Funnel:** Do real visitors load their own input, use a tool, and export output? | `app_open` → `input_loaded` (**excluding passive `auto_boot` mount samples!**) → `feature_used` → `output_exported` | `>35%` `input_loaded → output_exported`; `<15s` `ms_to_first_action` |
+| **Product & Features** | **5** | **Feature Scorecard (Good vs. Bad Features):** Which features drive exports vs. get ignored or error out? | `feature_used` + `output_exported` + `feature_error` grouped by `feature_name` (`Core Driver`, `Hidden Gem`, `Needs Fix`, `Low Usage`) | Zero `Needs Fix` (`>5%` error rate); surface `Hidden Gems` |
+| **Product & Features** | **6** | **Missing-Feature & UX Friction Signals:** What formats/capabilities do users try that we don't support yet, and where do they get stuck? | `feature_error` (`error_code = unsupported_ext_<ext>`), `ui_friction` (`rage_click`, `dead_click`, `panel_abandoned`, `search_zero_results` by `target_id`), and unmet GSC queries | Triage top rejected extensions & `rage_click` targets weekly |
+| **Product & Features** | **7** | **Device, Format & WebView Readiness:** Which input modes (`upload`, `paste`, `url`, `sample`), export formats, and devices (`mobile`, `is_webview`) convert best? | Funnel & exports segmented by `viewport_class`, `is_webview`, `input_source`, `output_format` | Mobile activation within 15 pts of desktop |
+| **SEO & Traffic** | **8** | **Acquisition & AI Search (AEO):** Where is traffic coming from (Google, Bing/DDG, ChatGPT/Perplexity/Claude, Reddit/Social, Sibling Flywheel, Direct)? | `sessionSource` / `sessionMedium` (preserving whitelisted `utm_*` / `ref` params via `getAttributionSafePageLocation()`) | Growing Organic + AI Search (`chatgpt.com`, `perplexity.ai`, `claude.ai`) |
+| **SEO & Traffic** | **9** | **Indexation & Spoke Page Conversion:** Are all sitemap spokes indexed in Google, and do visitors who land on them actually use the tool? | GSC URL Inspection API (`X / Y` indexed) + joined GSC (`clicks`, `impressions`, `CTR`, `position`) × GA4 (`sessions`, `engagementRate`, `output_exported` by `route`) | `>75%` spokes indexed; `>10%` landing-to-action on spokes |
+| **SEO & Traffic** | **10** | **SEO Momentum & Query Opportunities:** What queries are rising (`Δ%`), and where are quick CTR or new-spoke wins? | Period-over-period GSC Query comparison (`LOW_CTR_QUICK_WIN`, `PAGE_1_PUSH`, `NEW_SPOKE_IDEA`) + `sibling_link_clicked` (`target_domain`) | Convert high-impression / pos `4–15` queries into dedicated spokes |
 
+---
+
+## 2. Standardized Studio Event Contract (`scripts/templates/studioTelemetry.ts` v7.10)
+
+Every app copies `~/repos/skills/scripts/templates/studioTelemetry.ts` to `src/lib/studioTelemetry.ts`:
+- **DOM `data-ga-id` Fallback & Single-Config Hygiene:** Resolves `VITE_GA4_MEASUREMENT_ID` / `VITE_GA_MEASUREMENT_ID` **or** `<script src="/consent-init.js" data-ga-id="G-...">`, avoids duplicate `gtag('config')` when `consent-init.js` already configured GA4, and **always** fires `trackAppOpen()` on boot.
+- **Attribution-Safe `page_location` (`getAttributionSafePageLocation()`):** Preserves whitelisted attribution query params (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `ref`, `source`, `gclid`, `msclkid`, `fbclid`) while stripping all user payload params (`?colors=`, `?text=`, `?file=`, etc.) for zero-PII compliance.
+- **Non-Polluted Funnel Hygiene (CRITICAL):**
+  - **NEVER** fire `trackInputLoaded()` (`input_loaded`) on passive `auto_boot` mount demos/samples — only fire `input_loaded` when a user actively uploads, pastes, drops, scans a URL, or explicitly clicks a sample preset button!
+  - **NEVER** pass `{ source: ... }` inside `gtag('event', ...)` or `trackEvent(...)` — `source` is a reserved GA4 campaign parameter that corrupts acquisition channels into `"Unassigned"`. Always use `input_source` or `error_source`.
+- **Missing-Feature Signal Hygiene:** When a user drops or selects an unsupported file format, emit `trackFeatureError('<feature>', { error_code: 'unsupported_ext_<ext>', recoverable: true })` (lowercase extension only, max 10 alphanumeric chars, **never** the filename).
+
+### Canonical 10 Events
 1. `app_open` (`route`, `viewport_class`, `is_webview`, `has_shared_params`)
 2. `input_loaded` (`input_source`, `feature_name`, `route`)
 3. `feature_used` (`feature_name`, `input_mode`, `is_sample`, `ms_to_first_action`, `route`)
@@ -37,10 +45,11 @@ Every app copies/uses `studioTelemetry.ts` (zero-PII, fixes `dataLayer.push(argu
 
 ---
 
-## 3. One-Time GA4 Admin Setup Per Property (Same for Every Site!)
+## 3. Zero-Click GA4 Schema & Dashboard Auto-Registration (`sync-seo-google.mjs`)
 
-### A. Custom Dimensions (Admin → Data Display → Custom Definitions → Custom Dimensions)
-Register these exact **10 Event-Scoped Custom Dimensions** (identical across every studio site):
+Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **Step 11** automatically provisions **all 15 Event-Scoped Custom Dimensions**, **all 3 Event-Scoped Custom Metrics**, **`output_exported` Key Event**, GSC verification + sitemap submission, `Studio Observability Hub` Sheet row, **AND** auto-registers the product into `apps/web-tool-metrics/src/config/products.json`:
+
+### A. 15 Canonical Event-Scoped Custom Dimensions
 1. `feature_name`
 2. `input_source`
 3. `output_format`
@@ -51,34 +60,22 @@ Register these exact **10 Event-Scoped Custom Dimensions** (identical across eve
 8. `metric_name`
 9. `metric_rating`
 10. `target_domain`
+11. `route`
+12. `viewport_class`
+13. `is_webview` *(Display Name: `"In App WebView"` — no hyphens per GA4 Admin API rule)*
+14. `input_mode`
+15. `is_sample`
 
-*(Optional Custom Metrics: `ms_to_first_action` [Milliseconds], `ms_since_load` [Milliseconds], `metric_value` [Standard].)*
+### B. 3 Canonical Event-Scoped Custom Metrics
+1. `ms_to_first_action` (`MILLISECONDS`)
+2. `ms_since_load` (`MILLISECONDS`)
+3. `metric_value` (`STANDARD`)
 
-### B. Key Events (Conversions)
-- Mark `output_exported` as a **Key Event** (Admin → Data Display → Events).
+### C. Live Grafana-Style Operations Dashboard (`Web Tool Metrics`)
+- **Code & Config:** `ashen0240/web-apps/apps/web-tool-metrics` (`src/config/products.json`) → `https://web-tool-metrics.pages.dev`
+- **4 Tabs + Presets & Custom Date Ranges (`?days=N` or `?start=YYYY-MM-DD&end=YYYY-MM-DD`):**
+  1. **`Overview`** — Executive KPIs (`Δ%`), 30m GA4 Realtime pulse, traffic + SEO trends, Product Portfolio table.
+  2. **`Ops & Stability`** — Live synthetic canary probes (`6/6` security headers), per-feature reliability (`Uses`, `Errors`, `Success %`), zero-PII exception log, Desktop vs. Mobile Core Web Vitals (`LCP`, `INP`, `CLS`).
+  3. **`Product & Features`** — True customer activation funnel, Feature Scorecard (`Core Driver` / `Hidden Gem` / `Needs Fix` / `Low Usage`), device/format breakdowns, and **"What Features Are Missing?"** (`unsupported_ext_*`, `ui_friction`, unmet GSC queries).
+  4. **`SEO & Traffic`** — Organic + AI Search (`chatgpt.com`, `perplexity.ai`, `claude.ai`) + Sibling Flywheel channels, live GSC URL Inspection coverage (`X / Y` indexed), joined GSC × GA4 spoke table, and rising queries with action badges.
 
-### C. Native Search Console Link (Puts SEO Queries Inside GA4!)
-- Admin → Product Links → **Search Console Links** → Link the site's GSC property.
-- Reports → Library → Publish the **Search Console** collection so organic queries + landing page clicks/impressions appear directly in your GA4 sidebar.
-
----
-
-## 4. Single-Pane-of-Glass Dashboard Setup
-
-### Option 1: Inside GA4 (1 Tool for Daily Checks — Zero Extra Setup)
-In GA4 **Reports → Library → Create New Collection** named **"Studio Health"**, add 5 saved reports using the standardized dimensions above:
-1. **Traffic & SEO:** Sessions, Users, Channel Group, Landing Page (`route`) + Search Console Queries.
-2. **Activation Funnel (Explore → Funnel Exploration):** `app_open` → `input_loaded` → `feature_used` → `output_exported` (broken down by `viewport_class`).
-3. **Feature Usage & Hidden Features:** `feature_used` Event Count & Active Users by `feature_name` (sort ascending to spot `<2%` hidden/unused features).
-4. **Friction & Errors:**
-   - Table A: `ui_friction` by `friction_kind` + `target_id`
-   - Table B: `feature_error` by `feature_name` + `error_code`
-   - Table C: `exception` by `error_source` + `error_code`
-5. **Speed & Flywheel:** `web_vital` by `metric_name` + `metric_rating` + `viewport_class`, plus `sibling_link_clicked` by `target_domain`.
-
-### Option 2: Zero-Per-Product-UI Centralized Hub (All 5+ Sites + GSC + Cloudflare in 1 Place!)
-Use [`scripts/templates/StudioObservabilityHub.gs`](../../../scripts/templates/StudioObservabilityHub.gs) + [`scripts/generate-postop-dashboard.mjs`](../../../scripts/generate-postop-dashboard.mjs) with the live Master Sheet **`Studio Observability Hub`** (`1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA`):
-1. Open the **`Studio Observability Hub`** Google Sheet in Drive (`ashen0246@gmail.com`) and paste `StudioObservabilityHub.gs` into **Extensions → Apps Script** (enable **Google Analytics Admin API** + **Google Analytics Data API** in Services).
-2. Run `setupStudioObservabilityHub()` once — auto-discovers all your GA4 Property IDs into the pre-filled `Sites` tab and sets a daily 7am sync trigger.
-3. Run `provisionAllGa4CustomDimensions()` once — auto-registers all **10 canonical Studio Custom Dimensions + `output_exported` Key Event** across **every** site in 1 click (zero manual GA4 Admin clicking!).
-4. Connect that **one Master Sheet** to **Google Looker Studio** (`$0/mo`) for a live 1-URL dashboard across all products — OR run `node ~/repos/skills/scripts/generate-postop-dashboard.mjs 1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA` (even on a weekly `/schedule`) to generate an interactive HTML portfolio dashboard + automated 1-week Post-Op Action Plan!

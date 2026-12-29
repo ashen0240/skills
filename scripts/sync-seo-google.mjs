@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getGoogleSaToken } from './lib/google-sa-auth.mjs';
 
@@ -44,6 +44,17 @@ const CANONICAL_CUSTOM_DIMENSIONS = [
   { parameterName: 'metric_name', displayName: 'Web Vital Metric' },
   { parameterName: 'metric_rating', displayName: 'Web Vital Rating' },
   { parameterName: 'target_domain', displayName: 'Sibling Target Domain' },
+  { parameterName: 'route', displayName: 'App Route' },
+  { parameterName: 'viewport_class', displayName: 'Viewport Class' },
+  { parameterName: 'is_webview', displayName: 'In App WebView' },
+  { parameterName: 'input_mode', displayName: 'Input Mode' },
+  { parameterName: 'is_sample', displayName: 'Is Sample Input' },
+];
+
+const CANONICAL_CUSTOM_METRICS = [
+  { parameterName: 'ms_to_first_action', displayName: 'Time to First Action', measurementUnit: 'MILLISECONDS' },
+  { parameterName: 'ms_since_load', displayName: 'Time Since Input Load', measurementUnit: 'MILLISECONDS' },
+  { parameterName: 'metric_value', displayName: 'Web Vital Value', measurementUnit: 'STANDARD' },
 ];
 
 const args = process.argv.slice(2);
@@ -262,6 +273,35 @@ async function syncGa4(token) {
     }
   }
 
+  // Provision 3 canonical custom metrics
+  const cmList = await gFetch(token, `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/customMetrics`);
+  const existingMetrics = new Set((cmList.json?.customMetrics || []).map((c) => c.parameterName));
+  out.metricsCreated = 0;
+  out.metricsTotal = existingMetrics.size;
+
+  for (const met of CANONICAL_CUSTOM_METRICS) {
+    if (existingMetrics.has(met.parameterName)) continue;
+    const createMet = await gFetch(
+      token,
+      `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/customMetrics`,
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          parameterName: met.parameterName,
+          displayName: met.displayName,
+          scope: 'EVENT',
+          measurementUnit: met.measurementUnit,
+        }),
+      },
+    );
+    if (createMet.ok) {
+      out.metricsCreated++;
+      out.metricsTotal++;
+    } else {
+      out.notes.push(`Metric ${met.parameterName} HTTP ${createMet.status}: ${createMet.json?.error?.message || ''}`);
+    }
+  }
+
   // Mark output_exported as Key Event
   const keRes = await gFetch(
     token,
@@ -331,6 +371,57 @@ async function upsertObservabilitySitesRow(token, ga4PropertyId, cfZoneId) {
   return out;
 }
 
+function upsertWebToolMetricsRegistry(ga4PropertyId, cfZoneId) {
+  const candidates = [
+    resolve(appDir, '..', 'web-tool-metrics', 'src', 'config', 'products.json'),
+    resolve(REPO_ROOT, '..', 'web-apps', 'apps', 'web-tool-metrics', 'src', 'config', 'products.json'),
+  ];
+  const registryPath = candidates.find((p) => existsSync(p));
+  if (!registryPath) return { updated: false, reason: 'products.json not found' };
+
+  const list = JSON.parse(readFileSync(registryPath, 'utf8'));
+  const slug = basename(appDir).toLowerCase();
+  const publicRoutes = (seoConfig.routes || [])
+    .filter((r) => r.noindex !== true)
+    .map((r) => (!r.path || r.path === '/' ? '/' : `/${r.path.replace(/^\/+|\/+$/g, '')}/`));
+  const knownSpokes = publicRoutes.length > 0 ? publicRoutes : ['/'];
+  const firstSpoke = knownSpokes.find((s) => s !== '/');
+  const canaryPaths = ['/', '/sitemap.xml', ...(firstSpoke ? [firstSpoke] : [])];
+  const palette = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#f97316'];
+
+  const idx = list.findIndex((p) => p.id === slug || p.domain === domain);
+  if (idx >= 0) {
+    list[idx] = {
+      ...list[idx],
+      id: slug,
+      name: brandName,
+      domain,
+      ga4PropertyId: ga4PropertyId || list[idx].ga4PropertyId || '',
+      gscSiteUrl,
+      cfZoneId: cfZoneId || list[idx].cfZoneId || '',
+      canaryPaths,
+      knownSpokes,
+      live: true,
+    };
+  } else {
+    list.push({
+      id: slug,
+      name: brandName,
+      domain,
+      ga4PropertyId: ga4PropertyId || '',
+      gscSiteUrl,
+      cfZoneId: cfZoneId || '',
+      canaryPaths,
+      knownSpokes,
+      accent: palette[list.length % palette.length],
+      live: true,
+    });
+  }
+
+  writeFileSync(registryPath, `${JSON.stringify(list, null, 2)}\n`, 'utf8');
+  return { updated: true, path: registryPath };
+}
+
 async function main() {
   const token = await getGoogleSaToken(SCOPES);
   const cfZoneId = await resolveCfZoneId();
@@ -341,6 +432,7 @@ async function main() {
     report.gsc = await ensureGscVerifiedAndSitemap(token, cfZoneId);
     report.ga4 = await syncGa4(token);
     report.sheet = await upsertObservabilitySitesRow(token, report.ga4.propertyId, cfZoneId);
+    report.dashboardRegistry = upsertWebToolMetricsRegistry(report.ga4.propertyId, cfZoneId);
   }
   if (!noInspect) {
     report.urlInspection = await inspectGscUrls(token);
@@ -357,13 +449,16 @@ async function main() {
     for (const n of report.gsc.notes) console.log(`    - ${n}`);
   }
   if (report.ga4) {
-    console.log(`  GA4 Property: ${report.ga4.propertyId || 'NOT FOUND'} (${measurementId}) | Dims: ${report.ga4.dimensionsTotal} (+${report.ga4.dimensionsCreated} new) | KeyEvent: ${report.ga4.keyEventOk ? 'OK' : 'NO'}`);
+    console.log(`  GA4 Property: ${report.ga4.propertyId || 'NOT FOUND'} (${measurementId}) | Dims: ${report.ga4.dimensionsTotal} (+${report.ga4.dimensionsCreated} new) | Metrics: ${report.ga4.metricsTotal || 0} (+${report.ga4.metricsCreated || 0} new) | KeyEvent: ${report.ga4.keyEventOk ? 'OK' : 'NO'}`);
     console.log(`  GA4 7-Day: users=${report.ga4.users7d}, sessions=${report.ga4.sessions7d}, pageviews=${report.ga4.pageviews7d}`);
     for (const n of report.ga4.notes) console.log(`    - ${n}`);
   }
   if (report.sheet) {
     console.log(`  Observability Hub Sites Tab: ${report.sheet.updated ? 'UPDATED' : 'FAILED'}`);
     for (const n of report.sheet.notes) console.log(`    - ${n}`);
+  }
+  if (report.dashboardRegistry) {
+    console.log(`  Web Tool Metrics Registry: ${report.dashboardRegistry.updated ? 'UPDATED (products.json)' : report.dashboardRegistry.reason}`);
   }
   if (report.urlInspection) {
     console.log(`  GSC URL Inspection (${report.urlInspection.length} URLs):`);

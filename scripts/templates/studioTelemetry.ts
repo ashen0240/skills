@@ -127,10 +127,24 @@ export interface StudioTelemetryConfig {
   readonly trackAutoAppOpen?: boolean;
 }
 
+const ALLOWED_ATTRIBUTION_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'ref',
+]);
+
 export function getStudioMeasurementId(): string {
   const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
   const raw = (env.VITE_GA4_MEASUREMENT_ID || env.VITE_GA_MEASUREMENT_ID || '').trim();
-  return GA_MEASUREMENT_ID_RE.test(raw) ? raw : '';
+  if (GA_MEASUREMENT_ID_RE.test(raw)) return raw;
+  if (typeof document !== 'undefined') {
+    const domId = (document.querySelector('script[data-ga-id]')?.getAttribute('data-ga-id') || '').trim();
+    if (GA_MEASUREMENT_ID_RE.test(domId)) return domId;
+  }
+  return '';
 }
 
 export function getQueryStrippedRoute(): string {
@@ -142,6 +156,22 @@ export function getQueryStrippedRoute(): string {
 export function getQueryStrippedPageLocation(): string {
   if (typeof window === 'undefined') return '';
   return `${window.location.origin}${window.location.pathname}`;
+}
+
+export function getAttributionSafePageLocation(): string {
+  if (typeof window === 'undefined') return '';
+  const base = `${window.location.origin}${window.location.pathname}`;
+  if (!window.location.search) return base;
+  const incoming = new URLSearchParams(window.location.search);
+  const kept = new URLSearchParams();
+  for (const [k, v] of incoming.entries()) {
+    const key = k.toLowerCase();
+    if (ALLOWED_ATTRIBUTION_PARAMS.has(key) && SAFE_TOKEN_RE.test(v)) {
+      kept.set(key, v);
+    }
+  }
+  const qs = kept.toString();
+  return qs ? `${base}?${qs}` : base;
 }
 
 export function detectViewportClass(): 'mobile' | 'desktop' {
@@ -538,36 +568,43 @@ export function initStudioTelemetry(config: StudioTelemetryConfig = {}): void {
   initialized = true;
   bootTimestampMs = Date.now();
 
-  window.dataLayer = window.dataLayer || [];
-  if (typeof window.gtag !== 'function') {
-    window.gtag = function gtagProxy() {
-      // gtag.js requires [object Arguments] entries, ignoring plain Arrays.
-      // eslint-disable-next-line prefer-rest-params
-      window.dataLayer?.push(arguments);
-    };
-  }
+  const alreadyBootstrappedByConsentInit = Boolean(
+    typeof window.gtag === 'function' &&
+      document.querySelector('script[src*="googletagmanager.com/gtag/js"]'),
+  );
 
-  window.gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: config.consentDefault ?? 'granted',
-    wait_for_update: 500,
-  });
+  if (!alreadyBootstrappedByConsentInit) {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function gtagProxy() {
+        // gtag.js requires [object Arguments] entries, ignoring plain Arrays.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
+      };
+    }
 
-  window.gtag('js', new Date());
-  window.gtag('config', measurementId, {
-    page_location: getQueryStrippedPageLocation(),
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: config.consentDefault ?? 'granted',
+      wait_for_update: 500,
+    });
 
-  if (!document.getElementById('ga4-gtag-script')) {
-    const script = document.createElement('script');
-    script.id = 'ga4-gtag-script';
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-    document.head.appendChild(script);
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, {
+      page_location: getAttributionSafePageLocation(),
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+
+    if (!document.getElementById('ga4-gtag-script')) {
+      const script = document.createElement('script');
+      script.id = 'ga4-gtag-script';
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.appendChild(script);
+    }
   }
 
   if (config.trackAutoAppOpen !== false) {

@@ -271,12 +271,26 @@ for (const route of config.routes || []) {
             .join('')}</dl></div>`
         : '';
 
+    const siblingLinks = (config.routes || [])
+      .filter((r) => r.noindex !== true && normalizePath(r.path) !== normPath)
+      .map((r) => {
+        const p = normalizePath(r.path);
+        const label = r.h1 || r.title || (p === '/' ? brandName : p.replace(/^\/|\/$/g, ''));
+        return `<a href="${escHtml(p)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(label)}</a>`;
+      });
+    const relatedNav =
+      siblingLinks.length > 0
+        ? `<nav id="seo-related-tools" aria-label="Explore ${escHtml(brandName)} Tools" style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(148,163,184,0.18)"><h3 style="font-size:0.95rem;font-weight:700;margin:0 0 10px">Explore ${escHtml(brandName)} Tools</h3><ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.9rem">${siblingLinks
+            .map((a) => `<li>${a}</li>`)
+            .join('')}</ul></nav>`
+        : '';
+
     const customEditorial = route.editorialHtml || '';
     const editorialSection =
       `<section id="seo-editorial" aria-label="Methodology, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6">` +
       `<h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${whyBlock}${specTableBlock}${customEditorial}${faqDl}</section>`;
+      `${whyBlock}${specTableBlock}${customEditorial}${faqDl}${relatedNav}</section>`;
     html = html.replace('</body>', `  ${editorialSection}\n</body>`);
   }
 

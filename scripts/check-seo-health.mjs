@@ -139,9 +139,16 @@ async function auditApp(appDir, obsSites) {
 
   const sitemapUrls = (sitemap.text.match(/<loc>/g) || []).length;
   const obsRow = obsSites.rows.find((r) => r.domain === domain) || null;
+  const spokePaths = (config.routes || [])
+    .filter((r) => r.noindex !== true && r.path && r.path !== '/')
+    .map((r) => `/${r.path.replace(/^\/+|\/+$/g, '')}/`);
+  const missingStaticLinks = home.ok
+    ? spokePaths.filter((p) => !home.text.includes(`href="${p}"`) && !home.text.includes(`href="${siteUrl}${p}"`))
+    : [];
 
   const issues = [];
   if (!home.ok) issues.push(`Homepage HTTP ${home.status}`);
+  if (missingStaticLinks.length > 0) issues.push(`Homepage missing static HTML <a href> links to spokes: ${missingStaticLinks.join(', ')}`);
   if (!robots.ok) issues.push(`robots.txt HTTP ${robots.status}`);
   if (!sitemap.ok || sitemapUrls === 0) issues.push(`sitemap.xml HTTP ${sitemap.status} (${sitemapUrls} URLs)`);
   if (!llms.ok) issues.push(`llms.txt HTTP ${llms.status}`);

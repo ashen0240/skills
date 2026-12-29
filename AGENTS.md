@@ -2,6 +2,18 @@
 
 This repository is the canonical studio hub for both the **Website workflow (`studio-pipeline`, `impeccable-ui`)** and the **Reels workflow (`viral-remotion-reels`, `ig-reels-scout`, `reels-factory`)**.
 
+## 0. Studio Core Principles (ALL Agents, ALL Sessions)
+- **Goal-oriented over literal:** Always solve for the underlying goal, not just the literal request—surface root causes, missed blockers, and better paths automatically.
+- **Bias for action:** Execute safe, reversible fixes and improvements immediately instead of over-discussing or asking unnecessary permission; pause only for destructive, billing, or explicit creative/business gates.
+- **Clear, concise, zero fluff:** Short, direct responses and lean code. No filler or over-engineering.
+- **Maximum autonomy, proof before escalation:** Automate everything possible first; never ask the user to act without proving the exact blocker (HTTP status, missing scope, or hard external boundary).
+- **Compound workflows over one-off fixes:** Whenever you catch a gap or repeated step, bake the fix into `ashen0240/skills` scripts/rules so every future app inherits it.
+- **Verify mechanically, never assume:** Fail loudly on broken gates (`verify-repo-gates.mjs`, `check-seo-health.mjs`, `curl`/`dig`, live API checks)—never report `HEALTHY` on silent `0`s.
+- **Security by default & radical honesty:** Zero committed secrets, least-privilege keys, strict `public/_headers` CSP, fail-closed auth on private tools, and straight answers on real gaps.
+- **Single source of truth & clean naming:** 1:1 `Brand = Domain = Slug`, delete stale projects/artifacts, keep `STUDIO_TODO.md` + Google Doc synced.
+- **Agent-editable, `$0/mo` lean tooling:** Prefer code-backed, mobile-ready tools agents can edit directly over manual drag-and-drop UIs.
+- **High craft, data-driven, reversible:** Ship complete non-slop v1s, measure real GA4/GSC/funnel signals, keep Git clean and every deploy easy to roll back, and keep scheduled automations paused until explicitly enabled.
+
 ## 1. Automatic First-Turn GitHub Sync & Remote Cloud Agent Bootstrap
 GitHub (`ashen0240/skills` and `ashen0240/web-apps`) is the **only source of truth**. At the start of every session (and whenever resuming a paused session), pull the latest workflows and code from GitHub first:
 ```bash
@@ -30,3 +42,10 @@ Then, if `~/.gemini/config/skills/viral-remotion-reels/SKILL.md` or `reels-facto
   - Website PDFs & QA bot reports -> `My Drive > work > Products/<ProductName>/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`
   - Final Reels `.mp4`s -> top-level `Reels/` and covers/contact sheets/audit JSONs -> `Reels/Storyboards/` via `node ~/repos/skills/scripts/sync-artifacts-drive.mjs reels <localOutDir> <driveReelsFolderId>`
 - **Never commit or print secrets:** `.env` files are gitignored and blocked by `sync-skills-remote.sh`. To update the private Drive secrets vault after rotating keys locally, run `node ~/repos/skills/scripts/hydrate-remote.mjs --push-secrets`.
+
+## 4. Studio Ops & Automation Map (Quick Routing)
+- **Live Metrics Dashboard (`Web Tool Metrics`):** `ashen0240/web-apps/apps/web-tool-metrics` → `https://web-tool-metrics.pages.dev` (Grafana-style GA4 + GSC dashboard; edit code + redeploy via Cloudflare Pages).
+- **Master To-Do List (Single Source of Truth):** `ashen0240/skills/STUDIO_TODO.md` synced to Google Doc `1uWvhyjsgxbMgkUGlTz83e6bnblqGawWuXfN8Xt_-PrY` (`gdocs mutate sync`). Update **both** whenever tasks change.
+- **Zero-Click Google SEO/GA4/Sheets Sync:** `node scripts/sync-seo-google.mjs <appDir>` (auto-hydrates `studio-seo-sa.json` from Drive `_Secrets` ID `1AdP4dsLbOUfCdcbGLsUagkY5b4rqh-9P`), `setup-seo-dns.mjs`, and `check-seo-health.mjs`.
+- **Observability Hub Sheet:** `1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA` (`Sites` tab + `StudioObservabilityHub.gs`).
+- **Weekly Security & SEO Bots:** Staged & paused in Antigravity triggers + `web-apps/.github/workflows/weekly-{security,seo}-bot.yml` (do not enable until requested).
