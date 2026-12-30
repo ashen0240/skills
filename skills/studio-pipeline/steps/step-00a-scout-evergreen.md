@@ -32,6 +32,7 @@ node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --m
 
 ## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 12,000` Cluster Floor)
 - Scan `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.
+- **Anti-Conflation Rule (MANDATORY):** The `≥ 3,000` primary / `≥ 12,000` cluster Bing 90d exact floor MUST apply to the **actual interactive/tool/game query itself** (verified via `seo-demand-audit.mjs` or Bing `GetRelatedKeywords`), **NEVER** to a generic navigational brand (`petit planet`) or encyclopedia/shopping head term (`famous landmarks`, `laminate flooring`) whose actual tool/quiz sub-queries have `0` volume.
 - **Do NOT stop early with `0` on the first batch** if you haven't checked a second random batch: if Batch 1 yields `0` valid interactive web-app angles, re-run `scout-evergreen-seeds.mjs` up to **3 total passes** to hunt for **`1–3` net-new candidates** whose combined cluster clears **`≥ 12,000` Bing 90d exact** (`≥ 3,000` on primary; or `≥ 1,500` for repeat-habit daily games).
 - If after 3 full passes `0` genuine candidates clear the traffic + SERP bar, stop honestly with `"candidates": []` and `"shortfallReason"`.
 
