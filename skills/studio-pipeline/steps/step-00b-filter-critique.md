@@ -43,11 +43,14 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
 
 ---
 
-## Stage 3: Human Gate Artifact (Fast 30-Second Approval)
-Deliver **one single scannable artifact** per passing batch (never a multi-page essay):
-1. **Primary Artifact — `Studio Idea Queue` Row + Linked 1-Page Idea Card PDF (`00A-Idea-<slug>.pdf` in `My Drive > work > Products/Idea-Queue/`):**
-   - **Block 1 — Verdict & `.com` Lock:** Unregistered `.com` (`RDAP 404`), primary query, Track (`A: ≤6h` vs. `B: Evergreen`), Competition Tier, **Est. `$X/day` Profit**, and Blind Critic Scores (`A: X% / B: Y%`).
-   - **Block 2 — 6-Gate Proof Receipts:** Catalyst/Trends numbers (Track A) or cluster search volume (Track B) + live Top-5 competitor URLs, DR scores, and specific flaws.
-   - **Block 3 — Monetization Plan:** **Ads-only**, **Free Core + Day-1 `$9–$49` Stripe Pass**, or **Hybrid**—with exact `Views × $/Visitor` math and the exact free-vs-paid boundary.
-   - **Block 4 — Launch & Unattended-QA Contract:** Top 3–5 initial routes, Day-1 Bing/IndexNow + sibling crawl link (+ optional `$20` `≤$0.40`-CPC ads test), mature `≥1k★` library/W3C API, and the exact synthetic-fixture test oracle assertion.
-2. **Human Decision (30 sec):** Reply **`GO <slug>`** (auto-advances straight into `Step 01` / build) or **`PASS <slug>`** (archives in queue).
+## Stage 3: Human Gate Artifact — 1-Page Go / No-Go Idea Card *(Generated ONLY After Both Critics `>=85%`)*
+Deliver **one ultra-skimmable 1-Page Go/No-Go Idea Card** per passing survivor (strictly **≤300 words, 1 page max**, never a multi-page essay) using [`templates/idea-card-template.md`](../templates/idea-card-template.md):
+- **Where It Saves:** Export via `export-step-pdf.mjs` to `My Drive > work > Products/Idea-Queue/00A-Idea-<slug>.pdf` AND paste the concise Markdown card directly in chat so the founder can grade it in 30 seconds.
+- **6 Fixed Blocks (Always in This Exact Order):**
+  1. **Header Strip:** Verified `.com` (`RDAP 404`), Track (`A: ≤6h` vs. `B: Evergreen`), Competition Tier, **Est. `$X/day` Profit**, and Blind Critic Scores (`A: X% | B: Y%`).
+  2. **The Idea (2 lines):** Literal `Input X → Browser Output Y` + why a live UI beats a 2-sentence AI summary.
+  3. **Target Keywords & Demand Proof:** Primary keyword + Top 3–5 sub-keywords + hard volume or zero-day catalyst receipt.
+  4. **Expected Traffic & Profitability Math:** 2-row table (`Conservative #3–#5` vs. `Target #1–#3`) showing `Daily Views × $/Visitor = Daily & Monthly Profit`.
+  5. **Business Model:** Exact mode (**Display Ads**, **Free Core + Day-1 `$9–$49` Stripe Pass**, or **Hybrid**), exact free-vs-paid boundary, and Day-1 web discovery plan.
+  6. **Competition Snapshot + Unattended-QA & #1 Risk:** Live `#1–#5` table (`Domain | DR | Weakness`), mature library + synthetic-fixture QA oracle, and the single sharpest risk Critics flagged.
+- **Human Decision (30 sec):** Reply **`GO <slug>`** (auto-advances into `Step 01` / build) or **`NO-GO <slug>`** (archives in queue).
