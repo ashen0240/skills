@@ -16,19 +16,16 @@
  *       (If Google AIO appears at 4% CTR, cluster floor is 2.5x higher: ≥ 30,000 Bing 90d exact.
  *        Repeat-habit daily games are exempt down to ≥ 1,500 Bing 90d exact due to direct return visits.)
  *
- * How it works:
- *   1. Loads `scripts/data/english-20k-clean.txt` (17,472 words: Google 20k corpus minus swears,
- *      grammar glue & pure first names + 480 modern games/platforms/creator/SaaS/file-format ecosystems).
- *   2. Samples 70% from top half (1k–10k + modern ecosystems) and 30% from bottom half (10k–20k)
- *      in batches of 30 random words (never repeating within a run).
- *   3. Expands each word via Bing Webmaster `GetRelatedKeywords` (`$BING_WEBMASTER_API_KEY`) for real 90d impressions.
- *   4. Only filters out queries below `--min-bing-exact` (default 3000) and already-evaluated entries in
- *      `STUDIO_IDEA_LEDGER.jsonl`. Loops up to `--max-batches=4` until `--target=30` net-new queries are found.
+ * Rate-Limit Resilience:
+ *   - Adaptive RatePacer (AIMD): honors Retry-After, retries 429/503/ThrottleUser/ThrottleIP with exponential
+ *     jitter backoff, automatically slows down global pacing whenever retries occur, and trips a circuit
+ *     breaker on sustained throttling instead of hammering endpoints.
+ *   - 24h local Bing disk cache (`/tmp/bing-kw-cache.json`) eliminates duplicate Bing quota burn.
  *
  * Usage:
  *   node scripts/scout-evergreen-seeds.mjs --out=/tmp/evergreen-traffic-seeds.json
  *   node scripts/scout-evergreen-seeds.mjs --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4
- *   node scripts/scout-evergreen-seeds.mjs --words="roblox,rhythm,crochet" --min-bing-exact=1500
+ *   node scripts/scout-evergreen-seeds.mjs --drill="roblox" --min-bing-exact=3000 --out=/tmp/evergreen-drill.json
  */
 
 import fs from 'node:fs';
@@ -41,21 +38,109 @@ const __dirname = path.dirname(__filename);
 
 const BING_API_KEY = (process.env.BING_WEBMASTER_API_KEY || '').trim();
 const DEFAULT_DICT_PATH = path.join(__dirname, 'data', 'english-20k-clean.txt');
+const DEFAULT_CACHE_PATH = '/tmp/bing-kw-cache.json';
+const CACHE_TTL_MS = 24 * 3600_000;
 const STOPWORDS = new Set(['a', 'an', 'the', 'to', 'for', 'of', 'in', 'on', 'with', 'and', 'or', 'free', 'online', 'tool']);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+class AdaptivePacer {
+  constructor(name, { initialDelayMs = 60, minDelayMs = 40, maxDelayMs = 2500, maxRetries = 3, breakerThreshold = 5 } = {}) {
+    this.name = name;
+    this.delayMs = initialDelayMs;
+    this.minDelayMs = minDelayMs;
+    this.maxDelayMs = maxDelayMs;
+    this.maxRetries = maxRetries;
+    this.breakerThreshold = breakerThreshold;
+    this.consecutiveOk = 0;
+    this.consecutiveHardFails = 0;
+    this.retries = 0;
+    this.throttledHits = 0;
+    this.tripped = false;
+  }
+
+  async fetchJson(url, timeoutMs = 8000) {
+    if (this.tripped) return { ok: false, status: 429, error: `${this.name}: circuit breaker tripped`, data: null };
+
+    for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+      if (this.delayMs > 0) await sleep(this.delayMs + Math.floor(Math.random() * 40));
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+        const text = await res.text();
+        const isBingThrottle = /ThrottleUser|ThrottleIP/i.test(text);
+
+        if (res.status === 429 || res.status === 503 || isBingThrottle) {
+          this.throttledHits++;
+          this.consecutiveOk = 0;
+          // Multiplicative slow-down: double global pace whenever we see throttling
+          this.delayMs = Math.min(this.maxDelayMs, Math.max(250, Math.round(this.delayMs * 2)));
+          if (attempt < this.maxRetries) {
+            this.retries++;
+            const retryAfterSec = Number(res.headers.get('retry-after') || 0);
+            const backoffMs = retryAfterSec > 0
+              ? Math.min(10000, retryAfterSec * 1000)
+              : Math.min(6000, 800 * (2 ** attempt) + Math.floor(Math.random() * 300));
+            await sleep(backoffMs);
+            continue;
+          }
+          this.consecutiveHardFails++;
+          if (this.consecutiveHardFails >= this.breakerThreshold) this.tripped = true;
+          return { ok: false, status: res.status, error: isBingThrottle ? 'Bing Throttle' : `HTTP ${res.status}`, data: null };
+        }
+
+        if (!res.ok) {
+          return { ok: false, status: res.status, error: `HTTP ${res.status}`, data: null };
+        }
+
+        const data = JSON.parse(text);
+        this.consecutiveHardFails = 0;
+        this.consecutiveOk++;
+        // Additive recovery: gently speed back up after 10 clean responses
+        if (this.consecutiveOk >= 10 && this.delayMs > this.minDelayMs) {
+          this.delayMs = Math.max(this.minDelayMs, Math.round(this.delayMs * 0.85));
+          this.consecutiveOk = 0;
+        }
+        return { ok: true, status: res.status, error: null, data };
+      } catch (err) {
+        this.consecutiveOk = 0;
+        if (attempt < this.maxRetries) {
+          this.retries++;
+          this.delayMs = Math.min(this.maxDelayMs, Math.round(this.delayMs * 1.5));
+          await sleep(600 * (attempt + 1));
+          continue;
+        }
+        return { ok: false, status: 0, error: err.message, data: null };
+      }
+    }
+    return { ok: false, status: 0, error: 'exhausted retries', data: null };
+  }
+
+  stats() {
+    return {
+      finalDelayMs: this.delayMs,
+      retries: this.retries,
+      throttledHits: this.throttledHits,
+      circuitBreakerTripped: this.tripped,
+    };
+  }
+}
 
 function parseArgs(argv) {
   const opts = {
     words: null,
     drill: null,
-    drillMinFreq: 25, // All common 2-letter word starts occurring >=25x in english-20k-clean.txt (~120-150 bigrams)
-    drillBingLimit: 40, // Max unique autocomplete child phrases to expand via Bing
+    drillMinFreq: 25,
+    drillBigrams: null, // null = all common 2-letter prefixes (~142), or pass --drill-bigrams=60
+    drillBingLimit: 40,
     dictPath: DEFAULT_DICT_PATH,
+    cachePath: DEFAULT_CACHE_PATH,
+    noCache: false,
     batchSize: 30,
     maxBatches: 4,
     target: 40,
-    minBingExact: 3000, // Derived from $30/d floor -> 75k/mo cluster -> >=12k cluster / >=3k primary Bing 90d exact
+    minBingExact: 3000,
     maxResults: 120,
-    concurrency: 6,
+    concurrency: 5,
     ledgerPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_IDEA_LEDGER.jsonl'),
     out: null,
   };
@@ -66,10 +151,14 @@ function parseArgs(argv) {
       opts.drill = arg.slice('--drill='.length).trim().toLowerCase();
     } else if (arg.startsWith('--drill-min-freq=')) {
       opts.drillMinFreq = Math.max(5, Number(arg.split('=')[1]) || 25);
+    } else if (arg.startsWith('--drill-bigrams=')) {
+      opts.drillBigrams = Math.max(10, Number(arg.split('=')[1]) || 60);
     } else if (arg.startsWith('--drill-bing-limit=')) {
       opts.drillBingLimit = Math.max(10, Number(arg.split('=')[1]) || 40);
     } else if (arg.startsWith('--dict=')) {
       opts.dictPath = arg.slice('--dict='.length).trim();
+    } else if (arg === '--no-cache') {
+      opts.noCache = true;
     } else if (arg.startsWith('--batch-size=')) {
       opts.batchSize = Math.max(5, Number(arg.split('=')[1]) || 30);
     } else if (arg.startsWith('--max-batches=')) {
@@ -81,7 +170,7 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--max=')) {
       opts.maxResults = Number(arg.split('=')[1]) || 120;
     } else if (arg.startsWith('--concurrency=')) {
-      opts.concurrency = Math.max(1, Math.min(10, Number(arg.split('=')[1]) || 6));
+      opts.concurrency = Math.max(1, Math.min(8, Number(arg.split('=')[1]) || 5));
     } else if (arg.startsWith('--ledger=')) {
       opts.ledgerPath = arg.slice('--ledger='.length).trim();
     } else if (arg.startsWith('--out=')) {
@@ -103,6 +192,31 @@ function normKey(q) {
       .split(/\s+/)
       .filter((t) => t.length > 1 && !STOPWORDS.has(t))
   )].sort().join(' ');
+}
+
+function loadCache(cachePath) {
+  try {
+    if (!fs.existsSync(cachePath)) return {};
+    const parsed = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    const now = Date.now();
+    const fresh = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (v && typeof v.ts === 'number' && now - v.ts < CACHE_TTL_MS && Array.isArray(v.items)) {
+        fresh[k] = v;
+      }
+    }
+    return fresh;
+  } catch {
+    return {};
+  }
+}
+
+function saveCache(cachePath, cache) {
+  try {
+    fs.writeFileSync(cachePath, JSON.stringify(cache));
+  } catch {
+    // non-fatal
+  }
 }
 
 function loadBlockedLedgerSet(ledgerPath) {
@@ -155,29 +269,6 @@ async function mapPool(items, concurrency, fn) {
   return results;
 }
 
-async function fetchBingRelated(word) {
-  const startDate = isoDateDaysAgo(90);
-  const endDate = isoDateDaysAgo(1);
-  const url = `https://ssl.bing.com/webmaster/api.svc/json/GetRelatedKeywords?q=${encodeURIComponent(word)}&country=us&language=en-US&startDate=${startDate}&endDate=${endDate}&apikey=${encodeURIComponent(BING_API_KEY)}`;
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return { word, error: `HTTP ${res.status}`, items: [] };
-    const data = await res.json();
-    const rows = Array.isArray(data?.d) ? data.d : [];
-    return {
-      word,
-      error: null,
-      items: rows.map((r) => ({
-        query: String(r.Query || '').trim().toLowerCase(),
-        bing90dExact: Number(r.Impressions || 0),
-        bing90dBroad: Number(r.BroadImpressions || 0),
-      })),
-    };
-  } catch (err) {
-    return { word, error: err.message, items: [] };
-  }
-}
-
 function getCommonBigrams(dictWords, minFreq) {
   const counts = {};
   for (const w of dictWords) {
@@ -192,18 +283,6 @@ function getCommonBigrams(dictWords, minFreq) {
     .map(([bg]) => bg);
 }
 
-async function fetchGoogleAutocomplete(prefix) {
-  try {
-    const url = `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(prefix)}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data?.[1]) ? data[1].map((s) => String(s).trim().toLowerCase()).filter(Boolean) : [];
-  } catch {
-    return [];
-  }
-}
-
 async function main() {
   if (!BING_API_KEY) {
     console.error('❌ BING_WEBMASTER_API_KEY is not set in environment.');
@@ -212,6 +291,42 @@ async function main() {
 
   const opts = parseArgs(process.argv);
   const blockedLedger = loadBlockedLedgerSet(opts.ledgerPath);
+  const cache = opts.noCache ? {} : loadCache(opts.cachePath);
+  const bingPacer = new AdaptivePacer('bing', { initialDelayMs: 50, minDelayMs: 40, maxDelayMs: 2500 });
+  const acPacer = new AdaptivePacer('google_autocomplete', { initialDelayMs: 70, minDelayMs: 50, maxDelayMs: 2500 });
+
+  let cacheHits = 0;
+  let cacheDirty = false;
+
+  async function fetchBingRelated(word) {
+    if (!opts.noCache && cache[word]) {
+      cacheHits++;
+      return { word, error: null, items: cache[word].items };
+    }
+    const startDate = isoDateDaysAgo(90);
+    const endDate = isoDateDaysAgo(1);
+    const url = `https://ssl.bing.com/webmaster/api.svc/json/GetRelatedKeywords?q=${encodeURIComponent(word)}&country=us&language=en-US&startDate=${startDate}&endDate=${endDate}&apikey=${encodeURIComponent(BING_API_KEY)}`;
+    const res = await bingPacer.fetchJson(url, 8000);
+    if (!res.ok) return { word, error: res.error, items: [] };
+    const rows = Array.isArray(res.data?.d) ? res.data.d : [];
+    const items = rows.map((r) => ({
+      query: String(r.Query || '').trim().toLowerCase(),
+      bing90dExact: Number(r.Impressions || 0),
+      bing90dBroad: Number(r.BroadImpressions || 0),
+    }));
+    if (!opts.noCache) {
+      cache[word] = { ts: Date.now(), items };
+      cacheDirty = true;
+    }
+    return { word, error: null, items };
+  }
+
+  async function fetchGoogleAutocomplete(prefix) {
+    const url = `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(prefix)}`;
+    const res = await acPacer.fetchJson(url, 5000);
+    if (!res.ok) return [];
+    return Array.isArray(res.data?.[1]) ? res.data[1].map((s) => String(s).trim().toLowerCase()).filter(Boolean) : [];
+  }
 
   let dict = [];
   let topHalf = [];
@@ -222,19 +337,22 @@ async function main() {
       process.exit(1);
     }
     dict = fs.readFileSync(opts.dictPath, 'utf8').split(/\r?\n/).map((w) => w.trim()).filter(Boolean);
-    const splitIdx = Math.floor(dict.length * 0.55); // top ~10k + 480 modern ecosystems
+    const splitIdx = Math.floor(dict.length * 0.55);
     topHalf = dict.slice(0, splitIdx);
     bottomHalf = dict.slice(splitIdx);
   }
 
-  // --drill="<word>": expand `<word> <bigram>` across all common 2-letter prefixes via Google Autocomplete -> Bing
   let drillMeta = null;
   if (opts.drill) {
-    const bigrams = getCommonBigrams(dict, opts.drillMinFreq);
-    const acLists = await mapPool(bigrams, 8, (bg) => fetchGoogleAutocomplete(`${opts.drill} ${bg}`));
+    let bigrams = getCommonBigrams(dict, opts.drillMinFreq);
+    if (opts.drillBigrams && opts.drillBigrams < bigrams.length) {
+      // Shuffle and slice if a cap was requested
+      bigrams = [...bigrams].sort(() => Math.random() - 0.5).slice(0, opts.drillBigrams);
+    }
+    // Pace Google Autocomplete at concurrency=3 with adaptive slowdown on any 429
+    const acLists = await mapPool(bigrams, 3, (bg) => fetchGoogleAutocomplete(`${opts.drill} ${bg}`));
     const seenChild = new Set();
     const childSeeds = [];
-    // Round-robin pick 1st suggestion from each bigram first for maximum alphabetical diversity
     for (let rank = 0; rank < 3 && childSeeds.length < opts.drillBingLimit; rank++) {
       for (const list of acLists) {
         if (childSeeds.length >= opts.drillBingLimit) break;
@@ -250,6 +368,7 @@ async function main() {
       commonBigramsQueried: bigrams.length,
       autocompletePhrasesFound: new Set(acLists.flat()).size,
       childSeedsSentToBing: childSeeds.length,
+      autocompletePacer: acPacer.stats(),
     };
   }
 
@@ -264,6 +383,7 @@ async function main() {
   const maxLoops = opts.words ? 1 : opts.maxBatches;
 
   for (let b = 0; b < maxLoops; b++) {
+    if (bingPacer.tripped) break;
     batchesRun++;
     const batchWords = opts.words || sampleWeightedBatch(topHalf, bottomHalf, usedWords, opts.batchSize);
     wordsPolled.push(...batchWords);
@@ -307,7 +427,8 @@ async function main() {
     if (merged.size >= opts.target) break;
   }
 
-  // Cap at 5 queries per seed word so every sampled random word gets fair representation
+  if (cacheDirty) saveCache(opts.cachePath, cache);
+
   const perWordCount = {};
   const ranked = [...merged.values()]
     .sort((a, b) => b.bing90dExact - a.bing90dExact)
@@ -328,6 +449,10 @@ async function main() {
     clusterFloorBing90dExact: 12000,
     batchesRun,
     wordsPolled,
+    pacer: {
+      bing: bingPacer.stats(),
+      cacheHits,
+    },
     counts: {
       wordsSampled: wordsPolled.length,
       rawExpanded: totalRaw,
@@ -342,8 +467,8 @@ async function main() {
   if (opts.out) {
     fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
     fs.writeFileSync(opts.out, json);
-    console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minBingExact} Bing 90d exact (${wordsPolled.length} random words, ${batchesRun} batch(es)) to ${opts.out}`);
-    console.log(JSON.stringify(report.counts, null, 2));
+    console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minBingExact} Bing 90d exact (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
+    console.log(JSON.stringify({ ...report.counts, pacer: report.pacer }, null, 2));
   } else {
     console.log(json);
   }

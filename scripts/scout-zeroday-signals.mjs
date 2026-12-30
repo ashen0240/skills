@@ -122,6 +122,51 @@ async function pollGoogleTrendsRss(geos) {
   return headlineMap;
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchTextWithBackoff(url, { timeoutMs = 10000, maxRetries = 2 } = {}) {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if ((res.status === 429 || res.status === 503) && attempt < maxRetries) {
+        const retryAfterSec = Number(res.headers.get('retry-after') || 0);
+        const backoffMs = retryAfterSec > 0
+          ? Math.min(8000, retryAfterSec * 1000)
+          : 900 * (2 ** attempt) + Math.floor(Math.random() * 300);
+        await sleep(backoffMs);
+        continue;
+      }
+      if (!res.ok) return { ok: false, status: res.status, text: '', error: `HTTP ${res.status}` };
+      return { ok: true, status: res.status, text: await res.text(), error: null };
+    } catch (err) {
+      if (attempt < maxRetries) {
+        await sleep(700 * (attempt + 1));
+        continue;
+      }
+      return { ok: false, status: 0, text: '', error: err.message };
+    }
+  }
+  return { ok: false, status: 0, text: '', error: 'exhausted retries' };
+}
+
+function validateDs0Schema(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return 'empty ds:0 rows array';
+  const sample = rows.slice(0, 5);
+  const validCount = sample.filter((r) =>
+    Array.isArray(r) &&
+    typeof r[0] === 'string' && r[0].trim().length > 0 &&
+    typeof r[3]?.[0] === 'number' && r[3][0] > 1700000000 &&
+    typeof r[6] === 'number'
+  ).length;
+  if (validCount === 0) {
+    return 'ds:0 positional schema mismatch (Google may have reordered columns: expected row[0]=term, row[3][0]=epochSec, row[6]=volume)';
+  }
+  return null;
+}
+
 async function pollGoogleTrends(opts) {
   // Google Trends server only accepts hours in {4, 24, 48, 168}
   const serverHours = opts.hours <= 4 ? 4 : opts.hours <= 24 ? 24 : 48;
@@ -134,15 +179,12 @@ async function pollGoogleTrends(opts) {
     opts.geos.map(async (geo) => {
       try {
         const url = `https://trends.google.com/trending?geo=${encodeURIComponent(geo)}&hl=en-US&hours=${serverHours}`;
-        const res = await fetch(url, {
-          headers: { 'User-Agent': UA },
-          signal: AbortSignal.timeout(10000),
-        });
+        const res = await fetchTextWithBackoff(url, { timeoutMs: 10000, maxRetries: 2 });
         if (!res.ok) {
-          errors.push({ source: 'google_trends', geo, error: `HTTP ${res.status}` });
+          errors.push({ source: 'google_trends', geo, error: res.error });
           return;
         }
-        const html = await res.text();
+        const html = res.text;
         const m = html.match(/AF_initDataCallback\(\{key:\s*'ds:0'[\s\S]*?data:(\[[\s\S]*?\]),\s*sideChannel:/);
         if (!m) {
           errors.push({ source: 'google_trends', geo, error: 'ds:0 payload not found' });
@@ -150,6 +192,11 @@ async function pollGoogleTrends(opts) {
         }
         const parsed = JSON.parse(m[1]);
         const rows = parsed[1] || [];
+        const schemaErr = validateDs0Schema(rows);
+        if (schemaErr) {
+          errors.push({ source: 'google_trends', geo, error: schemaErr });
+          return;
+        }
 
         for (const row of rows) {
           const term = String(row[0] || '').trim();
