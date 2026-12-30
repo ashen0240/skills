@@ -45,25 +45,33 @@ const STOPWORDS = new Set(['a', 'an', 'the', 'to', 'for', 'of', 'in', 'on', 'wit
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 class AdaptivePacer {
-  constructor(name, { initialDelayMs = 60, minDelayMs = 40, maxDelayMs = 2500, maxRetries = 3, breakerThreshold = 5 } = {}) {
+  constructor(name, { initialQps = 0.5, minQps = 0.05, maxRetries = 3, breakerThreshold = 5 } = {}) {
     this.name = name;
-    this.delayMs = initialDelayMs;
-    this.minDelayMs = minDelayMs;
-    this.maxDelayMs = maxDelayMs;
+    this.qps = initialQps;
+    this.minQps = minQps;
     this.maxRetries = maxRetries;
     this.breakerThreshold = breakerThreshold;
-    this.consecutiveOk = 0;
+    this.nextSlotAt = 0;
     this.consecutiveHardFails = 0;
     this.retries = 0;
     this.throttledHits = 0;
     this.tripped = false;
   }
 
+  async waitForSlot() {
+    const intervalMs = Math.round(1000 / this.qps);
+    const now = Date.now();
+    const scheduled = Math.max(now, this.nextSlotAt);
+    this.nextSlotAt = scheduled + intervalMs;
+    const waitMs = scheduled - now;
+    if (waitMs > 0) await sleep(waitMs);
+  }
+
   async fetchJson(url, timeoutMs = 8000) {
     if (this.tripped) return { ok: false, status: 429, error: `${this.name}: circuit breaker tripped`, data: null };
 
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
-      if (this.delayMs > 0) await sleep(this.delayMs + Math.floor(Math.random() * 40));
+      await this.waitForSlot();
       try {
         const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
         const text = await res.text();
@@ -71,15 +79,14 @@ class AdaptivePacer {
 
         if (res.status === 429 || res.status === 503 || isBingThrottle) {
           this.throttledHits++;
-          this.consecutiveOk = 0;
-          // Multiplicative slow-down: double global pace whenever we see throttling
-          this.delayMs = Math.min(this.maxDelayMs, Math.max(250, Math.round(this.delayMs * 2)));
+          // Slow down global pace by 10% on every rate-limit hit
+          this.qps = Math.max(this.minQps, Number((this.qps * 0.9).toFixed(4)));
           if (attempt < this.maxRetries) {
             this.retries++;
             const retryAfterSec = Number(res.headers.get('retry-after') || 0);
             const backoffMs = retryAfterSec > 0
               ? Math.min(10000, retryAfterSec * 1000)
-              : Math.min(6000, 800 * (2 ** attempt) + Math.floor(Math.random() * 300));
+              : Math.min(8000, 1000 * (2 ** attempt) + Math.floor(Math.random() * 400));
             await sleep(backoffMs);
             continue;
           }
@@ -94,19 +101,12 @@ class AdaptivePacer {
 
         const data = JSON.parse(text);
         this.consecutiveHardFails = 0;
-        this.consecutiveOk++;
-        // Additive recovery: gently speed back up after 10 clean responses
-        if (this.consecutiveOk >= 10 && this.delayMs > this.minDelayMs) {
-          this.delayMs = Math.max(this.minDelayMs, Math.round(this.delayMs * 0.85));
-          this.consecutiveOk = 0;
-        }
         return { ok: true, status: res.status, error: null, data };
       } catch (err) {
-        this.consecutiveOk = 0;
         if (attempt < this.maxRetries) {
           this.retries++;
-          this.delayMs = Math.min(this.maxDelayMs, Math.round(this.delayMs * 1.5));
-          await sleep(600 * (attempt + 1));
+          this.qps = Math.max(this.minQps, Number((this.qps * 0.9).toFixed(4)));
+          await sleep(800 * (attempt + 1));
           continue;
         }
         return { ok: false, status: 0, error: err.message, data: null };
@@ -117,7 +117,8 @@ class AdaptivePacer {
 
   stats() {
     return {
-      finalDelayMs: this.delayMs,
+      finalQps: this.qps,
+      intervalMs: Math.round(1000 / this.qps),
       retries: this.retries,
       throttledHits: this.throttledHits,
       circuitBreakerTripped: this.tripped,
@@ -130,19 +131,20 @@ function parseArgs(argv) {
     words: null,
     drill: null,
     drillMinFreq: 25,
-    drillBigrams: null, // null = all common 2-letter prefixes (~142), or pass --drill-bigrams=60
+    drillBigrams: null,
     drillBingLimit: 40,
     dictPath: DEFAULT_DICT_PATH,
     cachePath: DEFAULT_CACHE_PATH,
     noCache: false,
     cursorPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_DICT_CURSOR.json'),
     noCursor: false,
+    qps: 0.5, // Default 0.5 QPS (1 request every 2s); auto-slows 10% on any rate-limit hit
     batchSize: 30,
     maxBatches: 4,
     target: 40,
     minBingExact: 3000,
     maxResults: 120,
-    concurrency: 5,
+    concurrency: 2,
     ledgerPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_IDEA_LEDGER.jsonl'),
     out: null,
   };
@@ -165,6 +167,8 @@ function parseArgs(argv) {
       opts.cursorPath = arg.slice('--cursor='.length).trim();
     } else if (arg === '--no-cursor') {
       opts.noCursor = true;
+    } else if (arg.startsWith('--qps=')) {
+      opts.qps = Math.max(0.05, Number(arg.split('=')[1]) || 0.5);
     } else if (arg.startsWith('--batch-size=')) {
       opts.batchSize = Math.max(5, Number(arg.split('=')[1]) || 30);
     } else if (arg.startsWith('--max-batches=')) {
@@ -176,7 +180,7 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--max=')) {
       opts.maxResults = Number(arg.split('=')[1]) || 120;
     } else if (arg.startsWith('--concurrency=')) {
-      opts.concurrency = Math.max(1, Math.min(8, Number(arg.split('=')[1]) || 5));
+      opts.concurrency = Math.max(1, Math.min(8, Number(arg.split('=')[1]) || 2));
     } else if (arg.startsWith('--ledger=')) {
       opts.ledgerPath = arg.slice('--ledger='.length).trim();
     } else if (arg.startsWith('--out=')) {
@@ -370,8 +374,8 @@ async function main() {
   const opts = parseArgs(process.argv);
   const blockedLedger = loadBlockedLedgerSet(opts.ledgerPath);
   const cache = opts.noCache ? {} : loadCache(opts.cachePath);
-  const bingPacer = new AdaptivePacer('bing', { initialDelayMs: 50, minDelayMs: 40, maxDelayMs: 2500 });
-  const acPacer = new AdaptivePacer('google_autocomplete', { initialDelayMs: 70, minDelayMs: 50, maxDelayMs: 2500 });
+  const bingPacer = new AdaptivePacer('bing', { initialQps: opts.qps, minQps: 0.05 });
+  const acPacer = new AdaptivePacer('google_autocomplete', { initialQps: Math.min(opts.qps, 0.25), minQps: 0.05 });
 
   let cacheHits = 0;
   let cacheDirty = false;
