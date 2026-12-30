@@ -12,6 +12,7 @@ Hunt creatively across **at least 4–5 completely unrelated verticals per run**
   node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="<seed1,seed2,...>" --competitors="<incumbent1>,<incumbent2>" --json --out=/tmp/evergreen-audit.json
   ```
 - **Example gap patterns to explore creatively:**
+  - *AI-tailwind "last-mile" tools* (workflows whose volume **grows** as AI produces more raw media/files/code/assets: visual finishing/cropping/diffing, audio/video/PDF cleaning, format/spec checks, or 100%-local tools for sensitive files people won't upload to cloud LLMs).
   - *Prose/Spreadsheet-to-Tool upgrades* (people currently downloading `.xlsx` files or reading 2,000-word blogs for an interactive task).
   - *Dated / paywalled / login-walled incumbents* (clunky 2010 utilities or desktop-download workflows a clean browser site replaces).
   - *Browser-native media, data & visual tools* (e.g., mic/webcam/audio/canvas/WASM utilities, file/schema inspectors, simulators).
@@ -44,4 +45,8 @@ Hunt creatively across **at least 4–5 completely unrelated verticals per run**
     ]
   }
   ```
-- Hand `/tmp/candidates-evergreen.json` directly to a **fresh, isolated Agent 2 (`step-00b-filter-critique.md`)**.
+- Deduplicate against the persistent idea ledger (`~/repos/web-apps/STUDIO_IDEA_LEDGER.jsonl` — never read the file into context) before handing off:
+  ```bash
+  node ~/repos/skills/scripts/idea-ledger.mjs filter /tmp/candidates-evergreen.json
+  ```
+- Hand the filtered `/tmp/candidates-evergreen.json` directly to a **fresh, isolated Agent 2 (`step-00b-filter-critique.md`)**.

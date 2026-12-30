@@ -1,15 +1,15 @@
 # Idea Go / No-Go Card — `<BrandName>` (`<slug>.com`)
 
-> **Track:** `A (≤6h Zero-Day)` | `B (Evergreen)` · **Tier:** `Easy (≥$100/d)` | `Medium (≥$350/d)` | `Hard (≥$1,000/d)` · **Est. Profit:** `$___/day ($___/mo)` · **Blind Critics:** `A: __% | B: __%` · **Domain:** `<slug>.com` (`RDAP 404` ✓, Multi-TLD Clean ✓)
+> **Track:** `A (≤6h Zero-Day)` | `B (Evergreen)` · **AI Trend:** `Tailwind` | `Neutral` · **Tier:** `Easy (≥$100/d)` | `Medium (≥$350/d)` | `Hard (≥$1,000/d)` · **Est. Profit:** `$___/day ($___/mo)` · **Blind Critics:** `A: __% | B: __%` · **Domain:** `<slug>.com` (`RDAP 404` ✓, Multi-TLD Clean ✓)
 
 ---
 
 ## 1. The Idea
 - **What It Does:** `<Input X>` → `<Browser Output Y>` (100% client-side, `$0/mo` infra).
-- **Why Live UI Wins:** `<1 sentence explaining why an interactive tool beats a 2-sentence AI summary or native SERP widget.>`
+- **Why Live UI Wins & AI Trajectory:** `<1 sentence explaining why an interactive UI beats a 1-prompt AI chat/Canvas or native SERP widget + why more AI usage grows (Tailwind) or sustains (Neutral) demand.>`
 
 ## 2. Target Keywords & Demand Proof
-- **Primary Keyword:** `<exact primary search query>`
+- **Primary Keyword:** `<exact primary search query>` (`AIO on SERP: Yes [4% CTR] | No [10% CTR]`)
 - **Top 3–5 Sub-Keywords:** `<kw2>`, `<kw3>`, `<kw4>`, `<kw5>`
 - **Demand Proof:** `<Track B: Keyword Planner / Bing cluster volume + seo-demand-audit.mjs receipt | Track A: Catalyst size (≥1M users / ★ per hr / Trends Past-4h ratio) + trigger URL>`
 
@@ -19,7 +19,7 @@
 | **Conservative (Rank #3–#5)** | `___ /day` | `$___` | **`$___ /day`** | `$___ /mo` |
 | **Target (Rank #1–#3)** | `___ /day` | `$___` | **`$___ /day`** | `$___ /mo` |
 
-*(Formula: `(Cluster Vol × 10% Top-3 CTR [20% #1 no-AIO] ÷ 30) × $/Visit` · **Tier-1 US/UK/CA/AU Share:** `__%` [discount non-Tier-1 `$/Visit` by `5×`] — clears Tier floor `≥$___/day`.)*
+*(Formula: `(Cluster Vol × Effective Top-3 CTR [10% No AIO [20% #1] | 4% w/ AIO] ÷ 30) × $/Visit` · **Tier-1 US/UK/CA/AU Share:** `__%` [discount non-Tier-1 `$/Visit` by `5×`] — clears Tier floor `≥$___/day`.)*
 
 ## 4. Business Model
 - **Mode:** `Display Ads Only` | `Free Core + Day-1 $9–$49 Stripe Pass` | `Hybrid`

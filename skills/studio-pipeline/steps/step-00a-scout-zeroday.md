@@ -11,7 +11,7 @@ Cast as wide a net as possible across **every** vertical—tech/AI, finance/taxe
   ```bash
   node ~/repos/skills/scripts/scout-zeroday-signals.mjs --hours=48 --min-stars=100 --min-stars-per-hr=15 --out=/tmp/candidates-zeroday-raw.json
   ```
-- **Examples of other reservoirs to explore creatively:** Google Trends `Past 4 hours` breakouts, regulatory/tax/fee/platform changelogs (e.g., Shopify, IRS/state rules, EU/ADA, Apple/Meta/YouTube), viral Reddit/X/HN/Product Hunt/TikTok threads where people ask *"is there an online tool for X?"*, newly dropped open-source CLI/Python repos, or newly announced file/data specs.
+- **Examples of other reservoirs to explore creatively:** Google Trends `Past 4 hours` breakouts, regulatory/tax/fee/platform changelogs (e.g., Shopify, IRS/state rules, EU/ADA, Apple/Meta/YouTube), **AI-tailwind "last-mile" breakouts** (new AI model/agent formats, specs, watermarks/metadata, or raw outputs creating immediate browser-tool demand to inspect, clean, crop, verify, or locally process), viral Reddit/X/HN/Product Hunt/TikTok threads where people ask *"is there an online tool for X?"*, newly dropped open-source CLI/Python repos, or newly announced file/data specs.
 
 ## 2. Quota & Honest-Shortfall Rule (`Min 10`, Target `10–20`)
 - Aim for **`10–20` distinct, high-signal Track A candidates** across multiple verticals (never 10 slight rewordings of the same trend).
@@ -41,4 +41,8 @@ Cast as wide a net as possible across **every** vertical—tech/AI, finance/taxe
     ]
   }
   ```
-- Hand `/tmp/candidates-zeroday.json` directly to a **fresh, isolated Agent 2 (`step-00b-filter-critique.md`)**.
+- Deduplicate against the persistent idea ledger (`~/repos/web-apps/STUDIO_IDEA_LEDGER.jsonl` — never read the file into context) before handing off:
+  ```bash
+  node ~/repos/skills/scripts/idea-ledger.mjs filter /tmp/candidates-zeroday.json
+  ```
+- Hand the filtered `/tmp/candidates-zeroday.json` directly to a **fresh, isolated Agent 2 (`step-00b-filter-critique.md`)**.
