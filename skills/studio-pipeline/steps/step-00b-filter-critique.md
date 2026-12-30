@@ -60,4 +60,6 @@ Deliver **one ultra-skimmable 1-Page Go/No-Go Idea Card** per passing survivor (
   ```bash
   node ~/repos/skills/scripts/idea-ledger.mjs record-batch /tmp/step-00b-outcomes.json
   ```
+- **Mandatory Executive Summary Grid (Always Output in Chat — Even on `0` Survivors):** For EVERY evaluated candidate, always present a single scannable Markdown table with these exact columns:
+  `| Query | Est. Traffic (Google/mo) | Est. Revenue ($/day) | Monetization Plan | AI / Trajectory (Bing 90d vs Prior) | Live Competitor Entrenchment | Verdict & Recommendation |`
 - **Human Decision (30 sec):** Reply **`GO <slug>`** (auto-advances into `Step 01` / build) or **`NO-GO <slug>`** (archives in queue & records `NO_GO` in ledger).
