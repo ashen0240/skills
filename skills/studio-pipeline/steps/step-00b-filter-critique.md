@@ -12,9 +12,9 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
 1. **Gate 1 — Legal, Rollover, Policy & `.com` (`Numeric / Binary`):**
    - **Pass:** `0` company brand trademarks (`OpenAI`, `Roblox`, `TikTok`, `Adobe`, etc.); `0` annual rollovers on DR-90 topics (`"2027 tax calculator"`); `0` DMCA/ripping, COPPA under-13 data collection, or AdSense/Stripe policy violations; AND `≥1` short (`≤16` chars, 2 simple words), self-explanatory `.com` passes `node ~/repos/skills/scripts/check-brand-availability.mjs <cands...> --strict-all-tlds` (`RDAP 404` + zero active `.net/.org/.co/.dev/.app/.io` competitor or local portfolio collision).
    - **Kill:** Any trademark, annual rollover, policy/legal blocker, or `0` clean `.com`s.
-2. **Gate 2 — Interactive Advantage (`Qualitative + Time`):**
-   - **Pass:** Live browser UI (tool, calculator, preview, recorder, game) processes user inputs/streams or saves `>15s` vs. reading text.
-   - **Kill:** `100%` answered by a 2-sentence AI summary or Google's built-in native SERP widget (`timer`, `FX lookup`).
+2. **Gate 2 — Interactive Advantage & Session Dwell (`Qualitative + Time`):**
+   - **Pass:** Live browser UI (tool, calculator, preview, recorder, game) processes user inputs/streams or saves `>15s` vs. reading text; **AND if monetized via Display Ads, expected active on-page dwell is `≥30–45s`** (required for header-bidding active-view ad refresh; Stripe-pass sites are exempt from dwell minimums).
+   - **Kill:** `100%` answered by a 2-sentence AI summary or Google's built-in native SERP widget (`timer`, `FX lookup`), OR `<15s` instant-bounce lookup on an Ad-only site.
 3. **Gate 3 — Unattended-QA Scope & `$0/mo` Infra (`3-Check Binary`):**
    - **Pass (ALL 3 TRUE):**
      1. Pure deterministic math/rules, standard W3C Web API, or mature library (`≥1k★` or `≥50k` npm dl/wk) running `100%` client-side on `$0/mo` static Cloudflare Pages with **zero `COOP/COEP` `SharedArrayBuffer` headers** that break display ad iframes.

@@ -23,6 +23,7 @@
 
 ## 4. Business Model
 - **Mode:** `Display Ads Only` | `Free Core + Day-1 $9–$49 Stripe Pass` | `Hybrid`
+- **Est. Session Dwell:** `<e.g. ~90s active tweaking/comparison — clears ≥30–45s ad-refresh bar | or N/A (Stripe pass)>`
 - **Free vs. Paid Line:** `<Exact everyday action that stays 100% free (no watermark) vs. exact batch/pro/export unlock if paid, or "100% free ad-supported" if Ads Only.>`
 - **Day-1 Discovery:** Instant Bing/IndexNow + GSC + sibling link` (+ shareable URL loop / optional $20 ≤$0.40-CPC test if applicable)`.
 
