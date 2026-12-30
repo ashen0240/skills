@@ -1,45 +1,53 @@
-# Step 00A-Evergreen — Agent 1B: Traffic-First Evergreen Scout (Track B)
+# Step 00A-Evergreen — Agent 1B: Unbiased Random-Dictionary, Traffic-First Evergreen Scout (Track B)
 
 **Cadence:** **Daily or Weekly** (scheduled trigger or on-demand).  
-**Role:** Traffic-first SERP-gap hunter ONLY — **never** self-grade final profit math or approve builds. Start from **real high-volume search traffic first** (never brainstorm tiny hobby micro-niches), find where Top-5 incumbents are **paywalled, watermarked, login-gated, upload-only, or static spreadsheets/forums**, and hand raw candidates to **Agent 2 (`step-00b-filter-critique.md`)**.
+**Role:** Traffic-first, zero-bias SERP-gap hunter ONLY — **never** self-grade final profit math or approve builds. Pull real high-volume search traffic from a **completely unbiased 17,472-word dictionary** (`english-20k-clean.txt`: Google 20k corpus minus swears, grammar glue, and pure first names + **480 modern games/platforms/creator/SaaS/file-format ecosystems**), inspect live Top-5 SERPs for unserved interactive web-app angles, and hand raw traffic-backed candidates to **Agent 2 (`step-00b-filter-critique.md`)**.
 
-## 1. Traffic-First Seed Mining (Mandatory Step 1 — `<4s`)
-Run the rotating `$0/mo` Bing Webmaster miner first. Every run automatically samples **5 random verticals** from a 12-vertical / 60-seed bank, strips trademarks/rollovers, excludes every blocked keyword in `STUDIO_IDEA_LEDGER.jsonl`, and returns **net-new queries ranked by real 90-day search impressions**:
+---
+
+## Threshold Derivation (Why `3,000` Primary / `12,000` Cluster Bing 90d Exact?)
+Derived directly from the **[Studio Core Business Model](https://docs.google.com/document/d/1EW1-m5EG7Lw7qg50Oe1HUoGVJQnUr6xYJm-88n5RppE/edit)** absolute floor (`$30/day` Easy SERP):
+- **Target:** `$30/day` = `$900/mo` ÷ `$0.12/visit` (Stripe Pass) = **`7,500` site visits/mo**.
+- **Search Volume Needed:** `7,500` visits/mo ÷ `10%` Top-3 CTR (No AIO) = **`75,000` Google cluster searches/mo**.
+- **Bing 90d → Google Monthly Formula:** Bing returns 90 days (3 months) of US exact impressions (~5%–8.3% of US Google volume):
+  $$\text{Est. Monthly Google Searches} = \frac{\text{Bing 90d Exact}}{3} \times (12\text{ to }20) = \text{Bing 90d Exact} \times (4\text{ to }6.7)$$
+- **Exact Floors:**
+  - **Combined Cluster (`primary + 3–5 sub-keywords`):** `75,000 ÷ 6.7 ≈ 11,200` → **`≥ 12,000` Bing 90d exact** *(or **`≥ 30,000`** if Google AIO appears at 4% CTR)*.
+  - **Single Primary Keyword (`25%–50%` of cluster):** **`≥ 3,000` Bing 90d exact** (`~12k–20k/mo` on 1 term alone).
+  - *(Repeat-habit daily games are exempt down to `≥ 1,500` Bing 90d exact because direct return visits multiply traffic.)*
+
+---
+
+## 1. Unbiased Traffic-First Mining (Mandatory Step 1 — `<4s`)
+Run the random-dictionary Bing Webmaster miner first. It samples **70% top-half (`1k–10k` + 480 modern ecosystems) / 30% bottom-half (`10k–20k`)**, has **zero** vertical boxes, **zero** `"calculator"`/`"converter"` steering, and **zero** post-Bing noise filtering — stripping only `< 3,000` Bing 90d exact and already-logged entries in `STUDIO_IDEA_LEDGER.jsonl`:
 ```bash
-node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --verticals=5 --sample=25 --min-bing-exact=1500 --out=/tmp/evergreen-traffic-seeds.json
+node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4 --out=/tmp/evergreen-traffic-seeds.json
 ```
-*(Optional: add `--sitemaps="https://www.kapwing.com/sitemap.xml,https://smallpdf.com/sitemap.xml"` or custom `--seeds="..."` to mine paywalled SaaS tool pages directly.)*
 
-## 2. Three Proven `$100+/day` Shapes (No Tiny Hobby Micro-Niches)
-From `/tmp/evergreen-traffic-seeds.json`, pick only candidates that fit one of these 3 shapes:
-1. **High-Volume File / Media / Visual Cluster (`≥250k/mo` combined cluster potential)** where Top-5 incumbents are **paywalled, watermarked, login-gated, or cloud-upload-only** (monetizable via Day-1 `$9–$49` Stripe Pro Pass).
-2. **AI-Tailwind "Last-Mile" Workflow** whose demand grows as AI generates more raw images, audio, video, PDFs, 3D, or code.
-3. **Repeat-Habit Daily Interactive / Game Site** (zero-backend `localStorage` streaks + shareable grid where 5×–15× return visits bypass raw SEO volume caps).
+## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 12,000` Cluster Floor)
+- Scan `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.
+- **Do NOT stop early with `0` on the first batch** if you haven't checked a second random batch: if Batch 1 yields `0` valid interactive web-app angles, re-run `scout-evergreen-seeds.mjs` up to **3 total passes** to hunt for **`1–3` net-new candidates** whose combined cluster clears **`≥ 12,000` Bing 90d exact** (`≥ 3,000` on primary; or `≥ 1,500` for repeat-habit daily games).
+- If after 3 full passes `0` genuine candidates clear the traffic + SERP bar, stop honestly with `"candidates": []` and `"shortfallReason"`.
 
-*Warning:* An ugly **free, no-login** tool on Page 1 is **NOT** a weak SERP. Look for paywalls, watermarks, forced signups, file-size limits, desktop downloads, or spreadsheets/forums.
-
-## 3. Quota & Honest-Shortfall Rule (`Quota = 1–3`, Honest `0` Normal)
-- Deliver **`1–3` high-traffic, net-new Track B candidates** (cap `5` if multiple strong wedges appear).
-- **NEVER pad with tiny `<25k/mo` micro-niches** just to hit a quota. If none of the high-traffic queries in this rotation have a genuine paywall/weak-SERP wedge, write `"candidates": []` and populate `"shortfallReason"`.
-
-## 4. Output Contract (Traffic-Backed)
+## 3. Output Contract (Traffic-Backed)
 - Write `/tmp/candidates-evergreen.json`:
   ```json
   {
     "track": "B_EVERGREEN",
     "generatedAt": "ISO-8601",
     "shortfallReason": null,
-    "verticalsCovered": ["video_creator", "audio_music", "design_print", "..."],
+    "batchesRun": 1,
     "candidates": [
       {
         "track": "B_EVERGREEN",
-        "vertical": "e.g. video_creator | audio_music | design_print | smb_docs | gaming_daily",
+        "vertical": "inferred category (e.g. gaming | creator | smb | music | design | companion_tool)",
         "query": "exact primary search query from Bing miner",
         "subQueries": ["related query 1", "related query 2"],
-        "bing90dExact": 128968,
-        "estGoogleMonthly": "515k-864k/mo",
+        "bing90dExact": 14653,
+        "clusterBing90dExact": 28400,
+        "estGoogleMonthly": "114k-190k/mo",
         "oneLineTool": "Input X -> Browser Output Y",
-        "weakSerpHint": "e.g. #1-3 watermark output or require account login; #4 caps at 25MB upload",
+        "weakSerpHint": "e.g. #1-3 watermark/login-gate or static Reddit/spreadsheet results",
         "competitorUrls": ["https://...", "https://..."],
         "discoveredAt": "ISO-8601"
       }

@@ -5,7 +5,7 @@
 | Sub-Step | Agent & Cadence | File to Load | Purpose & Handoff |
 | :---: | :--- | :--- | :--- |
 | **00A-ZeroDay** | **Agent 1A** *(Every 6–12 hrs)* | [`steps/step-00a-scout-zeroday.md`](step-00a-scout-zeroday.md) | Scrapes `≤24h` **Google Trends only** (`US/GB/CA/AU` `ds:0` + RSS) via `scripts/scout-zeroday-signals.mjs` → `/tmp/candidates-zeroday.json` (`Quota = 1`, honest `0` normal). |
-| **00A-Evergreen** | **Agent 1B** *(Daily / Weekly)* | [`steps/step-00a-scout-evergreen.md`](step-00a-scout-evergreen.md) | Mines **traffic-first** rotating 12-vertical Bing Webmaster high-volume clusters via `scripts/scout-evergreen-seeds.mjs` (auto-ledger-filtered) → `/tmp/candidates-evergreen.json` (`Quota = 1–3`, honest `0` normal). |
+| **00A-Evergreen** | **Agent 1B** *(Daily / Weekly)* | [`steps/step-00a-scout-evergreen.md`](step-00a-scout-evergreen.md) | Mines **unbiased traffic-first** random samples from `17,472`-word cleaned English + `480` modern ecosystems via `scripts/scout-evergreen-seeds.mjs` (`≥3,000` primary / `≥12,000` cluster Bing 90d exact) → `/tmp/candidates-evergreen.json` (`Quota = 1–3`). |
 | **00B-Filter** | **Agent 2 + Blind Critics** *(After 00A)* | [`steps/step-00b-filter-critique.md`](step-00b-filter-critique.md) | Runs Universal Gates `1→3` + Track A/B Gates `4→6` + Blind Dual-Critic Loop (`>=85%` both) → **1-Page Idea Card** at Human Gate (`0` output if `0` pass). |
 
 **Canonical Business Charter:** **[Studio Core Business Model](https://docs.google.com/document/d/1EW1-m5EG7Lw7qg50Oe1HUoGVJQnUr6xYJm-88n5RppE/edit)** (`≥$100/day` per-site profit floor, 100% Web, Synthetic-Fixture Unattended QA, Flexible Ads / Day-1 `$9–$49` Stripe Passes).
