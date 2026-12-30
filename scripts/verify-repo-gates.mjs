@@ -743,13 +743,15 @@ if (stage === 'prod') {
       pass('v7.14 E-E-A-T Legal Gate: All 4 trust routes (/about/, /privacy/, /terms/, /contact/) present');
     }
 
-    // #9 International SEO (hreflang + >=2 localized routes)
+    // #9 International SEO (hreflang + >=2 localized routes + interactive UI i18n module)
     const hasHreflang = indexHtml.includes('hreflang="x-default"') || indexHtml.includes("hreflang='x-default'");
     const localizedRoutes = routes.filter((r) => /^\/(es|de|pt|fr|ja)\//i.test(String(r.path || '')));
     if (!hasHreflang || localizedRoutes.length < 2) {
       fail(`v7.13 SEO Depth Gate (#9): Missing hreflang="x-default" or >=2 localized routes (found ${localizedRoutes.length}).`);
+    } else if (!existsSync(join(repoDir, 'src', 'core', 'i18n.ts'))) {
+      fail('v7.15 International UI Gate (#9): Localized routes exist in seo-routes.json, but src/core/i18n.ts is missing (must localize interactive UI strings on localized routes).');
     } else {
-      pass(`v7.13 SEO Depth Gate (#9): International hreflang + ${localizedRoutes.length} localized routes verified`);
+      pass(`v7.15 International SEO & UI Gate (#9): hreflang + ${localizedRoutes.length} localized routes + src/core/i18n.ts verified`);
     }
 
     // #10 v7.14 Zero-Drift Prerenderer Gate (prevents per-app script drift from skills/scripts/prerender-routes.mjs)
