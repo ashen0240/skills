@@ -1,0 +1,65 @@
+# Compounding Hub Ideation Playbook ("Batch 3" Fire-Idea Recipe)
+
+Use this playbook whenever the founder asks for a fresh batch of **compounding hub ideas** (e.g., *"Run the Compounding Hub Ideation playbook for N ideas"* or *"Give me more Batch 3-style ideas"*).
+
+---
+
+## 1. Mandatory Pre-Read (Taste Calibration + Zero Duplicates)
+Before brainstorming a single idea, ALWAYS read:
+1. `~/repos/skills/STUDIO_IDEAS.json` — the founder's live shortlisted winners (calibrate taste to these AND never pitch duplicates).
+2. `~/repos/web-apps/STUDIO_IDEA_LEDGER.jsonl` — filter candidates through `node ~/repos/skills/scripts/idea-ledger.mjs filter <file>` so previously killed/logged ideas are never repeated.
+
+---
+
+## 2. The "Fire Hub" DNA (What Actually Wins)
+Every candidate MUST be a **multi-spoke compounding web hub** (4–8 tightly related interactive tools sharing one clean engine & internal-link graph — NOT a 1-formula widget) fitting one of these proven high-retention archetypes:
+
+1. **2D Visual / Spatial Canvas & Grid Studios (Strongest AI Moat, `3–15 min` dwell):**
+   - Users drag, arrange, optimize, or export print-ready layouts (`PDF`/`SVG`/`PNG`) that an LLM chat cannot replace.
+   - *Golden benchmarks:* Cut-List / Kerf Optimizer (`cutlistoptimizer.com` 187K/mo, `14:42` dwell), Custom Seating Chart & Floor-Plan Studio (`seatingchartmaker.app` 133K/mo), Raised-Bed Garden & Frost-Date Planner (`growveg.com` 146K/mo off-season), Quilting/Crochet Pattern Grid Studio.
+2. **High-RPM Recurring Life / Money Decision Hubs (`$12–$30+` RPM, Ads-First):**
+   - Multi-variable comparison engines for recurring consumer or household financial decisions where dated/biased bank or dealer calculators dominate the SERP.
+   - *Golden benchmarks:* HSA/HDHP vs. PPO Comparator, Streaming & SaaS Price-Hike Bundle Hub, Home Energy & Improvement ROI Hub, Gig-Driver True Net Hourly Hub, 50-State Seller Net Sheet & Mortgage Points Hub.
+3. **Print-Ready Event, League & Hobby Organizers (Massive Evergreen Volume, Zero-Login Wedge):**
+   - High-repeat, shareable/printable tools where incumbents are ancient ad-covered 2005 PHP sites or login-walled SaaS.
+   - *Golden benchmarks:* Sports Tournament Bracket & Round-Robin Schedule Hub (`printyourbrackets.com` 798K/mo), BBQ Smoking / Pizza Dough / Party-Food Quantity Hub.
+4. **Physical-World Safety & Spec Calculators (Zero AI-Hallucination Tolerance):**
+   - Deterministic engineering/safety math with visual balance/limit gauges where users refuse to trust an LLM guess.
+   - *Golden benchmark:* RV & Boat Towing Capacity / Payload / Tongue-Weight Safety Hub.
+
+### Hard Anti-Patterns (Reject Immediately)
+- Thin 1-formula calculators ChatGPT answers in 1 prompt with zero visual/spatial/print moat.
+- Ideas that only work if you assume fantasy Stripe PDF sales (`1%` conversion on casual consumer tools). **Default to `100% Free / Ads-Only`** unless paid WTP is unmistakably proven (e.g., Etsy template buyers, B2B/prosumer workflows, `$10k+` stakes).
+- Ultra-niche sub-hobbies with `<20K/mo` total addressable traffic, OR mega-entrenched DR-90 niches where the top 3 incumbents are already fast, modern, 100% free, no-login tools.
+- Annual tax/form rollovers on DR-90 topics or ideas requiring live paid APIs / heavy server burn for free users.
+
+---
+
+## 3. Mandatory Real-Traffic Verification Gate (ZERO Guessing)
+**Never fabricate or extrapolate traffic/profit numbers from Google Autocomplete alone.** Every candidate's `Est. Traffic (Top-3/mo)` and `Est. Profit/Day` MUST be backed by at least one hard data source:
+
+1. **Primary — Bing Webmaster API (`GetRelatedKeywords` / `seo-demand-audit.mjs`):**
+   - Pull real 90-day US exact impressions on the primary + 3–5 spoke keywords.
+   - Convert to monthly Google cluster volume: `Est. Monthly Google = Bing90d × (4 to 6.7)`.
+   - Apply realistic Top-3 CTR (`10%` without Google AIO, `4%` with AIO).
+2. **Mandatory Fallback & Cross-Check — Live Semrush / Similarweb Pure-Play Incumbent Traffic:**
+   - Whenever Bing returns `ThrottleUser` / `400` / `0` — OR whenever validating a pure-play niche — run a live web search for Semrush / Similarweb monthly traffic on the **top 2 pure-play tool competitors** (e.g., `"cutlistoptimizer.com" semrush traffic`, `"printyourbrackets.com" semrush`).
+   - Record exact **monthly visits, avg session duration, pages/visit, and desktop %** in the table.
+   - Derive conservative Top-3 capture (`15%–35%` of the #1–#2 pure-play incumbent's monthly visits if incumbents have weak UX/paywalls/2005 design).
+3. **Hard Honesty Rule (When Neither Source Exists):**
+   - If Bing is throttled **AND** the top SERP incumbents are mega-portals/banks/dealers (where domain traffic mixes logins/editorial with the tool), you MUST label the row **`UNVERIFIED — Needs Bing 90d`** (do **NOT** invent a confident numeric traffic or `$/day` range).
+
+---
+
+## 4. Parallel Execution & Output Contract
+1. Brainstorm `N` fresh candidates (calibrated to `STUDIO_IDEAS.json`, zero duplicates), then spawn **parallel auditor subagents** (batches of `10` ideas each) to run:
+   - Live SERP inspection of the top 2–3 real competitors (verify actual URLs, UX, login/paywall/watermark weaknesses).
+   - Real traffic verification (Bing 90d exact AND/OR Semrush/Similarweb pure-play incumbent traffic).
+   - Honest Ads-only vs. Blended `$/day` profit math (`$0.0023` general AdSense, `$0.015–$0.025` Finance/SMB header-bid, realistic dwell & Tier-1 share; honest Stripe WTP *What + Why*).
+2. Rank survivors preferring **Verified Traffic + `100% Free / Ads-Only` + Strong AI Moat + Weak/Dated Incumbents**, and output the **single scannable 7-column Executive Summary Grid**:
+
+`| Rank & Idea (Short Plain-English Description) | Verdict | Est. Profit/Day (Ads → Blended) | Est. Traffic (Top-3/mo) + Proof Source | Live Competitor Entrenchment (Best 2 Linked) | AI / Trajectory & Risks | Monetization, Paid Feature & Honest WTP (What + Why) |`
+
+- Always link the best 2 live competitors as clickable `[domain](https://...)` links.
+- Always state the exact proof source (`Bing 90d: X`, `Semrush: <incumbent> X/mo`, or `UNVERIFIED — Needs Bing 90d`).
+- Always explain **What** they'd pay for and **Why** they'd pay for any paid tier (or explicitly write `100% Free / Ads-Only`).
