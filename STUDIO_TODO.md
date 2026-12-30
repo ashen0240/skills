@@ -21,9 +21,6 @@
 ---
 
 ## P0 — Security & Infrastructure Projects
-- [ ] `[ops]` **Set up Ahrefs Free (`ahrefs.com/webmaster-tools`, `$0` forever):** Sign in and 1-click import all 5 GSC-verified domains (`splithue.com`, `cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`) to track Domain Rating (DR), dofollow/nofollow backlinks, and new/lost links.
-- [ ] `[ops]` **Link GA4 ↔ Google Search Console** in GA4 Admin (**Product links → Search Console links**) for all 5 properties *(Google Analytics Admin API has no create endpoint — 404)*.
-
 - [ ] `[ops]` **Migrate studio accounts to dedicated business `@gmail.com`** *(deferred until ready)*: Cloudflare profile email, GitHub primary email, GSC Owner, GA4 Admin, GCP Owner, Drive sharing, Cloudflare Access policy, and Instagram email.
 - [ ] `[ops]` **Link GA4 ↔ Google Search Console** in GA4 Admin (**Product links → Search Console links**) for all 5 properties *(Google Analytics Admin API has no create endpoint — 404)*.
 - [ ] `[crispwebtools]` **Set up automated Instagram Reels publisher (`publish-ig-reel.mjs` + peak-hour cron + Trial Reels flag):** Create Meta Developer App (Instagram API with Instagram Login), generate 60-day token, wire queue + auto-refresh, and flip `trial_params` on at 200+ followers.
