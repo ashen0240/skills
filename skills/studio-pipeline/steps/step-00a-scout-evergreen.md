@@ -25,10 +25,12 @@ node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.5 --batch-size=30 
 ```
 - **Rate-Limit Resilience:** Unified **`0.5 QPS`** default across all Track B requests (`1` req / `2s`), automatically **slows down by `10%`** (`qps × 0.9`) on any `429`/`503`/`ThrottleUser`/`ThrottleIP`, retries up to `3×` honoring `Retry-After`, caches Bing responses for `24h`, and trips a circuit breaker on sustained throttling.
 - **Persistent 4-Quartile A–Z Cursors (`STUDIO_DICT_CURSOR.json`):** Splits the sorted `17,472`-word dictionary into **4 equal quartiles** (`Q1 a–d`, `Q2 d–l`, `Q3 l–r`, `Q4 r–z`; `4,368` words each) and draws round-robin across all 4 cursors per batch in `~/repos/web-apps/STUDIO_DICT_CURSOR.json` for even A–Z spread and zero repeats (commit/push `STUDIO_DICT_CURSOR.json` alongside `STUDIO_IDEA_LEDGER.jsonl` after each run).
-- **Drill into broad/contested words (at your discretion):** Whenever a 1-word seed is too broad or its top Bing hits are all strongly contested mega-head terms, drill 1 level deeper across **all common 2-letter English prefixes** (`<word> st`, `<word> co`, `<word> pl`… via Google Autocomplete → Bing):
-```bash
-node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --min-bing-exact=3000 --out=/tmp/evergreen-drill.json
-```
+- **2-Deep & 3-Deep Drill (at your discretion):**
+  - **2-Deep:** Whenever a 1-word seed is too broad or contested, drill across common 2-letter English prefixes (`<word> st`, `<word> co`… via Autocomplete → Bing):
+    ```bash
+    node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --qps=0.5 --min-bing-exact=3000 --out=/tmp/evergreen-drill.json
+    ```
+  - **3-Deep (Targeted Only):** Pass a 2-word phrase (`--drill="<word1 word2>" --drill-bigrams=40`) **ONLY** when a 2-deep drill still returns mostly mega-broad brand/nav terms (`>500k/mo`) **and** uncovers a large 2-word sub-cluster (`>50k/mo`, e.g. `roblox script`, `floor plan`) whose actual tool intent is buried one level deeper. Never run 3-deep on small `<20k/mo` terms (hits `0`-volume long tail).
 
 ## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 12,000` Cluster Floor)
 - Scan `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.

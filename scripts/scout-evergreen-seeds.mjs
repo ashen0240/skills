@@ -447,6 +447,7 @@ async function main() {
     opts.words = childSeeds;
     drillMeta = {
       rootWord: opts.drill,
+      drillDepth: opts.drill.split(/\s+/).length + 1,
       commonBigramsQueried: bigrams.length,
       autocompletePhrasesFound: new Set(acLists.flat()).size,
       childSeedsSentToBing: childSeeds.length,
