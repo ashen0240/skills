@@ -7,7 +7,7 @@
  *  2. Strict 3-Tier Product Callout Contract:
  *     - `SOFT_SELL`: ZERO verbal mentions of product name, `.com` domain, `"I built"`, or any CTA anywhere in audio!
  *     - `MEDIUM_SELL`: ZERO product/domain/`"I built"` mentions in `clips[0..N-2]`; called out ONLY in the final sentence (`clips[N-1]`)!
- *     - `HARD_SELL`: Product called out early (`clips[0..1]`) AND throughout (`>= 2` clips) + live demo + `<domain>.com` close!
+ *     - `HARD_SELL`: Brand-free hook (`clips[0]`), product called out right after hook (`clips[1..2]`) AND throughout (`>= 2` clips) + live demo + `<domain>.com` close!
  *  3. Unique `storyArchetype` per Reel (zero duplicate narrative structures within a product batch)
  *  4. Balanced `sellIntensity` portfolio (`>= 1 SOFT_SELL`, `>= 1 MEDIUM_SELL`, `<= 1 HARD_SELL`)
  *  5. Dynamic Format Evolution (`>= 40%` `weeklyRotatingFormats` from `active-benchmarks.json`)

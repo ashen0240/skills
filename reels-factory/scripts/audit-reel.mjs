@@ -155,8 +155,8 @@ function analyzeFrameAnatomy(pngPath) {
 }
 
 /**
- * ReelFactory v2 Deterministic 0.5s Machine QA & Contact-Sheet Auditor:
- * 1. Monetization Optionality Regex Gate (bans "100% free", "unlimited", "100% local", "0 bytes uploaded")
+ * ReelFactory v5.0 Deterministic 0.5s Machine QA & Contact-Sheet Auditor:
+ * 1. ElevenLabs-Only (`elevenlabs` + `scribe_v1` ASR) & Canonical Visual/Verbal Brand Accuracy Gate
  * 2. Audio Stream + Loudness (-14 LUFS window) + Audio Tail Truncation Check
  * 3. 0.5s (15-frame) Dead-Spot Check (no >1.0s / 2 consecutive 0.5s intervals frozen <0.35%)
  * 4. Too-Busy / Full-Frame Thrash Check (no >=3 consecutive 0.5s intervals changing >72% without a scene cut)
@@ -182,7 +182,7 @@ function main() {
   const sizeKb = Math.round(statSync(mp4Path).size / 1024);
   if (sizeKb < 180) throw new Error(`Rendered MP4 suspiciously small (${sizeKb} KB < 180 KB): ${mp4Path}`);
 
-  // 1. Monetization Optionality Gate + ElevenLabs-Only & Canonical Brand/Verbal Name Gate (v5.0)
+  // 1. ElevenLabs-Only & Canonical Brand/Verbal Name Gate (v5.0)
   const productSlugMatch = mp4Rel.match(/out\/([^/]+)\//);
   const mp4BaseSlug = mp4Rel.split('/').pop()?.replace(/\.mp4$/i, '') || '';
   if (productSlugMatch) {
@@ -454,7 +454,7 @@ sheet.save(out_path, optimize=True)
   }
 
   console.log(
-    `PASS: ${compId} (${sizeKb} KB, LUFS=${integratedLufs ?? 'OK'}, fg=${avgFgContrast}%, contactSheet=OK) passed all 0.5s ReelFactory v2 machine QA gates!`,
+    `PASS: ${compId} (${sizeKb} KB, LUFS=${integratedLufs ?? 'OK'}, fg=${avgFgContrast}%, contactSheet=OK) passed all 0.5s ReelFactory v5.0 machine QA gates!`,
   );
 }
 

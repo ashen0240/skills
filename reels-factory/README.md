@@ -5,7 +5,7 @@ Pure-AI Remotion (`1080×1920 @ 30fps`) + **100% ElevenLabs** (`eleven_v3` / `el
 ## Core Engine Highlights (`src/shared/`)
 - **4 Pinned Design Systems (`reelStyles.ts`):** `minimalistic` (`DhSXCN0uq96` light studio grid), `blueprint` (technical navy CAD schematic), `bouncy` (warm paper + 4-handle Figma selection box), and `tech` (dark carbon multi-surface depth camera).
 - **Progressive Word-by-Word Blur-In Captions (`EditorialCaptions.tsx`):** Pure geometric `Geist` sans (`1–4` words per single-line beat). Unspoken words remain unmounted (`opacity: 0`) until `5` frames before speech, gliding and snapping from `blur(9.5px) -> 0px` right on the word timestamp.
-- **49 Zero-Micro-Chrome Motion Primitives (`COMPONENT_CATALOG.md` + `src/shared/kit/`):** Chunky vector silhouettes, `SpatialWorldCamera`, directional velocity whip-pans, and staggered wave-cascade stages (`LiteralSocialPhoneStage`, `LiteralProfileGridStage`, `LiteralColorblindStage`).
+- **50 Zero-Micro-Chrome Motion Primitives (`COMPONENT_CATALOG.md` + `src/shared/kit/`):** Chunky vector silhouettes, `SpatialWorldCamera`, directional velocity whip-pans, and staggered wave-cascade stages (`LiteralSocialPhoneStage`, `LiteralProfileGridStage`, `LiteralColorblindStage`).
 - **Canonical Brand & Verbal Registry (`src/products/product-registry.json`):** Single source of truth for visual `.com` spelling and ordered spoken syllable verification.
 
 ## CLI Scripts (`scripts/`)

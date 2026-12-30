@@ -2,7 +2,7 @@
   "version": "4.0",
   "targetTheme": "DESIGNED_MOTION_UI_PRODUCT_DEMO",
   "aiCodeNativeOnly": true,
-  "policy": "MIMIC-ELIGIBILITY FIRST (M1-M5), PERFORMANCE RANKING SECOND: Every candidate Reel must pass ALL 5 Mimic Gates before ranking by outlier multiple (views / median), raw views, likes, and comment rate: (M1) 100% Faceless Designed UI / Motion Graphics, (M2) Sells or Demos a Website / Software Product (rejects general trivia/news explainers like @voxdotcom or airline overbooking), (M3) Voiced Hook -> Problem -> Visual Proof -> CTA (14s-68s), (M4) Replicable in our 49-component Remotion Motion-UI engine, and (M5) Craft Floor (machine craft >= 72 & multimodal RUBRIC.md >= 80 discovery / >= 85 weekly rotating). Newly discovered accounts producing verified M1-M5 winners auto-snowball into accounts[].",
+  "policy": "MIMIC-ELIGIBILITY FIRST (M1-M5), PERFORMANCE RANKING SECOND: Every candidate Reel must pass ALL 5 Mimic Gates before ranking by outlier multiple (views / median), raw views, likes, and comment rate: (M1) 100% Faceless Designed UI / Motion Graphics, (M2) Sells or Demos a Website / Software Product (rejects general trivia/news explainers like @voxdotcom or airline overbooking), (M3) Voiced Hook -> Problem -> Visual Proof -> CTA (14s-68s), (M4) Replicable in our 50-component Remotion Motion-UI engine, and (M5) Craft Floor (machine craft >= 72 & multimodal RUBRIC.md >= 80 discovery / >= 85 weekly rotating). Newly discovered accounts producing verified M1-M5 winners auto-snowball into accounts[].",
   "driveHub": {
     "reelsRootFolderId": "1_91khPdCKDfnroVLYqxUG2vqf0Nl4WgH",
     "goldenFormatsFolderId": "1HSngoIiLwsK3oob8LTKB9dSxwd5vJIrF",

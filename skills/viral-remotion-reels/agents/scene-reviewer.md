@@ -10,7 +10,7 @@ Two independent read-only critics (`Critic A` and `Critic B`) evaluate **two ano
 ## Strict Anti-Inflation & Hard-Cap Rules
 - **NEVER grade in a vacuum and NEVER inflate scores to be polite.**
 - Whenever **either** `Video X` or `Video Y` triggers a **Hard Cap (`<= 6.0` or `0.0`)** in `RUBRIC.md` — such as:
-  - flat/synthetic voice, `> 400ms` cue-card dead-air pauses, or `> 18`-word breathless sentence (`D1 <= 6.0`),
+  - flat/synthetic voice, `> 320ms` cue-card dead-air pauses, or `> 18`-word breathless sentence (`D1 <= 6.0`),
   - boring tutorial/ad-first hook, OR violating the assigned `SOFT_SELL` (must have **ZERO** spoken product/domain callout — visual cameo for `~1–2.5s` only!), `MEDIUM_SELL` (must be `85–90%` entertaining story first and call out `<domain>.com` **ONLY in the final sentence**!), or `HARD_SELL` (must call out product **early & throughout** with a live demo!) tier rule (`D2 <= 6.0`),
   - `< 22px` miniature UI chrome labels inside a phone mockup (`D4 <= 6.0`),
   - stiff park-and-pan camera without scale morphs/whip-pans (`D5 <= 6.0`),

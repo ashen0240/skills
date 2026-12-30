@@ -3,7 +3,7 @@
  * publish-youtube-short.mjs — Automated YouTube Shorts Publisher (YouTube Data API v3) + Reel DNA Ledger Stamping.
  *
  * Capabilities:
- *  1. `--dry-run`: Preflight QA (1080x1920 vertical, <= 60s Shorts duration, Monetization Optionality check).
+ *  1. `--dry-run`: Preflight QA (MP4 presence, byte size, and `#Shorts` title formatting).
  *  2. Resumable upload directly from local `.mp4` via YouTube Data API v3 (`uploadType=resumable`).
  *  3. OAuth2 refresh-token exchange (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` or per-product env var).
  *  4. Automatically stamps published `videoId` & `permalink` into `reels-factory/out/reel-ledger.json` (`platform=youtube`).

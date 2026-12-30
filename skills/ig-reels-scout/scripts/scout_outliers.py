@@ -19,7 +19,7 @@ Pipeline Order (Mimic-Eligibility FIRST -> Performance Ranking SECOND):
          - `M1`: 100% Faceless Designed UI / Motion Graphics
          - `M2`: Sells or Demos a Website / Software Product (rejects `@voxdotcom` / airline-overbooking trivia!)
          - `M3`: Voiced Hook -> Problem -> Visual Proof -> CTA (`14s-70s`, `>=32` words, `105-235 WPM`)
-         - `M4`: Replicable in Our 49-Component Remotion Engine (maps pinned style & catalog primitives)
+         - `M4`: Replicable in Our 50-Component Remotion Engine (maps pinned style & catalog primitives)
          - `M5`: Craft Floor (`machineCraftScore >= 72` + multimodal `RUBRIC.md >= 80` discovery / `>= 85` weekly)
   4. Stage-2 Performance Ranking (`analyze_accounts.rank_mimic_survivors`):
        Ranks ONLY `100%` Mimic-Eligible survivors by `outlier_multiple`, `views`, `likes` (`likes/views %`),

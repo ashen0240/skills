@@ -44,7 +44,7 @@ else
   echo "    NOTE: ${REPOS_DIR}/reels-factory already exists as a real directory; leaving intact."
 fi
 
-echo "==> [3/5] Installing Remotion & 49-Component Motion-UI dependencies ..."
+echo "==> [3/5] Installing Remotion & 50-Component Motion-UI dependencies ..."
 cd "${REPO_ROOT}/reels-factory"
 npm install
 chmod +x node_modules/@remotion/compositor-*/ffmpeg node_modules/@remotion/compositor-*/ffprobe node_modules/@remotion/compositor-*/remotion 2>/dev/null || true

@@ -13,7 +13,7 @@ Solves THREE jobs end-to-end:
        - `M2`: Sells or Demos a Website / Software Product (shows/says `.com`/`.ai`/`.io`/`.dev`, named software/web tool/plugin,
                or `"Comment X for the link/tool"` product CTA — rejects general trivia/news like `@voxdotcom` or airline overbooking!)
        - `M3`: Voiced Hook -> Problem -> Visual Proof -> CTA (`14s-70s`, `>=32` spoken words, `105-235 WPM`, non-greeting hook)
-       - `M4`: Replicable in Our 49-Component Remotion Motion-UI Engine (vertical 9:16, crisp cut/state cadence, maps to pinned style)
+       - `M4`: Replicable in Our 50-Component Remotion Motion-UI Engine (vertical 9:16, crisp cut/state cadence, maps to pinned style)
        - `M5`: Craft Floor (`machineCraftScore >= 72` pre-screen + multimodal `RUBRIC.md >= 80` discovery / `>= 85` weekly rotating)
   3. `rank_mimic_survivors`: Ranks ONLY `100%` Mimic-Eligible (`M1-M5`) survivors by outlier multiple (`views / median`),
      raw cold-audience views, likes (`likes/views %`), and comment velocity (`comments/views %` + `"Comment KEYWORD"` CTA bonus).
@@ -1078,7 +1078,7 @@ def evaluate_mimic_gate(
         m3_reasons.append("Missing clear product payoff or CTA close")
     m3_pass = len(m3_reasons) == 0
 
-    # ── M4: Replicable in Our 49-Component Remotion Motion-UI Engine ──
+    # ── M4: Replicable in Our 50-Component Remotion Motion-UI Engine ──
     m4_reasons = []
     vm = video_metrics or {}
     res_str = vm.get("resolution", "1080x1920")
