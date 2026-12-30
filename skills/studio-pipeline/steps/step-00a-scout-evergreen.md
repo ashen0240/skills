@@ -23,7 +23,7 @@ Run the random-dictionary Bing Webmaster miner first. It samples **70% top-half 
 ```bash
 node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.5 --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4 --out=/tmp/evergreen-traffic-seeds.json
 ```
-- **Rate-Limit Resilience:** Defaults to **`0.5 QPS`** (`1` Bing request every `2s`; `≤0.25 QPS` for `--drill` Autocomplete), automatically **slows down by `10%`** (`qps × 0.9`) on any `429`/`503`/`ThrottleUser`/`ThrottleIP`, retries up to `3×` honoring `Retry-After`, caches Bing responses for `24h`, and trips a circuit breaker on sustained throttling.
+- **Rate-Limit Resilience:** Unified **`0.5 QPS`** default across all Track B requests (`1` req / `2s`), automatically **slows down by `10%`** (`qps × 0.9`) on any `429`/`503`/`ThrottleUser`/`ThrottleIP`, retries up to `3×` honoring `Retry-After`, caches Bing responses for `24h`, and trips a circuit breaker on sustained throttling.
 - **Persistent 4-Quartile A–Z Cursors (`STUDIO_DICT_CURSOR.json`):** Splits the sorted `17,472`-word dictionary into **4 equal quartiles** (`Q1 a–d`, `Q2 d–l`, `Q3 l–r`, `Q4 r–z`; `4,368` words each) and draws round-robin across all 4 cursors per batch in `~/repos/web-apps/STUDIO_DICT_CURSOR.json` for even A–Z spread and zero repeats (commit/push `STUDIO_DICT_CURSOR.json` alongside `STUDIO_IDEA_LEDGER.jsonl` after each run).
 - **Drill into broad/contested words (at your discretion):** Whenever a 1-word seed is too broad or its top Bing hits are all strongly contested mega-head terms, drill 1 level deeper across **all common 2-letter English prefixes** (`<word> st`, `<word> co`, `<word> pl`… via Google Autocomplete → Bing):
 ```bash

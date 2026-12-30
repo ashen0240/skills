@@ -375,7 +375,7 @@ async function main() {
   const blockedLedger = loadBlockedLedgerSet(opts.ledgerPath);
   const cache = opts.noCache ? {} : loadCache(opts.cachePath);
   const bingPacer = new AdaptivePacer('bing', { initialQps: opts.qps, minQps: 0.05 });
-  const acPacer = new AdaptivePacer('google_autocomplete', { initialQps: Math.min(opts.qps, 0.25), minQps: 0.05 });
+  const acPacer = new AdaptivePacer('google_autocomplete', { initialQps: opts.qps, minQps: 0.05 });
 
   let cacheHits = 0;
   let cacheDirty = false;
