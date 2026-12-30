@@ -1,45 +1,49 @@
-# Step 00 (Optional): Niche, Traffic-Scale & All-Browser Opportunity Discovery
+# Step 00 (Optional): 2-Agent Idea Discovery (`00A` Scout → `00B` 6-Gate Cold Filter)
 
-## When to Run
-- Run `Step 00` whenever you want the agent to **hunt for and validate mid-to-high-traffic, 100%-browser web utilities or viral daily browser games** rather than supplying a locked idea prompt. *(Skip directly to `Step 01` when you already have a specific product idea.)*
+Governed by the **[Studio Core Business Model](https://docs.google.com/document/d/1EW1-m5EG7Lw7qg50Oe1HUoGVJQnUr6xYJm-88n5RppE/edit)** (`≥$100/day` per-site profit floor, 100% browser websites across Google, Bing & AI Search, Unattended-QA Technical Scope, and `Views × $/Visitor` Profit × Ease math).
 
-## Portfolio Economics & 2–4 Hub Domain Mandate (Target Mid & High Tiers — NEVER 100 Separate `DR 0` Domains)
-Build 100% browser-side tools and daily games mounted on **2–4 Topical Hub `.com` Domains (`<hub>.com/<tool-slug>/`)** rather than 100 fragmented `DR 0` domains:
-- **Why 2–4 Hub Domains Beat 100 `.com`s:** Premium ad networks (**Mediavine, Raptive, Playwire, Venatus, NitroPay** paying `$5–$12+` RPM, `3x–6x` basic AdSense) enforce `10k–100k+` monthly session minimums **per root domain**. `20` tools × `3,000` visits on `20` separate `.com`s stay trapped on `$1.50` AdSense (`~$90/mo` minus `$200+/yr` domain fees) and face repeated AdSense "Thin Content" rejections; those **same 20 tools as `/<tool-slug>/` subfolders on 1 Hub `.com` aggregate `60,000` visits, unlock `$350–$600+/mo` header bidding immediately**, and share `DR 30+` backlink authority (`OmniCalculator.com`, `TinyWow.com`, `Neal.fun` model).
-- **3-Tier Portfolio Filter (Ad-Traffic Only — ZERO Subscriptions · `>=$25k/yr` Standalone Floor, Uncapped Upside):**
-  - **HARD REJECT — Sub-Scale Dud (`<$15k–$25k/yr` even at `#1–#3`):** Micro-tools whose top-3 niche ceiling is `<100k` visits/mo (`<150k` PVs/mo), queries answered inline by Google AI Overviews, or tools that secretly require paid server compute.
-  - **TARGET FLOOR — `$25k+/yr` Standalone / Hub-Spoke Tier (`>=150k–250k+` visits/mo · `>=210k–350k+` PVs/mo -> `$2,100–$3,500+/mo` = `$25k–$42k+/yr`):** Standalone `.com` sites capable of hitting **`>=$25,000/year`** on pure display ads (`$6–$10` Mediavine/Raptive/NitroPay header-bidding RPM once `>=50k` sessions/mo; `$2–$4` early AdSense) if they reach the top 2–3 in their niche. Smaller `30k–150k` visit/mo tools mount as `/<tool-slug>/` subfolders on a Hub `.com` (`crispwebtools.com`) to pool DR & sessions.
-  - **NORTH-STAR — Breakout Tier (`1M–15M+` PVs/mo -> `$8,000–$120,000+/mo` = `$100k–$1.4M+/yr`):** Category-winning visual/file browser tools **OR sticky/viral daily browser games** pulling huge repeat sessions (`2–5+` PVs/visit) — the more traffic & revenue upside, the better.
+## Core Architecture: Separate Finding From Judging (Zero Confirmation Bias)
+Never let the same agent brainstorm ideas and grade them. `Step 00` MUST run as **two sequential, isolated subagents**:
+1. **Agent 1 — Idea Scout (`Step 00A`, Divergent Scraper):** Scrapes the web across our two funnels, expands terms **strictly via real search/Autocomplete queries** (never invents unsearched creative app ideas), maps a literal 1-line `Input -> Output` tool shape, and writes `25–50` raw candidates to `candidates.json`.
+2. **Agent 2 — Idea Check Agent (`Step 00B`, Cold 6-Gate Gatekeeper):** Evaluates `candidates.json` in a separate, unattached context in **cheapest-kill-first order**, killing any failure immediately, and generates a **1-Page Idea Report ONLY for `6/6` survivors** (returning `0 Survivors` if nothing passes—**never** lower thresholds to force a pick).
 
-## Actions (Expert Frameworks: *Ahrefs SERP Gap Mining*, *The Mom Test*, *7 Powers*)
-1. **Mine 10–15 Raw All-Browser Angles Across Two Lanes -> Filter Down to Top 3–5 Ranked Opportunities:**
-   - **Lane A — Category-Scale "2008 Incumbent" All-Browser Utilities:** Proven demand (`>=150k–2M+/mo` category queries like TinyPNG, Wheel of Names, EasyBib, Photopea, Coolors, Online Stopwatch/Simulators) where `#1–#3` Google incumbents are slow, dated, watermark-gated, mobile-broken, or force annoying logins/uploads.
-   - **Lane B — Viral Daily Browser Games & Repeat-Habit Interactive Sites:** Zero-backend daily puzzle/geography/trivia/visual-judgment games (seeded deterministically from `YYYY-MM-DD` in client JS + `localStorage` streaks + 1-click spoiler-free share grid) with massive repeat direct traffic and `3–6+` PVs/session.
-2. **Score Every Candidate Against 7 Hard Filters (Reject Any Failure):**
-   - **1. 100% Client-Side Execution & Zero `COOP/COEP` Ad Breakage (`$0.002–$0.01/user` Unit-Economics Law):** When ad yield is `$0.002–$0.01` per visitor, backend CPU/containers eat 100% of margin. Must run **entirely** in the visitor's browser (`Canvas`, `Web Workers`, single-threaded `WASM` without `SharedArrayBuffer`/`COOP-COEP` headers that break AdSense/header bidding, `WebAudio`, `WebGL`, `pdf.js`, `pdf-lib`, `localStorage`/`IndexedDB`) on `$0/mo` static Cloudflare Pages.
-   - **2. Google AI Overview & ChatGPT Zero-Click Immunity (HARD BAN on Inline-Answerable Queries):** **REJECT** simple text converters, unit/math calculators, and basic JSON/regex/code formatters (losing massive search traffic to Google AI Overviews and ChatGPT). Require **visual/file workflows** (live canvas/image/video/PDF/audio manipulation, batch browser WASM conversion, interactive visualizers) OR **habit/multiplayer-feel daily browser games** driven by direct bookmarks and repeat sessions!
-   - **3. `>=$25k/yr` Top-3 Niche Ceiling × Competition Winability (`>=150k–250k+` Visits/Mo Standalone · `30k–150k` Hub Subfolder):** Prove with real incumbent data (never conflating a 20-tool suite's sitewide traffic with a single tool's traffic) that top-3 rank hits `>=$25k/yr` (`~$2,100/mo`) on pure display ads **AND** score **Competition Quality (1–10)**: incumbent DR wall (`#1–#5`), UX/product quality (dated 2008 UI / watermarked / server-upload vs. polished & free), and realistic probability of cracking Top 3 within 12–18 months. Reject niches guarded by polished, free DR 85+ mega-brands unless a sharp, underserved long-tail wedge exists.
-   - **4. Low Ad-Blocker, High-RPM Audience (`~15–25%` Ad-Block):** Everyday consumers, students, teachers, creators, marketers, office teams, or casual daily gamers (avoid hardcore-dev CLI toys).
-   - **5. Header-Bidding Viewability (`30s–3m+` Dwell) + Realistic SPA PVs (`1.2–2.0+`):** Users stay actively engaged long enough for `$5–$10+` header-bidding RPMs once past `50k` sessions/mo (model early AdSense conservatively at `$2–$4` RPM).
-   - **6. Anti-Thin-Content Editorial Depth (`800–1,500` Words Genuine Utility):** Topic supports authoritative worked examples, spec tables, and FAQs so Google AdSense / Mediavine / Raptive never flag "Low Value / Thin Content".
-   - **7. Early Legal, Ad-Network & Domain/Slug Pre-Check:**
-     - Zero DMCA/copyright-ripping, zero COPPA under-13 traps, zero regulated YMYL liability, and 100% AdSense / Mediavine / Playwire / Venatus policy-clean.
-     - Assign to an **existing live Hub `.com` (`<hub>.com/<tool-slug>/`)** when top-3 ceiling is `30k–150k` visits/mo — or if bootstrapping a new Hub / standalone brand (`>=150k+` visits/mo top-3 ceiling), verify `>=2` clean `.com`s via `node ~/repos/skills/scripts/check-brand-availability.mjs <cands...> --strict-all-tlds` + zero USPTO conflicts.
+---
 
-## Mandatory Drive PDF & `QA/Step-00-Discovery/Turn-N` Bot Reports
-1. Create a temporary or batch discovery folder in `My Drive > work > Products` (`1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A`) — or once the `#1` candidate is recommended, bootstrap `<ProductName>/`, `<ProductName>/Reels/`, and `<ProductName>/QA/Step-00-Discovery/` and write `.studio/drive-manifest.json` (`{ "productName", "productFolderId", "reelsReviewFolderId", "qaFolderId", "execSummaryFileId" }`).
-2. For **every critic turn (`Turn 1..3`)**, save and upload verbatim bot reports (`Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf`) to `QA/Step-00-Discovery/`.
-3. Export `00A-Discovery.pdf` (scored Top 3–5 Comparison Matrix with realistic top-3 monthly visits/PVs, **Competition Quality & Winability Score (incumbent DR, UX craft, friction, Top-3 odds)**, conservative `$2–$4` early AdSense vs. `$6–$10` header-bidding RPM math proving `>=$25k/yr` floor & upside, live competitor URLs, Verisign `.com` receipts, Legal/Ad-Network pre-check, recommended `#1` pick) via `export-step-pdf.mjs` and upload to `<productFolderId>`.
+## Stage 1: Agent 1 — Idea Scout (`Step 00A`)
+Spawn an isolated Scout subagent to collect `25–50` raw search-backed candidates across two funnels:
+- **Funnel A — `≤6-Hour` Zero-Day Firehoses:**
+  - Poll GitHub `<24h` star-velocity spikes (`gh api 'search/repositories?q=created:>YYYY-MM-DD+stars:>50&sort=stars'`), Google Trends 24h breakouts, Hacker News / Product Hunt / Reddit launches, and official vendor/tax/law/platform changelogs for newly born terms, formats, pricing rules, or CLI-only tools lacking a browser UI.
+- **Funnel B — Evergreen Low-Competition Interactive Gaps:**
+  - Sweep calculators, converters, validators, inspectors, trackers, simulators, and daily browser games where searchers currently hit text articles, forum threads, `.xlsx` spreadsheets, or dated paywalled sites.
+- **Strict Search-Query-First Output Rule (DO NOT Brainstorm Unsearched Ideas):**
+  - Do **not** take a trending noun and invent 5 hypothetical app concepts nobody is typing into search.
+  - Expand raw entities **only** through live Google/Bing Autocomplete suggestions (`calculator`, `converter`, `checker`, `validator`, `generator`, `online`, `free`) + pair each exact query with a literal 1-line `Input -> Output` browser workflow.
+  - Emit structured `candidates.json`: `[{ "query", "funnel": "zero_day" | "evergreen", "triggerUrl", "oneLineTool" }]`.
 
-## Automated Gate (Objective Pass/Fail)
-- All Top 3–5 candidates are **100% browser-side (`$0` server infra, zero `COOP/COEP` ad breakage)**, clear the **`>=$25k/yr` ad-only top-3 bar (`>=150k–250k+` visits/mo standalone, or `30k–150k` Hub subfolder)** without conflating multi-tool suite traffic, include a **Competition Quality & Winability Score**, `>=2` live incumbent URLs, Verisign `.com` availability output, and Legal/Ad-Network pass receipts.
-- **Automated Keyword Hotness & Standalone Scale Gate (`$0/mo`):** Run `node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="<5-10 candidate queries>" --competitors="<incumbent1>,<incumbent2>" --standalone` (omit `--standalone` only for `crispwebtools.com` Hub subfolders) to mechanically verify **`clusterScale === STANDALONE_READY`** (`>=1` `HOT_HEAD` keyword `>=2,000` Bing 90d exact AND `>=4,000` combined cluster Bing 90d exact impressions) alongside Google Autocomplete and competitor sitemap gaps before advancing to Step 01.
-- `node ~/repos/skills/scripts/upload-drive-safe.mjs ls` confirms `00A-Discovery.pdf` in `<productFolderId>` AND `Turn-N-Critic-*.pdf` reports in `QA/Step-00-Discovery/`.
+---
 
-## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics)
-- **Critic A (All-Browser Traffic, Competition & RPM Rubric):** Audits all 7 hard filters, 100% browser-only feasibility (including zero `COOP/COEP` ad conflict), **Competition Quality & Winability** (incumbent DR wall + product quality + Top-3 odds), honest top-3 `>=$25k/yr` ad-only math (early `$2–$4` AdSense vs. `$6–$10` header-bidding RPM, realistic `1.2–2.0` SPA PVs/visit), `.com` RDAP receipts, and AdSense/Mediavine/Playwire policy safety -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
-- **Critic B (Freeform Ad-Traffic Portfolio Owner — `$25k/yr` Floor × Winable Competition, Uncapped Upside):** Ruthlessly kills `<$25k/yr` top-3 standalone duds (unless cleanly routed to a Hub subfolder), **unwinnable DR 85+ mega-brand bloodbaths where incumbents are already fast & free**, inflated multi-tool suite TAM claims, backend-dependent traps, ChatGPT wrappers, or high-adblock dev toys — while rewarding realistic `$25k–$500k+/yr` pure-ad winners with weak/dated incumbents -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
-- Loop up to 3 turns until **both critics `>=85%`**.
+## Stage 2: Agent 2 — Cold Gatekeeper (`Step 00B`: 6-Gate Fail-Fast Rubric)
+Spawn a fresh, adversarial Filter subagent to test each entry in `candidates.json` sequentially through Gates `1 → 6`. **Stop at the first failed gate** and log `KILLED_AT_GATE_<N>`:
 
-## Human Gate (REQUIRED — 60 sec)
-Pick 1 winning opportunity from `00A-Discovery.pdf` to advance into `Step 01` *(or pre-authorize auto-selecting the highest-scoring `#1` pick in `/goal` overnight runs)*.
+| Gate (Fail-Fast Order) | Measure | Greenlight (Must Pass) | Redlight (Instant Kill) |
+| :--- | :--- | :--- | :--- |
+| **1. Trademark & Rollover** | Binary Rule | Generic standard, format, law, formula, or workflow term; `0` company brand trademarks. | Contains company trademark (`OpenAI`, `Roblox`, `TikTok`, `Adobe`) OR rehashed yearly rollover (`"2027 tax calculator"`). |
+| **2. Live Top-5 SERP** | Numeric (`0–5` slots) | **`≤6h` Term:** `0` dedicated interactive tool sites exist.<br>**Evergreen:** `≥2 of Top 5` are weak (`DR <25` / `github.io`, forums, CLI repos, static text/PDF guides) AND `<2` free DR 60+ giants nail the exact intent. | `≥2` free, zero-login interactive websites on `DR ≥60` giants (`Canva`, `iLovePDF`, `Calculator.net`, `Meshy`) already satisfy the exact query in Top 5. |
+| **3. Interactive Value** | Qualitative Check | Live UI (calculator, converter, inspector, simulator, tracker, game) saves `>15s` vs. reading text. | Fully answered by a 2-sentence AI summary or Google's built-in native SERP widget (`timer`, `USD to EUR`). |
+| **4. Unattended-QA Scope** | 3-Part Binary | **ALL 3 TRUE:** (1) Pure deterministic math/rules OR mature OSS library (`≥1,000★` / native Web API) on `$0/mo` client-side infra; (2) Programmatic test oracle proves `Output Y` is 100% accurate with **0 human eyes** (round-trip re-parse, schema/tag check, reference formula); (3) **0** heavy 3D WebGL shaders, hardware permissions (cam/mic/USB), or brittle 3rd-party scraping. | Needs hand-rolled binary/3D math, subjective *"does this cleaned photo/render look good?"* heuristics, paid server compute, or iOS-crashy WebGL/hardware APIs. |
+| **5. Verified Demand** | Numeric Volume | **Evergreen:** `≥15,000/mo` searches (if Stripe pass fits) OR `≥300,000/mo` (if Ad-only), verified via Keyword Planner / Bing (`node ~/repos/skills/scripts/seo-demand-audit.mjs`).<br>**`≤6h` Zero-Day:** `≥1` live proof: (a) Google Trends 24h bar `≥20%` height vs. `"json formatter"` (`~1k+/day`), (b) Autocomplete top-5 suggests tool suffix, or (c) Trigger repo `≥300★/24h` or mandatory rule hitting `≥1M+` users. | Evergreen volume below floor, OR `≤6h` term fails all 3 live demand proofs. |
+| **6. Profit × Ease + `.com`** | Formula + RDAP | **`Est. Daily Profit = Realistic Top-3 Daily Views × Est. $/Visitor`** (`$0.002` casual/kid ads, `$0.015` finance/SMB ads, `$0.20` Day-1 `$19–$49` Stripe pass):<br>• **Easy SERP:** `≥ $100/day`<br>• **Medium SERP (DR 30–55):** `≥ $350/day`<br>• **Hard SERP (DR 60+ sub-wedge):** `≥ $1,000/day`<br>**PLUS** `≥1` short, self-explanatory `.com` passes `node ~/repos/skills/scripts/check-brand-availability.mjs --strict-all-tlds` (`RDAP 404`). | Expected daily profit falls below competition tier floor, OR no clean non-trademarked `.com` is unregistered. |
+
+---
+
+## Stage 3: Output — The 1-Page Idea Report (ONLY for `6/6` Survivors)
+- **Zero-Survivor Rule:** If `0` candidates pass all 6 gates, report `0 Survivors` + compact kill-gate breakdown and **STOP** (do not generate padded PDFs for sub-bar ideas).
+- For every **`6/6` Survivor**, generate a concise **1-Page Idea Report** (`00A-Discovery.pdf` uploaded to `My Drive > work > Products` via `export-step-pdf.mjs` + `upload-drive-safe.mjs`) containing **5 exact blocks**:
+  1. **Headline Verdict & `.com` Lock:** Verified unregistered `.com` (`RDAP 404`), exact primary search query, Funnel (`A: ≤6h Zero-Day` vs. `B: Evergreen`), Competition Tier (`Easy / Medium / Hard`), and **Estimated Daily Profit (`$X/day`)**.
+  2. **6-Gate Proof Receipts:** Exact demand volume / Trends control-benchmark ratio, live Top-5 URLs + DR & specific weaknesses, trademark clearance, and RDAP receipt.
+  3. **Traffic & Monetization Plan (`Ads` vs. `Day-1 Paid Pass` Math):** Realistic Top-3 daily views × `$/Visitor` math—stating whether revenue is **Pure Display Ads**, **Free Core + Day-1 `$9–$49` Stripe Pass**, or **Hybrid**, and defining the exact line between free everyday use and the paid power/batch/export unlock.
+  4. **Day-1 Web Discovery Plan:** Primary URL + top 3–5 initial high-intent routes, instant Bing/IndexNow + GSC + sibling crawl link, shareable URL output mechanic (if applicable), and whether a `$20` (`≤$0.40` CPC) search ads test is recommended.
+  5. **Unattended-QA Build Contract:** Exact `Input -> Mature Library/Formula -> Output` spec plus the deterministic automated test oracle assertion that proves `100%` output correctness before deploy without human inspection.
+
+## Human Gate (30 sec)
+Approve a `6/6` Idea Report to advance into build *(or pre-authorize auto-advancing the highest-EV `6/6` survivor during `/goal` autonomous runs)*.
