@@ -182,14 +182,18 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
   graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
 
   if (normPath === '/') {
-    const defaultSameAs = [
-      'https://www.instagram.com/crispwebtools/',
-      'https://crispwebtools.com/',
-      'https://splithue.com/',
-      'https://cleanpagepdf.com/',
-      'https://safezonecrop.com/',
-      'https://timezonebar.com/',
-    ].filter((u) => !u.startsWith(`${siteUrl}/`));
+    const isHubSite = /^https?:\/\/(?:www\.)?crispwebtools\.com(?:\/|$)/i.test(siteUrl);
+    const defaultSameAs = (
+      isHubSite
+        ? [
+            'https://www.instagram.com/crispwebtools/',
+            'https://splithue.com/',
+            'https://cleanpagepdf.com/',
+            'https://safezonecrop.com/',
+            'https://timezonebar.com/',
+          ]
+        : ['https://www.instagram.com/crispwebtools/', 'https://crispwebtools.com/']
+    ).filter((u) => !u.startsWith(`${siteUrl}/`));
     const sameAs = Array.from(new Set([...(Array.isArray(config.sameAs) ? config.sameAs : []), ...defaultSameAs]));
     const orgNode = {
       '@type': 'Organization',
@@ -255,6 +259,8 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
+const STUDIO_HUB_DOMAIN = 'crispwebtools.com';
+
 function loadLiveStudioSiblings(currentSiteUrl) {
   let currentHost = '';
   try {
@@ -270,25 +276,78 @@ function loadLiveStudioSiblings(currentSiteUrl) {
     resolve(cwd, '../../apps/web-tool-metrics/src/config/products.json'),
   ].filter(Boolean);
   const productsPath = candidates.find((p) => existsSync(p));
-  if (!productsPath) return [];
+  if (!productsPath) {
+    return currentHost && currentHost !== STUDIO_HUB_DOMAIN
+      ? [{ name: 'CrispWebTools', domain: STUDIO_HUB_DOMAIN }]
+      : [];
+  }
   try {
     const raw = JSON.parse(readFileSync(productsPath, 'utf8'));
     const list = Array.isArray(raw) ? raw : Array.isArray(raw.products) ? raw.products : [];
-    return list
+    const liveOthers = list
       .filter((p) => {
         if (!p || p.live !== true || !p.domain || !p.name) return false;
         const dom = String(p.domain).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase();
         return dom && dom !== currentHost && !dom.endsWith('.pages.dev') && dom !== 'example.com' && dom !== 'localhost';
       })
-      .slice(0, 8)
       .map((p) => ({
         name: String(p.name).trim(),
         domain: String(p.domain).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase(),
       }));
+    // Hub-and-spoke rule (anti-link-network): smaller standalone tools link ONLY to the main hub (crispwebtools.com),
+    // never to each other. The hub itself links to the live studio tools.
+    if (currentHost === STUDIO_HUB_DOMAIN) {
+      return liveOthers.slice(0, 8);
+    }
+    const hub = liveOthers.find((p) => p.domain === STUDIO_HUB_DOMAIN);
+    return hub ? [hub] : [{ name: 'CrispWebTools', domain: STUDIO_HUB_DOMAIN }];
   } catch {
-    return [];
+    return currentHost && currentHost !== STUDIO_HUB_DOMAIN
+      ? [{ name: 'CrispWebTools', domain: STUDIO_HUB_DOMAIN }]
+      : [];
   }
 }
+
+const STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'that', 'this', 'your', 'free', 'online', 'tool', 'tools',
+  'best', 'how', 'use', 'into', 'over', 'local', 'browser', 'fast', 'without', 'file', 'files',
+]);
+
+function routeTopicTokens(route) {
+  const raw = `${route.path || ''} ${route.h1 || ''} ${route.title || ''} ${route.description || ''}`
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, ' ');
+  return new Set(raw.split(/[\s/-]+/).filter((w) => w.length >= 3 && !STOP_WORDS.has(w)));
+}
+
+function selectTopicalRelatedRoutes(currentRoute, allSameLangCandidates, maxLinks = 5) {
+  if (allSameLangCandidates.length <= maxLinks) return allSameLangCandidates;
+  if (Array.isArray(currentRoute.relatedPaths) && currentRoute.relatedPaths.length > 0) {
+    const wanted = new Set(currentRoute.relatedPaths.map((p) => normalizePath(p)));
+    const explicit = allSameLangCandidates.filter((r) => wanted.has(normalizePath(r.path)));
+    if (explicit.length > 0) return explicit.slice(0, maxLinks);
+  }
+  const curTokens = routeTopicTokens(currentRoute);
+  const scored = allSameLangCandidates.map((cand, idx) => {
+    const candTokens = routeTopicTokens(cand);
+    let overlap = 0;
+    for (const tok of candTokens) if (curTokens.has(tok)) overlap += 1;
+    const isRefOrComp = /(-alternative|-vs-|-cheat-sheet|-guide|-calendar|-reference)/i.test(String(cand.path || ''));
+    const homeBonus = normalizePath(currentRoute.path) === '/' && isRefOrComp ? 1.5 : 0;
+    return { cand, score: overlap + homeBonus, idx };
+  });
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  return scored.slice(0, maxLinks).map((x) => x.cand);
+}
+
+const EDITORIAL_I18N = {
+  en: { lastUpdated: 'Last updated', verifiedBy: (b) => `Verified by the ${b} Engineering Team`, allGuides: 'Browse all tools & guides', sitemap: 'Sitemap' },
+  es: { lastUpdated: 'Última actualización', verifiedBy: (b) => `Verificado por el equipo de ingeniería de ${b}`, allGuides: 'Ver todas las herramientas y guías', sitemap: 'Mapa del sitio' },
+  de: { lastUpdated: 'Zuletzt aktualisiert', verifiedBy: (b) => `Geprüft vom ${b}-Entwicklungsteam`, allGuides: 'Alle Tools & Anleitungen ansehen', sitemap: 'Sitemap' },
+  pt: { lastUpdated: 'Última atualização', verifiedBy: (b) => `Verificado pela equipe de engenharia do ${b}`, allGuides: 'Ver todas as ferramentas e guias', sitemap: 'Mapa do site' },
+  ja: { lastUpdated: '最終更新日', verifiedBy: (b) => `${b} エンジニアリングチーム検証済み`, allGuides: 'すべてのツールとガイドを見る', sitemap: 'サイトマップ' },
+  fr: { lastUpdated: 'Dernière mise à jour', verifiedBy: (b) => `Vérifié par l’équipe d’ingénierie ${b}`, allGuides: 'Voir tous les outils et guides', sitemap: 'Plan du site' },
+};
 
 const liveStudioSiblings = loadLiveStudioSiblings(siteUrl);
 const sitemapEntries = [];
@@ -373,12 +432,15 @@ for (const route of config.routes || []) {
       ? 'noindex, follow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   const hasGtmPreconnect = /rel=["']preconnect["'][^>]+googletagmanager\.com/i.test(baseHtml);
+  const hasFaviconIcoFile = existsSync(resolve(distDir, 'favicon.ico')) || existsSync(resolve(cwd, 'public', 'favicon.ico'));
+  const hasFaviconIcoTag = /href=["']\/favicon\.ico["']/i.test(baseHtml);
 
   const headTags = [
     `<title>${escHtml(route.title)}</title>`,
     `<meta name="description" content="${escHtml(route.description)}" />`,
     `<meta name="robots" content="${robotsDirective}" />`,
     `<link rel="canonical" href="${escHtml(canonicalUrl)}" />`,
+    ...(hasFaviconIcoFile && !hasFaviconIcoTag ? [`<link rel="icon" href="/favicon.ico" sizes="any" />`] : []),
     ...(hasGtmPreconnect ? [] : [`<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />`]),
     ...hreflangTags,
     `<link rel="alternate" type="text/markdown" href="/llms.txt" title="${escHtml(brandName)} LLM &amp; Agent Guide" />`,
@@ -457,10 +519,21 @@ for (const route of config.routes || []) {
             .join('')}</tbody></table></div>`
         : '';
 
+    const editorialI18n = EDITORIAL_I18N[String(routeLang).toLowerCase().split('-')[0]] || EDITORIAL_I18N.en;
     const editorialVisualSrc = route.editorialVisual?.src || (!legalOrInfo ? '/og-image.png' : '');
     const editorialVisualAlt = route.editorialVisual?.alt || ogImageAlt;
+    const hasWebp1200 =
+      editorialVisualSrc === '/og-image.png' &&
+      (existsSync(resolve(distDir, 'og-image.webp')) || existsSync(resolve(cwd, 'public', 'og-image.webp')));
+    const hasWebp720 =
+      editorialVisualSrc === '/og-image.png' &&
+      (existsSync(resolve(distDir, 'og-image-720.webp')) || existsSync(resolve(cwd, 'public', 'og-image-720.webp')));
+    const editorialImgTag = `<img src="${escHtml(editorialVisualSrc)}" alt="${escHtml(editorialVisualAlt)}" width="${escHtml(String(route.editorialVisual?.width || 1200))}" height="${escHtml(String(route.editorialVisual?.height || 630))}" loading="lazy" decoding="async" style="width:100%;max-width:720px;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,0.22);display:block" />`;
+    const editorialPictureTag = hasWebp1200
+      ? `<picture><source type="image/webp" srcset="${hasWebp720 ? '/og-image-720.webp 720w, /og-image.webp 1200w' : '/og-image.webp 1200w'}" sizes="(max-width: 760px) 100vw, 720px" />${editorialImgTag}</picture>`
+      : editorialImgTag;
     const editorialVisualBlock = editorialVisualSrc
-      ? `<figure id="seo-editorial-visual" style="margin:20px 0"><img src="${escHtml(editorialVisualSrc)}" alt="${escHtml(editorialVisualAlt)}" width="${escHtml(String(route.editorialVisual?.width || 1200))}" height="${escHtml(String(route.editorialVisual?.height || 630))}" loading="lazy" decoding="async" style="width:100%;max-width:720px;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,0.22);display:block" /><figcaption style="font-size:0.82rem;opacity:0.74;margin-top:6px">${escHtml(route.editorialVisual?.caption || `${brandName} — 100% free, 100% local in-browser workspace preview.`)}</figcaption></figure>`
+      ? `<figure id="seo-editorial-visual" style="margin:20px 0">${editorialPictureTag}<figcaption style="font-size:0.82rem;opacity:0.74;margin-top:6px">${escHtml(route.editorialVisual?.caption || `${brandName} — 100% free, 100% local in-browser workspace preview.`)}</figcaption></figure>`
       : '';
 
     const faqDl =
@@ -475,24 +548,24 @@ for (const route of config.routes || []) {
             .join('')}</dl></div>`
         : '';
 
-    // Same-language tool spokes only (excludes legal/info pages and other locales to prevent PageRank/locale dilution)
-    const siblingLinks = (config.routes || [])
-      .filter((r) => {
-        if (r.noindex === true) return false;
-        const p = normalizePath(r.path);
-        if (p === normPath || isLegalOrInfoRoute(p)) return false;
-        return (r.lang || defaultLang) === routeLang;
-      })
-      .map((r) => {
-        const p = normalizePath(r.path);
-        const label = r.h1 || r.title || (p === '/' ? brandName : p.replace(/^\/|\/$/g, ''));
-        return `<a href="${escHtml(p)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(label)}</a>`;
-      });
+    // Same-language topically scoped tool spokes (max 5 per page to prevent template-ized link dilution; full directory at /sitemap/)
+    const sameLangCandidates = (config.routes || []).filter((r) => {
+      if (r.noindex === true) return false;
+      const p = normalizePath(r.path);
+      if (p === normPath || isLegalOrInfoRoute(p)) return false;
+      return (r.lang || defaultLang) === routeLang;
+    });
+    const selectedRelated = selectTopicalRelatedRoutes(route, sameLangCandidates, 5);
+    const siblingLinks = selectedRelated.map((r) => {
+      const p = normalizePath(r.path);
+      const label = r.h1 || r.title || (p === '/' ? brandName : p.replace(/^\/|\/$/g, ''));
+      return `<a href="${escHtml(p)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(label)}</a>`;
+    });
     const relatedNav =
       siblingLinks.length > 0
         ? `<nav id="seo-related-tools" aria-label="Explore ${escHtml(brandName)} Tools" style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(148,163,184,0.18)"><h3 style="font-size:0.95rem;font-weight:700;margin:0 0 10px">Explore ${escHtml(brandName)} Tools</h3><ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.9rem">${siblingLinks
             .map((a) => `<li>${a}</li>`)
-            .join('')}</ul></nav>`
+            .join('')}<li style="opacity:0.82"><a href="/sitemap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(editorialI18n.allGuides)} &rarr;</a></li></ul></nav>`
         : '';
 
     const localeLinks = [];
@@ -511,16 +584,21 @@ for (const route of config.routes || []) {
         ? `<nav id="seo-locale-switcher" aria-label="Languages" style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.84rem;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><span style="font-weight:700;opacity:0.78">Languages:</span>${localeLinks.join('')}</nav>`
         : '';
 
-    const legalNavItems = legalRoutes
-      .filter((r) => r.path !== normPath)
-      .map((r) => `<a href="${escHtml(r.path)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(r.label)}</a>`);
+    const legalNavItems = [
+      ...legalRoutes
+        .filter((r) => r.path !== normPath)
+        .map((r) => `<a href="${escHtml(r.path)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(r.label)}</a>`),
+      `<a href="/sitemap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(editorialI18n.sitemap)}</a>`,
+    ];
     const legalNav =
       legalNavItems.length > 0
         ? `<nav id="seo-legal-links" aria-label="About and Legal" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.12);font-size:0.82rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:8px 16px">${legalNavItems.join('')}</nav>`
         : '';
 
+    // Hub-and-spoke studio linking: only render on `/` and `/about/` (never sitewide across every spoke)
+    const allowStudioHubNav = normPath === '/' || normPath === '/about/';
     const studioSiblingsNav =
-      liveStudioSiblings.length > 0
+      allowStudioHubNav && liveStudioSiblings.length > 0
         ? `<nav id="seo-studio-siblings" aria-label="More Studio Tools" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.14)"><h3 style="font-size:0.85rem;font-weight:700;margin:0 0 8px;opacity:0.82">More Studio Tools</h3><ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.88rem">${liveStudioSiblings
             .map(
               (s) =>
@@ -550,8 +628,9 @@ for (const route of config.routes || []) {
     const sectionTabsNav = `<nav id="seo-section-tabs" aria-label="Page sections" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px">${tabItems.join('')}</nav>`;
     const breadcrumbHtml =
       normPath !== '/'
-        ? `<nav aria-label="Breadcrumb" style="font-size:0.82rem;opacity:0.75;margin:0 0 10px"><a href="/" style="color:inherit;text-decoration:underline">${escHtml(brandName)}</a> &rsaquo; <span>${escHtml(route.breadcrumbName || route.h1 || route.title)}</span></nav>`
+        ? `<nav id="seo-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;opacity:0.75;margin:0 0 10px"><a href="/" style="color:inherit;text-decoration:underline">${escHtml(brandName)}</a> &rsaquo; <span aria-current="page">${escHtml(route.breadcrumbName || route.h1 || route.title)}</span></nav>`
         : '';
+    const editorialMetaBar = `<p id="seo-editorial-meta" style="margin:0 0 14px;font-size:0.8rem;opacity:0.72">${escHtml(editorialI18n.lastUpdated)}: <time datetime="${escHtml(routeLastMod)}">${escHtml(routeLastMod)}</time> &middot; ${escHtml(editorialI18n.verifiedBy(brandName))}</p>`;
     const wrappedSpecTable = specTableBlock ? `<div id="seo-specs">${specTableBlock}</div>` : '';
     const feedbackEmail = `hello@${new URL(siteUrl).host.replace(/^www\./, '').toLowerCase()}`;
     const feedbackBar = `<p id="seo-feedback-contact" style="margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.86rem;opacity:0.82">Questions, bug reports, or feedback? Email <a href="mailto:${escHtml(feedbackEmail)}" style="color:inherit;text-decoration:underline">${escHtml(feedbackEmail)}</a>.</p>`;
@@ -576,7 +655,8 @@ for (const route of config.routes || []) {
     const editorialSection =
       `<section id="seo-editorial" aria-label="Overview, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6;content-visibility:auto;contain-intrinsic-size:auto 900px">` +
       `${breadcrumbHtml}${sectionTabsNav}` +
-      `<div id="seo-overview"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px">${escHtml(route.h1 || route.title)}</h2>` +
+      `<div id="seo-overview"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 6px">${escHtml(route.h1 || route.title)}</h2>` +
+      `${editorialMetaBar}` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
       `${leadBlock}${whyBlock}${sectionsBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
     if (emptyEditorialRe.test(html)) {
@@ -592,6 +672,34 @@ for (const route of config.routes || []) {
       : resolve(distDir, normPath.slice(1), 'index.html');
   mkdirSync(dirname(targetFile), { recursive: true });
   writeFileSync(targetFile, html);
+}
+
+// Auto-emit user-facing HTML sitemap at /sitemap/index.html so all spokes remain <=2 clicks from every page
+const htmlSitemapDir = resolve(distDir, 'sitemap');
+mkdirSync(htmlSitemapDir, { recursive: true });
+const primaryToolRoutes = (config.routes || []).filter(
+  (r) => r.noindex !== true && !isLegalOrInfoRoute(normalizePath(r.path)) && (r.lang || defaultLang) === defaultLang,
+);
+const htmlSitemapToolItems = primaryToolRoutes
+  .map((r) => {
+    const p = normalizePath(r.path);
+    return `<li><a href="${escHtml(p)}" style="color:inherit;text-decoration:underline">${escHtml(r.h1 || r.title)}</a>${r.description ? ` — <span style="opacity:0.78">${escHtml(r.description)}</span>` : ''}</li>`;
+  })
+  .join('');
+const htmlSitemapLocaleItems = localizedRootRoutes
+  .map((l) => `<li><a href="${escHtml(l.path)}" hreflang="${escHtml(l.lang)}" style="color:inherit;text-decoration:underline">${escHtml(l.label)} (${escHtml(l.path)})</a></li>`)
+  .join('');
+const htmlSitemapLegalItems = legalRoutes
+  .map((l) => `<li><a href="${escHtml(l.path)}" style="color:inherit;text-decoration:underline">${escHtml(l.label)}</a></li>`)
+  .join('');
+const htmlSitemapTitle = `Sitemap — All Tools & Guides | ${brandName}`;
+const htmlSitemapDesc = `Complete directory of all browser tools, guides, comparisons, and localized pages on ${brandName}.`;
+writeFileSync(
+  resolve(htmlSitemapDir, 'index.html'),
+  `<!doctype html><html lang="${escHtml(defaultLang)}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(htmlSitemapTitle)}</title><meta name="description" content="${escHtml(htmlSitemapDesc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${escHtml(`${siteUrl}/sitemap/`)}"><link rel="icon" href="/favicon.ico" sizes="any"></head><body style="font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:48px auto;padding:0 20px;line-height:1.65"><nav id="seo-breadcrumb" aria-label="Breadcrumb" style="font-size:0.85rem;opacity:0.75;margin-bottom:12px"><a href="/" style="color:inherit;text-decoration:underline">${escHtml(brandName)}</a> &rsaquo; <span aria-current="page">Sitemap</span></nav><h1>${escHtml(brandName)} Sitemap</h1><p id="seo-editorial-meta" style="font-size:0.84rem;opacity:0.72">Last updated: <time datetime="${escHtml(defaultLastMod)}">${escHtml(defaultLastMod)}</time> &middot; Verified by the ${escHtml(brandName)} Engineering Team</p><h2>Tools &amp; Guides</h2><ul style="display:grid;gap:10px;padding-left:20px">${htmlSitemapToolItems}</ul>${htmlSitemapLocaleItems ? `<h2>Languages</h2><ul style="display:grid;gap:8px;padding-left:20px">${htmlSitemapLocaleItems}</ul>` : ''}${htmlSitemapLegalItems ? `<h2>About &amp; Legal</h2><ul style="display:grid;gap:8px;padding-left:20px">${htmlSitemapLegalItems}</ul>` : ''}<p style="margin-top:28px"><a href="/" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-weight:600">Open ${escHtml(brandName)}</a></p></body></html>\n`,
+);
+if (!sitemapEntries.some((e) => e.url === `${siteUrl}/sitemap/`)) {
+  sitemapEntries.push({ url: `${siteUrl}/sitemap/`, lang: defaultLang, alternates: null, lastmod: defaultLastMod });
 }
 
 const hasXhtmlAlternates = sitemapEntries.some((e) => e.alternates);
@@ -793,15 +901,32 @@ if (isApexCustomDomain) {
     writeFileSync(redirectsPath, nextRedirects);
   }
   const workerPath = resolve(distDir, '_worker.js');
-  if (!existsSync(workerPath)) {
+  if (config.customWorker !== true) {
+    const goneList = Array.isArray(config.gonePaths)
+      ? config.gonePaths.map((p) => normalizePath(p).toLowerCase())
+      : [];
     writeFileSync(
       workerPath,
       [
+        `const GONE_PATHS = new Set(${JSON.stringify(goneList)});`,
+        'const ASSET_EXT_RE = /\\.[a-z0-9]{1,8}$/i;',
         'export default {',
         '  async fetch(request, env) {',
         '    const url = new URL(request.url);',
         `    if (url.hostname === 'www.${siteHost}') {`,
-        `      return Response.redirect('https://${siteHost}' + url.pathname + url.search, 301);`,
+        `      const normPath = !ASSET_EXT_RE.test(url.pathname) ? url.pathname.toLowerCase() : url.pathname;`,
+        `      return Response.redirect('https://${siteHost}' + normPath + url.search, 301);`,
+        '    }',
+        '    if (!ASSET_EXT_RE.test(url.pathname) && url.pathname !== url.pathname.toLowerCase()) {',
+        '      url.pathname = url.pathname.toLowerCase();',
+        '      return Response.redirect(url.toString(), 301);',
+        '    }',
+        '    const normalizedPath = url.pathname === "/" ? "/" : "/" + url.pathname.replace(/^\\/+|\\/+$/g, "").toLowerCase() + "/";',
+        '    if (GONE_PATHS.has(normalizedPath)) {',
+        `      return new Response('<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><title>410 Gone — ${escHtml(brandName)}</title></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:64px auto;padding:0 20px"><h1>410 — Page Permanently Removed</h1><p>This page has been permanently removed. <a href="/">Return to ${escHtml(brandName)}</a>.</p></body></html>', {`,
+        '        status: 410,',
+        "        headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, follow' },",
+        '      });',
         '    }',
         '    const res = await env.ASSETS.fetch(request);',
         "    if (url.hostname.endsWith('.pages.dev')) {",

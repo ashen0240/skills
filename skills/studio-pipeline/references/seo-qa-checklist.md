@@ -1,4 +1,4 @@
-# On-Site SEO & Technical QA Checklist (`v7.14` — Track A of Pre-Deploy QA Agent)
+# On-Site SEO & Technical QA Checklist (`v7.15` — Track A of Pre-Deploy QA Agent)
 
 Executed automatically **before any deploy** by the isolated **Pre-Deploy QA Agent** (`references/pre-deploy-qa.md` — `full` mode by default, or `light` mode when the user asks to expedite / *"run lighter validation"*). Every item below MUST be verified mechanically with `PASS` / `FAIL` + file/command evidence (**zero rubber-stamping**).
 
@@ -6,28 +6,28 @@ Executed automatically **before any deploy** by the isolated **Pre-Deploy QA Age
 
 ## Mandatory 14-Point On-Site SEO Checklist
 
-1. **Zero-Drift Prerenderer Sync:** `apps/<slug>/scripts/prerender-routes.mjs` is byte-identical to `skills/scripts/prerender-routes.mjs` (`v7.14+`).
-2. **Canonical Apex, `www -> apex 301` & `*.pages.dev` Noindex:** `dist/_worker.js` (generated via `public/_worker.js` or `scripts/build-worker.mjs`) redirects `www.<domain>` -> `<domain>` (`301`) AND emits `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`.
-3. **Branded `404.html` (Zero Soft-404s):** `dist/404.html` exists with `<meta name="robots" content="noindex, follow">` and links back to `/` and top spokes.
+1. **Zero-Drift Prerenderer Sync:** `apps/<slug>/scripts/prerender-routes.mjs` is byte-identical to `skills/scripts/prerender-routes.mjs` (`v7.15+`).
+2. **Canonical Apex, `www -> apex 301`, Uppercase 301, 410 & `*.pages.dev` Noindex:** `dist/_worker.js` redirects `www.<domain>` -> `<domain>` (`301`), redirects uppercase non-asset paths to lowercase (`301`), supports `gonePaths` (`410`), AND emits `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`.
+3. **Branded `404.html` & HTML Sitemap (`/sitemap/`):** `dist/404.html` exists with `<meta name="robots" content="noindex, follow">` + `/` + top spokes; `dist/sitemap/index.html` exists, is linked from `#seo-legal-links`, and is listed in `sitemap.xml`.
 4. **Robots Meta Directives:** Every indexable route emits `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`; any `noindex: true` route emits `<meta name="robots" content="noindex, follow" />` and is omitted from `sitemap.xml`.
-5. **SERP Length Hygiene & Zero Cannibalization:** Every indexable route has a unique `<title>` (`<= 62` chars) and unique `<meta name="description">` (`<= 160` chars), plus static `<h1>` in `#root`.
-6. **Honest `<lastmod>` & `dateModified`:** `sitemap.xml` `<lastmod>` and JSON-LD `dateModified` derive from `route.dateModified` -> `config.lastModified` -> `git log -1` (never blindly stamped with today's date on unchanged builds).
-7. **Complete Social / OG / Twitter Image Metadata:** `og:image`, `og:image:width` (`1200`), `og:image:height` (`630`), `og:image:alt`, and `twitter:image:alt` present on every route; `public/og-image.png` exists.
-8. **Complete Structured Data (JSON-LD):**
+5. **SERP Length Hygiene & Zero Cannibalization:** Every indexable route has a unique `<title>` (`<= 62` chars) and unique `<meta name="description">` (`<= 160` chars), static `<h1>` in `#root`, and cross-page 4-gram Jaccard editorial overlap `<= 30%`.
+6. **Honest `<lastmod>` & Visible Attribution:** `sitemap.xml` `<lastmod>`, JSON-LD `dateModified`, and visible `#seo-editorial-meta` (`Last updated: YYYY-MM-DD · Verified by...`) derive from `route.dateModified` -> `config.lastModified` -> `git log -1` (never blindly stamped with today's date).
+7. **Complete Social, Favicon & WebP Visuals:** `og:image`, `og:image:width` (`1200`), `og:image:height` (`630`), `og:image:alt`, and `twitter:image:alt` present on every route; `public/favicon.ico`, `public/og-image.png`, and `public/og-image.webp` exist (`#seo-editorial-visual` renders `<picture>` WebP `srcset`).
+8. **Complete Structured Data (JSON-LD) & Visible Breadcrumbs:**
    - Homepage emits `Organization` (with `logo` `ImageObject` + `sameAs`), `WebSite` (`dateModified`), `ItemList`, `HowTo`, `SoftwareApplication` (`UseAction`, `image`, `screenshot`, zero fake `aggregateRating`), `BreadcrumbList`, and `FAQPage`.
-   - `/about/` emits `AboutPage` JSON-LD and omits `SoftwareApplication`.
-   - `/privacy/`, `/terms/`, `/contact/` omit `SoftwareApplication`.
-9. **Clean Internal Linking, Locale Separation & Contextual Links:**
-   - `#seo-related-tools` links **only** same-language tool spokes (zero `/privacy/`, `/terms/`, `/contact/`, `/es/`, `/de/` leaks).
-   - `#seo-locale-switcher` holds localized landing links; `#seo-legal-links` holds `/about/`, `/privacy/`, `/terms/`, `/contact/`.
-   - `#seo-studio-siblings` links `>= 2` live studio `.com` siblings.
+   - Non-home routes render visible `#seo-breadcrumb` (`aria-current="page"`) matching `BreadcrumbList`.
+   - `/about/` emits `AboutPage` JSON-LD and omits `SoftwareApplication`; `/privacy/`, `/terms/`, `/contact/` omit `SoftwareApplication`.
+9. **Clean Internal Linking & Hub-and-Spoke Architecture:**
+   - `#seo-related-tools` links **only `<= 5` topically related** same-language tool spokes (+ `/sitemap/` link), zero legal/locale leaks.
+   - `#seo-locale-switcher` holds localized landing links; `#seo-legal-links` holds `/about/`, `/privacy/`, `/terms/`, `/contact/`, `/sitemap/`.
+   - **Hub-and-Spoke `#seo-studio-siblings`** (only on `/` and `/about/`): smaller standalone tools link **only** to `crispwebtools.com` (zero smaller-to-smaller cross-linking); `crispwebtools.com` links to live studio tools.
    - Contextual inline `[anchor](/spoke/)` links appear inside `whyBullets` or `faqs` on key routes.
 10. **Editorial Depth, Comparison & Linkable Assets:**
     - `>= 1` competitor-alternative / comparison spoke (`-alternative` / `-vs-`) with `specTable`.
     - `>= 1` reference / cheat-sheet linkable asset spoke (`-cheat-sheet` / `-guide` / `-calendar` / `-reference`).
     - `/about/` E-E-A-T page + `/privacy/`, `/terms/`, `/contact/`, and `public/ads.txt`.
-    - Visible `#seo-section-tabs`, `whyBullets`, `faqs` (`>= 6` primary, `>= 4` spoke), and lazy-loaded `#seo-editorial-visual` (`<img loading="lazy" width height alt>`).
-11. **International SEO (`hreflang`):** `<html lang>`, `og:locale`, `hreflang="x-default"`, and `>= 2` localized routes (`/es/`, `/de/`, etc.) present in HTML and `sitemap.xml`.
+    - Visible `#seo-section-tabs`, `whyBullets`, `faqs` (`>= 6` primary, `>= 4` spoke), and lazy-loaded `#seo-editorial-visual`.
+11. **Full International SEO (`hreflang` + Localized Interactive UI):** `<html lang>`, `og:locale`, `hreflang="x-default"`, and `>= 2` localized routes (`/es/`, `/de/`, etc.) present in HTML & `sitemap.xml`, AND interactive UI strings are localized when visiting localized routes.
 12. **AEO & Agent Discovery:** `dist/llms.txt`, `dist/llms-full.txt`, `dist/.well-known/agent.json`, `dist/<indexNowKey>.txt`, and AI-welcoming `dist/robots.txt` (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `LLMs-Txt:`).
 13. **Performance, Caching & Security Headers (`public/_headers` + `<head>`):**
     - Strict CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.

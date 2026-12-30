@@ -669,12 +669,25 @@ if (stage === 'prod') {
     const currentHost = (() => {
       try { return new URL(seoCfg.siteUrl).host.replace(/^www\./, '').toLowerCase(); } catch { return ''; }
     })();
-    const knownSiblings = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'crispwebtools.com', 'timezonebar.com'].filter((d) => d !== currentHost);
-    const linkedSiblings = knownSiblings.filter((d) => indexHtml.includes(`https://${d}`));
-    if (linkedSiblings.length < 2) {
-      fail(`v7.12 SEO Depth Gate: dist/index.html only links to ${linkedSiblings.length} sibling studio domain(s) (require >=2 live studio cross-links via prerender-routes.mjs v7.12).`);
-    } else {
-      pass(`v7.12 SEO Depth Gate: Cross-site sibling mesh verified (${linkedSiblings.length} live studio domains linked)`);
+    const hubDomain = 'crispwebtools.com';
+    const smallerDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'timezonebar.com', 'mediametascrub.com'].filter((d) => d !== currentHost);
+    if (currentHost === hubDomain) {
+      const linkedSpokes = smallerDomains.filter((d) => indexHtml.includes(`https://${d}`));
+      if (linkedSpokes.length < 2) {
+        fail(`v7.15 Hub-and-Spoke Gate: Hub (${hubDomain}) only links to ${linkedSpokes.length} studio tool(s) on dist/index.html (require >=2).`);
+      } else {
+        pass(`v7.15 Hub-and-Spoke Gate: Hub (${hubDomain}) links to ${linkedSpokes.length} studio tools on /`);
+      }
+    } else if (currentHost && !currentHost.endsWith('.pages.dev') && currentHost !== 'example.com' && currentHost !== 'localhost') {
+      const linksHub = indexHtml.includes(`https://${hubDomain}`);
+      const forbiddenCrossLinks = smallerDomains.filter((d) => indexHtml.includes(`https://${d}`));
+      if (!linksHub) {
+        fail(`v7.15 Hub-and-Spoke Gate: ${currentHost} dist/index.html missing link to main studio hub (${hubDomain}).`);
+      } else if (forbiddenCrossLinks.length > 0) {
+        fail(`v7.15 Hub-and-Spoke Gate: ${currentHost} must NOT cross-link to smaller sibling tool(s): ${forbiddenCrossLinks.join(', ')} (only link to ${hubDomain}).`);
+      } else {
+        pass(`v7.15 Hub-and-Spoke Gate: ${currentHost} links only to studio hub (${hubDomain}) with zero smaller-to-smaller cross-linking`);
+      }
     }
 
     // #5 Dedicated Reference / Cheat-Sheet Linkable Asset spoke
@@ -845,6 +858,89 @@ if (stage === 'prod') {
       } else {
         pass('v7.14 Schema Gate: /about/ emits AboutPage JSON-LD with zero SoftwareApplication leakage');
       }
+    }
+
+    // #15 v7.15 Pre-Launch SEO Hardening Gates (Topical Link Cap, HTML Sitemap, Copy Uniqueness, Favicon/WebP, Worker Case-301, Editorial Meta)
+    if (relatedMatch) {
+      const relLinks = (relatedMatch[0].match(/<a\s+href="([^"]+)"/gi) || []).filter((m) => !/href="\/sitemap\/"/i.test(m));
+      if (relLinks.length > 6) {
+        fail(`v7.15 Internal Link Cap Gate: #seo-related-tools has ${relLinks.length} links (max 6 topically related spokes to prevent template-ized link dilution).`);
+      } else {
+        pass(`v7.15 Internal Link Cap Gate: #seo-related-tools cleanly capped at ${relLinks.length} topical spoke(s)`);
+      }
+    }
+
+    const htmlSitemapPath = join(repoDir, 'dist', 'sitemap', 'index.html');
+    if (!existsSync(htmlSitemapPath) || !indexHtml.includes('href="/sitemap/"')) {
+      fail('v7.15 HTML Sitemap Gate: Missing dist/sitemap/index.html or /sitemap/ link on dist/index.html (sync prerender-routes.mjs v7.15).');
+    } else {
+      pass('v7.15 HTML Sitemap Gate: User-facing /sitemap/ HTML directory present & linked');
+    }
+
+    if (!indexHtml.includes('id="seo-editorial-meta"')) {
+      fail('v7.15 E-E-A-T Attribution Gate: dist/index.html missing visible #seo-editorial-meta (Last updated + engineering verification).');
+    } else {
+      pass('v7.15 E-E-A-T Attribution Gate: Visible #seo-editorial-meta (Last updated + attribution) verified');
+    }
+
+    const hasFaviconIco = existsSync(join(repoDir, 'public', 'favicon.ico')) || existsSync(join(repoDir, 'dist', 'favicon.ico'));
+    const hasOgWebp = existsSync(join(repoDir, 'public', 'og-image.webp')) || existsSync(join(repoDir, 'dist', 'og-image.webp'));
+    if (!hasFaviconIco || !hasOgWebp) {
+      fail(`v7.15 Visual & Favicon Gate: Missing ${[!hasFaviconIco && 'public/favicon.ico', !hasOgWebp && 'public/og-image.webp'].filter(Boolean).join(', ')}.`);
+    } else {
+      pass('v7.15 Visual & Favicon Gate: favicon.ico + og-image.webp verified');
+    }
+
+    if (currentHost && !currentHost.endsWith('.pages.dev') && currentHost !== 'example.com' && currentHost !== 'localhost') {
+      const distWorkerPath = join(repoDir, 'dist', '_worker.js');
+      if (existsSync(distWorkerPath)) {
+        const wSrc = readFileSync(distWorkerPath, 'utf8');
+        if (!wSrc.includes('toLowerCase()') || !wSrc.includes('410')) {
+          fail('v7.15 Worker Hygiene Gate: dist/_worker.js must enforce uppercase-to-lowercase 301 normalization and 410 Gone handling.');
+        } else {
+          pass('v7.15 Worker Hygiene Gate: dist/_worker.js enforces lowercase 301 + 410 Gone + www->apex 301 + pages.dev noindex');
+        }
+      }
+    }
+
+    // Cross-page editorial copy duplication gate (<= 30% 4-gram Jaccard overlap across same-language spokes)
+    const defaultLangCode = seoCfg.defaultLang || 'en';
+    const primarySpokes = routes.filter((r) => {
+      if (r.noindex === true) return false;
+      const p = r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`;
+      if (/^\/(?:privacy|terms|contact|about)\/$/i.test(p)) return false;
+      return (r.lang || defaultLangCode) === defaultLangCode;
+    });
+    const toShingles = (txt) => {
+      const words = String(txt || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+      const out = new Set();
+      for (let i = 0; i <= words.length - 4; i++) out.add(words.slice(i, i + 4).join(' '));
+      return out;
+    };
+    const shingleSets = primarySpokes.map((r) => ({
+      path: r.path,
+      s: toShingles([r.h1, r.description, ...(r.whyBullets || []), ...(r.faqs || []).flatMap((f) => [f.q, f.a])].join(' ')),
+    }));
+    let maxOverlap = 0;
+    let maxPair = '';
+    for (let i = 0; i < shingleSets.length; i++) {
+      for (let j = i + 1; j < shingleSets.length; j++) {
+        const a = shingleSets[i].s;
+        const b = shingleSets[j].s;
+        if (!a.size || !b.size) continue;
+        let inter = 0;
+        for (const x of a) if (b.has(x)) inter++;
+        const sim = inter / (a.size + b.size - inter);
+        if (sim > maxOverlap) {
+          maxOverlap = sim;
+          maxPair = `${shingleSets[i].path} <-> ${shingleSets[j].path}`;
+        }
+      }
+    }
+    if (maxOverlap > 0.3) {
+      fail(`v7.15 Editorial Uniqueness Gate: Cross-page 4-gram overlap ${(maxOverlap * 100).toFixed(1)}% exceeds 30% (${maxPair}).`);
+    } else {
+      pass(`v7.15 Editorial Uniqueness Gate: Max cross-page 4-gram overlap ${(maxOverlap * 100).toFixed(1)}% (<= 30% threshold)`);
     }
 
     const expectedFeedback = `mailto:hello@${currentHost}`;

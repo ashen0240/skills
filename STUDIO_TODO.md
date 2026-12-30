@@ -48,6 +48,7 @@
 
 ## P2 — Product, Observability & Automated Weekly Bots
 
+- [ ] `[ops]` **Automated SEO & Ops Threshold Alerts + SLA Routing:** Add automated threshold alerting (clicks `-30%`, impressions `-40%`, index count `-10%` in 3d, `5xx > 0.5%`, brand-query position `> 1.5`, downtime `> 3m`) with P0/P1/P2 severity and notification routing.
 - [ ] `[ops]` **Build Macro-Trend Extrapolator (Track C / "Get Ahead of Trends" Finder):** Separate workflow/bot that tracks broader emerging macro trends (e.g., AI workflows, hardware shifts, platform/regulatory shifts, creator-economy bottlenecks) and extrapolates *which utility websites will be needed next* before keyword volume spikes.
 - [ ] `[ops]` **Adblock detection** — add lightweight adblock detection to studio web tools (and/or grant Cloudflare `Zone:Analytics:Read` so `web-studio-operations` automatically measures GA4 vs. Cloudflare Edge ad-block delta %).
 - [ ] `[ops]` **Enable Weekly Automated Security Bot** *(already staged & paused — Monday 8:00 AM PT)*: Antigravity scheduled task (`paused`) + `.github/workflows/weekly-security-bot.yml`.
@@ -55,7 +56,7 @@
 
 ---
 
-## P3 — Portfolio Launches (`cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`)
+## P3 — Portfolio Launches & Advanced Post-Launch SEO
 
 - [x] `[cleanpagepdf]` **CleanPage PDF (`cleanpagepdf.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[safezonecrop]` **SafeZoneCrop (`safezonecrop.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 13 URLs submitted + Observability Hub & Ops Dashboard synced.
@@ -63,3 +64,6 @@
 - [x] `[timezonebar]` **TimezoneBar (`timezonebar.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[ops]` Wire GA4 Measurement IDs (`G-7EP1G56PJ3`, `G-2B1KLFW55Y`, `G-K1E3XXM4RH`, `G-17S447EM6P`) + 15 custom dims + 3 custom metrics + `output_exported` Key Events across all 4 newly launched domains & redeploy `web-studio-operations`.
 - [ ] `[mediametascrub]` **MediaMetaScrub (`mediametascrub.com`):** Human Gate #3 — Review live staging (`https://mediametascrub.pages.dev`, Step 08 passed: Critic A 85% `AGENT_USABILITY_PASS: YES`, Critic B 93% `OBVIOUSLY_AI_UI: NO`, `MATCHES_BENCHMARK_QUALITY: YES`, 19 SEO/AEO routes) & purchase `mediametascrub.com` to go live.
+- [ ] `[ops]` **Brand-Query Position Tracking & 8-Day Equal-Window Breakpoint Diagnosis:** Isolate brand-query average position (`1.0–1.5` healthy vs `> 3` site-wide issue) and add 8-day equal-window comparisons in `web-studio-operations` to separate site-wide drops from single-page drops.
+- [ ] `[ops]` **SEO A/B Testing (Single-Variable Change Ledger + 14-Day Cooldown + Position-Tier Distribution):** Track SEO experiments (hypothesis, single variable changed, D+3 direction, 28-day verdict), enforce 14-day per-URL cooldowns on copy/meta tests, and monitor `1–3` / `4–10` / `11–20` position tiers + position-adjusted CTR benchmarks.
+- [ ] `[ops]` **Competitor Sitemap Diff Monitoring:** Automated weekly diff of top competitors' `sitemap.xml` to spot newly launched spokes, language expansions, and high-intent content gaps early.
