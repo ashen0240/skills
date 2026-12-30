@@ -50,15 +50,17 @@ node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=prelaunch --out=/tm
 
 ---
 
-## 4. Multi-Angle Fan-Out & Honest-Shortfall Rule (`2–5` Angles/Trend, Cap `15`, Honest `0` Normal)
-- **Fan out `2–5` distinct, non-overlapping browser-tool angles per major breakout/pre-launch trend** (total cap `15` candidates across trends). For example, a surging Roblox/Steam game can legitimately spawn separate candidates for a *Build/Stat Calculator*, *Trade Value Calculator*, *Spin/Drop Odds Simulator*, and *Interactive Spawn/Boss Map*.
-- **No wording duplicates:** Every angle for the same trend must solve a **genuinely different user workflow** (not `"build calculator"` + `"build planner"` — `idea-ledger.mjs filter` mechanically rejects near-duplicates with `≥72%` synonym-folded token overlap).
+## 4. Multi-Angle & Multi-Feature Hub Rule (`2–5` Angles or Full Feature List, Cap `15`, Honest `0` Normal)
+- **Don't be afraid to pitch multi-angle OR multi-feature focused websites:** For any major breakout or pre-launch trend, you may either:
+  1. **Fan out `2–5` distinct, non-overlapping tool angles** for the same trend (e.g., *Build Calculator*, *Binding Vow Simulator*, *Spin Odds*, *Mastery Tracker*), **AND/OR**
+  2. **Pitch a multi-feature focused hub website** for that trend and **explicitly list out every concrete feature/spoke it should ship with** (primary tool on `/` + every sibling interactive feature sharing the same data table/audience, each with a literal `Input -> Output` shape).
+- **No filler or "coming soon" fluff:** Every listed feature must be a **real, interactive, buildable browser utility** (not a static blog post or 1-prompt LLM lookup) and solve a genuinely different workflow from its sibling features (`idea-ledger.mjs filter` mechanically rejects near-duplicates with `≥72%` synonym-folded token overlap).
 - **Honest `0` is completely normal:** Never pad with weak news or filler. If `0` genuine tool-worthy events surfaced, write `"candidates": []` and populate `"shortfallReason"`.
 
 ---
 
 ## 5. Output Contract & Ledger Deduplication
-- Brand-new or pre-launch terms are **not yet indexed in Google Autocomplete** — do **NOT** require an existing Autocomplete hit. Propose the clean `[entity] + [tool modifier]` query (`calculator`, `converter`, `checker`, `previewer`, `cropper`, `generator`, `simulator`, `validator`) + a literal 1-line `Input -> Output` browser tool shape.
+- Brand-new or pre-launch terms are **not yet indexed in Google Autocomplete** — do **NOT** require an existing Autocomplete hit. Propose the clean `[entity] + [tool modifier]` query (`calculator`, `converter`, `checker`, `previewer`, `cropper`, `generator`, `simulator`, `validator`) + a literal 1-line `Input -> Output` browser tool shape + an explicit `features` array listing every interactive feature the site should include.
 - Write `/tmp/candidates-zeroday.json`:
   ```json
   {
@@ -74,9 +76,14 @@ node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=prelaunch --out=/tm
         "buildTiming": "BUILD_NOW | BUILD_NOW_SPECS_LOCKED | BUILD_SHELL_PLUG_JSON_DAY1 | WATCH_WAIT_DAY1",
         "freshnessTier": "HOT_<=12H | FRESH_<=24H | PRELAUNCH_UPCOMING",
         "category": "games_roblox | collectibles_tcg | platform_ui | hardware_formats | pricing_shipping_travel | dev_protocols",
-        "query": "proposed search query (entity + tool modifier)",
+        "query": "proposed primary search query (entity + tool modifier)",
         "rawTerm": "root net-new entity",
         "oneLineTool": "Input X -> Browser Output Y",
+        "features": [
+          "Primary (/): Feature A — Input X -> Output Y",
+          "Spoke (/slug-b/): Feature B — Input X -> Output Y",
+          "Spoke (/slug-c/): Feature C — Input X -> Output Y"
+        ],
         "catalystType": "roblox_up_and_coming | steam_top_sellers | tcg_release | platform_spec | hardware_reveal | fee_overhaul | dev_protocol",
         "catalystMetric": "e.g. Roblox Up-and-Coming 149k concurrent players | YouTube Blog Oct 15 rollout (12d ahead)",
         "trendsBoost": false,

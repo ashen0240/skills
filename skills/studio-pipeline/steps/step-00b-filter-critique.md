@@ -32,17 +32,26 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
 
 ---
 
+## Stage 1.5: Pre-Critic Auto-Bundling & Feature Pruning (Before Blind Critics)
+- **Same-Trend Auto-Bundling:** If **`2+` angles for the same underlying trend/entity** (e.g., *Calamity Build Calculator*, *Binding Vow Simulator*, *Spin Odds*, *Mastery Tracker*; or *USPS 2027 Rate Impact*, *Flat Rate vs Cubic*, *CSV Repricing*, *DIM Penalty*) survive **Gates 1–3**, **automatically bundle them into ONE Focused Hub Candidate** *before* running Gates 4–5 and *before* spawning the Blind Critics:
+  - Put the strongest highest-intent tool on `/` and each surviving sibling angle as a dedicated SEO spoke (`/spoke-a/`, `/spoke-b/`), sharing one clean `.com` and one underlying data table.
+  - Evaluate **combined cluster traffic, cross-spoke session dwell, and combined `$/day` profit** in Gates 4–5.
+- **Multi-Feature Pruning:** If Agent 1A already pitched a multi-feature hub with a `features` list, screen each feature against Gates 1–2 and trim any 1-prompt/dead-weight feature before passing the hub to Stage 2.
+- **Never bundle across unrelated trends:** Keep distinct entities (e.g., *Calamity* vs. *Phonk Chess* vs. *USPS*) on separate, focused domains.
+
+---
+
 ## Stage 2: Blind Adversarial Dual-Critic Loop (ONLY on `5/5` Survivors)
 - **Zero-Survivor Rule:** If `0` candidates pass all 5 gates, log the kill-gate tally and **STOP immediately** (zero artifacts, zero human interruptions).
-- For the `1–3` survivors that clear all 5 gates, spawn **two fresh, isolated blind critics** (NEVER tell them the `85%` passing threshold):
-  - **Critic A (Data & QA Oracle Auditor):** Audits every number, AIO CTR check, RDAP receipt, `COOP/COEP` ad-iframe safety, legal/COPPA/IP clearance, and whether the proposed **synthetic-fixture QA oracle** truly catches real bugs without human eyes → `Confidence: X%`.
-  - **Critic B (Portfolio Devil's Advocate):** Ruthlessly attacks suite-vs-tool traffic conflation, hidden incumbent strength, fake demand spikes, whether the monetization model (`Ads` vs. `Day-1 Stripe Pass` / paid backend margin) realistically clears the tier's `$/day` floor (`≥$30/$100/$300`), **and vetoes (`<=65%`) if LLM chat/Canvas/Code Interpreter will realistically absorb `≥80%` of this task within 18 months** → `Confidence: X%`.
+- For the `1–3` survivors (single-tool or bundled multi-feature hubs) that clear all 5 gates, spawn **two fresh, isolated blind critics** (NEVER tell them the `85%` passing threshold):
+  - **Critic A (Data & QA Oracle Auditor):** Audits every number, AIO CTR check, RDAP receipt, `COOP/COEP` ad-iframe safety, legal/COPPA/IP clearance, and whether the proposed **synthetic-fixture QA oracle** truly catches real bugs across every listed feature without human eyes → `Confidence: X%`.
+  - **Critic B (Portfolio Devil's Advocate):** Ruthlessly attacks suite-vs-tool traffic conflation, hidden incumbent strength, fake demand spikes, whether any listed spoke is dead weight that should be trimmed, whether the monetization model (`Ads` vs. `Day-1 Stripe Pass` / paid backend margin) realistically clears the tier's `$/day` floor (`≥$30/$100/$300`), **and vetoes (`<=65%`) if LLM chat/Canvas/Code Interpreter will realistically absorb `≥80%` of this task within 18 months** → `Confidence: X%`.
 - Only ideas scoring **`>=85%` from BOTH critics** advance to the Human Gate, **ranked preferring `AI-Tailwind` survivors first**, then highest expected `Est. $/day ÷ Competition`.
 
 ---
 
 ## Stage 3: Human Gate Artifact — 1-Page Go / No-Go Idea Card *(Generated ONLY After Both Critics `>=85%`)*
-- **Build-Time Consolidation Guardrail (Multi-Angle Trends):** If `2+` tool angles for the **same underlying trend/entity** (e.g., *Calamity Build Calculator* + *Calamity Trade Value Calculator* + *Calamity Spin Odds*) survive both critics, **NEVER** pitch separate competing thin domains for the same entity. Consolidate them into **one Idea Card** recommending either (a) the single strongest angle, or (b) **one focused hub `.com`** where the top 2–3 surviving angles ship as spokes/tabs (e.g., `/build-calculator/`, `/trade-value/`, `/spin-odds/`) to compound SEO authority.
+- **Explicit Feature List:** Every Idea Card for a multi-feature hub MUST list the exact Day-1 feature set (`/` primary tool + every surviving spoke route — zero "coming soon" stubs).
 Deliver **one ultra-skimmable 1-Page Go/No-Go Idea Card** per passing survivor (strictly **≤300 words, 1 page max**, never a multi-page essay) using [`templates/idea-card-template.md`](../templates/idea-card-template.md):
 - **Where It Saves:** Export via `export-step-pdf.mjs` to `My Drive > work > Products/Idea-Queue/00A-Idea-<slug>.pdf` AND paste the concise Markdown card directly in chat so the founder can grade it in 30 seconds.
 - **6 Fixed Blocks (Always in This Exact Order):**
