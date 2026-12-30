@@ -1,0 +1,53 @@
+# Step 00B — Agent 2: Cold 6-Gate Validator & Blind Dual-Critic Loop → Human Gate
+
+**Input:** `/tmp/candidates-zeroday.json` (from Agent 1A) and/or `/tmp/candidates-evergreen.json` (from Agent 1B).  
+**Governed By:** **[Studio Core Business Model](https://docs.google.com/document/d/1EW1-m5EG7Lw7qg50Oe1HUoGVJQnUr6xYJm-88n5RppE/edit)** (Page 1 Targets + Page 2 Research-Calibrated Rubric).
+
+---
+
+## Stage 1: Cold Fail-Fast 6-Gate Filter (Cheapest Kill First)
+Evaluate every candidate independently in a fresh context. Stop at the first Redlight and log `KILLED_AT_GATE_<N>`.
+
+### Universal Gates `1 → 3` (BOTH Track A & Track B Must Pass)
+1. **Gate 1 — Legal, Rollover, Policy & `.com` (`Numeric / Binary`):**
+   - **Pass:** `0` company brand trademarks (`OpenAI`, `Roblox`, `TikTok`, `Adobe`, etc.); `0` annual rollovers on DR-90 topics (`"2027 tax calculator"`); `0` DMCA/ripping, COPPA under-13 data collection, or AdSense/Stripe policy violations; AND `≥1` short (`≤16` chars, 2 simple words), self-explanatory `.com` passes `node ~/repos/skills/scripts/check-brand-availability.mjs <cands...> --strict-all-tlds` (`RDAP 404` + zero active `.net/.org/.co/.dev/.app/.io` competitor or local portfolio collision).
+   - **Kill:** Any trademark, annual rollover, policy/legal blocker, or `0` clean `.com`s.
+2. **Gate 2 — Interactive Advantage (`Qualitative + Time`):**
+   - **Pass:** Live browser UI (tool, calculator, preview, recorder, game) processes user inputs/streams or saves `>15s` vs. reading text.
+   - **Kill:** `100%` answered by a 2-sentence AI summary or Google's built-in native SERP widget (`timer`, `FX lookup`).
+3. **Gate 3 — Unattended-QA Scope & `$0/mo` Infra (`3-Check Binary`):**
+   - **Pass (ALL 3 TRUE):**
+     1. Pure deterministic math/rules, standard W3C Web API, or mature library (`≥1k★` or `≥50k` npm dl/wk) running `100%` client-side on `$0/mo` static Cloudflare Pages with **zero `COOP/COEP` `SharedArrayBuffer` headers** that break display ad iframes.
+     2. **Synthetic-fixture injectable + programmatic oracle** proves `20/20` fixture outputs accurate with **`0` human eyes** (including fake `.wav`/`.y4m` media streams + `permission denied` state for mic/webcam/audio/canvas/WebGL tools).
+     3. **`0`** un-emulatable physical dongles (`WebUSB`/`Bluetooth`/`Serial`/`NFC`) or brittle 3rd-party scraping.
+   - **Kill:** Hand-rolled binary/3D rigging, subjective *"does it look pretty?"* visual heuristics, `COOP/COEP` ad breakage, physical USB/BT dongles, brittle scraping, or paid server compute.
+
+### Branch Gates `4 → 6` (Track A Speed Play vs. Track B Certainty Play)
+- **Track A (`≤6h` Zero-Day — No Historical Traffic Required):**
+  - **Gate 4 (SERP Openness):** **Pass:** `≤1` dedicated interactive tool site exists in Google/Bing Top 5. **Kill:** `≥2` polished tools already live.
+  - **Gate 5 (Live Catalyst Spark — require `≥1`):** **Pass:** Hits `≥1M+` users (`~1%` = `≥10k` tool visits), OR `≥40★/hr` GitHub (`~1k★/24h` top-0.1% breakout) / HN Top 3, OR Google Trends `Past-4h` `≥20%` vs. `"json formatter"`. **Kill:** `<100k` exposed users & flat Trends.
+  - **Gate 6 (Durability & Monetization Fit):** **Pass:** `≥90-day` repeatable task (clears 14–30d Google/AdSense ramp) + clear monetization fit (mass consumer appeal for ads OR obvious `$9–$49` Day-1 Stripe unlock). **Kill:** 48-hour news headline.
+- **Track B (`Evergreen` — Hard Proven Traffic Mandatory):**
+  - **Gate 4 (SERP Openness):** **Pass:** `≥2 of Top 5` are weak (`DR <30`, `github.io`, forums, CLI repos, static guides) AND `≤1` free, no-login `DR ≥60` giant. **Kill:** `≥2` free `DR ≥60` giants in Top 5.
+  - **Gate 5 (Proven Cluster Demand):** **Pass:** Run `node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="<primary,subs>" --competitors="<rivals>" --json` + Keyword Planner/Bing volume proving enough cluster searches for `≥25k` site visits/mo (Stripe) or `≥200k–1.3M` visits/mo (Ads) at `10%` Top-3 CTR (`~200k+` cluster searches/mo Stripe; `≥1.5M/mo` Ads, unless repeat-habit daily game). **Kill:** Below visit floor.
+  - **Gate 6 (Profit × Competition Math):** **Pass:** `(Cluster Vol × 10% Top-3 CTR [20% if #1 w/o AIO] ÷ 30) × $/Visit` (`$0.0023` AdSense, `$0.015–$0.025` Finance/SMB header-bid, `$0.12–$0.15` Day-1 Stripe pass) clears: **`≥$100/day`** (Easy SERP), **`≥$350/day`** (Medium `DR 30–55`), or **`≥$1,000/day`** (Hard `DR 60+` wedge). **Kill:** Below tier `$/day` floor.
+
+---
+
+## Stage 2: Blind Adversarial Dual-Critic Loop (ONLY on `6/6` Survivors)
+- **Zero-Survivor Rule:** If `0` candidates pass all 6 gates, log the kill-gate tally and **STOP immediately** (zero artifacts, zero human interruptions).
+- For the `1–3` survivors that clear all 6 gates, spawn **two fresh, isolated blind critics** (NEVER tell them the `85%` passing threshold):
+  - **Critic A (Data & QA Oracle Auditor):** Audits every number, RDAP receipt, `COOP/COEP` ad-iframe safety, legal/COPPA/trademark clearance, and whether the proposed **synthetic-fixture QA oracle** truly catches real bugs without human eyes → `Confidence: X%`.
+  - **Critic B (Portfolio Devil's Advocate):** Ruthlessly attacks suite-vs-tool traffic conflation, hidden incumbent strength, fake demand spikes, and whether the monetization model (`Ads` vs. `Day-1 Stripe Pass`) realistically clears the tier's `$/day` floor → `Confidence: X%`.
+- Only ideas scoring **`>=85%` from BOTH critics** advance to the Human Gate.
+
+---
+
+## Stage 3: Human Gate Artifact (Fast 30-Second Approval)
+Deliver **one single scannable artifact** per passing batch (never a multi-page essay):
+1. **Primary Artifact — `Studio Idea Queue` Row + Linked 1-Page Idea Card PDF (`00A-Idea-<slug>.pdf` in `My Drive > work > Products/Idea-Queue/`):**
+   - **Block 1 — Verdict & `.com` Lock:** Unregistered `.com` (`RDAP 404`), primary query, Track (`A: ≤6h` vs. `B: Evergreen`), Competition Tier, **Est. `$X/day` Profit**, and Blind Critic Scores (`A: X% / B: Y%`).
+   - **Block 2 — 6-Gate Proof Receipts:** Catalyst/Trends numbers (Track A) or cluster search volume (Track B) + live Top-5 competitor URLs, DR scores, and specific flaws.
+   - **Block 3 — Monetization Plan:** **Ads-only**, **Free Core + Day-1 `$9–$49` Stripe Pass**, or **Hybrid**—with exact `Views × $/Visitor` math and the exact free-vs-paid boundary.
+   - **Block 4 — Launch & Unattended-QA Contract:** Top 3–5 initial routes, Day-1 Bing/IndexNow + sibling crawl link (+ optional `$20` `≤$0.40`-CPC ads test), mature `≥1k★` library/W3C API, and the exact synthetic-fixture test oracle assertion.
+2. **Human Decision (30 sec):** Reply **`GO <slug>`** (auto-advances straight into `Step 01` / build) or **`PASS <slug>`** (archives in queue).
