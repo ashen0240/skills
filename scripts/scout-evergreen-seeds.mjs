@@ -521,9 +521,13 @@ async function main() {
       }
     }
 
-    // Save 4 cursors after each completed batch so progress is preserved even if a later batch trips
+    // Save 4 cursors + Bing cache after each completed batch so long sweeps are 100% crash-safe
     if (useCursor && !bingPacer.tripped) {
       saveCursor(opts.cursorPath, cursor);
+    }
+    if (cacheDirty) {
+      saveCache(opts.cachePath, cache);
+      cacheDirty = false;
     }
 
     if (merged.size >= opts.target) break;
