@@ -1,17 +1,17 @@
 # Idea Go / No-Go Card — `<BrandName>` (`<slug>.com`)
 
-> **Track:** `A (≤6h Zero-Day)` | `B (Evergreen)` · **AI Trend:** `Tailwind` | `Neutral` · **Tier:** `Easy (≥$100/d)` | `Medium (≥$350/d)` | `Hard (≥$1,000/d)` · **Est. Profit:** `$___/day ($___/mo)` · **Blind Critics:** `A: __% | B: __%` · **Domain:** `<slug>.com` (`RDAP 404` ✓, Multi-TLD Clean ✓)
+> **Track:** `A (≤24h Zero-Day)` | `B (Evergreen)` · **Trajectory:** `Growing (AI-Tailwind)` | `Flat (Neutral)` | `Mild Headwind` | `Shrinking` · **Tier:** `Easy (≥$30/d)` | `Medium (≥$100/d)` | `Hard (≥$300/d)` · **Est. Profit:** `$___/day ($___/mo)` · **Blind Critics:** `A: __% | B: __%` · **Domain:** `<slug>.com` (`RDAP 404` ✓, Multi-TLD Clean ✓)
 
 ---
 
 ## 1. The Idea
-- **What It Does:** `<Input X>` → `<Browser Output Y>` (100% client-side, `$0/mo` infra).
-- **Why Live UI Wins & AI Trajectory:** `<1 sentence explaining why an interactive UI beats a 1-prompt AI chat/Canvas or native SERP widget + why more AI usage grows (Tailwind) or sustains (Neutral) demand.>`
+- **What It Does:** `<Input X>` → `<Browser Output Y>` (100% client-side, `$0/mo` infra; or paid-tier backend).
+- **Why Live UI Wins & 12-Month Trajectory:** `<1 sentence explaining why an interactive UI beats a 1-prompt AI chat/SERP widget + qualitative Growing/Flat/Mild-Headwind/Shrinking outlook backed by Bing 90d vs. prior-90d trend.>`
 
 ## 2. Target Keywords & Demand Proof
-- **Primary Keyword:** `<exact primary search query>` (`AIO on SERP: Yes [4% CTR] | No [10% CTR]`)
+- **Primary Keyword:** `<exact primary search query>` (`AIO on SERP: Yes [4% CTR] | No [10% CTR]` · `Bing 90d vs Prior-90d: +__%`)
 - **Top 3–5 Sub-Keywords:** `<kw2>`, `<kw3>`, `<kw4>`, `<kw5>`
-- **Demand Proof:** `<Track B: Keyword Planner / Bing cluster volume + seo-demand-audit.mjs receipt | Track A: Catalyst size (≥1M users / ★ per hr / Trends Past-4h ratio) + trigger URL>`
+- **Demand Proof:** `<Track B: Bing 90d exact cluster volume + seo-demand-audit.mjs receipt | Track A: Google Trends 24h breakout + trigger URL>`
 
 ## 3. Expected Traffic & Profitability Math
 | Scenario | Est. Daily Views | Est. `$/Visitor` | Est. Daily Profit | Est. Monthly Profit |
@@ -19,7 +19,7 @@
 | **Conservative (Rank #3–#5)** | `___ /day` | `$___` | **`$___ /day`** | `$___ /mo` |
 | **Target (Rank #1–#3)** | `___ /day` | `$___` | **`$___ /day`** | `$___ /mo` |
 
-*(Formula: `(Cluster Vol × Effective Top-3 CTR [10% No AIO [20% #1] | 4% w/ AIO] ÷ 30) × $/Visit` · **Tier-1 US/UK/CA/AU Share:** `__%` [discount non-Tier-1 `$/Visit` by `5×`] — clears Tier floor `≥$___/day`.)*
+*(Formula: `(Cluster Vol × Effective Top-3 CTR [10% No AIO (20% #1) | 4% w/ AIO] ÷ 30) × $/Visit` · **Tier-1 US/UK/CA/AU Share:** `__%` [discount non-Tier-1 `$/Visit` by `5×`] — clears Tier floor `≥$___/day`.)*
 
 ## 4. Business Model
 - **Mode:** `Display Ads Only` | `Free Core + Day-1 $9–$49 Stripe Pass` | `Hybrid`
@@ -27,10 +27,10 @@
 - **Free vs. Paid Line:** `<Exact everyday action that stays 100% free (no watermark) vs. exact batch/pro/export unlock if paid, or "100% free ad-supported" if Ads Only.>`
 - **Day-1 Discovery:** Instant Bing/IndexNow + GSC + sibling link` (+ shareable URL loop / optional $20 ≤$0.40-CPC test if applicable)`.
 
-## 5. Competition Snapshot (Live Top 5)
-| Rank | Domain / URL | Est. DR | Weakness / Why We Beat It |
+## 5. Live Competition & Entrenchment Audit (Top 5 Fetched)
+| Rank | Domain / URL | Est. DR | Entrenchment & Exploitable Weakness (5-Point Live Audit) |
 | :---: | :--- | :---: | :--- |
-| `#1` | `<domain/path>` | `DR __` | `<e.g. static blog post, no live tool / dated 2012 UI / login wall>` |
+| `#1` | `<domain/path>` | `DR __` | `<Free Export? UX? Caps? Depth? e.g. login-gated export / 5MB upload cap / dated 2012 mobile UI>` |
 | `#2` | `<domain/path>` | `DR __` | `<...>` |
 | `#3` | `<domain/path>` | `DR __` | `<...>` |
 | `#4` | `<domain/path>` | `DR __` | `<...>` |
