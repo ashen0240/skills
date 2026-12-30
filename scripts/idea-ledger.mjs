@@ -59,6 +59,48 @@ export function normalizeKeyword(raw) {
   return [...new Set(core)].sort().join(' ');
 }
 
+const TOOL_SYNONYMS = {
+  calc: 'calc', calculator: 'calc', simulator: 'calc', planner: 'calc', estimator: 'calc',
+  gen: 'gen', generator: 'gen', maker: 'gen', builder: 'gen', creator: 'gen',
+  checker: 'check', validator: 'check', tester: 'check', verifier: 'check',
+  converter: 'conv', transformer: 'conv',
+  cropper: 'crop', resizer: 'crop', previewer: 'crop',
+  tracker: 'track', timer: 'track', monitor: 'track',
+};
+
+const FUZZY_JACCARD_THRESHOLD = 0.72;
+
+export function canonicalTokenSet(raw) {
+  const norm = normalizeKeyword(raw);
+  if (!norm) return new Set();
+  return new Set(norm.split(' ').map((t) => TOOL_SYNONYMS[t] || t));
+}
+
+export function jaccardSimilarity(setA, setB) {
+  if (!setA.size || !setB.size) return 0;
+  let inter = 0;
+  for (const t of setA) {
+    if (setB.has(t)) inter++;
+  }
+  const union = setA.size + setB.size - inter;
+  return union === 0 ? 0 : inter / union;
+}
+
+function findFuzzyLedgerMatch(query, ledger, today) {
+  const qSet = canonicalTokenSet(query);
+  if (qSet.size < 2) return null;
+  let best = null;
+  for (const entry of ledger.values()) {
+    if (!isEntryBlocked(entry, today)) continue;
+    const eSet = canonicalTokenSet(entry.kw || entry.norm);
+    const sim = jaccardSimilarity(qSet, eSet);
+    if (sim >= FUZZY_JACCARD_THRESHOLD && (!best || sim > best.sim)) {
+      best = { entry, sim: Number(sim.toFixed(2)) };
+    }
+  }
+  return best;
+}
+
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -289,6 +331,7 @@ function cmdFilter(positional, flags) {
   const kept = [];
   const skipped = [];
   const seenInBatch = new Set();
+  const seenBatchSets = [];
 
   for (const cand of list) {
     const query = typeof cand === 'string' ? cand : (cand.query || cand.kw || '');
@@ -298,8 +341,17 @@ function cmdFilter(positional, flags) {
       continue;
     }
 
-    if (seenInBatch.has(norm)) {
-      skipped.push({ query, norm, matchStatus: 'DUPLICATE_IN_BATCH', reason: 'duplicate within same scout run' });
+    const qSet = canonicalTokenSet(query);
+    const batchNearDup = seenBatchSets.find((prev) => jaccardSimilarity(qSet, prev.set) >= FUZZY_JACCARD_THRESHOLD);
+    if (seenInBatch.has(norm) || batchNearDup) {
+      skipped.push({
+        query,
+        norm,
+        matchStatus: 'DUPLICATE_IN_BATCH',
+        reason: batchNearDup
+          ? `near-duplicate of "${batchNearDup.query}" in same batch`
+          : 'duplicate within same scout run',
+      });
       continue;
     }
 
@@ -315,7 +367,20 @@ function cmdFilter(positional, flags) {
       continue;
     }
 
+    const fuzzyHit = findFuzzyLedgerMatch(query, ledger, today);
+    if (fuzzyHit) {
+      skipped.push({
+        query,
+        norm,
+        matchStatus: `NEAR_DUP_${fuzzyHit.entry.status}`,
+        recheckAfter: fuzzyHit.entry.recheckAfter,
+        reason: `near-duplicate (${Math.round(fuzzyHit.sim * 100)}%) of "${fuzzyHit.entry.kw}"`,
+      });
+      continue;
+    }
+
     seenInBatch.add(norm);
+    seenBatchSets.push({ query, set: qSet });
     kept.push(cand);
   }
 

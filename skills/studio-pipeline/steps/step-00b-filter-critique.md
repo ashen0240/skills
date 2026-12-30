@@ -42,6 +42,7 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
 ---
 
 ## Stage 3: Human Gate Artifact — 1-Page Go / No-Go Idea Card *(Generated ONLY After Both Critics `>=85%`)*
+- **Build-Time Consolidation Guardrail (Multi-Angle Trends):** If `2+` tool angles for the **same underlying trend/entity** (e.g., *Calamity Build Calculator* + *Calamity Trade Value Calculator* + *Calamity Spin Odds*) survive both critics, **NEVER** pitch separate competing thin domains for the same entity. Consolidate them into **one Idea Card** recommending either (a) the single strongest angle, or (b) **one focused hub `.com`** where the top 2–3 surviving angles ship as spokes/tabs (e.g., `/build-calculator/`, `/trade-value/`, `/spin-odds/`) to compound SEO authority.
 Deliver **one ultra-skimmable 1-Page Go/No-Go Idea Card** per passing survivor (strictly **≤300 words, 1 page max**, never a multi-page essay) using [`templates/idea-card-template.md`](../templates/idea-card-template.md):
 - **Where It Saves:** Export via `export-step-pdf.mjs` to `My Drive > work > Products/Idea-Queue/00A-Idea-<slug>.pdf` AND paste the concise Markdown card directly in chat so the founder can grade it in 30 seconds.
 - **6 Fixed Blocks (Always in This Exact Order):**

@@ -50,8 +50,9 @@ node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=prelaunch --out=/tm
 
 ---
 
-## 4. Quota & Honest-Shortfall Rule (`Quota = 1–3`, Cap `5`, Honest `0` Normal)
-- Target **`1–3` genuine breakout or pre-launch tool candidates** (cap `5`).
+## 4. Multi-Angle Fan-Out & Honest-Shortfall Rule (`2–5` Angles/Trend, Cap `15`, Honest `0` Normal)
+- **Fan out `2–5` distinct, non-overlapping browser-tool angles per major breakout/pre-launch trend** (total cap `15` candidates across trends). For example, a surging Roblox/Steam game can legitimately spawn separate candidates for a *Build/Stat Calculator*, *Trade Value Calculator*, *Spin/Drop Odds Simulator*, and *Interactive Spawn/Boss Map*.
+- **No wording duplicates:** Every angle for the same trend must solve a **genuinely different user workflow** (not `"build calculator"` + `"build planner"` — `idea-ledger.mjs filter` mechanically rejects near-duplicates with `≥72%` synonym-folded token overlap).
 - **Honest `0` is completely normal:** Never pad with weak news or filler. If `0` genuine tool-worthy events surfaced, write `"candidates": []` and populate `"shortfallReason"`.
 
 ---
