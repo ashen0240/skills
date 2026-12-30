@@ -1,44 +1,85 @@
-# Step 00A-ZeroDay — Agent 1A: Fast-Cadence Zero-Day Scout (Track A, `≤24h` Google Trends)
+# Step 00A-ZeroDay — Agent 1A: 6-Category Breakout & Pre-Launch Scout (Track A)
 
-**Cadence:** Every **6–12 hours** (scheduled trigger or on-demand).  
-**Source:** **Google Trends ONLY** (`24h` primary window across `US, GB, CA, AU`; `HOT_<=12H` prioritized first).  
-**Role:** Wide-breadth, creative divergent scraper ONLY — **never** grade, filter for profit, or fall in love with ideas. Your sole job is to scan Google Trends' live 24h breakouts for **genuinely brand-new terms born inside the last 24 hours** that can be turned into a browser tool, and hand raw candidates to **Agent 2 (`step-00b-filter-critique.md`)**.
+**Cadence (Plan C Hybrid Radar):**
+- **Fast Breakout Loop (`--mode=breakout`):** Every **12 hours** — catches overnight surges & Day-1 drops.
+- **Pre-Launch "Coming Soon" Loop (`--mode=prelaunch`):** **2×/week** — catches upcoming drops **7–30 days before launch** so sites can be built & indexed ahead of Day 1.
 
-## 1. Live Google Trends Firehose (`<2s`)
-Run the `$0/mo` Google Trends scraper first (pulls `ds:0` Trending Now across `US, GB, CA, AU` + RSS news headlines, stripping Sports/Entertainment/Politics/Weather noise mechanically):
+**Role:** Wide-breadth, creative divergent scraper ONLY — **never** grade, filter for profit, or fall in love with ideas. Scan the 6 curated categories below for **genuinely new breakouts or upcoming drops** that create hands-on browser-tool demand, and hand raw candidates to **Agent 2 (`step-00b-filter-critique.md`)**.
+
+---
+
+## 1. The 6 Curated Track A Categories (Verified `$0/mo` Feeds)
+
+| Category Slug | What It Watches | Verified Live Sources |
+| :--- | :--- | :--- |
+| `games_roblox` | Breakout PC/console games & surging Roblox experiences (breeding/score/trade calculators, trainers, daily spin-offs) | Roblox Official Explore API (`top-trending`, `up-and-coming`), Steam Store (`top_sellers`, `coming_soon`) |
+| `collectibles_tcg` | New TCG sets, expansions, & gacha launches (pack-odds, set-completion, pull/trade calculators) | Google News TCG RSS, MTGGoldfish RSS, Wargamer RSS |
+| `platform_ui` | Sudden layout/aspect-ratio/rule shifts (IG, YT, TikTok, iOS, Bluesky) + viral shareable visual formats | SocialMediaToday, YouTube Blog, 9to5Mac, The Verge, Product Hunt RSS |
+| `hardware_formats` | Consumer hardware reveals (Switch 2, phones, handhelds) & OS/browser default file-format rollouts (`AVIF`, `HEIC`, `WebP`, spatial) | GSMArena, MacRumors, Chrome Developers Blog, WebKit Blog RSS |
+| `pricing_shipping_travel` | Carrier/marketplace fee overhauls (USPS, UPS, FedEx, Etsy, eBay, Shopify) & airline carry-on/baggage policy shifts | Google News Shipping/Fees RSS, Google News Airline/Bag RSS, SupplyChainDive, Simple Flying RSS |
+| `dev_protocols` | Brand-new open dev/web protocols & config specs (e.g., **MCP**, **`llms.txt`** — **excludes raw AI model-weight drops**) | Hacker News Algolia API (`points>100`), GitHub Search API (surging new repos) |
+
+*(Google Trends `ds:0` is used automatically as a **secondary confirmation boost** (`trendsBoost: true`), never as the noisy primary ticker.)*
+
+---
+
+## 2. Run the Multi-Source Radar (`<5s`)
+
+**Fast Breakout Loop (every 12h):**
 ```bash
-node ~/repos/skills/scripts/scout-zeroday-signals.mjs --hours=24 --geos=US,GB,CA,AU --min-trends-vol=1000 --out=/tmp/candidates-zeroday-raw.json
+node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=breakout --out=/tmp/candidates-zeroday-raw.json
 ```
 
-## 2. Strict First-Appearance Freshness Rule (Anti-Padding)
-- **HARD REJECT any pre-announced or recurring topic:** Never include laws passed months/years ago that merely take effect today, annual tax/COLA/wage/FAFSA rollovers (`2027 ...`), holiday trends, or evergreen terms where polished tools already exist.
-- **Only net-new `<24h` Google Trends breakouts** qualify for Track A.
+**Pre-Launch "Coming Soon" Loop (2×/week):**
+```bash
+node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=prelaunch --out=/tmp/candidates-prelaunch-raw.json
+```
 
-## 3. Quota & Honest-Shortfall Rule (`Quota = 1`, Cap `1–5`, Honest `0` Normal)
-- **Target `≥ 1` genuine `<24h` Google Trends breakout candidate** (up to `5` if multiple hit in the same window).
-- **Honest `0` is completely normal:** Never pad with stale, pre-announced, or weak filler just to hit `1`. If `0` genuine net-new `<24h` tool breakouts exist in Google Trends right now, write `"candidates": []` and populate `"shortfallReason"` explaining what Google Trends surfaced and why none were net-new browser-tool breakouts.
+*(Or run both in one pass with `--mode=all`; filter to specific niches with `--categories=games_roblox,collectibles_tcg`.)*
 
-## 4. Output Contract (Zero-Day Query-First — No Mandatory Autocomplete)
-- Brand-new `<24h` terms are **not yet indexed in Google Autocomplete** — do **NOT** require an existing Google Autocomplete hit. Propose the clean `[new entity] + [tool modifier]` query (`online`, `calculator`, `converter`, `checker`, `generator`, `viewer`, `validator`) + a literal 1-line `Input -> Output` browser tool shape.
+---
+
+## 3. Freshness, Scope & Pre-Launch Build-Timing Rules
+- **HARD REJECT:**
+  - Generic raw AI model-weight launches (e.g., new Llama/Qwen/DeepSeek weight drops) — **only keep dev/web protocols & specs** like MCP or `llms.txt`.
+  - Annual tax/COLA/FAFSA rollovers (`2027 ...`), 48-hour news/crime/outage spikes, or static 1-prompt LLM lookups.
+- **Pre-Launch Build-Timing Rule (Tag every `PRELAUNCH` candidate):**
+  - `BUILD_NOW_SPECS_LOCKED`: Platform UI/OS specs, shipping/fee tables, or revealed hardware dimensions are already public → build & index 100% before launch day.
+  - `BUILD_SHELL_PLUG_JSON_DAY1`: TCG/gacha set mechanics are public, full card table drops at launch → build & index early, drop final JSON on Day 1.
+  - `WATCH_WAIT_DAY1`: Unproven upcoming game with no public demo/locked mechanics → do **not** build pre-launch; let the Fast Breakout Loop confirm Day-1 player surge first.
+
+---
+
+## 4. Quota & Honest-Shortfall Rule (`Quota = 1–3`, Cap `5`, Honest `0` Normal)
+- Target **`1–3` genuine breakout or pre-launch tool candidates** (cap `5`).
+- **Honest `0` is completely normal:** Never pad with weak news or filler. If `0` genuine tool-worthy events surfaced, write `"candidates": []` and populate `"shortfallReason"`.
+
+---
+
+## 5. Output Contract & Ledger Deduplication
+- Brand-new or pre-launch terms are **not yet indexed in Google Autocomplete** — do **NOT** require an existing Autocomplete hit. Propose the clean `[entity] + [tool modifier]` query (`calculator`, `converter`, `checker`, `previewer`, `cropper`, `generator`, `simulator`, `validator`) + a literal 1-line `Input -> Output` browser tool shape.
 - Write `/tmp/candidates-zeroday.json`:
   ```json
   {
     "track": "A_ZERO_DAY",
-    "windowHours": 24,
+    "mode": "breakout | prelaunch | all",
     "generatedAt": "ISO-8601",
     "shortfallReason": null,
-    "sourcesChecked": ["google_trends_ds0_us_gb_ca_au", "google_trends_rss"],
+    "categoriesScanned": ["games_roblox", "collectibles_tcg", "platform_ui", "hardware_formats", "pricing_shipping_travel", "dev_protocols"],
     "candidates": [
       {
         "track": "A_ZERO_DAY",
-        "freshnessTier": "HOT_<=12H | FRESH_<=24H",
-        "vertical": "e.g. finance | creator | ai_media | dev | gaming | consumer",
+        "signalType": "BREAKOUT | PRELAUNCH",
+        "buildTiming": "BUILD_NOW | BUILD_NOW_SPECS_LOCKED | BUILD_SHELL_PLUG_JSON_DAY1 | WATCH_WAIT_DAY1",
+        "freshnessTier": "HOT_<=12H | FRESH_<=24H | PRELAUNCH_UPCOMING",
+        "category": "games_roblox | collectibles_tcg | platform_ui | hardware_formats | pricing_shipping_travel | dev_protocols",
         "query": "proposed search query (entity + tool modifier)",
         "rawTerm": "root net-new entity",
         "oneLineTool": "Input X -> Browser Output Y",
-        "catalystType": "google_trends_24h",
-        "catalystMetric": "e.g. Google Trends US+GB 20K+ (+400%, 6.8h ago)",
-        "triggerUrl": "https://trends.google.com/...",
+        "catalystType": "roblox_up_and_coming | steam_top_sellers | tcg_release | platform_spec | hardware_reveal | fee_overhaul | dev_protocol",
+        "catalystMetric": "e.g. Roblox Up-and-Coming 149k concurrent players | YouTube Blog Oct 15 rollout (12d ahead)",
+        "trendsBoost": false,
+        "triggerUrl": "https://...",
         "discoveredAt": "ISO-8601"
       }
     ]
