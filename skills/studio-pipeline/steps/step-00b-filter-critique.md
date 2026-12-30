@@ -23,7 +23,7 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
    - **Kill:** Hand-rolled binary/3D rigging, subjective *"does it look pretty?"* visual heuristics, `COOP/COEP` ad breakage, physical USB/BT dongles, brittle scraping, or paid server compute.
 
 ### Branch Gates `4 → 6` (Track A Speed Play vs. Track B Certainty Play)
-- **Track A (`≤6h` Zero-Day — No Historical Traffic Required):**
+- **Track A (`≤24h` Zero-Day — No Historical Traffic Required):**
   - **Gate 4 (SERP Openness):** **Pass:** `≤1` dedicated interactive tool site exists in Google/Bing Top 5. **Kill:** `≥2` polished tools already live.
   - **Gate 5 (Live Catalyst Spark — require `≥1`):** **Pass:** Hits `≥1M+` users (`~1%` = `≥10k` tool visits), OR `≥40★/hr` GitHub (`~1k★/24h` top-0.1% breakout) / HN Top 3, OR Google Trends `Past-4h` `≥20%` vs. `"json formatter"`. **Kill:** `<100k` exposed users & flat Trends.
   - **Gate 6 (Durability & Monetization Fit):** **Pass:** `≥90-day` repeatable task (clears 14–30d Google/AdSense ramp) + clear monetization fit (mass consumer appeal for ads OR obvious `$9–$49` Day-1 Stripe unlock). **Kill:** 48-hour news headline.
@@ -47,7 +47,7 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
 Deliver **one ultra-skimmable 1-Page Go/No-Go Idea Card** per passing survivor (strictly **≤300 words, 1 page max**, never a multi-page essay) using [`templates/idea-card-template.md`](../templates/idea-card-template.md):
 - **Where It Saves:** Export via `export-step-pdf.mjs` to `My Drive > work > Products/Idea-Queue/00A-Idea-<slug>.pdf` AND paste the concise Markdown card directly in chat so the founder can grade it in 30 seconds.
 - **6 Fixed Blocks (Always in This Exact Order):**
-  1. **Header Strip:** Verified `.com` (`RDAP 404`), Track (`A: ≤6h` vs. `B: Evergreen`), **AI Trend (`Tailwind` | `Neutral`)**, Competition Tier, **Est. `$X/day` Profit**, and Blind Critic Scores (`A: X% | B: Y%`).
+  1. **Header Strip:** Verified `.com` (`RDAP 404`), Track (`A: ≤24h` vs. `B: Evergreen`), **AI Trend (`Tailwind` | `Neutral`)**, Competition Tier, **Est. `$X/day` Profit**, and Blind Critic Scores (`A: X% | B: Y%`).
   2. **The Idea (2 lines):** Literal `Input X → Browser Output Y` + why a live UI beats a 1-prompt AI chat/Canvas (and why AI growth is a tailwind or neutral).
   3. **Target Keywords & Demand Proof:** Primary keyword + Top 3–5 sub-keywords + hard volume or zero-day catalyst receipt.
   4. **Expected Traffic & Profitability Math:** 2-row table (`Conservative #3–#5` vs. `Target #1–#3`) showing `Daily Views × $/Visitor = Daily & Monthly Profit`.

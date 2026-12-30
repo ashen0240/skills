@@ -4,7 +4,7 @@
 
 | Sub-Step | Agent & Cadence | File to Load | Purpose & Handoff |
 | :---: | :--- | :--- | :--- |
-| **00A-ZeroDay** | **Agent 1A** *(Every 2–4 hrs)* | [`steps/step-00a-scout-zeroday.md`](step-00a-scout-zeroday.md) | Scrapes `<6h` GitHub/HN/Trends/changelog spikes via `scripts/scout-zeroday-signals.mjs` → `/tmp/candidates-zeroday.json`. |
+| **00A-ZeroDay** | **Agent 1A** *(Every 6–12 hrs)* | [`steps/step-00a-scout-zeroday.md`](step-00a-scout-zeroday.md) | Scrapes `≤24h` Google Trends (`US/GB/CA/AU`), HuggingFace, GitHub (`forks≥5`), HN & Product Hunt via `scripts/scout-zeroday-signals.mjs` → `/tmp/candidates-zeroday.json` (`Quota = 1`, honest `0` normal). |
 | **00A-Evergreen** | **Agent 1B** *(Daily / Weekly)* | [`steps/step-00a-scout-evergreen.md`](step-00a-scout-evergreen.md) | Mines weak-SERP evergreen calculators/tools/games via `scripts/seo-demand-audit.mjs` → `/tmp/candidates-evergreen.json`. |
 | **00B-Filter** | **Agent 2 + Blind Critics** *(After 00A)* | [`steps/step-00b-filter-critique.md`](step-00b-filter-critique.md) | Runs Universal Gates `1→3` + Track A/B Gates `4→6` + Blind Dual-Critic Loop (`>=85%` both) → **1-Page Idea Card** at Human Gate (`0` output if `0` pass). |
 
