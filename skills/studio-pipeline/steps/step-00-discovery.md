@@ -4,7 +4,7 @@
 
 | Sub-Step | Agent & Cadence | File to Load | Purpose & Handoff |
 | :---: | :--- | :--- | :--- |
-| **00A-ZeroDay** | **Agent 1A** *(12h Breakout + 2×/wk Pre-Launch)* | [`steps/step-00a-scout-zeroday.md`](step-00a-scout-zeroday.md) | Scans 6 curated niches (Games/Roblox, Collectibles/TCG, Platform UI, Hardware/Formats, Pricing/Shipping/Travel, Dev Protocols) via `scripts/scout-zeroday-signals.mjs` (`--mode=breakout\|prelaunch`) → fans out `2–5` distinct tool angles per trend (cap `15`, honest `0` normal) → `/tmp/candidates-zeroday.json`. |
+| **00A-ZeroDay** | **Agent 1A** *(12h Breakout + 2×/wk Pre-Launch)* | [`steps/step-00a-scout-zeroday.md`](step-00a-scout-zeroday.md) | Scans 6 curated niches via `scripts/scout-zeroday-signals.mjs` (`--mode=breakout\|prelaunch`) and packages each trend as a Single-Tool Site or Multi-Feature Hub (`2–5` explicit Day-1 features, cap `10`, honest `0` normal) → `/tmp/candidates-zeroday.json`. |
 | **00A-Evergreen** | **Agent 1B** *(Daily / Weekly)* | [`steps/step-00a-scout-evergreen.md`](step-00a-scout-evergreen.md) | Mines **unbiased traffic-first** random samples from `17,472`-word cleaned English + `480` modern ecosystems via `scripts/scout-evergreen-seeds.mjs` (`≥3,000` primary / `≥12,000` cluster Bing 90d exact) → `/tmp/candidates-evergreen.json` (`Quota = 1–3`). |
 | **00B-Filter** | **Agent 2 + Blind Critics** *(After 00A)* | [`steps/step-00b-filter-critique.md`](step-00b-filter-critique.md) | Runs Universal Gates `1→3` + Track A/B Gates `4→6` + Blind Dual-Critic Loop (`>=85%` both) → **1-Page Idea Card** at Human Gate (`0` output if `0` pass). |
 

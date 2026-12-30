@@ -50,10 +50,10 @@ node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=prelaunch --out=/tm
 
 ---
 
-## 4. Multi-Angle & Multi-Feature Hub Rule (`2–5` Angles or Full Feature List, Cap `15`, Honest `0` Normal)
-- **Don't be afraid to pitch multi-angle OR multi-feature focused websites:** For any major breakout or pre-launch trend, you may either:
-  1. **Fan out `2–5` distinct, non-overlapping tool angles** for the same trend (e.g., *Build Calculator*, *Binding Vow Simulator*, *Spin Odds*, *Mastery Tracker*), **AND/OR**
-  2. **Pitch a multi-feature focused hub website** for that trend and **explicitly list out every concrete feature/spoke it should ship with** (primary tool on `/` + every sibling interactive feature sharing the same data table/audience, each with a literal `Input -> Output` shape).
+## 4. Product Packaging Rule: Single-Tool vs. Multi-Feature Hub (Agent 1A Owns This Decision)
+- **You own the site shape (Agent 2 will NOT re-bundle or split your pitches):** For each genuine breakout or pre-launch trend, decide whether it belongs as:
+  1. **One Focused Multi-Feature Hub** *(default when 2–5 tools share the same audience & data table — e.g., a Calamity hub with Build Calculator + Binding Vow Simulator + Spin Odds + Mastery Tracker, or a USPS 2027 Seller Toolkit with Rate Impact + Flat Rate vs. Cubic + CSV Repricing + DIM Penalty)* — pitch it as **1 candidate** and explicitly list all `2–5` concrete Day-1 features (`/` primary + `/spoke/` routes, each with `Input -> Output`).
+  2. **Separate Single-Tool Sites** *(only when the trend serves genuinely distinct audiences or unrelated workflows)* — pitch separate candidates (`cap 10` total candidates across trends).
 - **No filler or "coming soon" fluff:** Every listed feature must be a **real, interactive, buildable browser utility** (not a static blog post or 1-prompt LLM lookup) and solve a genuinely different workflow from its sibling features (`idea-ledger.mjs filter` mechanically rejects near-duplicates with `≥72%` synonym-folded token overlap).
 - **Honest `0` is completely normal:** Never pad with weak news or filler. If `0` genuine tool-worthy events surfaced, write `"candidates": []` and populate `"shortfallReason"`.
 
