@@ -19,7 +19,7 @@
 | **Conservative (Rank #3–#5)** | `___ /day` | `$___` | **`$___ /day`** | `$___ /mo` |
 | **Target (Rank #1–#3)** | `___ /day` | `$___` | **`$___ /day`** | `$___ /mo` |
 
-*(Formula: `(Cluster Vol × 10% Top-3 CTR [20% #1 no-AIO] ÷ 30) × $/Visit` — clears Tier floor `≥$___/day`.)*
+*(Formula: `(Cluster Vol × 10% Top-3 CTR [20% #1 no-AIO] ÷ 30) × $/Visit` · **Tier-1 US/UK/CA/AU Share:** `__%` [discount non-Tier-1 `$/Visit` by `5×`] — clears Tier floor `≥$___/day`.)*
 
 ## 4. Business Model
 - **Mode:** `Display Ads Only` | `Free Core + Day-1 $9–$49 Stripe Pass` | `Hybrid`

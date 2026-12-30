@@ -30,7 +30,7 @@ Evaluate every candidate independently in a fresh context. Stop at the first Red
 - **Track B (`Evergreen` — Hard Proven Traffic Mandatory):**
   - **Gate 4 (SERP Openness):** **Pass:** `≥2 of Top 5` are weak (`DR <30`, `github.io`, forums, CLI repos, static guides) AND `≤1` free, no-login `DR ≥60` giant. **Kill:** `≥2` free `DR ≥60` giants in Top 5.
   - **Gate 5 (Proven Cluster Demand):** **Pass:** Run `node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="<primary,subs>" --competitors="<rivals>" --json` + Keyword Planner/Bing volume proving enough cluster searches for `≥25k` site visits/mo (Stripe) or `≥200k–1.3M` visits/mo (Ads) at `10%` Top-3 CTR (`~200k+` cluster searches/mo Stripe; `≥1.5M/mo` Ads, unless repeat-habit daily game). **Kill:** Below visit floor.
-  - **Gate 6 (Profit × Competition Math):** **Pass:** `(Cluster Vol × 10% Top-3 CTR [20% if #1 w/o AIO] ÷ 30) × $/Visit` (`$0.0023` AdSense, `$0.015–$0.025` Finance/SMB header-bid, `$0.12–$0.15` Day-1 Stripe pass) clears: **`≥$100/day`** (Easy SERP), **`≥$350/day`** (Medium `DR 30–55`), or **`≥$1,000/day`** (Hard `DR 60+` wedge). **Kill:** Below tier `$/day` floor.
+  - **Gate 6 (Profit × Competition Math):** **Pass:** `(Cluster Vol × 10% Top-3 CTR [20% if #1 w/o AIO] ÷ 30) × $/Visit` (`$0.0023` AdSense, `$0.015–$0.025` Finance/SMB header-bid, `$0.12–$0.15` Day-1 Stripe pass; require **`≥40%` Tier-1 US/UK/CA/AU share** or discount non-Tier-1 `$/Visit` by **`5×`**) clears: **`≥$100/day`** (Easy SERP), **`≥$350/day`** (Medium `DR 30–55`), or **`≥$1,000/day`** (Hard `DR 60+` wedge). **Kill:** Below tier `$/day` floor.
 
 ---
 
