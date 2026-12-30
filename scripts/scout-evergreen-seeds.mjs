@@ -244,64 +244,56 @@ function loadBlockedLedgerSet(ledgerPath) {
   return blocked;
 }
 
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return function rand() {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+// Partition the sorted A-Z dictionary into 4 equal quartiles (Q1 a-d, Q2 d-l, Q3 l-r, Q4 r-z)
+function buildAlphabeticalQuartiles(dictWords) {
+  const sorted = [...dictWords].sort((a, b) => a.localeCompare(b));
+  const qSize = Math.ceil(sorted.length / 4);
+  return [0, 1, 2, 3].map((i) => {
+    const words = sorted.slice(i * qSize, (i + 1) * qSize);
+    const first = (words[0] || '?')[0];
+    const last = (words[words.length - 1] || '?')[0];
+    return {
+      id: `Q${i + 1}`,
+      range: `${first}-${last}`,
+      words,
+    };
+  });
 }
 
-function seededShuffle(arr, seed) {
-  const out = [...arr];
-  const rand = mulberry32(seed);
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-// Deterministic 70% top-half / 30% bottom-half interleaved permutation across the full dictionary
-function buildInterleavedDeck(topHalf, bottomHalf, seed) {
-  const topShuffled = seededShuffle(topHalf, seed);
-  const botShuffled = seededShuffle(bottomHalf, seed ^ 0x9e3779b9);
-  const deck = [];
-  let ti = 0;
-  let bi = 0;
-  while (ti < topShuffled.length || bi < botShuffled.length) {
-    for (let k = 0; k < 7 && ti < topShuffled.length; k++) deck.push(topShuffled[ti++]);
-    for (let k = 0; k < 3 && bi < botShuffled.length; k++) deck.push(botShuffled[bi++]);
-  }
-  return deck;
-}
-
-function loadCursor(cursorPath, dictSize) {
+function loadCursor(cursorPath, quartiles) {
+  const dictSize = quartiles.reduce((acc, q) => acc + q.words.length, 0);
   try {
     if (cursorPath && fs.existsSync(cursorPath)) {
       const c = JSON.parse(fs.readFileSync(cursorPath, 'utf8'));
-      if (typeof c.offset === 'number' && typeof c.seed === 'number' && typeof c.cycle === 'number') {
+      if (Array.isArray(c.cursors) && c.cursors.length === 4) {
         return {
-          cycle: c.cycle,
-          seed: c.seed,
-          offset: Math.max(0, Math.min(c.offset, dictSize)),
+          cycle: Number(c.cycle || 1),
+          mode: '4-quartile-az',
           dictionarySize: dictSize,
-          totalWordsScanned: Number(c.totalWordsScanned || c.offset || 0),
+          cursors: quartiles.map((q, idx) => ({
+            id: q.id,
+            range: q.range,
+            offset: Math.max(0, Math.min(Number(c.cursors[idx]?.offset || 0), q.words.length)),
+            size: q.words.length,
+          })),
+          totalWordsScanned: Number(c.totalWordsScanned || 0),
           updatedAt: c.updatedAt || null,
         };
       }
     }
   } catch {
-    // start fresh cursor on parse error
+    // start fresh on parse error
   }
   return {
     cycle: 1,
-    seed: (Date.now() & 0x7fffffff) || 20261230,
-    offset: 0,
+    mode: '4-quartile-az',
     dictionarySize: dictSize,
+    cursors: quartiles.map((q) => ({
+      id: q.id,
+      range: q.range,
+      offset: 0,
+      size: q.words.length,
+    })),
     totalWordsScanned: 0,
     updatedAt: null,
   };
@@ -315,6 +307,31 @@ function saveCursor(cursorPath, cursor) {
   } catch {
     // non-fatal
   }
+}
+
+function drawFromFourCursors(quartiles, cursor, batchSize) {
+  // If all 4 quartiles finished, wrap cleanly to next cycle
+  if (cursor.cursors.every((c, i) => c.offset >= quartiles[i].words.length)) {
+    cursor.cycle += 1;
+    cursor.cursors.forEach((c) => { c.offset = 0; });
+  }
+  const picked = [];
+  let qIdx = 0;
+  let stalled = 0;
+  while (picked.length < batchSize && stalled < 4) {
+    const q = quartiles[qIdx];
+    const c = cursor.cursors[qIdx];
+    if (c.offset < q.words.length) {
+      picked.push(q.words[c.offset]);
+      c.offset += 1;
+      cursor.totalWordsScanned += 1;
+      stalled = 0;
+    } else {
+      stalled += 1;
+    }
+    qIdx = (qIdx + 1) % 4;
+  }
+  return picked;
 }
 
 async function mapPool(items, concurrency, fn) {
@@ -434,8 +451,8 @@ async function main() {
   }
 
   const useCursor = !opts.words && !opts.drill && !opts.noCursor;
-  const cursor = useCursor ? loadCursor(opts.cursorPath, dict.length) : null;
-  let deck = useCursor ? buildInterleavedDeck(topHalf, bottomHalf, cursor.seed) : [];
+  const quartiles = dict.length > 0 ? buildAlphabeticalQuartiles(dict) : [];
+  const cursor = useCursor ? loadCursor(opts.cursorPath, quartiles) : null;
   const wordsPolled = [];
   const merged = new Map();
   let batchesRun = 0;
@@ -453,18 +470,12 @@ async function main() {
     if (opts.words) {
       batchWords = opts.words;
     } else if (useCursor) {
-      if (cursor.offset >= deck.length) {
-        cursor.cycle += 1;
-        cursor.seed = ((cursor.seed * 1664525 + 1013904223) >>> 0) || (cursor.cycle * 9973);
-        cursor.offset = 0;
-        deck = buildInterleavedDeck(topHalf, bottomHalf, cursor.seed);
-      }
-      batchWords = deck.slice(cursor.offset, cursor.offset + opts.batchSize);
-      cursor.offset += batchWords.length;
-      cursor.totalWordsScanned += batchWords.length;
+      batchWords = drawFromFourCursors(quartiles, cursor, opts.batchSize);
     } else {
-      const tempDeck = buildInterleavedDeck(topHalf, bottomHalf, (Date.now() + b * 7919) >>> 0);
-      batchWords = tempDeck.slice(0, opts.batchSize);
+      // Ephemeral 4-quartile draw when --no-cursor is passed
+      const tempCursor = loadCursor(null, quartiles);
+      tempCursor.cursors.forEach((c) => { c.offset = Math.floor(Math.random() * Math.max(1, c.size - opts.batchSize)); });
+      batchWords = drawFromFourCursors(quartiles, tempCursor, opts.batchSize);
     }
 
     wordsPolled.push(...batchWords);
@@ -505,7 +516,7 @@ async function main() {
       }
     }
 
-    // Save cursor after each completed batch so progress is preserved even if a later batch trips
+    // Save 4 cursors after each completed batch so progress is preserved even if a later batch trips
     if (useCursor && !bingPacer.tripped) {
       saveCursor(opts.cursorPath, cursor);
     }
@@ -525,12 +536,15 @@ async function main() {
     })
     .slice(0, opts.maxResults);
 
+  const totalCycleOffset = useCursor ? cursor.cursors.reduce((acc, c) => acc + c.offset, 0) : 0;
   const dictProgress = useCursor
     ? {
         cycle: cursor.cycle,
-        offset: cursor.offset,
+        mode: '4-quartile-az',
+        offset: totalCycleOffset,
         dictionarySize: dict.length,
-        percentComplete: Number(((cursor.offset / Math.max(1, dict.length)) * 100).toFixed(2)),
+        percentComplete: Number(((totalCycleOffset / Math.max(1, dict.length)) * 100).toFixed(2)),
+        cursors: cursor.cursors,
         totalWordsScanned: cursor.totalWordsScanned,
         cursorPath: opts.cursorPath,
       }
@@ -539,9 +553,9 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     track: 'B_EVERGREEN',
-    source: opts.drill ? 'bigram_drill_bing_unfiltered' : 'random_dictionary_bing_unfiltered',
+    source: opts.drill ? 'bigram_drill_bing_unfiltered' : '4_quartile_dictionary_bing_unfiltered',
     drill: drillMeta,
-    dictionarySize: topHalf.length + bottomHalf.length,
+    dictionarySize: dict.length,
     dictionaryProgress: dictProgress,
     minBing90dExact: opts.minBingExact,
     clusterFloorBing90dExact: 12000,
@@ -567,7 +581,8 @@ async function main() {
     fs.writeFileSync(opts.out, json);
     console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minBingExact} Bing 90d exact (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
     if (dictProgress) {
-      console.log(`📖 Dictionary progress: ${dictProgress.offset.toLocaleString()} / ${dictProgress.dictionarySize.toLocaleString()} (${dictProgress.percentComplete}%, Cycle ${dictProgress.cycle})`);
+      const qStr = dictProgress.cursors.map((c) => `${c.id}(${c.range}): ${c.offset}/${c.size}`).join(', ');
+      console.log(`📖 Dictionary progress: ${dictProgress.offset.toLocaleString()} / ${dictProgress.dictionarySize.toLocaleString()} (${dictProgress.percentComplete}%, Cycle ${dictProgress.cycle}) [${qStr}]`);
     }
     console.log(JSON.stringify({ ...report.counts, pacer: report.pacer }, null, 2));
   } else {
