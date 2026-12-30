@@ -37,6 +37,7 @@ function parseArgs(argv) {
     queries: [],
     competitors: [],
     strict: false,
+    standalone: false,
     json: false,
     outFile: null,
     includeLocalized: false,
@@ -53,6 +54,8 @@ function parseArgs(argv) {
       opts.concurrency = Math.max(1, Math.min(10, Number(arg.slice('--concurrency='.length)) || 5));
     } else if (arg === '--strict') {
       opts.strict = true;
+    } else if (arg === '--standalone') {
+      opts.standalone = true;
     } else if (arg === '--json') {
       opts.json = true;
     } else if (arg === '--include-localized') {
@@ -249,6 +252,19 @@ async function auditQueryItem(item) {
     reason = `Low exact signal; closer real search is "${suggestedPhrasing}"`;
   }
 
+  const bingMonthlyExact = bingExactImp / 3;
+  const estGoogleMonthlyMin = bingExactImp > 0 ? Math.round(bingMonthlyExact * 12) : 0;
+  const estGoogleMonthlyMax = bingExactImp > 0 ? Math.round(bingMonthlyExact * 20) : 0;
+
+  let hotnessTier = 'COLD';
+  if (bingExactImp >= 2000) {
+    hotnessTier = 'HOT_HEAD';
+  } else if (bingExactImp >= 300) {
+    hotnessTier = 'WARM_MID';
+  } else if (bingExactImp >= 20 || exactSugs.length >= 6) {
+    hotnessTier = 'LONG_TAIL';
+  }
+
   return {
     path: routePath || null,
     title: title || null,
@@ -256,6 +272,9 @@ async function auditQueryItem(item) {
     query,
     stem,
     verdict,
+    hotnessTier,
+    estGoogleMonthlyMin,
+    estGoogleMonthlyMax,
     reason,
     suggestedPhrasing,
     googleExactSuggestions: exactSugs.slice(0, 5),
@@ -413,6 +432,23 @@ async function main() {
   }
   const competitorGaps = await findCompetitorGaps(opts.competitors, results, seedTokens);
 
+  const totalBingExact90d = results.reduce((sum, r) => sum + (r.bingExactImpressions90d || 0), 0);
+  const hotHeadCount = results.filter((r) => r.hotnessTier === 'HOT_HEAD').length;
+  const warmMidCount = results.filter((r) => r.hotnessTier === 'WARM_MID').length;
+  const estGoogleClusterExactMonthlyMin = Math.round((totalBingExact90d / 3) * 12);
+  const estGoogleClusterExactMonthlyMax = Math.round((totalBingExact90d / 3) * 20);
+
+  let clusterScale = 'UNVERIFIED_NO_BING_KEY';
+  if (BING_API_KEY) {
+    if (hotHeadCount >= 1 && totalBingExact90d >= 4000) {
+      clusterScale = 'STANDALONE_READY';
+    } else if (totalBingExact90d >= 600) {
+      clusterScale = 'HUB_SUBFOLDER';
+    } else {
+      clusterScale = 'TOO_COLD';
+    }
+  }
+
   const summary = {
     brandName,
     siteUrl,
@@ -422,6 +458,12 @@ async function main() {
     keepCount: results.filter((r) => r.verdict === 'KEEP').length,
     renameCount: results.filter((r) => r.verdict === 'RENAME').length,
     pruneOrRetargetCount: results.filter((r) => r.verdict === 'PRUNE_OR_RETARGET').length,
+    hotHeadCount,
+    warmMidCount,
+    totalBingExact90d,
+    estGoogleClusterExactMonthlyMin,
+    estGoogleClusterExactMonthlyMax,
+    clusterScale,
     cannibalizationPairs: cannibalization,
     competitorGaps,
     routes: results,
@@ -435,13 +477,18 @@ async function main() {
     console.log(JSON.stringify(summary, null, 2));
   } else {
     console.log(`\n=== SEO Demand Audit: ${brandName} ${siteUrl ? `(${siteUrl})` : ''} ===`);
-    console.log(`Audited: ${summary.totalAudited} | KEEP: ${summary.keepCount} | RENAME: ${summary.renameCount} | PRUNE/RETARGET: ${summary.pruneOrRetargetCount} | Bing API: ${summary.bingApiEnabled ? 'ON' : 'OFF'}\n`);
+    console.log(`Audited: ${summary.totalAudited} | KEEP: ${summary.keepCount} | RENAME: ${summary.renameCount} | PRUNE/RETARGET: ${summary.pruneOrRetargetCount} | Bing API: ${summary.bingApiEnabled ? 'ON' : 'OFF'}`);
+    console.log(
+      `Hotness & Scale: ${clusterScale} | HOT_HEAD: ${hotHeadCount} | WARM_MID: ${warmMidCount} | Cluster Bing 90d Exact: ${totalBingExact90d.toLocaleString()} (Est. Google Exact: ~${estGoogleClusterExactMonthlyMin.toLocaleString()}–${estGoogleClusterExactMonthlyMax.toLocaleString()}/mo)\n`,
+    );
     for (const r of results) {
       const tag = r.verdict === 'KEEP' ? '[KEEP]  ' : r.verdict === 'RENAME' ? '[RENAME]' : '[PRUNE] ';
+      const heat = `[${r.hotnessTier.padEnd(9)}]`;
       const loc = r.path ? `${r.path} -> ` : '';
       const extra = r.suggestedPhrasing ? ` | Try: "${r.suggestedPhrasing}"` : '';
       const topSug = r.googleExactSuggestions[0] || r.googleStemSuggestions[0] || '';
-      console.log(`${tag} ${loc}"${r.query}" (${r.reason})${extra}${topSug && !extra ? ` | Auto: "${topSug}"` : ''}`);
+      const gEst = r.estGoogleMonthlyMin > 0 ? ` | Est Google: ~${r.estGoogleMonthlyMin.toLocaleString()}–${r.estGoogleMonthlyMax.toLocaleString()}/mo` : '';
+      console.log(`${tag} ${heat} ${loc}"${r.query}" (${r.reason}${gEst})${extra}${topSug && !extra ? ` | Auto: "${topSug}"` : ''}`);
     }
     if (cannibalization.length) {
       console.log('\nPotential Cannibalization (>=65% keyword overlap):');
@@ -462,6 +509,13 @@ async function main() {
         }
       }
     }
+  }
+
+  if (opts.standalone && BING_API_KEY && clusterScale !== 'STANDALONE_READY') {
+    console.error(
+      `\nSTANDALONE SCALE GATE FAILED: clusterScale=${clusterScale} (HOT_HEAD=${hotHeadCount}, Bing 90d Exact=${totalBingExact90d}; standalone .com requires >=1 HOT_HEAD >=2,000 AND >=4,000 combined Bing 90d exact impressions). Route as a crispwebtools.com Hub subfolder or pick a hotter niche.`,
+    );
+    process.exit(1);
   }
 
   if (opts.strict) {

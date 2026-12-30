@@ -33,7 +33,7 @@ Build 100% browser-side tools and daily games mounted on **2–4 Topical Hub `.c
 
 ## Automated Gate (Objective Pass/Fail)
 - All Top 3–5 candidates are **100% browser-side (`$0` server infra, zero `COOP/COEP` ad breakage)**, clear the **`>=$25k/yr` ad-only top-3 bar (`>=150k–250k+` visits/mo standalone, or `30k–150k` Hub subfolder)** without conflating multi-tool suite traffic, include a **Competition Quality & Winability Score**, `>=2` live incumbent URLs, Verisign `.com` availability output, and Legal/Ad-Network pass receipts.
-- **Automated Keyword & Competitor Demand Gate (`$0/mo`):** Run `node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="<5-10 candidate queries>" --competitors="<incumbent1>,<incumbent2>"` for the `#1` candidate to verify real Google Autocomplete + Bing Keyword demand and competitor sitemap gaps before advancing to Step 01.
+- **Automated Keyword Hotness & Standalone Scale Gate (`$0/mo`):** Run `node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="<5-10 candidate queries>" --competitors="<incumbent1>,<incumbent2>" --standalone` (omit `--standalone` only for `crispwebtools.com` Hub subfolders) to mechanically verify **`clusterScale === STANDALONE_READY`** (`>=1` `HOT_HEAD` keyword `>=2,000` Bing 90d exact AND `>=4,000` combined cluster Bing 90d exact impressions) alongside Google Autocomplete and competitor sitemap gaps before advancing to Step 01.
 - `node ~/repos/skills/scripts/upload-drive-safe.mjs ls` confirms `00A-Discovery.pdf` in `<productFolderId>` AND `Turn-N-Critic-*.pdf` reports in `QA/Step-00-Discovery/`.
 
 ## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=85% from BOTH Critics)
