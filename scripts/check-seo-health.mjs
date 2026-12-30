@@ -165,12 +165,18 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
   const domain = new URL(cleanSiteUrl).host.replace(/^www\./, '').toLowerCase();
 
-  const [home, robots, sitemap, llms, indexNow, dns, wwwRedirect, crawlerProbes] = await Promise.all([
+  const [home, htmlSitemap, robots, sitemap, llms, indexNow, faviconIco, ogWebp, upperRedirect, dns, wwwRedirect, crawlerProbes] = await Promise.all([
     fetchStatus(`${cleanSiteUrl}/`),
+    fetchStatus(`${cleanSiteUrl}/sitemap/`),
     fetchStatus(`${cleanSiteUrl}/robots.txt`),
     fetchStatus(`${cleanSiteUrl}/sitemap.xml`),
     fetchStatus(`${cleanSiteUrl}/llms.txt`),
     indexNowKey ? fetchStatus(`${cleanSiteUrl}/${indexNowKey}.txt`) : Promise.resolve({ ok: true, status: 200, text: '' }),
+    fetchStatus(`${cleanSiteUrl}/favicon.ico`),
+    fetchStatus(`${cleanSiteUrl}/og-image.webp`),
+    fetch(`${cleanSiteUrl}/About/`, { redirect: 'manual', signal: AbortSignal.timeout(10000) })
+      .then((r) => ({ status: r.status, location: r.headers.get('location') || '', ok: r.status === 301 && /\/about\/?$/i.test(r.headers.get('location') || '') }))
+      .catch(() => ({ status: 0, location: '', ok: false })),
     checkDnsGscTxt(domain),
     checkWwwRedirect(domain),
     probeCrawlers(cleanSiteUrl),
@@ -182,8 +188,9 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const robotsHasGpt = robots.ok && /User-agent:\s*GPTBot/i.test(robots.text);
   const failedCrawlers = crawlerProbes.filter((c) => !c.ok);
   const obsRow = obsSites.rows.find((r) => r.domain === domain) || null;
+  const combinedNavHtml = `${home.ok ? home.text : ''}\n${htmlSitemap.ok ? htmlSitemap.text : ''}`;
   const missingStaticLinks = home.ok
-    ? spokePaths.filter((p) => !home.text.includes(`href="${p}"`) && !home.text.includes(`href="${cleanSiteUrl}${p}"`))
+    ? spokePaths.filter((p) => !combinedNavHtml.includes(`href="${p}"`) && !combinedNavHtml.includes(`href="${cleanSiteUrl}${p}"`))
     : [];
 
   const liveGaMatch = home.ok ? home.text.match(/data-ga-id="(G-[A-Z0-9]+)"/i) : null;
@@ -192,10 +199,17 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const issues = [];
   if (!home.ok) issues.push(`Homepage HTTP ${home.status}`);
   if (home.ok && !hasStaticH1) issues.push('Homepage missing static HTML <h1> tag for non-JS/AI crawlers');
+  if (!htmlSitemap.ok) issues.push(`HTML Sitemap /sitemap/ HTTP ${htmlSitemap.status}`);
+  if (home.ok && !home.text.includes('href="/sitemap/"')) issues.push('Homepage missing link to /sitemap/');
   if (!wwwRedirect.ok) {
     issues.push(`https://www.${domain}/ returned HTTP ${wwwRedirect.status} (location: ${wwwRedirect.location || 'none'}) instead of 301 -> https://${domain}/`);
   }
-  if (missingStaticLinks.length > 0) issues.push(`Homepage missing static HTML <a href> links to spokes: ${missingStaticLinks.join(', ')}`);
+  if (!upperRedirect.ok) {
+    issues.push(`Uppercase redirect https://${domain}/About/ returned HTTP ${upperRedirect.status} (location: ${upperRedirect.location || 'none'}) instead of 301 -> /about/`);
+  }
+  if (missingStaticLinks.length > 0) issues.push(`Orphan spoke(s) missing from / and /sitemap/: ${missingStaticLinks.join(', ')}`);
+  if (!faviconIco.ok) issues.push(`/favicon.ico HTTP ${faviconIco.status}`);
+  if (!ogWebp.ok) issues.push(`/og-image.webp HTTP ${ogWebp.status}`);
   if (!robots.ok) issues.push(`robots.txt HTTP ${robots.status}`);
   if (robots.ok && !robotsHasOai) issues.push('robots.txt missing explicit User-agent: OAI-SearchBot');
   if (robots.ok && !robotsHasGpt) issues.push('robots.txt missing explicit User-agent: GPTBot');
