@@ -48,6 +48,7 @@
 
 ## P2 — Product, Observability & Automated Weekly Bots
 
+- [ ] `[ops]` **Build Macro-Trend Extrapolator (Track C / "Get Ahead of Trends" Finder):** Separate workflow/bot that tracks broader emerging macro trends (e.g., AI workflows, hardware shifts, platform/regulatory shifts, creator-economy bottlenecks) and extrapolates *which utility websites will be needed next* before keyword volume spikes.
 - [ ] `[ops]` **Adblock detection** — add lightweight adblock detection to studio web tools (and/or grant Cloudflare `Zone:Analytics:Read` so `web-studio-operations` automatically measures GA4 vs. Cloudflare Edge ad-block delta %).
 - [ ] `[ops]` **Enable Weekly Automated Security Bot** *(already staged & paused — Monday 8:00 AM PT)*: Antigravity scheduled task (`paused`) + `.github/workflows/weekly-security-bot.yml`.
 - [ ] `[ops]` **Enable Weekly Automated SEO Bot** *(already staged & paused — Monday 9:00 AM PT)*: Antigravity scheduled task (`paused`) + `.github/workflows/weekly-seo-bot.yml`.
