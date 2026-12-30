@@ -23,6 +23,10 @@ Run the random-dictionary Bing Webmaster miner first. It samples **70% top-half 
 ```bash
 node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4 --out=/tmp/evergreen-traffic-seeds.json
 ```
+- **Drill into broad/contested words (at your discretion):** Whenever a 1-word seed is too broad or its top Bing hits are all strongly contested mega-head terms, drill 1 level deeper across **all common 2-letter English prefixes** (`<word> st`, `<word> co`, `<word> pl`… via Google Autocomplete → Bing):
+```bash
+node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --min-bing-exact=3000 --out=/tmp/evergreen-drill.json
+```
 
 ## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 12,000` Cluster Floor)
 - Scan `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.

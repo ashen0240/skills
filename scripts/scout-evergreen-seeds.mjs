@@ -46,6 +46,9 @@ const STOPWORDS = new Set(['a', 'an', 'the', 'to', 'for', 'of', 'in', 'on', 'wit
 function parseArgs(argv) {
   const opts = {
     words: null,
+    drill: null,
+    drillMinFreq: 25, // All common 2-letter word starts occurring >=25x in english-20k-clean.txt (~120-150 bigrams)
+    drillBingLimit: 40, // Max unique autocomplete child phrases to expand via Bing
     dictPath: DEFAULT_DICT_PATH,
     batchSize: 30,
     maxBatches: 4,
@@ -59,6 +62,12 @@ function parseArgs(argv) {
   for (const arg of argv.slice(2)) {
     if (arg.startsWith('--words=')) {
       opts.words = arg.slice('--words='.length).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    } else if (arg.startsWith('--drill=')) {
+      opts.drill = arg.slice('--drill='.length).trim().toLowerCase();
+    } else if (arg.startsWith('--drill-min-freq=')) {
+      opts.drillMinFreq = Math.max(5, Number(arg.split('=')[1]) || 25);
+    } else if (arg.startsWith('--drill-bing-limit=')) {
+      opts.drillBingLimit = Math.max(10, Number(arg.split('=')[1]) || 40);
     } else if (arg.startsWith('--dict=')) {
       opts.dictPath = arg.slice('--dict='.length).trim();
     } else if (arg.startsWith('--batch-size=')) {
@@ -169,6 +178,32 @@ async function fetchBingRelated(word) {
   }
 }
 
+function getCommonBigrams(dictWords, minFreq) {
+  const counts = {};
+  for (const w of dictWords) {
+    if (/^[a-z]{3,}$/.test(w)) {
+      const bg = w.slice(0, 2);
+      counts[bg] = (counts[bg] || 0) + 1;
+    }
+  }
+  return Object.entries(counts)
+    .filter(([, c]) => c >= minFreq)
+    .sort((a, b) => b[1] - a[1])
+    .map(([bg]) => bg);
+}
+
+async function fetchGoogleAutocomplete(prefix) {
+  try {
+    const url = `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(prefix)}`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.[1]) ? data[1].map((s) => String(s).trim().toLowerCase()).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
 async function main() {
   if (!BING_API_KEY) {
     console.error('❌ BING_WEBMASTER_API_KEY is not set in environment.');
@@ -178,17 +213,44 @@ async function main() {
   const opts = parseArgs(process.argv);
   const blockedLedger = loadBlockedLedgerSet(opts.ledgerPath);
 
+  let dict = [];
   let topHalf = [];
   let bottomHalf = [];
-  if (!opts.words) {
+  if (!opts.words || opts.drill) {
     if (!fs.existsSync(opts.dictPath)) {
       console.error(`❌ Dictionary file not found: ${opts.dictPath}`);
       process.exit(1);
     }
-    const dict = fs.readFileSync(opts.dictPath, 'utf8').split(/\r?\n/).map((w) => w.trim()).filter(Boolean);
+    dict = fs.readFileSync(opts.dictPath, 'utf8').split(/\r?\n/).map((w) => w.trim()).filter(Boolean);
     const splitIdx = Math.floor(dict.length * 0.55); // top ~10k + 480 modern ecosystems
     topHalf = dict.slice(0, splitIdx);
     bottomHalf = dict.slice(splitIdx);
+  }
+
+  // --drill="<word>": expand `<word> <bigram>` across all common 2-letter prefixes via Google Autocomplete -> Bing
+  let drillMeta = null;
+  if (opts.drill) {
+    const bigrams = getCommonBigrams(dict, opts.drillMinFreq);
+    const acLists = await mapPool(bigrams, 8, (bg) => fetchGoogleAutocomplete(`${opts.drill} ${bg}`));
+    const seenChild = new Set();
+    const childSeeds = [];
+    // Round-robin pick 1st suggestion from each bigram first for maximum alphabetical diversity
+    for (let rank = 0; rank < 3 && childSeeds.length < opts.drillBingLimit; rank++) {
+      for (const list of acLists) {
+        if (childSeeds.length >= opts.drillBingLimit) break;
+        const phrase = list[rank];
+        if (!phrase || seenChild.has(phrase) || phrase === opts.drill) continue;
+        seenChild.add(phrase);
+        childSeeds.push(phrase);
+      }
+    }
+    opts.words = childSeeds;
+    drillMeta = {
+      rootWord: opts.drill,
+      commonBigramsQueried: bigrams.length,
+      autocompletePhrasesFound: new Set(acLists.flat()).size,
+      childSeedsSentToBing: childSeeds.length,
+    };
   }
 
   const usedWords = new Set();
@@ -259,7 +321,8 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     track: 'B_EVERGREEN',
-    source: 'random_dictionary_bing_unfiltered',
+    source: opts.drill ? 'bigram_drill_bing_unfiltered' : 'random_dictionary_bing_unfiltered',
+    drill: drillMeta,
     dictionarySize: topHalf.length + bottomHalf.length,
     minBing90dExact: opts.minBingExact,
     clusterFloorBing90dExact: 12000,
