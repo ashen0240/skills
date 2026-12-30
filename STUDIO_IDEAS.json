@@ -1,7 +1,34 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T17:36:00Z",
+  "updatedAt": "2026-12-30T18:09:00Z",
   "ideas": [
+    {
+      "id": "home-energy-improvement-roi-hub",
+      "title": "Home Energy & Improvement ROI Hub (Solar, Heat Pump, Battery & Remodel ROI)",
+      "track": "Hub Factory",
+      "verdict": "TOP PICK",
+      "stage": "CONSIDERING",
+      "estProfitDay": "$20–$65/d",
+      "estProfitMin": 20,
+      "estProfitMax": 65,
+      "trafficEst": "40k–80k visits/mo combined US homeowner cluster (Solar Payback + Heat Pump vs Gas + Battery/Insulation + 28 Zonda Cost-vs-Value Remodeling ROI projects)",
+      "competitors": "Wide Open (US) — Solar SERP is filled with NZ/SG/AU/IN sites + 1 indie (ecocalc.org); Heat Pump #1 is literally r/HVAC + Maine/UK region-locked sites; Remodel ROI is regional lead-gen (westshorehome.com) + small indies (myhomeplatform.com, buildwisecalcs.com).",
+      "monetizationModel": "Ads only",
+      "paidFeature": "None required — pure ultra-high-CPC US Home Improvement / Solar / HVAC / Home-Equity Display Ads ($15–$30 RPM; zero affiliate links needed). Optional $19 Contractor Quote Audit PDF strictly as bonus upside.",
+      "aiMoat": "AI-Tailwind",
+      "aiRisks": "Low (AI-Tailwind): Post-2025 US federal solar credit expiration made old 2023–2025 calculators stale; interactive COP-vs-outdoor-temp heat-pump crossover curves, 25-yr solar degradation/payback charts, and 28-project Cost-vs-Value resale sliders beat static LLM chat.",
+      "viralHalo": "Med–High",
+      "viralTrigger": "Spikes on r/solar, r/heatpumps, r/HVAC, r/homeowners, and YouTube home-energy channels whenever utility rates hike or state rebates change.",
+      "features": [
+        "Primary (/): Multi-Project Home Upgrade ROI & Payback Ranker (Solar vs Heat Pump vs Insulation vs Kitchen/Bath/Roof/Windows)",
+        "Spoke (/solar-payback-calculator/): 25-Year US Solar & Home Battery Payback Simulator (post-2025 credit rules, panel degradation, utility rate inflation)",
+        "Spoke (/heat-pump-vs-gas-calculator/): Heat Pump vs Gas/Oil/Propane Fuel-Crossover & 15-Yr Payback Curve by ZIP/Climate",
+        "Spoke (/remodeling-roi-calculator/): 28-Project Remodeling Cost-vs-Value Resale ROI Simulator (regional US averages)"
+      ],
+      "notes": "Recalibrated from heat-pump-only to full Home Energy + Remodeling ROI hub: multiplies US homeowner traffic 4x–6x so it clears $20–$65/d on pure Display Ads with zero Stripe dependency.",
+      "addedAt": "2026-12-30",
+      "updatedAt": "2026-12-30"
+    },
     {
       "id": "streaming-saas-price-hike-hub",
       "title": "SaaS & Streaming Price-Hike & Bundle Break-Even Hub",

@@ -55,6 +55,7 @@ node ~/repos/skills/scripts/scout-zeroday-signals.mjs --mode=prelaunch --out=/tm
   1. **One Focused Multi-Feature Hub** *(default when 2–5 tools share the same audience & data table — e.g., a Calamity hub with Build Calculator + Binding Vow Simulator + Spin Odds + Mastery Tracker, or a USPS 2027 Seller Toolkit with Rate Impact + Flat Rate vs. Cubic + CSV Repricing + DIM Penalty)* — pitch it as **1 candidate** and explicitly list all `2–5` concrete Day-1 features (`/` primary + `/spoke/` routes, each with `Input -> Output`).
   2. **Separate Single-Tool Sites** *(only when the trend serves genuinely distinct audiences or unrelated workflows)* — pitch separate candidates (`cap 10` total candidates across trends).
 - **No filler or "coming soon" fluff:** Every listed feature must be a **real, interactive, buildable browser utility** (not a static blog post or 1-prompt LLM lookup) and solve a genuinely different workflow from its sibling features (`idea-ledger.mjs filter` mechanically rejects near-duplicates with `≥72%` synonym-folded token overlap).
+- **Monetization Bias (Soft Preference — Not Hard Ban):** Prefer **100% free, Ads-only** ideas (high traffic or high-CPC RPM + `≥30–45s` dwell) over Stripe-paywalled ideas whenever possible; only rely on a paid Stripe feature when user willingness to pay is unmistakably proven.
 - **Honest `0` is completely normal:** Never pad with weak news or filler. If `0` genuine tool-worthy events surfaced, write `"candidates": []` and populate `"shortfallReason"`.
 
 ---
