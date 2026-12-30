@@ -23,6 +23,7 @@ Run the random-dictionary Bing Webmaster miner first. It samples **70% top-half 
 ```bash
 node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4 --out=/tmp/evergreen-traffic-seeds.json
 ```
+- **Persistent Dictionary Progress (`STUDIO_DICT_CURSOR.json`):** Automatically tracks your exact position (`offset / 17,472`, `cycle`, `seed`) in `~/repos/web-apps/STUDIO_DICT_CURSOR.json` so every run picks up right where the last run stopped with zero word repeats (commit/push `STUDIO_DICT_CURSOR.json` alongside `STUDIO_IDEA_LEDGER.jsonl` after each run).
 - **Drill into broad/contested words (at your discretion):** Whenever a 1-word seed is too broad or its top Bing hits are all strongly contested mega-head terms, drill 1 level deeper across **all common 2-letter English prefixes** (`<word> st`, `<word> co`, `<word> pl`… via Google Autocomplete → Bing):
 ```bash
 node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --min-bing-exact=3000 --out=/tmp/evergreen-drill.json

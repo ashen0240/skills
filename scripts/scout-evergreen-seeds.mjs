@@ -135,6 +135,8 @@ function parseArgs(argv) {
     dictPath: DEFAULT_DICT_PATH,
     cachePath: DEFAULT_CACHE_PATH,
     noCache: false,
+    cursorPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_DICT_CURSOR.json'),
+    noCursor: false,
     batchSize: 30,
     maxBatches: 4,
     target: 40,
@@ -159,6 +161,10 @@ function parseArgs(argv) {
       opts.dictPath = arg.slice('--dict='.length).trim();
     } else if (arg === '--no-cache') {
       opts.noCache = true;
+    } else if (arg.startsWith('--cursor=')) {
+      opts.cursorPath = arg.slice('--cursor='.length).trim();
+    } else if (arg === '--no-cursor') {
+      opts.noCursor = true;
     } else if (arg.startsWith('--batch-size=')) {
       opts.batchSize = Math.max(5, Number(arg.split('=')[1]) || 30);
     } else if (arg.startsWith('--max-batches=')) {
@@ -238,22 +244,77 @@ function loadBlockedLedgerSet(ledgerPath) {
   return blocked;
 }
 
-function sampleWeightedBatch(topHalf, bottomHalf, usedSet, batchSize) {
-  const pickFrom = (arr, count) => {
-    const picked = [];
-    let guard = 0;
-    while (picked.length < count && guard < count * 20) {
-      guard++;
-      const w = arr[Math.floor(Math.random() * arr.length)];
-      if (!w || usedSet.has(w)) continue;
-      usedSet.add(w);
-      picked.push(w);
-    }
-    return picked;
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function rand() {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  const topCount = Math.round(batchSize * 0.7);
-  const botCount = batchSize - topCount;
-  return [...pickFrom(topHalf, topCount), ...pickFrom(bottomHalf, botCount)];
+}
+
+function seededShuffle(arr, seed) {
+  const out = [...arr];
+  const rand = mulberry32(seed);
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+// Deterministic 70% top-half / 30% bottom-half interleaved permutation across the full dictionary
+function buildInterleavedDeck(topHalf, bottomHalf, seed) {
+  const topShuffled = seededShuffle(topHalf, seed);
+  const botShuffled = seededShuffle(bottomHalf, seed ^ 0x9e3779b9);
+  const deck = [];
+  let ti = 0;
+  let bi = 0;
+  while (ti < topShuffled.length || bi < botShuffled.length) {
+    for (let k = 0; k < 7 && ti < topShuffled.length; k++) deck.push(topShuffled[ti++]);
+    for (let k = 0; k < 3 && bi < botShuffled.length; k++) deck.push(botShuffled[bi++]);
+  }
+  return deck;
+}
+
+function loadCursor(cursorPath, dictSize) {
+  try {
+    if (cursorPath && fs.existsSync(cursorPath)) {
+      const c = JSON.parse(fs.readFileSync(cursorPath, 'utf8'));
+      if (typeof c.offset === 'number' && typeof c.seed === 'number' && typeof c.cycle === 'number') {
+        return {
+          cycle: c.cycle,
+          seed: c.seed,
+          offset: Math.max(0, Math.min(c.offset, dictSize)),
+          dictionarySize: dictSize,
+          totalWordsScanned: Number(c.totalWordsScanned || c.offset || 0),
+          updatedAt: c.updatedAt || null,
+        };
+      }
+    }
+  } catch {
+    // start fresh cursor on parse error
+  }
+  return {
+    cycle: 1,
+    seed: (Date.now() & 0x7fffffff) || 20261230,
+    offset: 0,
+    dictionarySize: dictSize,
+    totalWordsScanned: 0,
+    updatedAt: null,
+  };
+}
+
+function saveCursor(cursorPath, cursor) {
+  if (!cursorPath) return;
+  try {
+    fs.mkdirSync(path.dirname(path.resolve(cursorPath)), { recursive: true });
+    fs.writeFileSync(cursorPath, JSON.stringify({ ...cursor, updatedAt: new Date().toISOString() }, null, 2) + '\n');
+  } catch {
+    // non-fatal
+  }
 }
 
 async function mapPool(items, concurrency, fn) {
@@ -372,7 +433,9 @@ async function main() {
     };
   }
 
-  const usedWords = new Set();
+  const useCursor = !opts.words && !opts.drill && !opts.noCursor;
+  const cursor = useCursor ? loadCursor(opts.cursorPath, dict.length) : null;
+  let deck = useCursor ? buildInterleavedDeck(topHalf, bottomHalf, cursor.seed) : [];
   const wordsPolled = [];
   const merged = new Map();
   let batchesRun = 0;
@@ -385,7 +448,25 @@ async function main() {
   for (let b = 0; b < maxLoops; b++) {
     if (bingPacer.tripped) break;
     batchesRun++;
-    const batchWords = opts.words || sampleWeightedBatch(topHalf, bottomHalf, usedWords, opts.batchSize);
+
+    let batchWords;
+    if (opts.words) {
+      batchWords = opts.words;
+    } else if (useCursor) {
+      if (cursor.offset >= deck.length) {
+        cursor.cycle += 1;
+        cursor.seed = ((cursor.seed * 1664525 + 1013904223) >>> 0) || (cursor.cycle * 9973);
+        cursor.offset = 0;
+        deck = buildInterleavedDeck(topHalf, bottomHalf, cursor.seed);
+      }
+      batchWords = deck.slice(cursor.offset, cursor.offset + opts.batchSize);
+      cursor.offset += batchWords.length;
+      cursor.totalWordsScanned += batchWords.length;
+    } else {
+      const tempDeck = buildInterleavedDeck(topHalf, bottomHalf, (Date.now() + b * 7919) >>> 0);
+      batchWords = tempDeck.slice(0, opts.batchSize);
+    }
+
     wordsPolled.push(...batchWords);
 
     const responses = await mapPool(batchWords, opts.concurrency, fetchBingRelated);
@@ -424,6 +505,11 @@ async function main() {
       }
     }
 
+    // Save cursor after each completed batch so progress is preserved even if a later batch trips
+    if (useCursor && !bingPacer.tripped) {
+      saveCursor(opts.cursorPath, cursor);
+    }
+
     if (merged.size >= opts.target) break;
   }
 
@@ -439,12 +525,24 @@ async function main() {
     })
     .slice(0, opts.maxResults);
 
+  const dictProgress = useCursor
+    ? {
+        cycle: cursor.cycle,
+        offset: cursor.offset,
+        dictionarySize: dict.length,
+        percentComplete: Number(((cursor.offset / Math.max(1, dict.length)) * 100).toFixed(2)),
+        totalWordsScanned: cursor.totalWordsScanned,
+        cursorPath: opts.cursorPath,
+      }
+    : null;
+
   const report = {
     generatedAt: new Date().toISOString(),
     track: 'B_EVERGREEN',
     source: opts.drill ? 'bigram_drill_bing_unfiltered' : 'random_dictionary_bing_unfiltered',
     drill: drillMeta,
     dictionarySize: topHalf.length + bottomHalf.length,
+    dictionaryProgress: dictProgress,
     minBing90dExact: opts.minBingExact,
     clusterFloorBing90dExact: 12000,
     batchesRun,
@@ -468,6 +566,9 @@ async function main() {
     fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
     fs.writeFileSync(opts.out, json);
     console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minBingExact} Bing 90d exact (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
+    if (dictProgress) {
+      console.log(`📖 Dictionary progress: ${dictProgress.offset.toLocaleString()} / ${dictProgress.dictionarySize.toLocaleString()} (${dictProgress.percentComplete}%, Cycle ${dictProgress.cycle})`);
+    }
     console.log(JSON.stringify({ ...report.counts, pacer: report.pacer }, null, 2));
   } else {
     console.log(json);
