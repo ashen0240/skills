@@ -180,6 +180,18 @@ async function main() {
         } catch (err) {
           console.warn(`[setup-seo-dns] Email Routing check skipped: ${err.message}`);
         }
+        try {
+          const eoRes = await fetch(`https://api.cloudflare.com/client/v4/zones/${zone.id}/settings/email_obfuscation`, {
+            method: 'PATCH',
+            headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ value: 'off' }),
+          });
+          if (eoRes.ok) {
+            console.log(`[setup-seo-dns] Disabled Cloudflare email_obfuscation (prevents /cdn-cgi/l/email-protection 404s in GSC).`);
+          }
+        } catch (err) {
+          console.warn(`[setup-seo-dns] email_obfuscation update skipped: ${err.message}`);
+        }
       }
     }
   }
