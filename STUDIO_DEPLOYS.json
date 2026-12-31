@@ -1,17 +1,32 @@
 {
-  "fetchedAt": "2026-12-31T05:34:52.341Z",
+  "fetchedAt": "2026-12-31T05:49:38.605Z",
   "source": "synced_snapshot",
-  "snapshotUpdatedAt": "2026-12-31T05:34:52.341Z",
+  "snapshotUpdatedAt": "2026-12-31T05:49:38.605Z",
   "sourceNote": "Synced snapshot from Cloudflare Pages API.",
   "summary": {
     "totalSites": 9,
-    "totalDeploysTracked": 214,
-    "recentDeploysReturned": 108,
+    "totalDeploysTracked": 215,
+    "recentDeploysReturned": 109,
     "failedRecentCount": 0,
-    "mostRecentDeployAt": "2026-12-31T05:34:11.146263Z",
-    "mostRecentSiteName": "CrispWebTools"
+    "mostRecentDeployAt": "2026-12-31T05:48:22.571922Z",
+    "mostRecentSiteName": "mediametascrub"
   },
   "sites": [
+    {
+      "project": "mediametascrub",
+      "siteName": "mediametascrub",
+      "domain": "mediametascrub.pages.dev",
+      "liveUrl": "https://mediametascrub.pages.dev",
+      "accent": "#71717a",
+      "lastUpdatedAt": "2026-12-31T05:48:22.571922Z",
+      "lastStatus": "success",
+      "latestDeployId": "54d50545-5927-4543-b556-7f06fe40f3ea",
+      "latestShortId": "54d50545",
+      "latestDeployUrl": "https://54d50545.mediametascrub.pages.dev",
+      "totalDeploys": 7,
+      "recentSuccessCount": 7,
+      "recentFailureCount": 0
+    },
     {
       "project": "crispwebtools",
       "siteName": "CrispWebTools",
@@ -88,21 +103,6 @@
       "recentFailureCount": 0
     },
     {
-      "project": "mediametascrub",
-      "siteName": "mediametascrub",
-      "domain": "mediametascrub.pages.dev",
-      "liveUrl": "https://mediametascrub.pages.dev",
-      "accent": "#71717a",
-      "lastUpdatedAt": "2026-12-31T05:34:06.804599Z",
-      "lastStatus": "success",
-      "latestDeployId": "b8ef9d17-9e96-490c-8fec-109383e37adf",
-      "latestShortId": "b8ef9d17",
-      "latestDeployUrl": "https://b8ef9d17.mediametascrub.pages.dev",
-      "totalDeploys": 6,
-      "recentSuccessCount": 6,
-      "recentFailureCount": 0
-    },
-    {
       "project": "web-studio-operations",
       "siteName": "Web Studio Operations",
       "domain": "web-studio-operations.pages.dev",
@@ -149,6 +149,26 @@
     }
   ],
   "deployments": [
+    {
+      "id": "54d50545-5927-4543-b556-7f06fe40f3ea",
+      "shortId": "54d50545",
+      "project": "mediametascrub",
+      "siteName": "mediametascrub",
+      "domain": "mediametascrub.pages.dev",
+      "accent": "#71717a",
+      "environment": "production",
+      "status": "success",
+      "createdOn": "2026-12-31T05:48:22.571922Z",
+      "modifiedOn": "2026-12-31T05:48:24.253571Z",
+      "url": "https://54d50545.mediametascrub.pages.dev",
+      "aliases": [],
+      "triggerType": "ad_hoc",
+      "commitHash": null,
+      "commitMessage": null,
+      "branch": "main",
+      "isLatestForSite": true,
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
+    },
     {
       "id": "728384e0-8c22-42e4-97f7-3f0ce7d849e6",
       "shortId": "728384e0",
@@ -281,8 +301,8 @@
       "commitHash": null,
       "commitMessage": null,
       "branch": "main",
-      "isLatestForSite": true,
-      "siteLastUpdatedAt": "2026-12-31T05:34:06.804599Z"
+      "isLatestForSite": false,
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
     },
     {
       "id": "9a2ada65-e470-4f20-8335-543964b3a75a",
@@ -402,7 +422,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-31T05:34:06.804599Z"
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
     },
     {
       "id": "26eff073-1160-48a2-8b3f-7a127db51f31",
@@ -942,7 +962,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-31T05:34:06.804599Z"
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
     },
     {
       "id": "0137628e-ad43-4d67-8ca2-a0e845ae01a3",
@@ -982,7 +1002,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-31T05:34:06.804599Z"
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
     },
     {
       "id": "7269b3c1-df53-4a6f-be43-5a0e19c20469",
@@ -1022,7 +1042,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-31T05:34:06.804599Z"
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
     },
     {
       "id": "baab435e-7d20-4651-8a8c-a9bf6ca81e6e",
@@ -1182,7 +1202,7 @@
       "commitMessage": null,
       "branch": "main",
       "isLatestForSite": false,
-      "siteLastUpdatedAt": "2026-12-31T05:34:06.804599Z"
+      "siteLastUpdatedAt": "2026-12-31T05:48:22.571922Z"
     },
     {
       "id": "e6d5157b-6eab-4b2a-bbde-a9cf493dd8f0",

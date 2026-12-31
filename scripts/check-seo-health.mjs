@@ -1,26 +1,29 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
- * Automated SEO & Observability Hub Health Audit (`studio-pipeline` v7.9).
+ * Automated SEO & Observability Hub Health Audit (`studio-pipeline` v7.16).
  *
  * Usage:
  *   node ~/repos/skills/scripts/check-seo-health.mjs <appDir> [--json]
- *   node ~/repos/skills/scripts/check-seo-health.mjs --all [webAppsDir] [--json]
+ *   node ~/repos/skills/scripts/check-seo-health.mjs --all [webAppsDir] [--include-staging] [--json]
  *
  * Checks per app:
- *   1. Live HTTP 200 on `/`, `/robots.txt`, `/sitemap.xml` (with `<loc>` count), `/llms.txt`, `/<indexNowKey>.txt`.
+ *   1. Live HTTP 200 on `/`, `/robots.txt` (`Disallow: /cdn-cgi/`), `/sitemap.xml` (with `<loc>` count), `/llms.txt`, `/<indexNowKey>.txt`, HTTP `Link: rel="canonical"`, machine-file `X-Robots-Tag: noindex, follow`, and Cloudflare `email_obfuscation: off`.
  *   2. Cloudflare DNS TXT record presence for `google-site-verification=...` (via `$CLOUDFLARE_API_TOKEN` or `dig`).
  *   3. Studio Observability Hub (`Sites` tab) audit via `gdrive` CLI: verifies non-blank `GA4_Property_ID`,
  *      `GSC_Site_URL`, and `Cloudflare_Zone_ID` so daily syncs never silently output `0`s.
  */
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
 const OBS_HUB_SHEET_ID = process.env.OBS_HUB_SHEET_ID || '1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA';
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const checkAll = args.includes('--all');
+const includeStaging = args.includes('--include-staging');
 const urlFlagIdx = args.indexOf('--url');
 const directUrlArg = urlFlagIdx !== -1 ? (args[urlFlagIdx + 1] || '') : '';
 const pathArg = args.find((a, idx) => !a.startsWith('--') && (urlFlagIdx === -1 || idx !== urlFlagIdx + 1)) || '.';
@@ -330,9 +333,22 @@ async function main() {
   } else {
     const targetDirs = [];
     if (checkAll) {
+      const liveIds = new Set();
+      const projectsPath = join(__dirname, '..', 'STUDIO_PROJECTS.json');
+      if (!includeStaging && existsSync(projectsPath)) {
+        try {
+          const parsed = JSON.parse(readFileSync(projectsPath, 'utf8'));
+          for (const p of parsed.projects || []) {
+            if (p?.id && p?.status === 'live') liveIds.add(p.id);
+          }
+        } catch {
+          // fall back to directory scan
+        }
+      }
       const appsRoot = existsSync(resolve(pathArg, 'apps')) ? resolve(pathArg, 'apps') : resolve(pathArg);
-      for (const entry of readdirSync(appsRoot, { withFileTypes: true })) {
+      for (const entry of readdirSync(appsRoot, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
         if (!entry.isDirectory()) continue;
+        if (liveIds.size > 0 && !liveIds.has(entry.name)) continue;
         const dir = resolve(appsRoot, entry.name);
         if (existsSync(resolve(dir, 'seo-routes.json'))) targetDirs.push(dir);
       }
@@ -345,9 +361,8 @@ async function main() {
       targetDirs.push(dir);
     }
 
-    for (const dir of targetDirs) {
-      results.push(await auditApp(dir, obsSites));
-    }
+    const audited = await Promise.all(targetDirs.map((dir) => auditApp(dir, obsSites)));
+    results.push(...audited);
   }
 
   if (asJson) {
