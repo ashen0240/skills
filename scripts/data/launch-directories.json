@@ -25,15 +25,15 @@
       "notes": "Free Tally form, no login or CAPTCHA"
     },
     {
-      "id": "startupsfyi",
-      "name": "Startups.fyi",
+      "id": "aitoolsdirectory",
+      "name": "AI Tools Directory",
       "tier": 0,
-      "dr": 22,
+      "dr": 52,
       "follow": "nofollow",
       "auth": "none",
       "captcha": false,
-      "submitUrl": "https://tally.so/r/3lOGLk",
-      "notes": "Free Tally form"
+      "submitUrl": "https://aitoolsdirectory.com/submit-tool",
+      "notes": "Verified open free Paperform, no login or CAPTCHA"
     },
     {
       "id": "alternativeto",
@@ -572,7 +572,7 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://onepagelove.com/submit",
-      "notes": "Single-page web apps showcase"
+      "notes": "Human-only curated gallery (explicitly bans AI agent submissions)"
     },
     {
       "id": "llmstxthub",
