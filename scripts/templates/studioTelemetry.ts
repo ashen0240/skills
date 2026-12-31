@@ -203,9 +203,12 @@ export function detectIsInAppWebView(): boolean {
 export function detectIsAutomatedBot(): boolean {
   if (typeof navigator === 'undefined') return false;
   if (navigator.webdriver === true) return true;
-  const ua = navigator.userAgent || '';
+  const ua = (navigator.userAgent || '').trim();
+  if (/^WhatsApp\//i.test(ua)) {
+    return true;
+  }
   if (
-    /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|SlimerJS|Cypress|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|StatusCake|DatadogSynthetics|Checkly|Screaming Frog|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|YandexBot|bingbot|Googlebot|DuckDuckBot|Baiduspider|Applebot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|python-requests|aiohttp|curl\/|wget\/|Go-http-client|axios\/|node-fetch|undici/i.test(
+    /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|SlimerJS|Cypress|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|StatusCake|DatadogSynthetics|Checkly|Screaming Frog|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|YandexBot|bingbot|Googlebot|DuckDuckBot|Baiduspider|Applebot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|python-requests|aiohttp|curl\/|wget\/|Go-http-client|axios\/|node-fetch|undici/i.test(
       ua,
     )
   ) {
