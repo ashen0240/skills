@@ -38,28 +38,27 @@ Every candidate MUST be a **multi-spoke compounding web hub** (4–8 tightly rel
 ## 3. Mandatory Real-Traffic Verification Gate (ZERO Guessing)
 **Never fabricate or extrapolate traffic/profit numbers from Google Autocomplete alone.** Every candidate's `Est. Traffic (Top-3/mo)` and `Est. Profit/Day` MUST be backed by at least one hard data source:
 
-1. **Primary — Bing Webmaster API (`GetRelatedKeywords` / `seo-demand-audit.mjs`):**
-   - Pull real 90-day US exact impressions on the primary + 3–5 spoke keywords.
-   - Convert to monthly Google cluster volume: `Est. Monthly Google = Bing90d × (4 to 6.7)`.
+1. **Primary — Google Ads Keyword Planner API (`seo-demand-audit.mjs` / `lib/google-ads-keywords.mjs`):**
+   - Run `node ~/repos/skills/scripts/seo-demand-audit.mjs --queries="q1,q2,q3" --json` to pull **exact US Google monthly searches**, CPC, competition index, and 3-month trend (`trend3mPct`) in a single batch call.
    - Apply realistic Top-3 CTR (`10%` without Google AIO, `4%` with AIO).
 2. **Mandatory Fallback & Cross-Check — Live Semrush / Similarweb Pure-Play Incumbent Traffic:**
-   - Whenever Bing returns `ThrottleUser` / `400` / `0` — OR whenever validating a pure-play niche — run a live web search for Semrush / Similarweb monthly traffic on the **top 2 pure-play tool competitors** (e.g., `"cutlistoptimizer.com" semrush traffic`, `"printyourbrackets.com" semrush`).
+   - Whenever validating a pure-play niche — OR if Google Ads API is temporarily unavailable — run a live web search for Semrush / Similarweb monthly traffic on the **top 2 pure-play tool competitors** (e.g., `"cutlistoptimizer.com" semrush traffic`, `"printyourbrackets.com" semrush`).
    - Record exact **monthly visits, avg session duration, pages/visit, and desktop %** in the table.
    - Derive conservative Top-3 capture (`15%–35%` of the #1–#2 pure-play incumbent's monthly visits if incumbents have weak UX/paywalls/2005 design).
 3. **Hard Honesty Rule (When Neither Source Exists):**
-   - If Bing is throttled **AND** the top SERP incumbents are mega-portals/banks/dealers (where domain traffic mixes logins/editorial with the tool), you MUST label the row **`UNVERIFIED — Needs Bing 90d`** (do **NOT** invent a confident numeric traffic or `$/day` range).
+   - If Google Ads API is unavailable **AND** the top SERP incumbents are mega-portals/banks/dealers (where domain traffic mixes logins/editorial with the tool), you MUST label the row **`UNVERIFIED — Needs Google Ads API`** (do **NOT** invent a confident numeric traffic or `$/day` range).
 
 ---
 
 ## 4. Parallel Execution & Output Contract
 1. Brainstorm `N` fresh candidates (calibrated to `STUDIO_IDEAS.json`, zero duplicates), then spawn **parallel auditor subagents** (batches of `10` ideas each) to run:
    - Live SERP inspection of the top 2–3 real competitors (verify actual URLs, UX, login/paywall/watermark weaknesses).
-   - Real traffic verification (Bing 90d exact AND/OR Semrush/Similarweb pure-play incumbent traffic).
+   - Real traffic verification (Google Ads Keyword Planner exact monthly searches AND/OR Semrush/Similarweb pure-play incumbent traffic).
    - Honest Ads-only vs. Blended `$/day` profit math (`$0.0023` general AdSense, `$0.015–$0.025` Finance/SMB header-bid, realistic dwell & Tier-1 share; honest Stripe WTP *What + Why*).
 2. Rank survivors preferring **Verified Traffic + `100% Free / Ads-Only` + Strong AI Moat + Weak/Dated Incumbents**, and output the **single scannable 7-column Executive Summary Grid**:
 
 `| Rank & Idea (Short Plain-English Description) | Verdict | Est. Profit/Day (Ads → Blended) | Est. Traffic (Top-3/mo) + Proof Source | Live Competitor Entrenchment (Best 2 Linked) | AI / Trajectory & Risks | Monetization, Paid Feature & Honest WTP (What + Why) |`
 
 - Always link the best 2 live competitors as clickable `[domain](https://...)` links.
-- Always state the exact proof source (`Bing 90d: X`, `Semrush: <incumbent> X/mo`, or `UNVERIFIED — Needs Bing 90d`).
+- Always state the exact proof source (`Google Ads API: X/mo`, `Semrush: <incumbent> X/mo`, or `UNVERIFIED — Needs Google Ads API`).
 - Always explain **What** they'd pay for and **Why** they'd pay for any paid tier (or explicitly write `100% Free / Ads-Only`).

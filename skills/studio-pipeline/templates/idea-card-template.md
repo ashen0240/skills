@@ -6,12 +6,12 @@
 
 ## 1. The Idea
 - **What It Does:** `<Input X>` → `<Browser Output Y>` (100% client-side, `$0/mo` infra; or paid-tier backend).
-- **Why Live UI Wins & 12-Month Trajectory:** `<1 sentence explaining why an interactive UI beats a 1-prompt AI chat/SERP widget + qualitative Growing/Flat/Mild-Headwind/Shrinking outlook backed by Bing 90d vs. prior-90d trend.>`
+- **Why Live UI Wins & 12-Month Trajectory:** `<1 sentence explaining why an interactive UI beats a 1-prompt AI chat/SERP widget + qualitative Growing/Flat/Mild-Headwind/Shrinking outlook backed by Google Ads Keyword Planner 3m trend.>`
 
 ## 2. Target Keywords & Demand Proof
-- **Primary Keyword:** `<exact primary search query>` (`AIO on SERP: Yes [4% CTR] | No [10% CTR]` · `Bing 90d vs Prior-90d: +__%`)
+- **Primary Keyword:** `<exact primary search query>` (`AIO on SERP: Yes [4% CTR] | No [10% CTR]` · `Google Monthly: __k/mo` · `3m Trend: +__%`)
 - **Top 3–5 Sub-Keywords:** `<kw2>`, `<kw3>`, `<kw4>`, `<kw5>`
-- **Demand Proof:** `<Track B: Bing 90d exact cluster volume + seo-demand-audit.mjs receipt | Track A: Google Trends 24h breakout + trigger URL>`
+- **Demand Proof:** `<Track B: Google Ads Keyword Planner exact cluster monthly volume + CPC + seo-demand-audit.mjs receipt | Track A: Google Trends 24h breakout + trigger URL>`
 
 ## 3. Expected Traffic & Profitability Math
 | Scenario | Est. Daily Views | Est. `$/Visitor` | Est. Daily Profit | Est. Monthly Profit |

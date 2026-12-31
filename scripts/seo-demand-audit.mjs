@@ -4,7 +4,8 @@
  *
  * Answers 3 core SEO questions without paid tools (Semrush/Ahrefs):
  *   1. Are people actually searching for the pages we built?
- *      -> Google Autocomplete (exact + stem) + Bing Webmaster Keyword API (real impressions)
+ *      -> Google Ads Keyword Planner API v26 (exact monthly Google searches, CPC, competition, 3m trend)
+ *         + Google Autocomplete (exact + stem), with Bing Webmaster API as optional fallback
  *   2. What are competitors getting traffic from that we're missing?
  *      -> Competitor sitemap.xml topic mining + token-gap diff against our routes
  *   3. Are we cannibalizing our own pages or naming them things nobody types?
@@ -22,13 +23,19 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  GoogleAdsPacer,
+  generateKeywordHistoricalMetrics,
+  generateKeywordIdeas,
+  resolveGoogleAdsCustomerId,
+} from './lib/google-ads-keywords.mjs';
 
 const BING_API_KEY = (process.env.BING_WEBMASTER_API_KEY || '').trim();
 const SKIP_SLUGS = new Set(['about', 'privacy', 'terms', 'contact', '404', 'sitemap', 'legal']);
 const STOPWORDS = new Set([
   'a', 'an', 'the', 'to', 'for', 'of', 'in', 'on', 'at', 'by', 'with', 'from', 'and', 'or',
   'vs', 'your', 'free', 'online', 'tool', 'tools', 'app', 'best', 'how', 'guide', 'studio',
-  'local', 'browser', 'no', 'upload', 'en', 'es', 'de', 'fr', 'pt', 'ja', 'ko'
+  'local', 'browser', 'no', 'upload', 'en', 'es', 'de', 'fr', 'pt', 'ja', 'ko',
 ]);
 
 function parseArgs(argv) {
@@ -42,6 +49,7 @@ function parseArgs(argv) {
     outFile: null,
     includeLocalized: false,
     concurrency: 5,
+    useBingFallback: false,
   };
   for (const arg of argv.slice(2)) {
     if (arg.startsWith('--queries=')) {
@@ -60,6 +68,8 @@ function parseArgs(argv) {
       opts.json = true;
     } else if (arg === '--include-localized') {
       opts.includeLocalized = true;
+    } else if (arg === '--bing') {
+      opts.useBingFallback = true;
     } else if (!arg.startsWith('--') && !opts.appDir) {
       opts.appDir = path.resolve(arg);
     }
@@ -90,7 +100,6 @@ function tokensOf(str) {
 function slugToQuery(routePath, title, brandName) {
   const cleanPath = String(routePath || '/').replace(/^\/+|\/+$/g, '');
   if (!cleanPath || cleanPath.length <= 3) {
-    // Root or locale root: derive from title without brand name
     let t = String(title || '');
     if (brandName) {
       const escaped = brandName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -107,7 +116,6 @@ function slugToQuery(routePath, title, brandName) {
 function buildStem(query) {
   const words = normalizeQuery(query).split(' ').filter(Boolean);
   if (words.length <= 3) return words.join(' ');
-  // Drop filler words to get core 3-word search stem
   const core = words.filter((w) => !['for', 'from', 'with', 'without', 'and', 'to', 'the', 'of', 'in'].includes(w));
   return (core.length >= 2 ? core : words).slice(0, 3).join(' ');
 }
@@ -175,7 +183,6 @@ async function bingKeywordStats(query, lang = 'en') {
   const impressions = Number(kwRes.data?.d?.Impressions || 0);
   const broadImpressions = Number(kwRes.data?.d?.BroadImpressions || 0);
 
-  // Filter related keywords so at least 2 meaningful tokens overlap (or all tokens if query has <2)
   const qTokens = new Set(tokensOf(query));
   const minOverlap = Math.min(2, qTokens.size);
   const rawRelated = Array.isArray(relRes.data?.d) ? relRes.data.d : [];
@@ -207,83 +214,6 @@ async function mapPool(items, concurrency, fn) {
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
   return results;
-}
-
-async function auditQueryItem(item) {
-  const { path: routePath, title, lang = 'en', query } = item;
-  const stem = buildStem(query);
-
-  const [exactSugs, stemSugs, bingExact, bingStem] = await Promise.all([
-    googleAutocomplete(query, lang),
-    stem !== query ? googleAutocomplete(stem, lang) : Promise.resolve([]),
-    bingKeywordStats(query, lang),
-    stem !== query ? bingKeywordStats(stem, lang) : Promise.resolve({ available: false, impressions: 0, broadImpressions: 0, related: [] }),
-  ]);
-
-  const normQ = normalizeQuery(query);
-  const exactInAuto = exactSugs.some((s) => normalizeQuery(s).includes(normQ) || normQ.includes(normalizeQuery(s)));
-  const stemRelevantAuto = stemSugs.filter((s) => {
-    const st = tokensOf(s);
-    const qt = new Set(tokensOf(query));
-    return st.filter((t) => qt.has(t)).length >= Math.min(2, qt.size);
-  });
-
-  const bingExactImp = bingExact.impressions || 0;
-  const bingBroadImp = Math.max(bingExact.broadImpressions || 0, bingStem.broadImpressions || 0);
-  const bingStemImp = bingStem.impressions || 0;
-
-  let verdict = 'PRUNE_OR_RETARGET';
-  let reason = 'No Google Autocomplete match and 0 Bing 90-day impressions';
-  let suggestedPhrasing = null;
-
-  if (exactInAuto || exactSugs.length >= 2 || bingExactImp >= 5) {
-    verdict = 'KEEP';
-    const signals = [];
-    if (exactSugs.length > 0) signals.push(`Google Auto: ${exactSugs.length}`);
-    if (bingExactImp > 0) signals.push(`Bing 90d: ${bingExactImp} exact / ${bingExact.broadImpressions} broad`);
-    reason = signals.join(' · ') || 'Verified demand';
-  } else if (stemRelevantAuto.length >= 1 || bingStemImp >= 5 || bingBroadImp >= 20 || bingExact.related.length >= 1) {
-    verdict = 'RENAME';
-    suggestedPhrasing = stemRelevantAuto[0] || bingExact.related[0]?.query || bingStem.related?.[0]?.query || stem;
-    reason = `Weak exact match, but strong demand on "${suggestedPhrasing}"`;
-  } else if (stemSugs.length >= 1 || bingExactImp > 0 || bingBroadImp > 0) {
-    verdict = 'RENAME';
-    suggestedPhrasing = stemSugs[0] || stem;
-    reason = `Low exact signal; closer real search is "${suggestedPhrasing}"`;
-  }
-
-  const bingMonthlyExact = bingExactImp / 3;
-  const estGoogleMonthlyMin = bingExactImp > 0 ? Math.round(bingMonthlyExact * 12) : 0;
-  const estGoogleMonthlyMax = bingExactImp > 0 ? Math.round(bingMonthlyExact * 20) : 0;
-
-  let hotnessTier = 'COLD';
-  if (bingExactImp >= 2000) {
-    hotnessTier = 'HOT_HEAD';
-  } else if (bingExactImp >= 300) {
-    hotnessTier = 'WARM_MID';
-  } else if (bingExactImp >= 20 || exactSugs.length >= 6) {
-    hotnessTier = 'LONG_TAIL';
-  }
-
-  return {
-    path: routePath || null,
-    title: title || null,
-    lang,
-    query,
-    stem,
-    verdict,
-    hotnessTier,
-    estGoogleMonthlyMin,
-    estGoogleMonthlyMax,
-    reason,
-    suggestedPhrasing,
-    googleExactSuggestions: exactSugs.slice(0, 5),
-    googleStemSuggestions: stemRelevantAuto.slice(0, 5),
-    bingExactImpressions90d: bingExactImp,
-    bingBroadImpressions90d: bingBroadImp,
-    bingStemImpressions90d: bingStemImp,
-    bingRelated: (bingExact.related.length ? bingExact.related : bingStem.related || []).slice(0, 4),
-  };
 }
 
 function detectCannibalization(results) {
@@ -353,16 +283,13 @@ async function findCompetitorGaps(competitors, ourResults, seedTokens) {
         const parsed = new URL(u);
         const segs = parsed.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
         if (!segs.length || segs.length > 2) continue;
-        // Skip localized paths like /es/, /de/, /fr/
         if (segs.length === 2 && segs[0].length === 2 && segs[0] !== 'en') continue;
         const slug = segs[segs.length - 1];
         if (SKIP_SLUGS.has(slug) || slug.length < 4 || /\.(xml|pdf|png|jpg)$/.test(slug)) continue;
         const q = normalizeQuery(slug);
         const toks = tokensOf(q);
         if (toks.length < 2) continue;
-        // Relevance check: must share at least 1 domain seed token with our app
         if (seedTokens.size > 0 && !toks.some((t) => seedTokens.has(t))) continue;
-        // Gap check: not already well-covered by our routes
         const covered = ourTokenSets.some((ourSet) => {
           let hit = 0;
           for (const t of toks) if (ourSet.has(t)) hit++;
@@ -375,7 +302,6 @@ async function findCompetitorGaps(competitors, ourResults, seedTokens) {
         // ignore invalid URL
       }
     }
-    // Deduplicate and cap to top 15
     const seen = new Set();
     const unique = [];
     for (const c of candidateSlugs) {
@@ -422,27 +348,206 @@ async function main() {
     process.exit(2);
   }
 
+  // Prefer Google Ads Keyword Planner API v26 (exact monthly volume in 1 batch call per language)
+  let googleAdsEnabled = false;
+  const adsPacer = new GoogleAdsPacer({ initialQps: 0.85 });
+  const adsMetricsByLang = new Map(); // lang -> Map<query, metric>
+
+  if (!opts.useBingFallback) {
+    try {
+      await resolveGoogleAdsCustomerId();
+      const byLang = new Map();
+      for (const item of items) {
+        const lang = item.lang || 'en';
+        if (!byLang.has(lang)) byLang.set(lang, new Set());
+        byLang.get(lang).add(item.query);
+        const stem = buildStem(item.query);
+        if (stem && stem !== item.query) byLang.get(lang).add(stem);
+      }
+      for (const [lang, kwSet] of byLang.entries()) {
+        const res = await generateKeywordHistoricalMetrics([...kwSet], { lang, pacer: adsPacer });
+        if (res.ok) {
+          adsMetricsByLang.set(lang, res.metrics);
+          googleAdsEnabled = true;
+        }
+      }
+    } catch {
+      googleAdsEnabled = false;
+    }
+  }
+
+  const volumeProvider = googleAdsEnabled
+    ? 'google_ads'
+    : BING_API_KEY
+      ? 'bing_fallback'
+      : 'autocomplete_only';
+
+  async function auditQueryItem(item) {
+    const { path: routePath, title, lang = 'en', query } = item;
+    const stem = buildStem(query);
+
+    const [exactSugs, stemSugs] = await Promise.all([
+      googleAutocomplete(query, lang),
+      stem !== query ? googleAutocomplete(stem, lang) : Promise.resolve([]),
+    ]);
+
+    const normQ = normalizeQuery(query);
+    const exactInAuto = exactSugs.some((s) => normalizeQuery(s).includes(normQ) || normQ.includes(normalizeQuery(s)));
+    const stemRelevantAuto = stemSugs.filter((s) => {
+      const st = tokensOf(s);
+      const qt = new Set(tokensOf(query));
+      return st.filter((t) => qt.has(t)).length >= Math.min(2, qt.size);
+    });
+
+    if (googleAdsEnabled) {
+      const mMap = adsMetricsByLang.get(lang) || new Map();
+      const exactM = mMap.get(normQ) || null;
+      const stemM = stem !== query ? (mMap.get(normalizeQuery(stem)) || null) : null;
+      const googleMonthlySearches = exactM?.avgMonthlySearches || 0;
+      const stemMonthlySearches = stemM?.avgMonthlySearches || 0;
+
+      // If exact volume is zero/tiny, pull top related keyword idea from Google Ads
+      let relatedIdeas = [];
+      if (googleMonthlySearches < 50 && items.length <= 30) {
+        const ideaRes = await generateKeywordIdeas([query], { lang, pageSize: 10, pacer: adsPacer });
+        if (ideaRes.ok) {
+          const qt = new Set(tokensOf(query));
+          const minOverlap = Math.min(2, qt.size);
+          relatedIdeas = ideaRes.items
+            .filter((x) => x.avgMonthlySearches > 0 && tokensOf(x.query).filter((t) => qt.has(t)).length >= minOverlap)
+            .sort((a, b) => b.avgMonthlySearches - a.avgMonthlySearches)
+            .slice(0, 4);
+        }
+      }
+
+      let verdict = 'PRUNE_OR_RETARGET';
+      let reason = 'No Google Autocomplete match and 0 Google monthly searches';
+      let suggestedPhrasing = null;
+
+      if (googleMonthlySearches >= 50 || exactInAuto || exactSugs.length >= 2) {
+        verdict = 'KEEP';
+        const signals = [];
+        if (googleMonthlySearches > 0) {
+          const cpc = exactM?.highTopOfPageBidUsd != null ? ` · CPC $${exactM.lowTopOfPageBidUsd ?? 0}–$${exactM.highTopOfPageBidUsd}` : '';
+          const comp = exactM?.competition && exactM.competition !== 'UNSPECIFIED' ? ` · ${exactM.competition}` : '';
+          signals.push(`Google: ${googleMonthlySearches.toLocaleString()}/mo${comp}${cpc}`);
+        }
+        if (exactSugs.length > 0) signals.push(`Auto: ${exactSugs.length}`);
+        reason = signals.join(' · ') || 'Verified demand';
+      } else if (stemMonthlySearches >= 50 || relatedIdeas.length >= 1 || stemRelevantAuto.length >= 1) {
+        verdict = 'RENAME';
+        suggestedPhrasing = relatedIdeas[0]?.query || stemRelevantAuto[0] || stem;
+        reason = `Weak exact match (${googleMonthlySearches}/mo), stronger demand on "${suggestedPhrasing}"`;
+      } else if (stemSugs.length >= 1 || googleMonthlySearches > 0) {
+        verdict = 'RENAME';
+        suggestedPhrasing = stemSugs[0] || stem;
+        reason = `Low exact signal; closer real search is "${suggestedPhrasing}"`;
+      }
+
+      let hotnessTier = 'COLD';
+      if (googleMonthlySearches >= 10000) {
+        hotnessTier = 'HOT_HEAD';
+      } else if (googleMonthlySearches >= 1500) {
+        hotnessTier = 'WARM_MID';
+      } else if (googleMonthlySearches >= 100 || exactSugs.length >= 6) {
+        hotnessTier = 'LONG_TAIL';
+      }
+
+      return {
+        path: routePath || null,
+        title: title || null,
+        lang,
+        query,
+        stem,
+        verdict,
+        hotnessTier,
+        googleMonthlySearches,
+        competition: exactM?.competition || 'UNSPECIFIED',
+        competitionIndex: exactM?.competitionIndex ?? null,
+        cpcLowUsd: exactM?.lowTopOfPageBidUsd ?? null,
+        cpcHighUsd: exactM?.highTopOfPageBidUsd ?? null,
+        trend3mPct: exactM?.trend3mPct ?? null,
+        reason,
+        suggestedPhrasing,
+        googleExactSuggestions: exactSugs.slice(0, 5),
+        googleStemSuggestions: stemRelevantAuto.slice(0, 5),
+        relatedIdeas,
+      };
+    }
+
+    // Legacy Bing Webmaster API fallback when Google Ads SA is unavailable
+    const [bingExact, bingStem] = await Promise.all([
+      bingKeywordStats(query, lang),
+      stem !== query ? bingKeywordStats(stem, lang) : Promise.resolve({ available: false, impressions: 0, broadImpressions: 0, related: [] }),
+    ]);
+
+    const bingExactImp = bingExact.impressions || 0;
+    const bingBroadImp = Math.max(bingExact.broadImpressions || 0, bingStem.broadImpressions || 0);
+    const bingStemImp = bingStem.impressions || 0;
+
+    let verdict = 'PRUNE_OR_RETARGET';
+    let reason = 'No Google Autocomplete match and 0 Bing 90-day impressions';
+    let suggestedPhrasing = null;
+
+    if (exactInAuto || exactSugs.length >= 2 || bingExactImp >= 5) {
+      verdict = 'KEEP';
+      const signals = [];
+      if (exactSugs.length > 0) signals.push(`Google Auto: ${exactSugs.length}`);
+      if (bingExactImp > 0) signals.push(`Bing 90d: ${bingExactImp} exact / ${bingExact.broadImpressions} broad`);
+      reason = signals.join(' · ') || 'Verified demand';
+    } else if (stemRelevantAuto.length >= 1 || bingStemImp >= 5 || bingBroadImp >= 20 || bingExact.related.length >= 1) {
+      verdict = 'RENAME';
+      suggestedPhrasing = stemRelevantAuto[0] || bingExact.related[0]?.query || bingStem.related?.[0]?.query || stem;
+      reason = `Weak exact match, but strong demand on "${suggestedPhrasing}"`;
+    } else if (stemSugs.length >= 1 || bingExactImp > 0 || bingBroadImp > 0) {
+      verdict = 'RENAME';
+      suggestedPhrasing = stemSugs[0] || stem;
+      reason = `Low exact signal; closer real search is "${suggestedPhrasing}"`;
+    }
+
+    const estGoogleMonthly = bingExactImp > 0 ? Math.round((bingExactImp / 3) * 15) : 0;
+    let hotnessTier = 'COLD';
+    if (bingExactImp >= 2000) hotnessTier = 'HOT_HEAD';
+    else if (bingExactImp >= 300) hotnessTier = 'WARM_MID';
+    else if (bingExactImp >= 20 || exactSugs.length >= 6) hotnessTier = 'LONG_TAIL';
+
+    return {
+      path: routePath || null,
+      title: title || null,
+      lang,
+      query,
+      stem,
+      verdict,
+      hotnessTier,
+      googleMonthlySearches: estGoogleMonthly,
+      reason,
+      suggestedPhrasing,
+      googleExactSuggestions: exactSugs.slice(0, 5),
+      googleStemSuggestions: stemRelevantAuto.slice(0, 5),
+      bingExactImpressions90d: bingExactImp,
+      bingBroadImpressions90d: bingBroadImp,
+      bingRelated: (bingExact.related.length ? bingExact.related : bingStem.related || []).slice(0, 4),
+    };
+  }
+
   const results = await mapPool(items, opts.concurrency, auditQueryItem);
   const cannibalization = detectCannibalization(results);
 
-  // Build domain seed tokens from top 5 routes to keep competitor sitemap mining relevant
   const seedTokens = new Set();
   for (const r of results.slice(0, 8)) {
     for (const t of tokensOf(r.query)) seedTokens.add(t);
   }
   const competitorGaps = await findCompetitorGaps(opts.competitors, results, seedTokens);
 
-  const totalBingExact90d = results.reduce((sum, r) => sum + (r.bingExactImpressions90d || 0), 0);
+  const totalGoogleMonthlySearches = results.reduce((sum, r) => sum + (r.googleMonthlySearches || 0), 0);
   const hotHeadCount = results.filter((r) => r.hotnessTier === 'HOT_HEAD').length;
   const warmMidCount = results.filter((r) => r.hotnessTier === 'WARM_MID').length;
-  const estGoogleClusterExactMonthlyMin = Math.round((totalBingExact90d / 3) * 12);
-  const estGoogleClusterExactMonthlyMax = Math.round((totalBingExact90d / 3) * 20);
 
-  let clusterScale = 'UNVERIFIED_NO_BING_KEY';
-  if (BING_API_KEY) {
-    if (hotHeadCount >= 1 && totalBingExact90d >= 4000) {
+  let clusterScale = 'UNVERIFIED_NO_VOLUME_API';
+  if (googleAdsEnabled || BING_API_KEY) {
+    if (hotHeadCount >= 1 && totalGoogleMonthlySearches >= 20000) {
       clusterScale = 'STANDALONE_READY';
-    } else if (totalBingExact90d >= 600) {
+    } else if (totalGoogleMonthlySearches >= 3000) {
       clusterScale = 'HUB_SUBFOLDER';
     } else {
       clusterScale = 'TOO_COLD';
@@ -453,16 +558,15 @@ async function main() {
     brandName,
     siteUrl,
     auditedAt: new Date().toISOString(),
-    bingApiEnabled: Boolean(BING_API_KEY),
+    volumeProvider,
+    googleAdsEnabled,
     totalAudited: results.length,
     keepCount: results.filter((r) => r.verdict === 'KEEP').length,
     renameCount: results.filter((r) => r.verdict === 'RENAME').length,
     pruneOrRetargetCount: results.filter((r) => r.verdict === 'PRUNE_OR_RETARGET').length,
     hotHeadCount,
     warmMidCount,
-    totalBingExact90d,
-    estGoogleClusterExactMonthlyMin,
-    estGoogleClusterExactMonthlyMax,
+    totalGoogleMonthlySearches,
     clusterScale,
     cannibalizationPairs: cannibalization,
     competitorGaps,
@@ -477,9 +581,9 @@ async function main() {
     console.log(JSON.stringify(summary, null, 2));
   } else {
     console.log(`\n=== SEO Demand Audit: ${brandName} ${siteUrl ? `(${siteUrl})` : ''} ===`);
-    console.log(`Audited: ${summary.totalAudited} | KEEP: ${summary.keepCount} | RENAME: ${summary.renameCount} | PRUNE/RETARGET: ${summary.pruneOrRetargetCount} | Bing API: ${summary.bingApiEnabled ? 'ON' : 'OFF'}`);
+    console.log(`Audited: ${summary.totalAudited} | KEEP: ${summary.keepCount} | RENAME: ${summary.renameCount} | PRUNE/RETARGET: ${summary.pruneOrRetargetCount} | Volume API: ${volumeProvider}`);
     console.log(
-      `Hotness & Scale: ${clusterScale} | HOT_HEAD: ${hotHeadCount} | WARM_MID: ${warmMidCount} | Cluster Bing 90d Exact: ${totalBingExact90d.toLocaleString()} (Est. Google Exact: ~${estGoogleClusterExactMonthlyMin.toLocaleString()}–${estGoogleClusterExactMonthlyMax.toLocaleString()}/mo)\n`,
+      `Hotness & Scale: ${clusterScale} | HOT_HEAD: ${hotHeadCount} | WARM_MID: ${warmMidCount} | Cluster Google Monthly Searches: ${totalGoogleMonthlySearches.toLocaleString()}/mo\n`,
     );
     for (const r of results) {
       const tag = r.verdict === 'KEEP' ? '[KEEP]  ' : r.verdict === 'RENAME' ? '[RENAME]' : '[PRUNE] ';
@@ -487,8 +591,8 @@ async function main() {
       const loc = r.path ? `${r.path} -> ` : '';
       const extra = r.suggestedPhrasing ? ` | Try: "${r.suggestedPhrasing}"` : '';
       const topSug = r.googleExactSuggestions[0] || r.googleStemSuggestions[0] || '';
-      const gEst = r.estGoogleMonthlyMin > 0 ? ` | Est Google: ~${r.estGoogleMonthlyMin.toLocaleString()}–${r.estGoogleMonthlyMax.toLocaleString()}/mo` : '';
-      console.log(`${tag} ${heat} ${loc}"${r.query}" (${r.reason}${gEst})${extra}${topSug && !extra ? ` | Auto: "${topSug}"` : ''}`);
+      const trend = r.trend3mPct != null ? ` | 3m Trend: ${r.trend3mPct >= 0 ? '+' : ''}${r.trend3mPct}%` : '';
+      console.log(`${tag} ${heat} ${loc}"${r.query}" (${r.reason}${trend})${extra}${topSug && !extra ? ` | Auto: "${topSug}"` : ''}`);
     }
     if (cannibalization.length) {
       console.log('\nPotential Cannibalization (>=65% keyword overlap):');
@@ -511,9 +615,9 @@ async function main() {
     }
   }
 
-  if (opts.standalone && BING_API_KEY && clusterScale !== 'STANDALONE_READY') {
+  if (opts.standalone && (googleAdsEnabled || BING_API_KEY) && clusterScale !== 'STANDALONE_READY') {
     console.error(
-      `\nSTANDALONE SCALE GATE FAILED: clusterScale=${clusterScale} (HOT_HEAD=${hotHeadCount}, Bing 90d Exact=${totalBingExact90d}; standalone .com requires >=1 HOT_HEAD >=2,000 AND >=4,000 combined Bing 90d exact impressions). Route as a crispwebtools.com Hub subfolder or pick a hotter niche.`,
+      `\nSTANDALONE SCALE GATE FAILED: clusterScale=${clusterScale} (HOT_HEAD=${hotHeadCount}, Google Monthly=${totalGoogleMonthlySearches.toLocaleString()}; standalone .com requires >=1 HOT_HEAD >=10,000/mo AND >=20,000 combined monthly searches). Route as a crispwebtools.com Hub subfolder or pick a hotter niche.`,
     );
     process.exit(1);
   }

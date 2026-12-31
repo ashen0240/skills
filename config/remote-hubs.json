@@ -5,6 +5,10 @@
     "skillsSsh": "git@github.com:ashen0240/skills.git",
     "skillsHttps": "https://github.com/ashen0240/skills.git"
   },
+  "googleAds": {
+    "customerId": "7768904731",
+    "apiVersion": "v26"
+  },
   "googleDrive": {
     "workFolderId": "1UHggwEoeSabeelrrbpa9vckS_aEAcDh9",
     "productsFolderId": "1XqSbYB4wNSpYG8qIgADGK1xg0lgCQb5A",
