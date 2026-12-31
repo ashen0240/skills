@@ -47,7 +47,7 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 
 ---
 
-## Step Router (17 Cohesive Steps — Zero Post-QA HTML Edits, Reels in Grow Phase After `.com` Is Live)
+## Step Router (18 Cohesive Steps — Zero Post-QA HTML Edits, Reels in Grow Phase After `.com` Is Live)
 
 | Step | Phase | Gate Mode | Read ONLY This File (+ Companion Skill) | Main Drive PDF + `QA/<Step>/` Bot Folder |
 | :---: | :--- | :--- | :--- | :--- |
@@ -61,6 +61,7 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 | **05** | Build | Automated | `steps/step-05-core.md` | `05-Core-and-Tests.pdf` + `QA/Step-05-Core/` |
 | **06** | Build | Automated (UI Machine Gate) | `steps/step-06-ui.md` + `impeccable-ui` | `06-UI-Build.pdf` (`--landscape`, + WebMCP/OG) + `QA/Step-06-UI-Build/` |
 | **07** | Build | Automated | `steps/step-07-prod.md` | `07-Prod-and-SEO-Wiring.pdf` (GA4, `/llms.txt`, SEO/CWV) + `QA/Step-07-Prod-Wiring/` |
+| **07B** | Optimize | Automated (2-Bot Parity & Perf QA) | `steps/step-07b-optimize.md` | `07B-Optimization-Report.pdf` (Low-End CPU/3G + 100% Visual Parity) + `QA/Step-07B-Optimize/` |
 | **08** | Verify | Automated (4-Agent QA) | `steps/step-08-qa.md` + `impeccable-ui` | `08-QA-Visual-Gallery.pdf` (`--landscape`, `*.pages.dev`) + `QA/Step-08-Staging-QA/` |
 | **09** | Ship | **Human Gate #3 (Go-Live)** | `steps/step-09-release.md` | `09-Release.pdf` + `00-Executive-Summary.pdf` + `QA/Step-09-Release/` |
 | **10** | Ship | Automated (4-Agent QA) | `steps/step-10-post-deploy-qa.md` | `10-Post-Deploy-QA.pdf` (`--landscape`, live `.com` + Uptime) + `QA/Step-10-Post-Deploy-QA/` |
