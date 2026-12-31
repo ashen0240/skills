@@ -96,6 +96,8 @@ class AdaptivePacer {
         }
 
         if (!res.ok) {
+          this.consecutiveHardFails++;
+          if (this.consecutiveHardFails >= this.breakerThreshold) this.tripped = true;
           return { ok: false, status: res.status, error: `HTTP ${res.status}`, data: null };
         }
 
@@ -109,6 +111,8 @@ class AdaptivePacer {
           await sleep(800 * (attempt + 1));
           continue;
         }
+        this.consecutiveHardFails++;
+        if (this.consecutiveHardFails >= this.breakerThreshold) this.tripped = true;
         return { ok: false, status: 0, error: err.message, data: null };
       }
     }
