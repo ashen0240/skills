@@ -3,7 +3,7 @@
 **Canonical Repo Path:** `ashen0240/skills/STUDIO_TODO.md`
 **Live Operations Hub:** https://web-studio-operations.pages.dev
 **Observability Hub Sheet:** https://docs.google.com/spreadsheets/d/1ZaocHvr3g3ux51GhtqZWrkChti81mdjXqhbXafGq5CA/edit
-**Last Updated:** 2026-12-30
+**Last Updated:** 2026-12-31
 
 ---
 
@@ -27,7 +27,7 @@
 - [ ] `[ops]` **Set up Ahrefs Free (`ahrefs.com/webmaster-tools`, `$0` forever):** Sign in and 1-click import all 5 GSC-verified domains (`splithue.com`, `cleanpagepdf.com`, `safezonecrop.com`, `crispwebtools.com`, `timezonebar.com`) to track Domain Rating (DR), dofollow/nofollow backlinks, and new/lost links.
 - [ ] `[ops]` **Upgrade Secret Management (centralized vault + rotation):** Replace ad-hoc Google Drive `_Secrets` files with a proper zero-trust secrets manager (e.g. **GCP Secret Manager** or **Doppler / Infisical** free tier) with least-privilege IAM, access audit logs, and automated key rotation across local machines, remote agents, and Cloudflare Pages.
 - [ ] `[ops]` **Create dedicated read-only Service Account for `web-studio-operations`** *(defense in depth)*: Create `web-studio-ops-reader@web-tool-automation.iam.gserviceaccount.com` (GA4 Viewer + GSC Restricted only) and swap it into Cloudflare Pages `GOOGLE_SA_JSON`, keeping `studio-seo-bot@...` strictly for CLI/agent automation.
-- [ ] `[ops]` **Update `StudioObservabilityHub.gs`** in Google Sheets (**Extensions → Apps Script**) with the upgraded 15-dim template from `ashen0240/skills/scripts/templates/StudioObservabilityHub.gs`.
+- [ ] `[ops]` **Update `StudioObservabilityHub.gs`** in Google Sheets (**Extensions → Apps Script**) with the upgraded 16-dim (`is_bot`) template from `ashen0240/skills/scripts/templates/StudioObservabilityHub.gs`.
 - [x] `[ops]` Add strict security headers (`public/_headers`) + `no-store` API cache + fail-closed `REQUIRE_CF_ACCESS` support to `apps/web-studio-operations`.
 - [x] `[ops]` **API Key & Token Expiry Watchdog:** Added `config/key-registry.json`, `scripts/check-key-expiry.mjs`, active weekly GitHub Actions email watchdog (`.github/workflows/key-expiry-watchdog.yml`, Mon 7 AM PT), and live **Keys & Expiry** panel (`/api/keys`) on `web-studio-operations.pages.dev`.
 - [x] `[ops]` Add mechanical Security-by-Default & v7.10 telemetry gates to `ashen0240/skills/scripts/verify-repo-gates.mjs` and `studio-pipeline/SKILL.md`.
@@ -40,7 +40,7 @@
 - [x] `[splithue]` Verify `splithue.com` in Google Search Console via Site Verification API + Cloudflare DNS TXT.
 - [x] `[splithue]` Submit `https://splithue.com/sitemap.xml` (13 URLs) to GSC + Bing Webmaster API + dual IndexNow (`HTTP 200`).
 - [x] `[splithue]` Add static HTML internal `<a href>` spoke links + static `#root <h1>` + `www` → apex 301 + 6 workflow-intent spokes (`/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`).
-- [x] `[splithue]` Provision all 15 canonical GA4 Custom Dimensions + 3 Custom Metrics + `output_exported` Key Event on GA4 Property `569802707`.
+- [x] `[splithue]` Provision all 16 canonical GA4 Custom Dimensions (`is_bot`) + 3 Custom Metrics + 3 Key Events (`input_loaded`, `feature_used`, `output_exported`) on GA4 Property `569802707`.
 - [ ] `[splithue]` **Seed Initial Backlinks & Launch Distribution for `splithue.com`** (#1 ranking lever for Google + Bing/Yahoo/DDG/ChatGPT): Reddit (`r/accessibility`, `r/web_design`, `r/UI_Design`, `r/SideProject`), Show HN, Product Hunt, AlternativeTo, and GitHub `awesome-a11y` lists.
 - [ ] `[splithue]` **Render & publish first SplitHue Reels via ReelFactory** on `@crispwebtools` (+ TikTok / YouTube Shorts).
 
@@ -62,7 +62,7 @@
 - [x] `[safezonecrop]` **SafeZoneCrop (`safezonecrop.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 13 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[crispwebtools]` **CrispWebTools (`crispwebtools.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + all sibling links upgraded to `.com` + GSC & Bing verified + 21 URLs submitted + Observability Hub & Ops Dashboard synced.
 - [x] `[timezonebar]` **TimezoneBar (`timezonebar.com`):** Live on custom domain + `www` → apex 301 + `.pages.dev` noindex + GSC & Bing verified + 15 URLs submitted + Observability Hub & Ops Dashboard synced.
-- [x] `[ops]` Wire GA4 Measurement IDs (`G-7EP1G56PJ3`, `G-2B1KLFW55Y`, `G-K1E3XXM4RH`, `G-17S447EM6P`) + 15 custom dims + 3 custom metrics + `output_exported` Key Events across all 4 newly launched domains & redeploy `web-studio-operations`.
+- [x] `[ops]` Wire GA4 Measurement IDs (`G-7EP1G56PJ3`, `G-2B1KLFW55Y`, `G-K1E3XXM4RH`, `G-17S447EM6P`) + 16 custom dims (`is_bot`) + 3 custom metrics + 3 Key Events (`input_loaded`, `feature_used`, `output_exported`) + observational `% Bot Traffic` across all live domains & redeploy `web-studio-operations`.
 - [ ] `[mediametascrub]` **MediaMetaScrub (`mediametascrub.com`):** Human Gate #3 — Review live staging (`https://mediametascrub.pages.dev`, Step 08 passed: Critic A 85% `AGENT_USABILITY_PASS: YES`, Critic B 93% `OBVIOUSLY_AI_UI: NO`, `MATCHES_BENCHMARK_QUALITY: YES`, 19 SEO/AEO routes) & purchase `mediametascrub.com` to go live.
 - [ ] `[ops]` **Brand-Query Position Tracking & 8-Day Equal-Window Breakpoint Diagnosis:** Isolate brand-query average position (`1.0–1.5` healthy vs `> 3` site-wide issue) and add 8-day equal-window comparisons in `web-studio-operations` to separate site-wide drops from single-page drops.
 - [ ] `[ops]` **SEO A/B Testing (Single-Variable Change Ledger + 14-Day Cooldown + Position-Tier Distribution):** Track SEO experiments (hypothesis, single variable changed, D+3 direction, 28-day verdict), enforce 14-day per-URL cooldowns on copy/meta tests, and monitor `1–3` / `4–10` / `11–20` position tiers + position-adjusted CTR benchmarks.
