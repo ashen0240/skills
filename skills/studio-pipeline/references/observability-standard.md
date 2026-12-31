@@ -63,7 +63,7 @@ Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **S
 11. `route`
 12. `viewport_class`
 13. `is_webview` *(Display Name: `"In App WebView"` — no hyphens per GA4 Admin API rule)*
-14. `is_bot` *(Display Name: `"Is Automated Bot"` — flags `navigator.webdriver` & headless/spoofed bots without debotting raw traffic)*
+14. `is_bot` *(Display Name: `"Is Automated Bot"` — zero-WebGL `<0.1ms` stealth-headless detector flagging `navigator.webdriver`, automation globals, empty `navigator.languages`, `hardwareConcurrency === 0`, `outerWidth === 0`, Linux `1600x1200` Xvfb, `800x600`/`1024x1024`, and spoofed mobile-on-desktop; never suppresses GA4 events client-side — powers `Bot Traffic %` and Product debotting in `Web Studio Operations`)*
 15. `input_mode`
 16. `is_sample`
 
