@@ -35,8 +35,12 @@
 
 ---
 
-## P1 — SplitHue (`splithue.com`) Growth & SEO
+## P1 — Portfolio External Submissions, Backlinks & SplitHue Growth
 
+- [x] `[ops]` Submitted all 5 live sites (`crispwebtools.com`, `splithue.com`, `cleanpagepdf.com`, `safezonecrop.com`, `timezonebar.com`) using brand-only details (`hello@<domain>`) to `startupcollections.com/submit-product/` and `launchpedia.co/submit/` (10 submissions) + Wayback Machine snapshots + Bing `SubmitUrlBatch` + `v7.18` on-site SEO overhaul.
+- [ ] `[ops]` **Submit all 5 live sites to CAPTCHA-gated free directories (brand-only `hello@<domain>`):** `launchingnext.com/submit/` (DR 50, arithmetic CAPTCHA) and `futuretools.io/submit-a-tool` (DR 68, Cloudflare Turnstile).
+- [ ] `[ops]` **Submit all 5 live sites to high-DR free login-gated directories (brand-only):** **AlternativeTo** (DR 87), **SaaSHub**, **Product Hunt** (DR 92), **Show HN**, **Crunchbase** (company profile for CrispWebTools), **Peerlist**, **Uneed**, and **DevHunt**.
+- [ ] `[ops]` **Create brand-only GitHub organization (`crispwebtools` — zero personal handle `ashen0240`):** Publish a brand-only open directory/Pages hub and open awesome-list PRs (`lukeslp/awesome-accessibility` for SplitHue, `OneOffTech/awesome-pdf` for CleanPage PDF).
 - [x] `[splithue]` Verify `splithue.com` in Google Search Console via Site Verification API + Cloudflare DNS TXT.
 - [x] `[splithue]` Submit `https://splithue.com/sitemap.xml` (13 URLs) to GSC + Bing Webmaster API + dual IndexNow (`HTTP 200`).
 - [x] `[splithue]` Add static HTML internal `<a href>` spoke links + static `#root <h1>` + `www` → apex 301 + 6 workflow-intent spokes (`/powerpoint-colorblind-checker/`, `/google-slides-colorblind-checker/`, `/figma-colorblind-checker/`, `/tailwind-colorblind-palette-checker/`, `/scientific-figure-colorblind-checker/`, `/coblis-alternative/`).
