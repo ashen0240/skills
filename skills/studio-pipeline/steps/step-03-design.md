@@ -32,13 +32,22 @@ Explicitly confirm in `ARCHITECTURE.md` that the product uses the **100% Browser
 - Flag One-Way Doors (`.com` domain, public SEO URL slugs, storage/DB schema, client-vs-server Pro boundary).
 - Enforce **OWASP ASVS L1**: zero unsanitized `dangerouslySetInnerHTML`, PostgREST `SELECT`-only user RLS (writes strictly via `service_role` signed webhooks), private-IP CIDR SSRF blocking, file-size/pixel/decompression caps, `Stripe-Signature` / Paddle replay-safe webhook verification, GA4-compatible CSP/HSTS `_headers`, rate limits, and hard spend caps.
 
+### 5. Domain Registrar Decoupling & Cloudflare Account Isolation Risk Check
+- **Registrar Policy (Mandatory):** Purchase `<domain>.com` at an **independent registrar** (default: **Porkbun**, or Namecheap / Spaceship — **NEVER Cloudflare Registrar**) and point its nameservers to Cloudflare for DNS + Pages hosting so domain ownership is never locked inside a hosting account.
+- **Per-Product Hosting Account Risk Evaluation (`MAIN_ACCOUNT` vs. `ISOLATED_ACCOUNT`):** Explicitly score this product on the 4 blast-radius triggers and record the verdict in `ARCHITECTURE.md`:
+  1. **User-Generated / Hosted Abuse Risk:** Does it host user-uploaded public files, public paste/share URLs, or URL shorteners that could draw phishing/malware/CSAM reports?
+  2. **DMCA / Proxy / Scraping Risk:** Does it proxy/fetch third-party origins (`functions/api/*`), scrape external sites, or touch copyright-sensitive workflows (media downloading, ripping, DRM/watermark removal)?
+  3. **Policy / Trademark / T&S False-Positive Risk:** Does it touch gray-area/regulated niches, security/evasion framing, or brand-adjacent terms with elevated Trust & Safety report risk?
+  4. **Ownership / Exit Isolation:** Is it owned by a separate LLC/client or actively built for standalone acquisition?
+  - **Verdict Rule:** If **all 4 are NO** (clean 100% local static tool), deploy to the **Main Studio Cloudflare Account** (`da317bf0f09554a6e1d17b319533608f`). If **any trigger is YES**, require an **Isolated Account / Alternate Host** (e.g., separate Cloudflare account or Vercel/Netlify) and flag it for Founder sign-off at `Step 09`.
+
 ## Mandatory Step PDF & `QA/Step-03A-Architecture/Turn-N` Bot Reports (NEVER SKIP)
 1. Save `ARCHITECTURE.md` and create `Step-03A-Architecture` inside `<qaFolderId>`.
 2. On **every critic turn (`Turn 1..3`)**, upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` and `Turn-<N>-Critic-B-Freeform.pdf` to `QA/Step-03A-Architecture/`.
 3. Render `03A-Architecture.pdf` via `export-step-pdf.mjs` and upload to `<productFolderId>`.
 
 ## Automated Gate (Objective Pass/Fail)
-- 100% All-Browser `$0/mo` Justification, `src/core/` isolation tree, Static Pre-Rendered SEO Route Map, and OWASP ASVS L1 controls verified.
+- 100% All-Browser `$0/mo` Justification, `src/core/` isolation tree, Static Pre-Rendered SEO Route Map, OWASP ASVS L1 controls, and **Independent Registrar + Cloudflare Account Isolation Verdict (`MAIN_ACCOUNT` vs `ISOLATED_ACCOUNT`)** verified.
 - `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `03A-Architecture.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
 ## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
