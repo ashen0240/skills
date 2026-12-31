@@ -47,6 +47,7 @@ const CANONICAL_CUSTOM_DIMENSIONS = [
   { parameterName: 'route', displayName: 'App Route' },
   { parameterName: 'viewport_class', displayName: 'Viewport Class' },
   { parameterName: 'is_webview', displayName: 'In App WebView' },
+  { parameterName: 'is_bot', displayName: 'Is Automated Bot' },
   { parameterName: 'input_mode', displayName: 'Input Mode' },
   { parameterName: 'is_sample', displayName: 'Is Sample Input' },
 ];

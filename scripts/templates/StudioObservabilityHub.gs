@@ -52,6 +52,7 @@ var CANONICAL_CUSTOM_DIMENSIONS = [
   { parameterName: 'route', displayName: 'App Route' },
   { parameterName: 'viewport_class', displayName: 'Viewport Class' },
   { parameterName: 'is_webview', displayName: 'In App WebView' },
+  { parameterName: 'is_bot', displayName: 'Is Automated Bot' },
   { parameterName: 'input_mode', displayName: 'Input Mode' },
   { parameterName: 'is_sample', displayName: 'Is Sample Input' },
 ];
@@ -60,7 +61,7 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Studio Observability')
     .addItem('1. Setup Tabs & Auto-Discover GA4 Properties', 'setupStudioObservabilityHub')
-    .addItem('2. Auto-Register 15 GA4 Custom Dimensions (All Sites)', 'provisionAllGa4CustomDimensions')
+    .addItem('2. Auto-Register 16 GA4 Custom Dimensions (All Sites)', 'provisionAllGa4CustomDimensions')
     .addItem('3. Sync All Sites Now (7-Day GA4 + GSC + CF)', 'syncAllSitesTelemetry')
     .addItem('4. Submit All Sitemaps to Google Search Console', 'submitAllSitemapsToGsc')
     .addToUi();

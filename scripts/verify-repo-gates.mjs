@@ -560,12 +560,12 @@ if (!existsSync(studioTelemetryPath)) {
     fail(`src/lib/studioTelemetry.ts missing canonical studio event(s): ${missingTokens.join(', ')}`);
   } else if (!/dataLayer\??\.push\(arguments\)/.test(st)) {
     fail('src/lib/studioTelemetry.ts must push `arguments` (not a plain Array) to window.dataLayer for gtag.js compatibility!');
-  } else if (!st.includes('getAttributionSafePageLocation')) {
+  } else if (!st.includes('getAttributionSafePageLocation') || !st.includes('detectIsAutomatedBot')) {
     fail(
-      'src/lib/studioTelemetry.ts is older than v7.10 (missing getAttributionSafePageLocation + script[data-ga-id] fallback) — refresh from ~/repos/skills/scripts/templates/studioTelemetry.ts!',
+      'src/lib/studioTelemetry.ts is older than v7.16 (missing getAttributionSafePageLocation or detectIsAutomatedBot) — refresh from ~/repos/skills/scripts/templates/studioTelemetry.ts!',
     );
   } else {
-    pass('src/lib/studioTelemetry.ts verified (v7.10: 9 canonical observability signals + attribution-safe page_location + gtag arguments hygiene)');
+    pass('src/lib/studioTelemetry.ts verified (v7.16: 9 canonical observability signals + is_bot tag + attribution-safe page_location + gtag arguments hygiene)');
   }
 }
 

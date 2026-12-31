@@ -70,6 +70,7 @@ const STUDIO_SIBLING_DOMAINS = new Set<string>([
   'safezonecrop.com',
   'splithue.com',
   'crispwebtools.com',
+  'mediametascrub.com',
 ]);
 
 const SAFE_TOKEN_RE = /^[a-z0-9][a-z0-9_.-]{0,47}$/i;
@@ -199,6 +200,30 @@ export function detectIsInAppWebView(): boolean {
   return false;
 }
 
+export function detectIsAutomatedBot(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  if (navigator.webdriver === true) return true;
+  const ua = navigator.userAgent || '';
+  if (
+    /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|SlimerJS|Cypress|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|StatusCake|DatadogSynthetics|Checkly|Screaming Frog|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|YandexBot|bingbot|Googlebot|DuckDuckBot|Baiduspider|Applebot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|python-requests|aiohttp|curl\/|wget\/|Go-http-client|axios\/|node-fetch|undici/i.test(
+      ua,
+    )
+  ) {
+    return true;
+  }
+  if (typeof window !== 'undefined' && window.screen) {
+    const sw = Number(window.screen.width || 0);
+    const sh = Number(window.screen.height || 0);
+    if ((sw === 800 && sh === 600) || (sw === 1024 && sh === 1024)) {
+      return true;
+    }
+    if (/\b(iPhone|iPod|Android.*Mobile)\b/i.test(ua) && Math.min(sw, sh) >= 1000 && Math.max(sw, sh) >= 1600) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function sanitizeEnumToken(raw: string, fallback = 'unknown'): string {
   const normalized = String(raw || '')
     .trim()
@@ -248,6 +273,7 @@ export function trackAppOpen(extra?: Readonly<Record<string, ParamValue>>): void
     route: getQueryStrippedRoute(),
     viewport_class: detectViewportClass(),
     is_webview: detectIsInAppWebView(),
+    is_bot: detectIsAutomatedBot(),
     has_shared_params: hasSharedParams,
     ...(extra ?? {}),
   });
@@ -323,15 +349,20 @@ export function trackFeatureError(params: {
 export function trackUiFriction(params: {
   readonly friction_kind: StudioFrictionKind;
   readonly target_id: string;
+  readonly feature_name?: string;
 }): void {
   if (frictionCount >= MAX_FRICTION_EVENTS_PER_SESSION) return;
   frictionCount += 1;
-  sendStudioEvent('ui_friction', {
+  const payload: Record<string, ParamValue> = {
     friction_kind: params.friction_kind,
     target_id: sanitizeEnumToken(params.target_id, 'unlabeled_element'),
     route: getQueryStrippedRoute(),
     viewport_class: detectViewportClass(),
-  });
+  };
+  if (params.feature_name) {
+    payload.feature_name = sanitizeEnumToken(params.feature_name);
+  }
+  sendStudioEvent('ui_friction', payload);
 }
 
 export function reportStudioException(
