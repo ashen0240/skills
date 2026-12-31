@@ -144,6 +144,24 @@
       "routesCount": 13,
       "ga4MeasurementId": "",
       "ga4PropertyId": ""
+    },
+    {
+      "id": "cleanfilekit",
+      "name": "CleanFileKit",
+      "tagline": "100% local photo, video & PDF metadata scrubber + PDF page workbench suite",
+      "domain": "cleanfilekit.com",
+      "liveUrl": "https://cleanfilekit.pages.dev",
+      "stagingUrl": "https://cleanfilekit.pages.dev",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1Xt743vy-cJgai_LOJZDQgBvbRUdFKG4W",
+      "status": "staging",
+      "completedStep": 8,
+      "currentStageLabel": "Step 08 Complete (Staging Live · Unified Suite · 35 Routes · 63/63 Gates)",
+      "nextStepCode": "09",
+      "nextStepTitle": "Human Gate #3 — Review Staging & Buy cleanfilekit.com at Porkbun to Go Live",
+      "blocker": "Human Gate #3 — Approve staging & purchase cleanfilekit.com at Porkbun",
+      "routesCount": 35,
+      "ga4MeasurementId": "",
+      "ga4PropertyId": ""
     }
   ]
 }
