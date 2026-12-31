@@ -23,8 +23,8 @@ node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.85 --batch-size=30
 ```
 - **Rate-Limit Resilience:** Respects Google Ads `KeywordPlanIdeaService`'s `1 QPS` cap (`0.85 QPS` default), automatically slows down on `429`/`503`/`RESOURCE_EXHAUSTED`, retries with exponential jitter backoff, caches responses for `24h` in `/tmp/google-ads-kw-cache.json`, and trips a circuit breaker on sustained throttling.
 - **Persistent 4-Quartile A–Z Cursors (`STUDIO_DICT_CURSOR.json`):** Splits the sorted `17,472`-word dictionary into **4 equal quartiles** (`Q1 a–d`, `Q2 d–l`, `Q3 l–r`, `Q4 r–z`; `4,368` words each) and draws round-robin across all 4 cursors per batch in `~/repos/web-apps/STUDIO_DICT_CURSOR.json` for even A–Z spread and zero repeats (commit/push `STUDIO_DICT_CURSOR.json` alongside `STUDIO_IDEA_LEDGER.jsonl` after each run).
-- **2-Deep & 3-Deep Drill (at your discretion):**
-  - **2-Deep:** Whenever a 1-word seed is too broad or contested, drill across common 2-letter English prefixes (`<word> st`, `<word> co`… via Autocomplete → Google Ads Keyword Planner):
+- **2-Deep & 3-Deep Drill (Mega-Broad Ecosystems Only):** Each seed already fetches `pageSize=10000` (100% of Google's ideas for that seed in 1 call), so skip `--drill` on normal/medium words. Only use `--drill` when a mega-broad ecosystem (`pdf`, `roblox`, `excel`) hides deeper tool sub-niches:
+  - **2-Deep:** Drill across common 2-letter English prefixes (`<word> st`, `<word> co`… via Autocomplete → Google Ads Keyword Planner):
     ```bash
     node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --qps=0.85 --min-monthly-searches=15000 --out=/tmp/evergreen-drill.json
     ```
