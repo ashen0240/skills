@@ -3,6 +3,10 @@
 > **Hard Privacy Rule:** ALWAYS submit using **brand-only identities** (`CrispWebTools`, `<ProductName>`, `hello@<domain>`, or a dedicated brand-only GitHub organization). **NEVER** submit or publish under personal handles (`ashen0240`), personal name, or personal email (`ashen0246@gmail.com`).
 >
 > **Quality Filter:** Every site below is a real, live, free directory or launch board (verified Dec 2026) filtered to exclude link farms, dead sites, and paid-only traps.
+>
+> **Automation Scripts (powered by `scripts/data/launch-directories.json` + per-app `submissions.json` ledger):**
+> - **Tier 0 + Brand GitHub Hub (100% Autonomous):** `node ~/repos/skills/scripts/launch-submit.mjs apps/<slug>` *(mechanically blocks personal `ashen0240` tokens)*
+> - **Tier 1–4 Login/CAPTCHA Autofill (Local Persistent Browser):** `node ~/repos/skills/scripts/launch-submit-local.mjs apps/<slug> --tier=1` *(pass `--tier=2`, `3`, `4`, or `all`)*
 
 ---
 
