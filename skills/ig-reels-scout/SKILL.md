@@ -81,3 +81,4 @@ python3 ~/repos/skills/skills/ig-reels-scout/scripts/analyze_accounts.py filter-
 - `python3 ~/repos/skills/skills/ig-reels-scout/scripts/hookscore.py --hook "Your opening line"` — 5-signal hook scorer (`>=70` gate).
 - `python3 ~/repos/skills/skills/ig-reels-scout/scripts/beats.py --reel script.txt` — spoken Reel beat timing & breath-clause auditor.
 - `python3 ~/repos/skills/skills/ig-reels-scout/scripts/detect.py --reel script.txt` — anti-AI-slop spoken Reel & prose copy linter.
+- `python3 ~/repos/skills/skills/ig-reels-scout/scripts/swipe.py captured.tsv` — hook-formula classifier & outlier swipe-file helper (also imported by `scout_outliers.py`).

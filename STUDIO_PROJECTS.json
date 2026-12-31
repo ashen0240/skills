@@ -126,6 +126,24 @@
       "routesCount": 19,
       "ga4MeasurementId": "",
       "ga4PropertyId": ""
+    },
+    {
+      "id": "outfitrig",
+      "name": "OutfitRig",
+      "tagline": "100% local Roblox 585x559 shirt, pants & T-shirt template maker with live 3D R6/R15 preview",
+      "domain": "outfitrig.com",
+      "liveUrl": "",
+      "stagingUrl": "",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1-KqgrFpzeDo8K5af97L6IkKTrytQ_THd",
+      "status": "building",
+      "completedStep": 7,
+      "currentStageLabel": "Step 07 Complete (In Build · 13 Routes · Ready for Step 08 Staging QA)",
+      "nextStepCode": "08",
+      "nextStepTitle": "Deploy staging (*.pages.dev) and run 4-Agent Step 08 Staging QA",
+      "blocker": "Needs Step 08 staging deploy & 4-agent QA",
+      "routesCount": 13,
+      "ga4MeasurementId": "",
+      "ga4PropertyId": ""
     }
   ]
 }

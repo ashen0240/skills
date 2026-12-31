@@ -5,7 +5,7 @@
 - ONLY Step 02's `SPEC.md` + `seo-routes.json` + `.studio/drive-manifest.json`.
 
 ## Actions
-1. **Layer 1 — Deterministic Code, ESLint, Fuzz, Pre-Render & `verify-repo-gates.mjs` (`v7.15`) Gate:**
+1. **Layer 1 — Deterministic Code, ESLint, Fuzz, Pre-Render & `verify-repo-gates.mjs` (`v7.18`) Gate:**
    - Run `npm run lint` (`--max-warnings 0`), `npx tsc --noEmit`, `npm test`, `VITE_SITE_URL=https://<project-name>.pages.dev npm run build`, **`node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod`**, and `npm audit --omit=dev --audit-level=high` (all exit `0`).
 2. **Layer 2 — Zero-Token-Bloat Cloudflare Pages Staging Deploy (`https://<project-name>.pages.dev`):**
    - Deploy via `cloudflare_cloudflare` MCP (`upload-token`) + `pack-pages-deploy.mjs --upload-with-jwt "<JWT>"` + MCP `POST .../deployments`.

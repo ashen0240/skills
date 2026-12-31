@@ -19,7 +19,7 @@
 Build **4 to 5 distinct Reels** spanning all 4 pinned styles (`minimalistic`, `blueprint`, `bouncy`, `tech`) and Hard / Medium / Subtle angles:
 1. **Pre-Flight Script Gates (`hookscore.py` + `beats.py --reel` + `detect.py --reel`):**
    - Draft 3 Hook Stacks per Reel (`0–3s` Hook -> `3–7s` Lock-in -> `<10s` Something to wait for) and pick the top scorer (`hookscore.py >= 75`).
-   - Write `4–5` complete, flowing plain-English sentences (`46–60` words, `<=18` words/clause, `0` choppy 2-word fragments, `0` cryptic pixel jargon, `<=15–20%` natural `.com` payoff), passing `beats.py --reel` and `detect.py --reel` (`PASS`).
+   - Write `5–7` crisp spoken beats (`38–55` words total, `<=18` words/clause, `0` choppy 2-word fragments, `0` cryptic pixel jargon, `<=15–20%` natural `.com` payoff), passing `beats.py --reel` and `detect.py --reel` (`PASS`).
 2. **Stage A — Evolving Storyline Diversity Gate + `eleven_v3` Voice Preview -> MANDATORY HUMAN STORYBOARD GATE (`storyboardApproved: false`):**
    - Pull `>= 40%` of the batch's `formatSourceId` + `storyArchetype` from `active-benchmarks.json` -> `weeklyRotatingFormats[]` alongside `goldenFormats[]`, enforcing **Entertaining Reels First, Ads Second** (`hookscore.py >= 75`, zero dry tutorial openers, **NEVER** putting the product or website in the opening Hook `clips[0]` across ANY tier) and the **Strict 3-Tier Product Callout Contract**:
      - **`1 SOFT_SELL`:** `100%` pure entertaining story/phenomenon — **ZERO verbal product/domain mention in audio**; product name (`canonicalBrand` / `<domain>.com`) MUST still appear **subtly placed on screen**.

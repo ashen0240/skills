@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __scriptsDir = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.15).
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.18).
  * Enforces mechanically BEFORE LLM Critics run:
  *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
  *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
@@ -113,6 +113,11 @@ for (const file of srcFiles) {
       hasSelfClosingAgentLiveStatus = true;
       fail(
         `Self-closing <output id="agent-live-status" ... /> in ${file} leaves textContent empty! Render JSON inside children (<output id="agent-live-status" ...>{stateJson}</output>) so sandboxed browser agents can read textContent.`,
+      );
+    }
+    if (/<pre\b(?=[^>]*id=["']agent-live-status["'])(?=[^>]*aria-live=)[^>]*>/i.test(text)) {
+      fail(
+        `Raw JSON <pre id="agent-live-status" aria-live="..."> in ${file} causes screen readers to read raw JSON punctuation aloud on every keystroke. Remove aria-live from raw JSON <pre> and keep aria-live="polite" on a concise human-readable status label.`,
       );
     }
   }
@@ -1205,7 +1210,7 @@ try {
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.15 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.18 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);

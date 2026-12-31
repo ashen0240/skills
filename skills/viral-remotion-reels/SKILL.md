@@ -95,7 +95,7 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
 - **Gate 1:** Zero `hookscore.py` dealbreaker flags (`"Hey guys"`, `"Stop scrolling"`, `"In this video"`, hashtags/emojis), zero product/website in `clips[0]`, and **`>= 90.0 / 100` from BOTH `Gemini Neon (Medium)` Script Critics (`SCRIPT_RUBRIC.md`)**.
 
 ### Step 2 — Script Anti-Slop & Sentence-Per-Picture Gate
-- Keep utility/product Reels tight (`45–95` words / `15–28s`) or 5-step deep dives (`95–150` words / `30–46s`).
+- Keep standard utility/product Reels razor-tight (`38–55` words / `14–21s`, hard cap `> 58` words per `SCRIPT_RUBRIC.md` `S9`) or optional multi-step deep dives up to `95` words (`28–36s`).
 - **One visual idea per sentence** — every sentence maps to one concrete drawing or UI state transformation. End on the final visual action/URL or comment trigger with zero summary fluff.
 - **Entertainment-First, Universal Hook Rule & Strict 3-Tier Sell Rule:**
   - **Universal Hook Rule (ALL Tiers):** **NEVER** mention or show the website/product being sold in the opening Hook (`clips[0]` / `0–3s`) — even for `HARD_SELL` or `MEDIUM_SELL`.

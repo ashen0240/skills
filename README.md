@@ -24,7 +24,7 @@ What `./install.sh` sets up automatically (zero manual secret wrangling!):
 
 ## Repository Structure
 
-- **`skills/studio-pipeline/` (`v7.15`)** — Unified 17-step 100% all-browser, traffic-first Mid/High portfolio pipeline (`$5–$12+` header-bidding RPM utilities & viral daily browser games), Impeccable non-AI UI build (`OBVIOUSLY_AI_UI: NO` Turing Veto Gate + Figma/Notion UI bar), Agent-First Web (`WebMCP` + `/llms.txt` + `/.well-known/agent.json`), Lauren Tan ESLint/verifier gates, 2-agent browser/post-deploy QA, GA4/GSC/SEO, & post-launch ReelFactory v5.0 Reels (`Step 13`).
+- **`skills/studio-pipeline/` (`v7.18`)** — Unified 17-step 100% all-browser, traffic-first Mid/High portfolio pipeline (`$5–$12+` header-bidding RPM utilities & viral daily browser games), Impeccable non-AI UI build (`OBVIOUSLY_AI_UI: NO` Turing Veto Gate + Figma/Notion UI bar), Agent-First Web (`WebMCP` + `/llms.txt` + `/.well-known/agent.json`), Lauren Tan ESLint/verifier gates, 2-agent browser/post-deploy QA, GA4/GSC/SEO, & post-launch ReelFactory v5.0 Reels (`Step 13`).
 - **`skills/viral-remotion-reels/` (`v5.0`)** — Complete ReelFactory-parity pure-AI video pipeline:
   - `RUBRIC.md` (`v5.0`) & `SCRIPT_RUBRIC.md` (`v5.3`) — Calibrated 10-dimension blind pairwise rubric anchored to `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` with hard `<= 6.0` / `0.0` defect score caps and zero-tolerance visual/verbal brand accuracy.
   - `agents/{scripter,script-reviewer,world-director,scene-reviewer}.md` — Script & Voice Critics (`Gemini Neon (Medium)`) + Unified Conversational Scripter -> Fluid Kinetic World Director -> Blind Anonymized `Video X vs. Video Y` `.mp4` Pairwise Critics.
@@ -37,7 +37,7 @@ What `./install.sh` sets up automatically (zero manual secret wrangling!):
   - `src/products/product-registry.json` — Locked canonical brand spelling, `.com` domain, and ordered spoken syllable sequence.
   - `scripts/` — `generate-vo.mjs` (100% ElevenLabs single-take VO + ordered `scribe_v1` ASR gate), `master-audio.mjs` (`-14.0 LUFS` ITU-R BS.1770-4 master), `audit-reel.mjs` (ElevenLabs + Brand + `0.5s` machine QA + Contact Sheets), `capture-app-states.mjs` (`2x` Playwright captures).
 - **`references/benchmarks/reels/golden/`** — 100% AI `@reelfactory.dev` golden `.mp4` and Contact Sheet benchmarks (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` + 4 pinned style benchmarks).
-- **`scripts/`** — `verify-repo-gates.mjs`, `export-step-pdf.mjs`, `upload-drive-safe.mjs`, `prerender-routes.mjs`, `pack-pages-deploy.mjs`.
+- **`scripts/`** — `verify-repo-gates.mjs`, `fleet-audit.mjs`, `export-step-pdf.mjs`, `upload-drive-safe.mjs`, `prerender-routes.mjs`, `pack-pages-deploy.mjs`, `sync-deploys-snapshot.mjs`, `generate-postop-dashboard.mjs`.
 
 ## Live Studio Products
 - **[SplitHue](https://splithue.com/)** — Scientifically accurate colorblind simulator (Machado 2009 & Brettel 1997) with side-by-side and interactive split slider views across all 8 vision types:
