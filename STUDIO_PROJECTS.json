@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "pipelineSteps": [
     { "step": 1, "code": "01", "label": "Brief", "phase": "Plan" },
     { "step": 2, "code": "02", "label": "Spec", "phase": "Plan" },
