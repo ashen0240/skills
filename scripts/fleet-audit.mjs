@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,18 +18,21 @@ const gateScript = join(__dirname, 'verify-repo-gates.mjs');
 
 const args = process.argv.slice(2);
 let dirArg = null;
-let stage = 'prod';
+let explicitStage = null;
 let onlySlugs = null;
 let jsonMode = false;
 let sourceOnly = false;
+let includeAll = false;
 
 for (const arg of args) {
   if (arg === '--json') {
     jsonMode = true;
   } else if (arg === '--source-only') {
     sourceOnly = true;
+  } else if (arg === '--all') {
+    includeAll = true;
   } else if (arg.startsWith('--stage=')) {
-    stage = arg.slice('--stage='.length).toLowerCase() || 'prod';
+    explicitStage = arg.slice('--stage='.length).toLowerCase() || 'prod';
   } else if (arg.startsWith('--only=')) {
     onlySlugs = new Set(
       arg
@@ -40,6 +43,20 @@ for (const arg of args) {
     );
   } else if (!arg.startsWith('-')) {
     dirArg = arg;
+  }
+}
+
+const stage = explicitStage || 'auto';
+const projectsJsonPath = join(__dirname, '..', 'STUDIO_PROJECTS.json');
+const projectStatusById = new Map();
+if (existsSync(projectsJsonPath)) {
+  try {
+    const parsed = JSON.parse(readFileSync(projectsJsonPath, 'utf8'));
+    for (const p of parsed.projects || []) {
+      if (p?.id && p?.status) projectStatusById.set(p.id, p.status);
+    }
+  } catch {
+    // ignore parse errors
   }
 }
 
@@ -70,9 +87,14 @@ const appsRoot = join(webAppsDir, 'apps');
 const slugs = readdirSync(appsRoot)
   .filter((name) => {
     const full = join(appsRoot, name);
-    return statSync(full).isDirectory() && existsSync(join(full, 'package.json'));
+    if (!statSync(full).isDirectory() || !existsSync(join(full, 'package.json'))) return false;
+    if (onlySlugs) return onlySlugs.has(name);
+    if (name === 'web-studio-operations') return false;
+    if (includeAll || projectStatusById.size === 0) return true;
+    const status = projectStatusById.get(name);
+    if (explicitStage === 'prod') return status === 'live';
+    return status === 'live' || status === 'staging';
   })
-  .filter((name) => !onlySlugs || onlySlugs.has(name))
   .sort();
 
 if (slugs.length === 0) {
@@ -84,7 +106,9 @@ const results = [];
 
 for (const slug of slugs) {
   const appDir = join(appsRoot, slug);
-  const proc = spawnSync(process.execPath, [gateScript, appDir, `--stage=${stage}`], {
+  const appStage =
+    explicitStage || (projectStatusById.get(slug) === 'staging' ? 'staging' : 'prod');
+  const proc = spawnSync(process.execPath, [gateScript, appDir, `--stage=${appStage}`], {
     encoding: 'utf8',
   });
 

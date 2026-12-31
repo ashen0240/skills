@@ -13,9 +13,9 @@
 
 ---
 
-## Track A — Full 14-Point On-Site SEO, AEO & Security Audit (`references/seo-qa-checklist.md` `v7.15`)
+## Track A — Full 14-Point On-Site SEO, AEO & Security Audit (`references/seo-qa-checklist.md` `v7.16`)
 Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/prerender-routes.mjs`:
-1. Zero-drift `scripts/prerender-routes.mjs` (byte-identical to `skills/scripts/prerender-routes.mjs` `v7.15`).
+1. Zero-drift `scripts/prerender-routes.mjs` (byte-identical to `skills/scripts/prerender-routes.mjs` `v7.16`), `<link rel="canonical" href="https://<domain>/" />` in source `index.html`, and zero stale `public/` files shadowed by `prerender-routes.mjs`.
 2. `dist/_worker.js` enforces `www -> apex 301`, uppercase non-asset paths -> lowercase `301`, `410 Gone`, `*.pages.dev` `X-Robots-Tag: noindex, nofollow`, `X-Robots-Tag: noindex, follow` on machine files (`/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `/ads.txt`, `/manifest.webmanifest`), and `Link: <https://<host><path>>; rel="canonical"` on `200 text/html` responses.
 3. Branded `dist/404.html` (`noindex, follow` + `/` + top spokes) AND user-facing `dist/sitemap/index.html` (linked from `#seo-legal-links` and included in `sitemap.xml`).
 4. `<meta name="robots">` (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`; `noindex, follow` on `noindex: true`).
