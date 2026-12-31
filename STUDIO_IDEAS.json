@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T18:23:24.209Z",
+  "updatedAt": "2026-12-31T16:19:00.000Z",
   "ideas": [
     {
       "id": "home-energy-improvement-roi-hub",
@@ -189,33 +189,6 @@
         "Spoke (/<game>/drop-odds/): Exact drop-rate & farming-run probability simulator"
       ],
       "notes": "Best played as a Track A Zero-Day Steam breakout hub targeting github.io/Reddit gaps before OP.GG notices.",
-      "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
-    },
-    {
-      "id": "marathon-hyrox-race-pace-hub",
-      "title": "Marathon, Hyrox & Race-Course Pace Strategy Hub",
-      "track": "Hub Factory",
-      "verdict": "SOLID",
-      "stage": "CONSIDERING",
-      "estProfitDay": "$12–$20/d",
-      "estProfitMin": 12,
-      "estProfitMax": 20,
-      "trafficEst": "7k–12k visits/mo (11.3k Bing 90d US cluster; 90k–140k/mo Google)",
-      "competitors": "Fragmented — 2008-era marathon sites (findmymarathon.com, marathonguide.com) + scattered Hyrox sites (roxhype, roxlapper); no unified elevation-band + Hyrox hub.",
-      "monetizationModel": "Ads + Stripe",
-      "paidFeature": "$9 one-time Race-Day Pack: printable waterproof wristband PDF (with elevation-adjusted splits + aid-station/gel reminders) and Garmin/Coros PacePro .gpx/.csv export. (Ads-only baseline: $2–$3/d.)",
-      "aiMoat": "AI-Neutral",
-      "aiRisks": "Low-Medium: Generic pace math gets Google AIO (-60% CTR), but course-elevation split sliders, printable wristband PDFs, and Hyrox 8-station/RoxZone simulators resist AIO.",
-      "viralHalo": "Med",
-      "viralTrigger": "Strava & Instagram race-plan cards before major marathons (Boston, NYC, Berlin, Chicago) and booming Hyrox events.",
-      "features": [
-        "Primary (/): Course-Elevation Adjusted Marathon & Half-Marathon Split Calculator",
-        "Spoke (/hyrox-split-planner/): Hyrox 8-Station + 8x1km Run + RoxZone Target Simulator",
-        "Spoke (/pace-band-pdf/): Custom printable waterproof wrist pace-band generator",
-        "Spoke (/gpx-pacepro-export/): Garmin & Coros pacing export tool"
-      ],
-      "notes": "Winnable fragmented SERP with strong Hyrox tailwind; modest US volume means Stripe Race-Day Pack is required to approach $20/d.",
       "addedAt": "2026-12-30",
       "updatedAt": "2026-12-30"
     },
