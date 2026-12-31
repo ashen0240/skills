@@ -133,7 +133,7 @@ function parseArgs(argv) {
     minMonthlySearches: 15000,
     vaultFloor: 5000,
     maxResults: 120,
-    pageSize: 200,
+    pageSize: 10000,
     ledgerPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_IDEA_LEDGER.jsonl'),
     keywordsVaultPath: path.join(os.homedir(), 'repos', 'web-apps', 'data', 'STUDIO_KEYWORDS.jsonl'),
     noKeywordsVault: false,
@@ -174,7 +174,7 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--max=')) {
       opts.maxResults = Number(arg.split('=')[1]) || 120;
     } else if (arg.startsWith('--page-size=')) {
-      opts.pageSize = Math.max(20, Math.min(1000, Number(arg.split('=')[1]) || 200));
+      opts.pageSize = Math.max(20, Math.min(10000, Number(arg.split('=')[1]) || 10000));
     } else if (arg.startsWith('--ledger=')) {
       opts.ledgerPath = arg.slice('--ledger='.length).trim();
     } else if (arg.startsWith('--keywords-vault=')) {

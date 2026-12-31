@@ -207,7 +207,7 @@ export async function generateKeywordIdeas(seedKeywords, {
   lang = 'en',
   geoTargetConstants,
   language,
-  pageSize = 200,
+  pageSize = 10000,
   pacer = new GoogleAdsPacer(),
 } = {}) {
   const seeds = (Array.isArray(seedKeywords) ? seedKeywords : [seedKeywords])
@@ -226,7 +226,7 @@ export async function generateKeywordIdeas(seedKeywords, {
     geoTargetConstants: geoTargetConstants || [defaults.geo],
     language: language || defaults.language,
     keywordPlanNetwork: 'GOOGLE_SEARCH',
-    pageSize: Math.max(1, Math.min(1000, pageSize)),
+    pageSize: Math.max(1, Math.min(10000, pageSize)),
   };
 
   const res = await pacer.postJson(url, body);
