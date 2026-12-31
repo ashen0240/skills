@@ -146,6 +146,8 @@ function parseArgs(argv) {
     maxResults: 120,
     concurrency: 2,
     ledgerPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_IDEA_LEDGER.jsonl'),
+    keywordsVaultPath: path.join(os.homedir(), 'repos', 'web-apps', 'data', 'STUDIO_KEYWORDS.jsonl'),
+    noKeywordsVault: false,
     out: null,
   };
   for (const arg of argv.slice(2)) {
@@ -183,6 +185,10 @@ function parseArgs(argv) {
       opts.concurrency = Math.max(1, Math.min(8, Number(arg.split('=')[1]) || 2));
     } else if (arg.startsWith('--ledger=')) {
       opts.ledgerPath = arg.slice('--ledger='.length).trim();
+    } else if (arg.startsWith('--keywords-vault=')) {
+      opts.keywordsVaultPath = arg.slice('--keywords-vault='.length).trim();
+    } else if (arg === '--no-keywords-vault') {
+      opts.noKeywordsVault = true;
     } else if (arg.startsWith('--out=')) {
       opts.out = arg.slice('--out='.length).trim();
     }
@@ -246,6 +252,21 @@ function loadBlockedLedgerSet(ledgerPath) {
     }
   }
   return blocked;
+}
+
+function loadKeywordsVaultSet(vaultPath) {
+  const set = new Set();
+  if (!vaultPath || !fs.existsSync(vaultPath)) return set;
+  try {
+    const lines = fs.readFileSync(vaultPath, 'utf8').split('\n').filter(Boolean);
+    for (const line of lines) {
+      try {
+        const row = JSON.parse(line);
+        if (row.kw) set.add(String(row.kw).toLowerCase().trim());
+      } catch {}
+    }
+  } catch {}
+  return set;
 }
 
 // Partition the sorted A-Z dictionary into 4 equal quartiles (Q1 a-d, Q2 d-l, Q3 l-r, Q4 r-z)
@@ -373,6 +394,10 @@ async function main() {
 
   const opts = parseArgs(process.argv);
   const blockedLedger = loadBlockedLedgerSet(opts.ledgerPath);
+  const vaultKeywords = (!opts.noKeywordsVault && opts.keywordsVaultPath)
+    ? loadKeywordsVaultSet(opts.keywordsVaultPath)
+    : new Set();
+  let vaultKeywordsAdded = 0;
   const cache = opts.noCache ? {} : loadCache(opts.cachePath);
   const bingPacer = new AdaptivePacer('bing', { initialQps: opts.qps, minQps: 0.05 });
   const acPacer = new AdaptivePacer('google_autocomplete', { initialQps: opts.qps, minQps: 0.05 });
@@ -493,6 +518,29 @@ async function main() {
       }
       for (const item of res.items) {
         totalRaw++;
+
+        // Append every scraped keyword >= 1,000 Bing 90d exact to the studio keywords vault
+        if (item.query && item.bing90dExact >= 1000 && opts.keywordsVaultPath && !opts.noKeywordsVault) {
+          const lk = item.query.trim().toLowerCase();
+          if (!vaultKeywords.has(lk)) {
+            vaultKeywords.add(lk);
+            vaultKeywordsAdded++;
+            const row = {
+              kw: lk,
+              seed: res.word,
+              bing90dExact: item.bing90dExact,
+              bing90dBroad: item.bing90dBroad,
+              estGoogleLow: Math.round(item.bing90dExact * 4),
+              estGoogleHigh: Math.round(item.bing90dExact * 6.7),
+              date: new Date().toISOString().slice(0, 10),
+            };
+            try {
+              fs.mkdirSync(path.dirname(opts.keywordsVaultPath), { recursive: true });
+              fs.appendFileSync(opts.keywordsVaultPath, JSON.stringify(row) + '\n');
+            } catch {}
+          }
+        }
+
         if (!item.query || item.bing90dExact < opts.minBingExact) continue;
 
         const nk = normKey(item.query);
@@ -577,6 +625,7 @@ async function main() {
     counts: {
       wordsSampled: wordsPolled.length,
       rawExpanded: totalRaw,
+      newKeywordsVaultAdded: vaultKeywordsAdded,
       ledgerSkipped,
       qualifiedAboveFloor: ranked.length,
       errors,
@@ -589,6 +638,9 @@ async function main() {
     fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
     fs.writeFileSync(opts.out, json);
     console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minBingExact} Bing 90d exact (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
+    if (opts.keywordsVaultPath && !opts.noKeywordsVault) {
+      console.log(`🔑 Keywords Vault: ${vaultKeywordsAdded} new keywords (>=1,000 exact) appended to ${opts.keywordsVaultPath}`);
+    }
     if (dictProgress) {
       const qStr = dictProgress.cursors.map((c) => `${c.id}(${c.range}): ${c.offset}/${c.size}`).join(', ');
       console.log(`📖 Dictionary progress: ${dictProgress.offset.toLocaleString()} / ${dictProgress.dictionarySize.toLocaleString()} (${dictProgress.percentComplete}%, Cycle ${dictProgress.cycle}) [${qStr}]`);
