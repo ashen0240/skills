@@ -120,9 +120,29 @@ async function fetchStatus(url, headers = {}) {
   try {
     const res = await fetch(url, { redirect: 'follow', headers });
     const text = await res.text();
-    return { ok: res.ok, status: res.status, text };
+    return {
+      ok: res.ok,
+      status: res.status,
+      text,
+      linkHeader: res.headers.get('link') || '',
+      xRobotsTag: res.headers.get('x-robots-tag') || '',
+    };
   } catch (err) {
-    return { ok: false, status: 0, text: '', error: err.message };
+    return { ok: false, status: 0, text: '', linkHeader: '', xRobotsTag: '', error: err.message };
+  }
+}
+
+async function checkCfEmailObfuscation(zoneId) {
+  if (!cfToken || !zoneId) return { checked: false, off: true, value: 'unknown' };
+  try {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${zoneId}/settings/email_obfuscation`, {
+      headers: { Authorization: `Bearer ${cfToken}` },
+    });
+    const json = await res.json();
+    const value = String(json.result?.value || 'unknown').toLowerCase();
+    return { checked: Boolean(json.success), off: value === 'off', value };
+  } catch {
+    return { checked: false, off: true, value: 'unknown' };
   }
 }
 
@@ -165,12 +185,13 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
   const domain = new URL(cleanSiteUrl).host.replace(/^www\./, '').toLowerCase();
 
-  const [home, htmlSitemap, robots, sitemap, llms, indexNow, faviconIco, ogWebp, upperRedirect, dns, wwwRedirect, crawlerProbes] = await Promise.all([
+  const [home, homeUtm, htmlSitemap, robots, sitemap, llms, indexNow, faviconIco, ogWebp, upperRedirect, dns, wwwRedirect, crawlerProbes] = await Promise.all([
     fetchStatus(`${cleanSiteUrl}/`),
+    fetchStatus(`${cleanSiteUrl}/?utm_source=seo_gate`),
     fetchStatus(`${cleanSiteUrl}/sitemap/`),
     fetchStatus(`${cleanSiteUrl}/robots.txt`),
     fetchStatus(`${cleanSiteUrl}/sitemap.xml`),
-    fetchStatus(`${cleanSiteUrl}/llms.txt`),
+    fetchStatus(`${cleanSiteUrl}/llms.txt?v=${Date.now()}`),
     indexNowKey ? fetchStatus(`${cleanSiteUrl}/${indexNowKey}.txt`) : Promise.resolve({ ok: true, status: 200, text: '' }),
     fetchStatus(`${cleanSiteUrl}/favicon.ico`),
     fetchStatus(`${cleanSiteUrl}/og-image.webp`),
@@ -181,11 +202,14 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
     checkWwwRedirect(domain),
     probeCrawlers(cleanSiteUrl),
   ]);
+  const cfEmailObf = await checkCfEmailObfuscation(dns.zoneId);
 
   const sitemapUrls = (sitemap.text.match(/<loc>/g) || []).length;
   const hasStaticH1 = home.ok && /<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(home.text);
   const robotsHasOai = robots.ok && /User-agent:\s*OAI-SearchBot/i.test(robots.text);
   const robotsHasGpt = robots.ok && /User-agent:\s*GPTBot/i.test(robots.text);
+  const robotsDisallowsCdnCgi = robots.ok && /Disallow:\s*\/cdn-cgi\//i.test(robots.text);
+  const expectedCanonLink = `<https://${domain}/>; rel="canonical"`;
   const failedCrawlers = crawlerProbes.filter((c) => !c.ok);
   const obsRow = obsSites.rows.find((r) => r.domain === domain) || null;
   const combinedNavHtml = `${home.ok ? home.text : ''}\n${htmlSitemap.ok ? htmlSitemap.text : ''}`;
@@ -199,6 +223,18 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const issues = [];
   if (!home.ok) issues.push(`Homepage HTTP ${home.status}`);
   if (home.ok && !hasStaticH1) issues.push('Homepage missing static HTML <h1> tag for non-JS/AI crawlers');
+  if (home.ok && home.linkHeader !== expectedCanonLink) {
+    issues.push(`Homepage missing HTTP Link canonical header (got "${home.linkHeader || 'none'}", expected '${expectedCanonLink}')`);
+  }
+  if (homeUtm.ok && homeUtm.linkHeader !== expectedCanonLink) {
+    issues.push(`Query-param URL /?utm_source=seo_gate missing canonical HTTP Link header (got "${homeUtm.linkHeader || 'none'}")`);
+  }
+  if (home.ok && home.text.includes('/cdn-cgi/l/email-protection')) {
+    issues.push('Homepage HTML contains Cloudflare /cdn-cgi/l/email-protection link (causes GSC 404s; disable email_obfuscation)');
+  }
+  if (cfEmailObf.checked && !cfEmailObf.off) {
+    issues.push(`Cloudflare zone email_obfuscation is "${cfEmailObf.value}" (must be "off" to prevent /cdn-cgi/l/email-protection 404s)`);
+  }
   if (!htmlSitemap.ok) issues.push(`HTML Sitemap /sitemap/ HTTP ${htmlSitemap.status}`);
   if (home.ok && !home.text.includes('href="/sitemap/"')) issues.push('Homepage missing link to /sitemap/');
   if (!wwwRedirect.ok) {
@@ -213,8 +249,12 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   if (!robots.ok) issues.push(`robots.txt HTTP ${robots.status}`);
   if (robots.ok && !robotsHasOai) issues.push('robots.txt missing explicit User-agent: OAI-SearchBot');
   if (robots.ok && !robotsHasGpt) issues.push('robots.txt missing explicit User-agent: GPTBot');
+  if (robots.ok && !robotsDisallowsCdnCgi) issues.push('robots.txt missing Disallow: /cdn-cgi/');
   if (!sitemap.ok || sitemapUrls === 0) issues.push(`sitemap.xml HTTP ${sitemap.status} (${sitemapUrls} URLs)`);
   if (!llms.ok) issues.push(`llms.txt HTTP ${llms.status}`);
+  if (llms.ok && !llms.xRobotsTag.toLowerCase().includes('noindex')) {
+    issues.push(`llms.txt missing X-Robots-Tag: noindex, follow header (got "${llms.xRobotsTag || 'none'}")`);
+  }
   if (indexNowKey && !indexNow.ok) issues.push(`IndexNow key file missing/HTTP ${indexNow.status}`);
   if (failedCrawlers.length > 0) {
     issues.push(`Crawler UA probe failed: ${failedCrawlers.map((c) => `${c.name}=${c.status}`).join(', ')}`);

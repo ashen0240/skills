@@ -529,8 +529,10 @@ if (!existsSync(robotsPath)) {
   const missingBots = requiredBots.filter((b) => !rb.includes(b));
   if (missingBots.length > 0) {
     fail(`dist/robots.txt missing AI/search discovery directives: ${missingBots.join(', ')}`);
+  } else if (!rb.includes('Disallow: /cdn-cgi/')) {
+    fail('dist/robots.txt missing "Disallow: /cdn-cgi/" (prevents Googlebot 404 crawl noise on Cloudflare /cdn-cgi/* paths)');
   } else {
-    pass('dist/robots.txt explicitly welcomes AI search & crawler agents (OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, BraveBot, YandexBot, Meta-ExternalAgent) + points to /llms.txt');
+    pass('dist/robots.txt welcomes AI/search crawlers, points to /llms.txt, and disallows /cdn-cgi/');
   }
 }
 
@@ -897,11 +899,53 @@ if (stage === 'prod') {
       const distWorkerPath = join(repoDir, 'dist', '_worker.js');
       if (existsSync(distWorkerPath)) {
         const wSrc = readFileSync(distWorkerPath, 'utf8');
-        if (!wSrc.includes('toLowerCase()') || !wSrc.includes('410')) {
+        const hasLower410 = wSrc.includes('toLowerCase()') && wSrc.includes('410');
+        const hasLinkCanon = wSrc.includes('rel="canonical"') && wSrc.includes('Link');
+        const hasMachineNoindex = wSrc.includes('/llms.txt') && wSrc.includes('noindex, follow');
+        if (!hasLower410) {
           fail('v7.15 Worker Hygiene Gate: dist/_worker.js must enforce uppercase-to-lowercase 301 normalization and 410 Gone handling.');
+        } else if (!hasLinkCanon) {
+          fail('v7.16 GSC Canonical Gate: dist/_worker.js must emit HTTP Link: <https://<host><path>>; rel="canonical" on 200 text/html responses.');
+        } else if (!hasMachineNoindex) {
+          fail('v7.16 GSC Duplicate Gate: dist/_worker.js must emit X-Robots-Tag: noindex, follow on /llms.txt, /llms-full.txt, /.well-known/agent.json, /ads.txt, and /manifest.webmanifest.');
         } else {
-          pass('v7.15 Worker Hygiene Gate: dist/_worker.js enforces lowercase 301 + 410 Gone + www->apex 301 + pages.dev noindex');
+          pass('v7.16 Worker Hygiene & GSC Gate: dist/_worker.js enforces lowercase 301, 410 Gone, www->apex 301, pages.dev noindex, machine-file noindex, and HTTP Link canonical');
         }
+      }
+
+      // Source index.html canonical check (prevents uncanonicalized template drift)
+      const srcIndexHtml = join(repoDir, 'index.html');
+      if (existsSync(srcIndexHtml) && !/<link\s+[^>]*rel=["']canonical["']/i.test(readFileSync(srcIndexHtml, 'utf8'))) {
+        fail('v7.16 GSC Canonical Gate: source index.html is missing <link rel="canonical" href="https://<domain>/" />.');
+      }
+
+      // Zero stale static SEO/legal files in public/ that shadow prerender-routes.mjs output
+      const stalePublic = ['robots.txt', 'sitemap.xml', 'privacy/index.html', 'terms/index.html']
+        .filter((rel) => existsSync(join(repoDir, 'public', rel)));
+      if (stalePublic.length > 0) {
+        fail(`v7.16 GSC Canonical Gate: remove stale public/ file(s) shadowed by prerender-routes.mjs: ${stalePublic.join(', ')}`);
+      }
+
+      // Zero studio-domain links missing a trailing slash in src/ (prevents unnecessary 301/308 hops)
+      const studioDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'crispwebtools.com', 'timezonebar.com', 'mediametascrub.com'];
+      const noSlashRe = new RegExp(`href=["']https://(?:${studioDomains.map((d) => d.replace('.', '\\.')).join('|')})["']`, 'i');
+      const noSlashHits = [];
+      const walkSrc = (dir) => {
+        if (!existsSync(dir)) return;
+        for (const ent of readdirSync(dir, { withFileTypes: true })) {
+          const full = join(dir, ent.name);
+          if (ent.isDirectory()) walkSrc(full);
+          else if (/\.(tsx?|jsx?|html)$/i.test(ent.name)) {
+            const txt = readFileSync(full, 'utf8');
+            if (noSlashRe.test(txt)) noSlashHits.push(full.replace(`${repoDir}/`, ''));
+          }
+        }
+      };
+      walkSrc(join(repoDir, 'src'));
+      if (noSlashHits.length > 0) {
+        fail(`v7.16 GSC Redirect Gate: studio sibling href missing trailing "/" in: ${noSlashHits.join(', ')}`);
+      } else {
+        pass('v7.16 GSC Anti-Regression Gate: source canonical, zero stale public/ SEO files, and trailing-slash studio links verified');
       }
     }
 
