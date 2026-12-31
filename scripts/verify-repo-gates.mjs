@@ -414,9 +414,29 @@ if (!existsSync(llmsTxtPath)) {
   }
 }
 if (!existsSync(llmsFullTxtPath)) {
-  fail('Missing dist/llms-full.txt (Full "Why" + FAQ citation knowledge base for ChatGPT/Perplexity/Bing Copilot — upgrade scripts/prerender-routes.mjs to v7.7)');
+  fail('Missing dist/llms-full.txt (Full "Why" + Specs + FAQ citation knowledge base — upgrade scripts/prerender-routes.mjs to v7.17)');
 } else {
-  pass('dist/llms-full.txt verified with full AEO "Why" & FAQ knowledge base');
+  const llmsFull = readFileSync(llmsFullTxtPath, 'utf8');
+  const seoCfgForLlms = existsSync(join(repoDir, 'seo-routes.json'))
+    ? JSON.parse(readFileSync(join(repoDir, 'seo-routes.json'), 'utf8'))
+    : null;
+  const hasAnySpecTable = Boolean(
+    seoCfgForLlms?.routes?.some(
+      (r) => r.noindex !== true && r.includeAppSchema !== false && r.specTable && Array.isArray(r.specTable.rows) && r.specTable.rows.length > 0,
+    ),
+  );
+  if (hasAnySpecTable && !llmsFull.includes('| --- |')) {
+    fail('v7.17 AI SEO Gate: dist/llms-full.txt is missing GFM specTable Markdown tables (upgrade scripts/prerender-routes.mjs to v7.17)');
+  } else {
+    pass('dist/llms-full.txt verified with full AEO "Why", GFM spec tables & FAQ knowledge base');
+  }
+}
+
+const rootMdPath = join(distDir, 'index.md');
+if (!existsSync(rootMdPath)) {
+  fail('v7.17 AI SEO Gate: Missing per-route Markdown twin dist/index.md (upgrade scripts/prerender-routes.mjs to v7.17)');
+} else {
+  pass('v7.17 AI SEO Gate: per-route Markdown twins (dist/index.md) verified');
 }
 
 if (!existsSync(agentJsonPath)) {
@@ -525,7 +545,24 @@ if (!existsSync(robotsPath)) {
   fail('Missing dist/robots.txt');
 } else {
   const rb = readFileSync(robotsPath, 'utf8');
-  const requiredBots = ['Googlebot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'BraveBot', 'YandexBot', 'Meta-ExternalAgent', 'LLMs-Txt:'];
+  const requiredBots = [
+    'Googlebot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'ClaudeBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    'PerplexityBot',
+    'Perplexity-User',
+    'DuckAssistBot',
+    'MistralAI-User',
+    'Amazonbot',
+    'BraveBot',
+    'YandexBot',
+    'Meta-ExternalAgent',
+    'LLMs-Txt:',
+  ];
   const missingBots = requiredBots.filter((b) => !rb.includes(b));
   if (missingBots.length > 0) {
     fail(`dist/robots.txt missing AI/search discovery directives: ${missingBots.join(', ')}`);
@@ -907,14 +944,31 @@ if (stage === 'prod') {
         const hasLower410 = wSrc.includes('toLowerCase()') && wSrc.includes('410');
         const hasLinkCanon = wSrc.includes('rel="canonical"') && wSrc.includes('Link');
         const hasMachineNoindex = wSrc.includes('/llms.txt') && wSrc.includes('noindex, follow');
+        const hasMarkdownNeg = wSrc.includes('text/markdown') && wSrc.includes('Vary') && /\.endsWith\(["']\.md["']\)/.test(wSrc);
         if (!hasLower410) {
           fail('v7.15 Worker Hygiene Gate: dist/_worker.js must enforce uppercase-to-lowercase 301 normalization and 410 Gone handling.');
         } else if (!hasLinkCanon) {
           fail('v7.16 GSC Canonical Gate: dist/_worker.js must emit HTTP Link: <https://<host><path>>; rel="canonical" on 200 text/html responses.');
         } else if (!hasMachineNoindex) {
           fail('v7.16 GSC Duplicate Gate: dist/_worker.js must emit X-Robots-Tag: noindex, follow on /llms.txt, /llms-full.txt, /.well-known/agent.json, /ads.txt, and /manifest.webmanifest.');
+        } else if (!hasMarkdownNeg) {
+          fail('v7.17 AI SEO Gate: dist/_worker.js must support Accept: text/markdown negotiation, Vary: Accept, and X-Robots-Tag: noindex, follow on *.md twins.');
         } else {
-          pass('v7.16 Worker Hygiene & GSC Gate: dist/_worker.js enforces lowercase 301, 410 Gone, www->apex 301, pages.dev noindex, machine-file noindex, and HTTP Link canonical');
+          pass('v7.17 Worker Hygiene, GSC & AI SEO Gate: dist/_worker.js enforces lowercase 301, 410 Gone, www->apex 301, pages.dev noindex, machine-file & .md noindex, HTTP Link canonical, and Accept: text/markdown');
+        }
+      }
+
+      const distIndexPath = join(repoDir, 'dist', 'index.html');
+      if (existsSync(distIndexPath)) {
+        const distIndexHtml = readFileSync(distIndexPath, 'utf8');
+        const missingV717 = [];
+        if (!distIndexHtml.includes('id="seo-tldr"')) missingV717.push('#seo-tldr citation capsule');
+        if (!distIndexHtml.includes('SpeakableSpecification')) missingV717.push('SpeakableSpecification JSON-LD');
+        if (!distIndexHtml.includes('href="/index.md"')) missingV717.push('<link rel="alternate" type="text/markdown" href="/index.md">');
+        if (missingV717.length > 0) {
+          fail(`v7.17 AI SEO Gate: dist/index.html missing: ${missingV717.join(', ')} (upgrade scripts/prerender-routes.mjs to v7.17)`);
+        } else {
+          pass('v7.17 AI SEO Gate: #seo-tldr citation capsule, SpeakableSpecification JSON-LD, and per-route Markdown alternate link verified');
         }
       }
 

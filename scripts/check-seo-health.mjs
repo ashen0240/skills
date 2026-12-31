@@ -188,9 +188,22 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
   const domain = new URL(cleanSiteUrl).host.replace(/^www\./, '').toLowerCase();
 
-  const [home, homeUtm, htmlSitemap, robots, sitemap, llms, indexNow, faviconIco, ogWebp, upperRedirect, dns, wwwRedirect, crawlerProbes] = await Promise.all([
+  const [home, homeUtm, homeMd, htmlSitemap, robots, sitemap, llms, indexNow, faviconIco, ogWebp, upperRedirect, dns, wwwRedirect, crawlerProbes] = await Promise.all([
     fetchStatus(`${cleanSiteUrl}/`),
     fetchStatus(`${cleanSiteUrl}/?utm_source=seo_gate`),
+    fetch(`${cleanSiteUrl}/`, {
+      redirect: 'follow',
+      headers: { Accept: 'text/markdown, text/plain;q=0.9', 'User-Agent': 'StudioSEOHealthBot/1.0' },
+      signal: AbortSignal.timeout(10000),
+    })
+      .then(async (r) => ({
+        status: r.status,
+        ok: r.status === 200,
+        contentType: (r.headers.get('content-type') || '').toLowerCase(),
+        xRobotsTag: (r.headers.get('x-robots-tag') || '').toLowerCase(),
+        text: await r.text(),
+      }))
+      .catch(() => ({ status: 0, ok: false, contentType: '', xRobotsTag: '', text: '' })),
     fetchStatus(`${cleanSiteUrl}/sitemap/`),
     fetchStatus(`${cleanSiteUrl}/robots.txt`),
     fetchStatus(`${cleanSiteUrl}/sitemap.xml`),
@@ -211,6 +224,7 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   const hasStaticH1 = home.ok && /<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(home.text);
   const robotsHasOai = robots.ok && /User-agent:\s*OAI-SearchBot/i.test(robots.text);
   const robotsHasGpt = robots.ok && /User-agent:\s*GPTBot/i.test(robots.text);
+  const robotsHasPerplexityUser = robots.ok && /User-agent:\s*Perplexity-User/i.test(robots.text);
   const robotsDisallowsCdnCgi = robots.ok && /Disallow:\s*\/cdn-cgi\//i.test(robots.text);
   const expectedCanonLink = `<https://${domain}/>; rel="canonical"`;
   const failedCrawlers = crawlerProbes.filter((c) => !c.ok);
@@ -232,6 +246,11 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   if (homeUtm.ok && homeUtm.linkHeader !== expectedCanonLink) {
     issues.push(`Query-param URL /?utm_source=seo_gate missing canonical HTTP Link header (got "${homeUtm.linkHeader || 'none'}")`);
   }
+  if (!homeMd.ok || !homeMd.contentType.includes('text/markdown')) {
+    issues.push(`Accept: text/markdown probe failed (HTTP ${homeMd.status}, content-type "${homeMd.contentType || 'none'}")`);
+  } else if (!homeMd.xRobotsTag.includes('noindex')) {
+    issues.push(`Accept: text/markdown missing X-Robots-Tag: noindex, follow (got "${homeMd.xRobotsTag || 'none'}")`);
+  }
   if (home.ok && home.text.includes('/cdn-cgi/l/email-protection')) {
     issues.push('Homepage HTML contains Cloudflare /cdn-cgi/l/email-protection link (causes GSC 404s; disable email_obfuscation)');
   }
@@ -252,6 +271,7 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
   if (!robots.ok) issues.push(`robots.txt HTTP ${robots.status}`);
   if (robots.ok && !robotsHasOai) issues.push('robots.txt missing explicit User-agent: OAI-SearchBot');
   if (robots.ok && !robotsHasGpt) issues.push('robots.txt missing explicit User-agent: GPTBot');
+  if (robots.ok && !robotsHasPerplexityUser) issues.push('robots.txt missing explicit User-agent: Perplexity-User');
   if (robots.ok && !robotsDisallowsCdnCgi) issues.push('robots.txt missing Disallow: /cdn-cgi/');
   if (!sitemap.ok || sitemapUrls === 0) issues.push(`sitemap.xml HTTP ${sitemap.status} (${sitemapUrls} URLs)`);
   if (!llms.ok) issues.push(`llms.txt HTTP ${llms.status}`);
