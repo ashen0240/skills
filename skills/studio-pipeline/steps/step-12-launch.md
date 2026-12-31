@@ -11,6 +11,7 @@
    - Generate verified `200 OK` UTM URLs (`?utm_source=alternativeto`, `utm_source=reddit`, `utm_source=hn`, `utm_source=producthunt`, `utm_source=tiktok_bio`, `utm_source=ig_bio`, `utm_source=yt_shorts`) tested against client routing and `?z=` URL-state parsers.
 3. **Automated Tier-0 Submission & High-DR Directory Backlink Packet (`references/launch-directories.md`):**
    - **Hard Privacy Rule:** NEVER publish or submit under personal handles (`ashen0240`) or personal email (`ashen0246@gmail.com`). Use strictly brand-only identities (`CrispWebTools`, `<ProductName>`, `hello@<domain>`, or a dedicated brand-only GitHub account token `$CRISPWEBTOOLS_GH_TOKEN`).
+   - **Human-Sounding, Zero-Bot-Tone PRs & Submissions (Hard Rule):** Every GitHub PR, directory description, and community post MUST read like a concise, matter-of-fact human developer wrote it — zero AI-buzzword fluff, zero marketing hype, zero em-dash spam, zero bulleted sales pitches. Keep PR bodies to 2–3 plain sentences explaining what the tool does, where it was placed, and offering to adjust wording if preferred.
    - Run the autonomous Tier-0 + brand-only GitHub hub runner:
      `node ~/repos/skills/scripts/launch-submit.mjs apps/<slug>`
      (automatically submits IndexNow, Bing `SubmitUrlBatch`, Wayback Machine archival, and — when `$CRISPWEBTOOLS_GH_TOKEN` is configured — updates the brand-only GitHub Pages hub, logging idempotent status to `apps/<slug>/submissions.json`).

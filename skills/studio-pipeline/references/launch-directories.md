@@ -2,6 +2,8 @@
 
 > **Hard Privacy Rule:** ALWAYS submit using **brand-only identities** (`CrispWebTools`, `<ProductName>`, `hello@<domain>`, or a dedicated brand-only GitHub organization). **NEVER** submit or publish under personal handles (`ashen0240`), personal name, or personal email (`ashen0246@gmail.com`).
 >
+> **Human-Sounding, Zero-Bot-Tone Rule:** Write every PR title, PR body, and directory submission in plain, concise, professional human prose (2–3 sentences, zero marketing hype, zero em-dash spam, zero robotic bullet lists).
+>
 > **Quality Filter:** Every site below is a real, live, free directory or launch board (verified Dec 2026) filtered to exclude link farms, dead sites, and paid-only traps.
 >
 > **Automation Scripts (powered by `scripts/data/launch-directories.json` + per-app `submissions.json` ledger):**
