@@ -812,15 +812,28 @@ if (stage === 'prod') {
       pass('v7.14 E-E-A-T Legal Gate: All 4 trust routes (/about/, /privacy/, /terms/, /contact/) present');
     }
 
-    // #9 International SEO (hreflang + >=2 localized routes + interactive UI i18n module)
+    // #9 International SEO (hreflang + >=2 localized routes + interactive UI i18n coverage)
     const hasHreflang = indexHtml.includes('hreflang="x-default"') || indexHtml.includes("hreflang='x-default'");
     const localizedRoutes = routes.filter((r) => /^\/(es|de|pt|fr|ja)\//i.test(String(r.path || '')));
+    const i18nPath = join(repoDir, 'src', 'core', 'i18n.ts');
     if (!hasHreflang || localizedRoutes.length < 2) {
       fail(`v7.13 SEO Depth Gate (#9): Missing hreflang="x-default" or >=2 localized routes (found ${localizedRoutes.length}).`);
-    } else if (!existsSync(join(repoDir, 'src', 'core', 'i18n.ts'))) {
-      fail('v7.15 International UI Gate (#9): Localized routes exist in seo-routes.json, but src/core/i18n.ts is missing (must localize interactive UI strings on localized routes).');
+    } else if (!existsSync(i18nPath)) {
+      fail('v7.21 International UI Gate (#9): Localized routes exist in seo-routes.json, but src/core/i18n.ts is missing (must localize interactive UI strings on localized routes).');
     } else {
-      pass(`v7.15 International SEO & UI Gate (#9): hreflang + ${localizedRoutes.length} localized routes + src/core/i18n.ts verified`);
+      const i18nText = readFileSync(i18nPath, 'utf8');
+      const localeCodes = [...new Set(localizedRoutes.map((r) => String(r.path || '').match(/^\/([a-z]{2})\//i)?.[1]?.toLowerCase()).filter(Boolean))];
+      const missingLocaleKeys = localeCodes.filter((code) => !new RegExp(`\\b${code}\\s*:`).test(i18nText));
+      const uiViews = srcFiles.filter((f) => (f.includes('/src/components/') || f.endsWith('/src/App.tsx')) && !f.endsWith('.test.tsx'));
+      const i18nImporters = uiViews.filter((f) => /from\s+['"][^'"]*i18n(?:\.ts)?['"]/.test(readFileSync(f, 'utf8')));
+      const minImporters = uiViews.length >= 3 ? 2 : 1;
+      if (missingLocaleKeys.length > 0) {
+        fail(`v7.21 International UI Gate (#9): src/core/i18n.ts is missing locale block(s) for route(s): ${missingLocaleKeys.join(', ')}`);
+      } else if (i18nImporters.length < minImporters) {
+        fail(`v7.21 International UI Gate (#9): src/core/i18n.ts is imported by only ${i18nImporters.length} UI view file(s) (expected >= ${minImporters} so panels + header are localized, not just a stub).`);
+      } else {
+        pass(`v7.21 International SEO & UI Gate (#9): hreflang + ${localizedRoutes.length} localized routes + i18n.ts (${localeCodes.join('/')}, imported in ${i18nImporters.length} UI views) verified`);
+      }
     }
 
     // #10 v7.14 Zero-Drift Prerenderer Gate (prevents per-app script drift from skills/scripts/prerender-routes.mjs)
@@ -1263,6 +1276,94 @@ if (stage === 'prod') {
       fail(`v7.20 Clarity Gate: React <h1> in ${hiddenH1File} uses 'hidden'/'sr-only'/'hide-mobile' — primary heading must be visibly rendered above the fold at all viewports.`);
     } else {
       pass('v7.20 Clarity Gate: React <h1> has zero hidden/sr-only/hide-mobile classes');
+    }
+
+    // v7.21 Gate F: Touch-Friendly Interactive Canvas (touch-action: none)
+    const hasInteractiveCanvas = srcFiles.some((f) => {
+      if (f.endsWith('.test.ts') || f.endsWith('.test.tsx')) return false;
+      const t = readFileSync(f, 'utf8');
+      return /\bWebGLRenderer\b|getContext\(\s*['"]webgl/i.test(t) || (/<canvas\b/i.test(t) && /\bonPointerDown\b|\bonTouchStart\b/.test(t));
+    });
+    if (hasInteractiveCanvas) {
+      const hasTouchAction = srcFiles.some((f) => /\btouchAction\b|touch-action\s*:\s*none|touch-none/i.test(readFileSync(f, 'utf8')));
+      if (!hasTouchAction) {
+        fail('v7.21 Touch-Canvas Gate: Interactive WebGL/pointer canvas detected in src/ without touch-action: none / touchAction / touch-none (causes mobile scroll hijack).');
+      } else {
+        pass('v7.21 Touch-Canvas Gate: Interactive canvas enforces touch-action: none for mobile touch');
+      }
+    }
+
+    // v7.21 Gate G: Zero Third-Party Trademarks in Brand Name, Domain, or PWA short_name
+    const bannedTmRe = /\b(?:roblox|robux|blox|tiktok|instagram|facebook|youtube|adobe|photoshop|figma|canva|discord|minecraft|fortnite)\b|roblox|robux|blox|tiktok|photoshop/i;
+    const tmViolations = [];
+    if (currentHost && bannedTmRe.test(currentHost.replace(/\.[^.]+$/, ''))) {
+      tmViolations.push(`domain(${currentHost})`);
+    }
+    if (seoCfg.brandName && bannedTmRe.test(String(seoCfg.brandName))) {
+      tmViolations.push(`brandName(${seoCfg.brandName})`);
+    }
+    const manifestPath = join(repoDir, 'public', 'manifest.webmanifest');
+    if (existsSync(manifestPath)) {
+      try {
+        const mf = JSON.parse(readFileSync(manifestPath, 'utf8'));
+        if (mf.short_name && bannedTmRe.test(String(mf.short_name))) {
+          tmViolations.push(`manifest.short_name(${mf.short_name})`);
+        }
+      } catch {
+        // Ignore malformed manifest here (handled elsewhere)
+      }
+    }
+    if (tmViolations.length > 0) {
+      fail(`v7.21 Trademark Gate: Banned third-party trademark detected in brand identity: ${tmViolations.join(', ')}`);
+    } else {
+      pass('v7.21 Trademark Gate: Brand name, domain, and manifest short_name free of third-party trademarks');
+    }
+
+    // v7.21 Gate H: Workers Free Tier 50-Subrequest Fan-Out Lint (functions/**)
+    const functionsDir = join(repoDir, 'functions');
+    if (existsSync(functionsDir)) {
+      const fnFiles = walkFiles(functionsDir, ['.ts', '.js']);
+      const riskyWorkers = [];
+      for (const f of fnFiles) {
+        const t = readFileSync(f, 'utf8');
+        if (t.includes('subrequest-budget-checked')) continue;
+        if (/Promise\.all\s*\([\s\S]{0,160}\.map\s*\([\s\S]{0,180}\bfetch\s*\(/.test(t)) {
+          riskyWorkers.push(f.slice(repoDir.length + 1));
+        }
+      }
+      if (riskyWorkers.length > 0) {
+        fail(`v7.21 Workers Subrequest Gate: Unbounded Promise.all(.map(...fetch())) fan-out in ${riskyWorkers.join(', ')} risks Cloudflare Workers 50-subrequest cap (fan out client-side or add // subrequest-budget-checked after bounding <= 45).`);
+      } else if (fnFiles.length > 0) {
+        pass(`v7.21 Workers Subrequest Gate: ${fnFiles.length} Pages Function file(s) free of unbounded fetch fan-out`);
+      }
+    }
+
+    // v7.21 Gate I: Pure-Math src/core/ Unit Test Coverage Gate
+    const coreDir = join(repoDir, 'src', 'core');
+    if (existsSync(coreDir)) {
+      const coreAll = walkFiles(coreDir, ['.ts', '.tsx']);
+      const coreTests = coreAll.filter((f) => /\.test\.tsx?$/.test(f));
+      const coreTestCorpus = coreTests.map((f) => readFileSync(f, 'utf8')).join('\n');
+      const skipCoreModules = new Set(['index.ts', 'types.ts', 'constants.ts', 'i18n.ts', 'routePresets.ts']);
+      const coreLogicModules = coreAll.filter((f) => {
+        if (/\.test\.tsx?$/.test(f)) return false;
+        const base = f.split('/').pop() || '';
+        if (skipCoreModules.has(base)) return false;
+        const lines = readFileSync(f, 'utf8').split('\n').length;
+        return lines >= 40;
+      });
+      if (coreLogicModules.length > 0 && coreTests.length === 0) {
+        fail(`v7.21 Core Math Test Gate: src/core/ has ${coreLogicModules.length} logic module(s) but 0 *.test.ts unit test files.`);
+      } else if (coreLogicModules.length > 0) {
+        const untested = coreLogicModules
+          .map((f) => (f.split('/').pop() || '').replace(/\.tsx?$/, ''))
+          .filter((stem) => !new RegExp(`['"][^'"]*/${stem}(?:\\.tsx?)?['"]`).test(coreTestCorpus));
+        if (untested.length > 0) {
+          fail(`v7.21 Core Math Test Gate: Pure-logic module(s) in src/core/ have zero unit test imports: ${untested.join(', ')}`);
+        } else {
+          pass(`v7.21 Core Math Test Gate: All ${coreLogicModules.length} pure-logic src/core/ module(s) covered by ${coreTests.length} unit test file(s)`);
+        }
+      }
     }
 
     // Hard Rule: Zero third-party outbound / affiliate links in seo-routes.json
