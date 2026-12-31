@@ -10,23 +10,24 @@ Executed automatically **before any deploy** by the isolated **Pre-Deploy QA Age
 2. **Canonical Apex, HTTP `Link` Canonical, `www -> apex 301`, Uppercase 301, 410 & Machine-File/`*.pages.dev` Noindex:** `dist/_worker.js` redirects `www.<domain>` -> `<domain>` (`301`), redirects uppercase non-asset paths to lowercase (`301`), supports `gonePaths` (`410`), emits `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`, emits `X-Robots-Tag: noindex, follow` on machine files (`/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `/ads.txt`, `/manifest.webmanifest`), AND emits `Link: <https://<host><path>>; rel="canonical"` on `200 text/html` responses.
 3. **Branded `404.html` & HTML Sitemap (`/sitemap/`):** `dist/404.html` exists with `<meta name="robots" content="noindex, follow">` + `/` + top spokes; `dist/sitemap/index.html` exists, is linked from `#seo-legal-links`, and is listed in `sitemap.xml`.
 4. **Robots Meta Directives:** Every indexable route emits `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`; any `noindex: true` route emits `<meta name="robots" content="noindex, follow" />` and is omitted from `sitemap.xml`.
-5. **SERP Length Hygiene & Zero Cannibalization:** Every indexable route has a unique `<title>` (`<= 62` chars) and unique `<meta name="description">` (`<= 160` chars), static `<h1>` in `#root`/`#studio-root`, and cross-page 4-gram Jaccard editorial overlap `<= 30%`.
+5. **SERP Length Hygiene & Zero Cannibalization:** Every indexable route has a unique `<title>` (`<= 62` chars) and unique `<meta name="description">` (`120–160` chars on `/` and default-language tool spokes), static `<h1>` in `#root`/`#studio-root`, zero raw unrendered Markdown links (`](/path/)`), and cross-page 4-gram Jaccard editorial overlap `<= 30%`.
 6. **Honest `<lastmod>` & Visible Attribution:** `sitemap.xml` `<lastmod>`, JSON-LD `dateModified`, and visible `#seo-editorial-meta` (`Last updated: YYYY-MM-DD · Verified by...`) derive from `route.dateModified` -> `config.lastModified` -> `git log -1` (never blindly stamped with today's date).
 7. **Complete Social, Favicon & WebP Visuals:** `og:image`, `og:image:width` (`1200`), `og:image:height` (`630`), `og:image:alt`, and `twitter:image:alt` present on every route; `public/favicon.ico`, `public/og-image.png`, and `public/og-image.webp` exist (`#seo-editorial-visual` renders `<picture>` WebP `srcset`).
-8. **Complete Structured Data (JSON-LD) & Visible Breadcrumbs:**
+8. **Complete Structured Data (JSON-LD) & Visible Breadcrumbs/HowTo:**
    - Homepage emits `Organization` (with `logo` `ImageObject` + `sameAs`), `WebSite` (`dateModified`), `ItemList`, `HowTo`, `SoftwareApplication` (`UseAction`, `image`, `screenshot`, zero fake `aggregateRating`), `BreadcrumbList`, and `FAQPage`.
+   - Every route with `howToSteps` renders visible `<div id="how-to-use"><ol>...</ol></div>` matching its `HowTo` JSON-LD (never hidden JSON-LD-only `HowTo`).
    - Non-home routes render visible `#seo-breadcrumb` (`aria-current="page"`) matching `BreadcrumbList`.
    - `/about/` emits `AboutPage` JSON-LD and omits `SoftwareApplication`; `/privacy/`, `/terms/`, `/contact/` omit `SoftwareApplication`.
-9. **Clean Internal Linking & Hub-and-Spoke Architecture:**
+9. **Clean Internal Linking, Zero Orphan Spokes & Hub-and-Spoke Architecture:**
    - `#seo-related-tools` links **only `<= 5` topically related** same-language tool spokes (+ `/sitemap/` link), zero legal/locale leaks.
+   - **Zero Orphan Spokes (v7.18 Hard Gate):** Because `#seo-related-tools` is capped at 5 links, **every** default-language tool spoke MUST receive `>= 1` (target `>= 2`) contextual inline `[anchor](/spoke/)` link from `/` or sister spokes (`lead`, `whyBullets`, `howToSteps`, `sections`, or `faqs`) so zero money spokes end up `"URL is unknown to Google"` in GSC.
    - `#seo-locale-switcher` holds localized landing links; `#seo-legal-links` holds `/about/`, `/privacy/`, `/terms/`, `/contact/`, `/sitemap/`.
    - **Hub-and-Spoke `#seo-studio-siblings`** (only on `/` and `/about/`): smaller standalone tools link **only** to `https://crispwebtools.com/` (zero smaller-to-smaller cross-linking); `crispwebtools.com` links to live studio tools; all studio URLs include a trailing `/` (zero `Page with redirect` noise in GSC).
-   - Contextual inline `[anchor](/spoke/)` links appear inside `whyBullets` or `faqs` on key routes.
 10. **Editorial Depth, Comparison & Linkable Assets:**
     - `>= 1` competitor-alternative / comparison spoke (`-alternative` / `-vs-`) with `specTable`.
     - `>= 1` reference / cheat-sheet linkable asset spoke (`-cheat-sheet` / `-guide` / `-calendar` / `-reference`).
     - `/about/` E-E-A-T page + `/privacy/`, `/terms/`, `/contact/`, and `public/ads.txt`.
-    - Visible `#seo-section-tabs`, `whyBullets`, `faqs` (`>= 6` primary, `>= 4` spoke), and lazy-loaded `#seo-editorial-visual`.
+    - Visible `#seo-section-tabs`, `lead`, `whyBullets`, `howToSteps` (`#how-to-use`), route-specific `sections` (`paragraphs`), `faqs` (`>= 6` primary, `>= 4` spoke), and lazy-loaded `#seo-editorial-visual`.
 11. **Full International SEO (`hreflang` + Localized Interactive UI):** `<html lang>`, `og:locale`, `hreflang="x-default"`, and `>= 2` localized routes (`/es/`, `/de/`, etc.) present in HTML & `sitemap.xml`, AND interactive UI strings (`src/core/i18n.ts`) are localized when visiting localized routes.
 12. **AEO, Agent Discovery & `/cdn-cgi/` Hygiene:** `dist/llms.txt`, `dist/llms-full.txt`, `dist/.well-known/agent.json`, `dist/<indexNowKey>.txt`, and AI-welcoming `dist/robots.txt` (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `LLMs-Txt:`, `Disallow: /cdn-cgi/`), plus Cloudflare zone `email_obfuscation: off`.
 13. **Performance, Caching & Security Headers (`public/_headers` + `<head>`):**

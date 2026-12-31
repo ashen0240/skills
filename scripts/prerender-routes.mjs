@@ -53,7 +53,7 @@ function escHtml(str = '') {
 function renderInlineMarkup(str = '') {
   return escHtml(str)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]+)\)/g, (_, label, href) => {
+    .replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, (_, label, href) => {
       const isExternal = /^https?:\/\//i.test(href);
       const rel = isExternal ? ' rel="noopener"' : '';
       return `<a href="${href}"${rel} style="color:inherit;text-decoration:underline;text-underline-offset:3px">${label}</a>`;
@@ -232,6 +232,11 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       });
     }
   }
+  const stripInlineMarkup = (str = '') =>
+    String(str)
+      .replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, '$1')
+      .replace(/`([^`]+)`/g, '$1');
+
   if (Array.isArray(route.howToSteps) && route.howToSteps.length > 0) {
     graph.push({
       '@type': 'HowTo',
@@ -240,8 +245,8 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       step: route.howToSteps.map((s, idx) => ({
         '@type': 'HowToStep',
         position: idx + 1,
-        name: typeof s === 'string' ? s : s.name,
-        text: typeof s === 'string' ? s : s.text,
+        name: stripInlineMarkup(typeof s === 'string' ? s : s.name),
+        text: stripInlineMarkup(typeof s === 'string' ? s : s.text),
       })),
     });
   }
@@ -251,8 +256,8 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       inLanguage: routeLang,
       mainEntity: route.faqs.map((f) => ({
         '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+        name: stripInlineMarkup(f.q),
+        acceptedAnswer: { '@type': 'Answer', text: stripInlineMarkup(f.a) },
       })),
     });
   }
@@ -607,9 +612,26 @@ for (const route of config.routes || []) {
             .join('')}</ul></nav>`
         : '';
 
+    const howToBlock =
+      Array.isArray(route.howToSteps) && route.howToSteps.length > 0
+        ? `<div id="how-to-use" style="margin:20px 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(
+            route.howToTitle || `How to Use ${route.h1 || brandName}`,
+          )}</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px">${route.howToSteps
+            .map((s) => {
+              const text = typeof s === 'string' ? s : s.text || s.name || '';
+              return `<li>${renderInlineMarkup(text)}</li>`;
+            })
+            .join('')}</ol></div>`
+        : '';
+
     const tabItems = [
       '<a href="#seo-overview" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Overview</a>',
     ];
+    if (howToBlock) {
+      tabItems.push(
+        '<a href="#how-to-use" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">How to Use</a>',
+      );
+    }
     if (specTableBlock) {
       tabItems.push(
         '<a href="#seo-specs" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Specs &amp; Comparison</a>',
@@ -637,17 +659,29 @@ for (const route of config.routes || []) {
     const customEditorial = route.editorialHtml || '';
     const leadBlock =
       route.lead && route.lead !== route.description
-        ? `<p style="margin:0 0 16px;opacity:0.92;font-weight:500">${escHtml(route.lead)}</p>`
+        ? `<p style="margin:0 0 16px;opacity:0.92;font-weight:500">${renderInlineMarkup(route.lead)}</p>`
         : '';
     const sectionsBlock =
       Array.isArray(route.sections) && route.sections.length > 0
         ? route.sections
             .map((sec) => {
-              const paras = Array.isArray(sec.paragraphs)
+              const rawParas = Array.isArray(sec.paragraphs)
                 ? sec.paragraphs
-                    .map((p) => `<p style="margin:0 0 12px;opacity:0.9">${p}</p>`)
-                    .join('')
-                : '';
+                : typeof sec.body === 'string' && sec.body.trim()
+                  ? [sec.body]
+                  : [];
+              const paras = rawParas
+                .map((p) => {
+                  const rendered = /<[a-z][^>]*>/i.test(String(p))
+                    ? String(p).replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, (_, label, href) => {
+                        const isExternal = /^https?:\/\//i.test(href);
+                        const rel = isExternal ? ' rel="noopener"' : '';
+                        return `<a href="${href}"${rel} style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(label)}</a>`;
+                      })
+                    : renderInlineMarkup(p);
+                  return `<p style="margin:0 0 12px;opacity:0.9">${rendered}</p>`;
+                })
+                .join('');
               return `<article style="margin:20px 0 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(sec.heading || '')}</h3>${paras}</article>`;
             })
             .join('')
@@ -658,7 +692,7 @@ for (const route of config.routes || []) {
       `<div id="seo-overview"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 6px">${escHtml(route.h1 || route.title)}</h2>` +
       `${editorialMetaBar}` +
       `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${leadBlock}${whyBlock}${sectionsBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
+      `${leadBlock}${whyBlock}${howToBlock}${sectionsBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
     if (emptyEditorialRe.test(html)) {
       html = html.replace(emptyEditorialRe, editorialSection);
     } else {

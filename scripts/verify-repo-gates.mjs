@@ -994,6 +994,77 @@ if (stage === 'prod') {
       pass(`v7.15 Editorial Uniqueness Gate: Max cross-page 4-gram overlap ${(maxOverlap * 100).toFixed(1)}% (<= 30% threshold)`);
     }
 
+    // #16 v7.18 SEO Indexation & Rich-Schema Gates (Zero Orphan Spokes, Visible HowTo Parity, >=120-char Meta Floor, Zero Raw Markdown Leaks)
+    const primaryToolSpokes = primarySpokes.filter((r) => {
+      const p = r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`;
+      return p !== '/';
+    });
+    const inboundContextual = new Map(
+      primaryToolSpokes.map((r) => [r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`, 0]),
+    );
+    for (const r of primarySpokes) {
+      const srcPath = r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`;
+      const blob = JSON.stringify({
+        lead: r.lead,
+        whyBullets: r.whyBullets,
+        howToSteps: r.howToSteps,
+        sections: r.sections,
+        faqs: r.faqs,
+        specTable: r.specTable,
+      });
+      const found = new Set();
+      for (const m of blob.matchAll(/\]\((\/[a-z0-9-]+\/)\)/gi)) found.add(m[1].toLowerCase());
+      for (const m of blob.matchAll(/href=\\?"(\/[a-z0-9-]+\/)\\?"/gi)) found.add(m[1].toLowerCase());
+      for (const target of found) {
+        if (target !== srcPath && inboundContextual.has(target)) {
+          inboundContextual.set(target, (inboundContextual.get(target) || 0) + 1);
+        }
+      }
+    }
+    const orphanSpokes = [...inboundContextual.entries()].filter(([, cnt]) => cnt === 0).map(([p]) => p);
+    if (orphanSpokes.length > 0) {
+      fail(`v7.18 Zero-Orphan Spoke Gate: ${orphanSpokes.length} tool spoke(s) have 0 contextual inline links from "/" or sister pages (${orphanSpokes.slice(0, 6).join(', ')}) — causes GSC "URL is unknown to Google".`);
+    } else {
+      pass(`v7.18 Zero-Orphan Spoke Gate: All ${primaryToolSpokes.length} default-language tool spokes have >= 1 contextual inline link`);
+    }
+
+    const homeRoute = routes.find((r) => r.path === '/');
+    if (homeRoute && Array.isArray(homeRoute.howToSteps) && homeRoute.howToSteps.length > 0 && !indexHtml.includes('id="how-to-use"')) {
+      fail('v7.18 Visible HowTo Gate: "/" defines howToSteps in JSON-LD but dist/index.html is missing visible #how-to-use <ol> (sync prerender-routes.mjs v7.18).');
+    } else {
+      pass('v7.18 Visible HowTo Gate: HowTo JSON-LD matches visible #how-to-use steps');
+    }
+
+    const shortToolDescs = primarySpokes
+      .filter((r) => String(r.description || '').trim().length < 120)
+      .map((r) => `${r.path} (${String(r.description || '').trim().length}c)`);
+    if (shortToolDescs.length > 0) {
+      fail(`v7.18 SERP CTR Floor Gate: Default-language tool route meta description < 120 chars: ${shortToolDescs.slice(0, 5).join(', ')}`);
+    } else {
+      pass('v7.18 SERP CTR Floor Gate: All default-language tool routes have meta descriptions >= 120 chars');
+    }
+
+    const mdLeakFiles = [];
+    const walkDistHtml = (dir) => {
+      if (!existsSync(dir)) return;
+      for (const ent of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, ent.name);
+        if (ent.isDirectory()) walkDistHtml(full);
+        else if (ent.name.endsWith('.html')) {
+          const h = readFileSync(full, 'utf8');
+          if (/\]\((?:\/[^)\s]*|https?:\/\/[^)\s]+)\)/i.test(h)) {
+            mdLeakFiles.push(full.replace(`${repoDir}/`, ''));
+          }
+        }
+      }
+    };
+    walkDistHtml(join(repoDir, 'dist'));
+    if (mdLeakFiles.length > 0) {
+      fail(`v7.18 Markdown Render Gate: Raw unrendered Markdown link syntax found in ${mdLeakFiles.length} dist HTML file(s): ${mdLeakFiles.slice(0, 5).join(', ')}`);
+    } else {
+      pass('v7.18 Markdown Render Gate: Zero raw unrendered Markdown links across all dist/**/*.html files');
+    }
+
     const expectedFeedback = `mailto:hello@${currentHost}`;
     const hasFeedbackInUi = srcFiles.some(
       (f) =>
