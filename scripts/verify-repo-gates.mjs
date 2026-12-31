@@ -1175,6 +1175,96 @@ if (stage === 'prod') {
       pass(`v7.19 Trust & Feedback Gate: Always-visible header feedback email (${expectedFeedback}) verified on desktop & mobile (zero hidden/sr-only)`);
     }
 
+    // v7.20 Gate A: Hard Rule — Zero Personal Identity / Handle Exposure in Public App Files
+    const personalIdPattern = /\b(?:ashen0240|ashen0246@gmail\.com)\b/i;
+    const identityLeakFiles = [];
+    for (const rel of ['index.html', 'seo-routes.json', 'public/ads.txt', 'public/consent-init.js', 'public/manifest.webmanifest']) {
+      const fp = join(repoDir, rel);
+      if (existsSync(fp) && personalIdPattern.test(readFileSync(fp, 'utf8'))) identityLeakFiles.push(rel);
+    }
+    for (const f of srcFiles) {
+      if (personalIdPattern.test(readFileSync(f, 'utf8'))) identityLeakFiles.push(f.slice(repoDir.length + 1));
+    }
+    if (identityLeakFiles.length > 0) {
+      fail(`v7.20 Identity Gate: Personal handle/email leaked in public app file(s): ${identityLeakFiles.join(', ')}`);
+    } else {
+      pass('v7.20 Identity Gate: Zero personal handle/email exposure in src/, public/, index.html, or seo-routes.json');
+    }
+
+    // v7.20 Gate B: Zero Cross-App Brand Leakage in Static Public Assets
+    const knownBrands = [
+      ['cleanpagepdf', 'cleanpagepdf.com'],
+      ['timezonebar', 'timezonebar.com'],
+      ['safezonecrop', 'safezonecrop.com'],
+      ['splithue', 'splithue.com'],
+      ['mediametascrub', 'mediametascrub.com'],
+      ['cleanfilekit', 'cleanfilekit.com'],
+      ['ugcwear', 'ugcwear.com'],
+      ['outfitrig', 'outfitrig.com'],
+    ];
+    const staticAssetLeaks = [];
+    for (const rel of ['index.html', 'public/ads.txt', 'public/consent-init.js', 'public/manifest.webmanifest']) {
+      const fp = join(repoDir, rel);
+      if (!existsSync(fp)) continue;
+      const content = readFileSync(fp, 'utf8').toLowerCase();
+      for (const [slug, dom] of knownBrands) {
+        if (currentHost === dom || currentHost.startsWith(`${slug}.`)) continue;
+        if (content.includes(slug) || content.includes(dom)) {
+          staticAssetLeaks.push(`${rel}(${slug})`);
+        }
+      }
+    }
+    if (staticAssetLeaks.length > 0) {
+      fail(`v7.20 Brand Hygiene Gate: Stale sibling-brand reference leaked into static asset(s): ${staticAssetLeaks.join(', ')}`);
+    } else {
+      pass('v7.20 Brand Hygiene Gate: Zero cross-app brand leakage in public/ static assets & index.html');
+    }
+
+    // v7.20 Gate C: Zero-Flash Theme localStorage Key Parity (consent-init.js <-> src/)
+    const consentInitPath = join(repoDir, 'public', 'consent-init.js');
+    if (existsSync(consentInitPath)) {
+      const ciText = readFileSync(consentInitPath, 'utf8');
+      const keyMatch = ciText.match(/(?:THEME_KEY|PREF_KEY)\s*=\s*['"]([^'"]+)['"]/);
+      if (keyMatch) {
+        const consentKey = keyMatch[1];
+        const srcUsesKey = srcFiles.some((f) => readFileSync(f, 'utf8').includes(consentKey));
+        if (!srcUsesKey) {
+          fail(`v7.20 Theme Parity Gate: public/consent-init.js reads localStorage key "${consentKey}", but src/ never writes that key (causes dark-mode flash on reload).`);
+        } else {
+          pass(`v7.20 Theme Parity Gate: public/consent-init.js localStorage key "${consentKey}" synced with src/`);
+        }
+      }
+    }
+
+    // v7.20 Gate D: Dropzone Copy vs. Actual onDrop Handler Wiring
+    const promisesDropUi = uiSourceFiles.some((f) => {
+      const t = readFileSync(f, 'utf8');
+      return /["'>]\s*(?:Drop\s+(?:or\s+browse|a\s+|your\s+|PNG|PDF|image|file)|Drag\s*(?:&|and)\s*drop)/i.test(t);
+    });
+    const hasOnDropHandler = srcFiles.some((f) => /\bonDrop\s*=|addEventListener\(\s*['"]drop['"]/i.test(readFileSync(f, 'utf8')));
+    if (promisesDropUi && !hasOnDropHandler) {
+      fail('v7.20 Dropzone Gate: UI copy invites users to "Drop" / "Drag and drop" a file, but no onDrop handler is wired in src/.');
+    } else if (promisesDropUi) {
+      pass('v7.20 Dropzone Gate: Drag-and-drop UI copy backed by live onDrop handler in src/');
+    }
+
+    // v7.20 Gate E: Above-the-Fold <h1> Visibility (Never hidden/sr-only in React UI)
+    let hiddenH1File = '';
+    for (const f of uiSourceFiles) {
+      const text = readFileSync(f, 'utf8');
+      const h1Tags = text.match(/<h1\b[^>]*>/gi) || [];
+      for (const tag of h1Tags) {
+        if (/\b(?:hidden|sr-only|hide-mobile)\b/i.test(tag)) {
+          hiddenH1File = f.slice(repoDir.length + 1);
+        }
+      }
+    }
+    if (hiddenH1File) {
+      fail(`v7.20 Clarity Gate: React <h1> in ${hiddenH1File} uses 'hidden'/'sr-only'/'hide-mobile' — primary heading must be visibly rendered above the fold at all viewports.`);
+    } else {
+      pass('v7.20 Clarity Gate: React <h1> has zero hidden/sr-only/hide-mobile classes');
+    }
+
     // Hard Rule: Zero third-party outbound / affiliate links in seo-routes.json
     const legalAllowedHosts = new Set(['policies.google.com', 'geonames.org']);
     const badSeoLinks = [];
