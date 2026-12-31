@@ -5,35 +5,36 @@
 
 ---
 
-## Threshold Derivation (Why `3,000` Primary / `12,000` Cluster Bing 90d Exact?)
+## Threshold Derivation (Why `15,000/mo` Primary / `75,000/mo` Cluster Google Monthly Searches?)
 Derived directly from the **[Studio Core Business Model](https://docs.google.com/document/d/1EW1-m5EG7Lw7qg50Oe1HUoGVJQnUr6xYJm-88n5RppE/edit)** absolute floor (`$30/day` Easy SERP):
 - **Target:** `$30/day` = `$900/mo` ÷ `$0.12/visit` (Stripe Pass) = **`7,500` site visits/mo**.
 - **Search Volume Needed:** `7,500` visits/mo ÷ `10%` Top-3 CTR (No AIO) = **`75,000` Google cluster searches/mo**.
-- **Bing 90d → Google Monthly Formula:** Bing returns 90 days (3 months) of US exact impressions (~5%–8.3% of US Google volume):
-  $$\text{Est. Monthly Google Searches} = \frac{\text{Bing 90d Exact}}{3} \times (12\text{ to }20) = \text{Bing 90d Exact} \times (4\text{ to }6.7)$$
-- **Exact Floors:**
-  - **Combined Cluster (`primary + 3–5 sub-keywords`):** `75,000 ÷ 6.7 ≈ 11,200` → **`≥ 12,000` Bing 90d exact** *(or **`≥ 30,000`** if Google AIO appears at 4% CTR)*.
-  - **Single Primary Keyword (`25%–50%` of cluster):** **`≥ 3,000` Bing 90d exact** (`~12k–20k/mo` on 1 term alone).
-  - *(Repeat-habit daily games are exempt down to `≥ 1,500` Bing 90d exact because direct return visits multiply traffic.)*
+- **Exact Floors (via Google Ads Keyword Planner API v26 — no Bing proxy multiplier needed):**
+  - **Combined Cluster (`primary + 3–5 sub-keywords`):** **`≥ 75,000` Google US monthly searches** *(or **`≥ 187,500/mo`** if Google AIO appears at 4% CTR)*.
+  - **Single Primary Keyword (`20%–50%` of cluster):** **`≥ 15,000` Google US monthly searches** on 1 term alone.
+  - *(Repeat-habit daily games are exempt down to `≥ 7,500/mo` because direct return visits multiply traffic.)*
 
 ---
 
-## 1. Unbiased Traffic-First Mining (Mandatory Step 1 — `<4s`)
-Run the random-dictionary Bing Webmaster miner first. It samples **70% top-half (`1k–10k` + 480 modern ecosystems) / 30% bottom-half (`10k–20k`)**, has **zero** vertical boxes, **zero** `"calculator"`/`"converter"` steering, and **zero** post-Bing noise filtering — stripping only `< 3,000` Bing 90d exact and already-logged entries in `STUDIO_IDEA_LEDGER.jsonl`:
+## 1. Unbiased Traffic-First Mining (Mandatory Step 1)
+Run the random-dictionary Google Ads Keyword Planner miner first (`KeywordPlanIdeaService.GenerateKeywordIdeas` via `studio-seo-bot` SA + `config/remote-hubs.json` `googleAds.customerId`). It has **zero** vertical boxes, **zero** `"calculator"`/`"converter"` steering, and strips only `< 15,000/mo` exact Google monthly searches and already-logged entries in `STUDIO_IDEA_LEDGER.jsonl`:
 ```bash
-node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.5 --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4 --out=/tmp/evergreen-traffic-seeds.json
+node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.85 --batch-size=30 --min-monthly-searches=15000 --target=40 --max-batches=4 --out=/tmp/evergreen-traffic-seeds.json
 ```
-- **Rate-Limit Resilience:** Unified **`0.5 QPS`** default across all Track B requests (`1` req / `2s`), automatically **slows down by `10%`** (`qps × 0.9`) on any `429`/`503`/`ThrottleUser`/`ThrottleIP`, retries up to `3×` honoring `Retry-After`, caches Bing responses for `24h`, and trips a circuit breaker on sustained throttling.
+- **Rate-Limit Resilience:** Respects Google Ads `KeywordPlanIdeaService`'s `1 QPS` cap (`0.85 QPS` default), automatically slows down on `429`/`503`/`RESOURCE_EXHAUSTED`, retries with exponential jitter backoff, caches responses for `24h` in `/tmp/google-ads-kw-cache.json`, and trips a circuit breaker on sustained throttling.
 - **Persistent 4-Quartile A–Z Cursors (`STUDIO_DICT_CURSOR.json`):** Splits the sorted `17,472`-word dictionary into **4 equal quartiles** (`Q1 a–d`, `Q2 d–l`, `Q3 l–r`, `Q4 r–z`; `4,368` words each) and draws round-robin across all 4 cursors per batch in `~/repos/web-apps/STUDIO_DICT_CURSOR.json` for even A–Z spread and zero repeats (commit/push `STUDIO_DICT_CURSOR.json` alongside `STUDIO_IDEA_LEDGER.jsonl` after each run).
-- **Drill into broad/contested words (at your discretion):** Whenever a 1-word seed is too broad or its top Bing hits are all strongly contested mega-head terms, drill 1 level deeper across **all common 2-letter English prefixes** (`<word> st`, `<word> co`, `<word> pl`… via Google Autocomplete → Bing):
-```bash
-node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --min-bing-exact=3000 --out=/tmp/evergreen-drill.json
-```
+- **2-Deep & 3-Deep Drill (Mega-Broad Ecosystems Only):** Each seed already fetches `pageSize=10000` (100% of Google's ideas for that seed in 1 call), so skip `--drill` on normal/medium words. Only use `--drill` when a mega-broad ecosystem (`pdf`, `roblox`, `excel`) hides deeper tool sub-niches:
+  - **2-Deep:** Drill across common 2-letter English prefixes (`<word> st`, `<word> co`… via Autocomplete → Google Ads Keyword Planner):
+    ```bash
+    node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --qps=0.85 --min-monthly-searches=15000 --out=/tmp/evergreen-drill.json
+    ```
+  - **3-Deep (Targeted Only):** Pass a 2-word phrase (`--drill="<word1 word2>" --drill-bigrams=40`) **ONLY** when a 2-deep drill still returns mostly mega-broad brand/nav terms (`>500k/mo`) **and** uncovers a large 2-word sub-cluster (`>50k/mo`, e.g. `roblox script`, `floor plan`) whose actual tool intent is buried one level deeper. Never run 3-deep on small `<20k/mo` terms (hits `0`-volume long tail).
 
-## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 12,000` Cluster Floor)
+## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 75,000/mo` Cluster Floor)
 - Scan `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.
-- **Anti-Conflation Rule (MANDATORY):** The `≥ 3,000` primary / `≥ 12,000` cluster Bing 90d exact floor MUST apply to the **actual interactive/tool/game query itself** (verified via `seo-demand-audit.mjs` or Bing `GetRelatedKeywords`), **NEVER** to a generic navigational brand (`petit planet`) or encyclopedia/shopping head term (`famous landmarks`, `laminate flooring`) whose actual tool/quiz sub-queries have `0` volume.
-- **Do NOT stop early with `0` on the first batch** if you haven't checked a second random batch: if Batch 1 yields `0` valid interactive web-app angles, re-run `scout-evergreen-seeds.mjs` up to **3 total passes** to hunt for **`1–3` net-new candidates** whose combined cluster clears **`≥ 12,000` Bing 90d exact** (`≥ 3,000` on primary; or `≥ 1,500` for repeat-habit daily games).
+- **Anti-Conflation Rule (MANDATORY):** The `≥ 15,000/mo` primary / `≥ 75,000/mo` cluster Google monthly search floor MUST apply to the **actual interactive/tool/game query itself** (verified via `seo-demand-audit.mjs` / Google Ads `GenerateKeywordHistoricalMetrics`), **NEVER** to a generic navigational brand (`petit planet`) or encyclopedia/shopping head term (`famous landmarks`, `laminate flooring`) whose actual tool/quiz sub-queries have `0` volume.
+- **Do NOT stop early with `0` on the first batch** if you haven't checked a second random batch: if Batch 1 yields `0` valid interactive web-app angles, re-run `scout-evergreen-seeds.mjs` up to **3 total passes** to hunt for **`1–3` net-new candidates** whose combined cluster clears **`≥ 75,000` Google monthly searches** (`≥ 15,000/mo` on primary; or `≥ 7,500/mo` for repeat-habit daily games).
+- **Monetization Bias (Soft Preference — Not Hard Ban):** Prefer **100% free, Ads-only** ideas (high traffic or high-CPC RPM + `≥30–45s` dwell) over Stripe-reliant ideas whenever possible; only lean on a paid Stripe tier when willingness to pay is unmistakably proven (e.g., B2B/prosumer workflows, `$10k+` decisions, or proven paid-template markets).
 - If after 3 full passes `0` genuine candidates clear the traffic + SERP bar, stop honestly with `"candidates": []` and `"shortfallReason"`.
 
 ## 3. Output Contract (Traffic-Backed)
@@ -48,11 +49,13 @@ node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --drill="<broad_word>" --m
       {
         "track": "B_EVERGREEN",
         "vertical": "inferred category (e.g. gaming | creator | smb | music | design | companion_tool)",
-        "query": "exact primary search query from Bing miner",
+        "query": "exact primary search query from Google Ads Keyword Planner",
         "subQueries": ["related query 1", "related query 2"],
-        "bing90dExact": 14653,
-        "clusterBing90dExact": 28400,
-        "estGoogleMonthly": "114k-190k/mo",
+        "googleMonthlySearches": 74000,
+        "clusterGoogleMonthlySearches": 148000,
+        "cpcLowUsd": 0.45,
+        "cpcHighUsd": 1.80,
+        "trend3mPct": 12,
         "oneLineTool": "Input X -> Browser Output Y",
         "weakSerpHint": "e.g. #1-3 watermark/login-gate or static Reddit/spreadsheet results",
         "competitorUrls": ["https://...", "https://..."],

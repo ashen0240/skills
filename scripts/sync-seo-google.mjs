@@ -47,6 +47,7 @@ const CANONICAL_CUSTOM_DIMENSIONS = [
   { parameterName: 'route', displayName: 'App Route' },
   { parameterName: 'viewport_class', displayName: 'Viewport Class' },
   { parameterName: 'is_webview', displayName: 'In App WebView' },
+  { parameterName: 'is_bot', displayName: 'Is Automated Bot' },
   { parameterName: 'input_mode', displayName: 'Input Mode' },
   { parameterName: 'is_sample', displayName: 'Is Sample Input' },
 ];
@@ -446,16 +447,31 @@ async function syncGa4(token) {
     }
   }
 
-  // Mark output_exported as Key Event
-  const keRes = await gFetch(
-    token,
-    `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/keyEvents`,
-    {
-      method: 'POST',
-      body: JSON.stringify({ eventName: 'output_exported', countingMethod: 'ONCE_PER_EVENT' }),
-    },
-  );
-  out.keyEventOk = keRes.ok || keRes.status === 409;
+  // Mark canonical Key Events: output_exported (per event) + input_loaded & feature_used (once per session for accurate single-page tool engagement)
+  const CANONICAL_KEY_EVENTS = [
+    { eventName: 'output_exported', countingMethod: 'ONCE_PER_EVENT' },
+    { eventName: 'input_loaded', countingMethod: 'ONCE_PER_SESSION' },
+    { eventName: 'feature_used', countingMethod: 'ONCE_PER_SESSION' },
+  ];
+  let allKeyEventsOk = true;
+  out.keyEvents = [];
+  for (const ke of CANONICAL_KEY_EVENTS) {
+    const keRes = await gFetch(
+      token,
+      `https://analyticsadmin.googleapis.com/v1beta/properties/${out.propertyId}/keyEvents`,
+      {
+        method: 'POST',
+        body: JSON.stringify(ke),
+      },
+    );
+    const ok = keRes.ok || keRes.status === 409;
+    if (!ok) {
+      allKeyEventsOk = false;
+      out.notes.push(`KeyEvent ${ke.eventName} HTTP ${keRes.status}: ${keRes.json?.error?.message || ''}`);
+    }
+    out.keyEvents.push({ ...ke, ok, status: keRes.status });
+  }
+  out.keyEventOk = allKeyEventsOk;
 
   // Fetch 7-day GA4 Data API totals
   const reportRes = await gFetch(

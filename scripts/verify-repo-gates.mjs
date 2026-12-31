@@ -434,9 +434,29 @@ if (!existsSync(llmsTxtPath)) {
   }
 }
 if (!existsSync(llmsFullTxtPath)) {
-  fail('Missing dist/llms-full.txt (Full "Why" + FAQ citation knowledge base for ChatGPT/Perplexity/Bing Copilot — upgrade scripts/prerender-routes.mjs to v7.7)');
+  fail('Missing dist/llms-full.txt (Full "Why" + Specs + FAQ citation knowledge base — upgrade scripts/prerender-routes.mjs to v7.17)');
 } else {
-  pass('dist/llms-full.txt verified with full AEO "Why" & FAQ knowledge base');
+  const llmsFull = readFileSync(llmsFullTxtPath, 'utf8');
+  const seoCfgForLlms = existsSync(join(repoDir, 'seo-routes.json'))
+    ? JSON.parse(readFileSync(join(repoDir, 'seo-routes.json'), 'utf8'))
+    : null;
+  const hasAnySpecTable = Boolean(
+    seoCfgForLlms?.routes?.some(
+      (r) => r.noindex !== true && r.includeAppSchema !== false && r.specTable && Array.isArray(r.specTable.rows) && r.specTable.rows.length > 0,
+    ),
+  );
+  if (hasAnySpecTable && !llmsFull.includes('| --- |')) {
+    fail('v7.17 AI SEO Gate: dist/llms-full.txt is missing GFM specTable Markdown tables (upgrade scripts/prerender-routes.mjs to v7.17)');
+  } else {
+    pass('dist/llms-full.txt verified with full AEO "Why", GFM spec tables & FAQ knowledge base');
+  }
+}
+
+const rootMdPath = join(distDir, 'index.md');
+if (!existsSync(rootMdPath)) {
+  fail('v7.17 AI SEO Gate: Missing per-route Markdown twin dist/index.md (upgrade scripts/prerender-routes.mjs to v7.17)');
+} else {
+  pass('v7.17 AI SEO Gate: per-route Markdown twins (dist/index.md) verified');
 }
 
 if (!existsSync(agentJsonPath)) {
@@ -545,12 +565,31 @@ if (!existsSync(robotsPath)) {
   fail('Missing dist/robots.txt');
 } else {
   const rb = readFileSync(robotsPath, 'utf8');
-  const requiredBots = ['Googlebot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'BraveBot', 'YandexBot', 'Meta-ExternalAgent', 'LLMs-Txt:'];
+  const requiredBots = [
+    'Googlebot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'ClaudeBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    'PerplexityBot',
+    'Perplexity-User',
+    'DuckAssistBot',
+    'MistralAI-User',
+    'Amazonbot',
+    'BraveBot',
+    'YandexBot',
+    'Meta-ExternalAgent',
+    'LLMs-Txt:',
+  ];
   const missingBots = requiredBots.filter((b) => !rb.includes(b));
   if (missingBots.length > 0) {
     fail(`dist/robots.txt missing AI/search discovery directives: ${missingBots.join(', ')}`);
+  } else if (!rb.includes('Disallow: /cdn-cgi/')) {
+    fail('dist/robots.txt missing "Disallow: /cdn-cgi/" (prevents Googlebot 404 crawl noise on Cloudflare /cdn-cgi/* paths)');
   } else {
-    pass('dist/robots.txt explicitly welcomes AI search & crawler agents (OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, BraveBot, YandexBot, Meta-ExternalAgent) + points to /llms.txt');
+    pass('dist/robots.txt welcomes AI/search crawlers, points to /llms.txt, and disallows /cdn-cgi/');
   }
 }
 
@@ -578,12 +617,17 @@ if (!existsSync(studioTelemetryPath)) {
     fail(`src/lib/studioTelemetry.ts missing canonical studio event(s): ${missingTokens.join(', ')}`);
   } else if (!/dataLayer\??\.push\(arguments\)/.test(st)) {
     fail('src/lib/studioTelemetry.ts must push `arguments` (not a plain Array) to window.dataLayer for gtag.js compatibility!');
-  } else if (!st.includes('getAttributionSafePageLocation')) {
+  } else if (
+    !st.includes('getAttributionSafePageLocation') ||
+    !st.includes('detectIsAutomatedBot') ||
+    !st.includes('hardwareConcurrency === 0') ||
+    !st.includes('outerWidth === 0')
+  ) {
     fail(
-      'src/lib/studioTelemetry.ts is older than v7.10 (missing getAttributionSafePageLocation + script[data-ga-id] fallback) — refresh from ~/repos/skills/scripts/templates/studioTelemetry.ts!',
+      'src/lib/studioTelemetry.ts is older than v7.17 (missing getAttributionSafePageLocation or upgraded zero-WebGL stealth-headless detectIsAutomatedBot) — refresh from ~/repos/skills/scripts/templates/studioTelemetry.ts!',
     );
   } else {
-    pass('src/lib/studioTelemetry.ts verified (v7.10: 9 canonical observability signals + attribution-safe page_location + gtag arguments hygiene)');
+    pass('src/lib/studioTelemetry.ts verified (v7.17: 9 canonical observability signals + stealth-headless is_bot tag + attribution-safe page_location + gtag arguments hygiene)');
   }
 }
 
@@ -917,11 +961,70 @@ if (stage === 'prod') {
       const distWorkerPath = join(repoDir, 'dist', '_worker.js');
       if (existsSync(distWorkerPath)) {
         const wSrc = readFileSync(distWorkerPath, 'utf8');
-        if (!wSrc.includes('toLowerCase()') || !wSrc.includes('410')) {
+        const hasLower410 = wSrc.includes('toLowerCase()') && wSrc.includes('410');
+        const hasLinkCanon = wSrc.includes('rel="canonical"') && wSrc.includes('Link');
+        const hasMachineNoindex = wSrc.includes('/llms.txt') && wSrc.includes('noindex, follow');
+        const hasMarkdownNeg = wSrc.includes('text/markdown') && wSrc.includes('Vary') && /\.endsWith\(["']\.md["']\)/.test(wSrc);
+        if (!hasLower410) {
           fail('v7.15 Worker Hygiene Gate: dist/_worker.js must enforce uppercase-to-lowercase 301 normalization and 410 Gone handling.');
+        } else if (!hasLinkCanon) {
+          fail('v7.16 GSC Canonical Gate: dist/_worker.js must emit HTTP Link: <https://<host><path>>; rel="canonical" on 200 text/html responses.');
+        } else if (!hasMachineNoindex) {
+          fail('v7.16 GSC Duplicate Gate: dist/_worker.js must emit X-Robots-Tag: noindex, follow on /llms.txt, /llms-full.txt, /.well-known/agent.json, /ads.txt, and /manifest.webmanifest.');
+        } else if (!hasMarkdownNeg) {
+          fail('v7.17 AI SEO Gate: dist/_worker.js must support Accept: text/markdown negotiation, Vary: Accept, and X-Robots-Tag: noindex, follow on *.md twins.');
         } else {
-          pass('v7.15 Worker Hygiene Gate: dist/_worker.js enforces lowercase 301 + 410 Gone + www->apex 301 + pages.dev noindex');
+          pass('v7.17 Worker Hygiene, GSC & AI SEO Gate: dist/_worker.js enforces lowercase 301, 410 Gone, www->apex 301, pages.dev noindex, machine-file & .md noindex, HTTP Link canonical, and Accept: text/markdown');
         }
+      }
+
+      const distIndexPath = join(repoDir, 'dist', 'index.html');
+      if (existsSync(distIndexPath)) {
+        const distIndexHtml = readFileSync(distIndexPath, 'utf8');
+        const missingV717 = [];
+        if (!distIndexHtml.includes('id="seo-tldr"')) missingV717.push('#seo-tldr citation capsule');
+        if (!distIndexHtml.includes('SpeakableSpecification')) missingV717.push('SpeakableSpecification JSON-LD');
+        if (!distIndexHtml.includes('href="/index.md"')) missingV717.push('<link rel="alternate" type="text/markdown" href="/index.md">');
+        if (missingV717.length > 0) {
+          fail(`v7.17 AI SEO Gate: dist/index.html missing: ${missingV717.join(', ')} (upgrade scripts/prerender-routes.mjs to v7.17)`);
+        } else {
+          pass('v7.17 AI SEO Gate: #seo-tldr citation capsule, SpeakableSpecification JSON-LD, and per-route Markdown alternate link verified');
+        }
+      }
+
+      // Source index.html canonical check (prevents uncanonicalized template drift)
+      const srcIndexHtml = join(repoDir, 'index.html');
+      if (existsSync(srcIndexHtml) && !/<link\s+[^>]*rel=["']canonical["']/i.test(readFileSync(srcIndexHtml, 'utf8'))) {
+        fail('v7.16 GSC Canonical Gate: source index.html is missing <link rel="canonical" href="https://<domain>/" />.');
+      }
+
+      // Zero stale static SEO/legal files in public/ that shadow prerender-routes.mjs output
+      const stalePublic = ['robots.txt', 'sitemap.xml', 'privacy/index.html', 'terms/index.html']
+        .filter((rel) => existsSync(join(repoDir, 'public', rel)));
+      if (stalePublic.length > 0) {
+        fail(`v7.16 GSC Canonical Gate: remove stale public/ file(s) shadowed by prerender-routes.mjs: ${stalePublic.join(', ')}`);
+      }
+
+      // Zero studio-domain links missing a trailing slash in src/ (prevents unnecessary 301/308 hops)
+      const studioDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'crispwebtools.com', 'timezonebar.com', 'mediametascrub.com'];
+      const noSlashRe = new RegExp(`href=["']https://(?:${studioDomains.map((d) => d.replace('.', '\\.')).join('|')})["']`, 'i');
+      const noSlashHits = [];
+      const walkSrc = (dir) => {
+        if (!existsSync(dir)) return;
+        for (const ent of readdirSync(dir, { withFileTypes: true })) {
+          const full = join(dir, ent.name);
+          if (ent.isDirectory()) walkSrc(full);
+          else if (/\.(tsx?|jsx?|html)$/i.test(ent.name)) {
+            const txt = readFileSync(full, 'utf8');
+            if (noSlashRe.test(txt)) noSlashHits.push(full.replace(`${repoDir}/`, ''));
+          }
+        }
+      };
+      walkSrc(join(repoDir, 'src'));
+      if (noSlashHits.length > 0) {
+        fail(`v7.16 GSC Redirect Gate: studio sibling href missing trailing "/" in: ${noSlashHits.join(', ')}`);
+      } else {
+        pass('v7.16 GSC Anti-Regression Gate: source canonical, zero stale public/ SEO files, and trailing-slash studio links verified');
       }
     }
 
@@ -963,6 +1066,77 @@ if (stage === 'prod') {
       fail(`v7.15 Editorial Uniqueness Gate: Cross-page 4-gram overlap ${(maxOverlap * 100).toFixed(1)}% exceeds 30% (${maxPair}).`);
     } else {
       pass(`v7.15 Editorial Uniqueness Gate: Max cross-page 4-gram overlap ${(maxOverlap * 100).toFixed(1)}% (<= 30% threshold)`);
+    }
+
+    // #16 v7.18 SEO Indexation & Rich-Schema Gates (Zero Orphan Spokes, Visible HowTo Parity, >=120-char Meta Floor, Zero Raw Markdown Leaks)
+    const primaryToolSpokes = primarySpokes.filter((r) => {
+      const p = r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`;
+      return p !== '/';
+    });
+    const inboundContextual = new Map(
+      primaryToolSpokes.map((r) => [r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`, 0]),
+    );
+    for (const r of primarySpokes) {
+      const srcPath = r.path === '/' ? '/' : `/${String(r.path || '').replace(/^\/+|\/+$/g, '')}/`;
+      const blob = JSON.stringify({
+        lead: r.lead,
+        whyBullets: r.whyBullets,
+        howToSteps: r.howToSteps,
+        sections: r.sections,
+        faqs: r.faqs,
+        specTable: r.specTable,
+      });
+      const found = new Set();
+      for (const m of blob.matchAll(/\]\((\/[a-z0-9-]+\/)\)/gi)) found.add(m[1].toLowerCase());
+      for (const m of blob.matchAll(/href=\\?"(\/[a-z0-9-]+\/)\\?"/gi)) found.add(m[1].toLowerCase());
+      for (const target of found) {
+        if (target !== srcPath && inboundContextual.has(target)) {
+          inboundContextual.set(target, (inboundContextual.get(target) || 0) + 1);
+        }
+      }
+    }
+    const orphanSpokes = [...inboundContextual.entries()].filter(([, cnt]) => cnt === 0).map(([p]) => p);
+    if (orphanSpokes.length > 0) {
+      fail(`v7.18 Zero-Orphan Spoke Gate: ${orphanSpokes.length} tool spoke(s) have 0 contextual inline links from "/" or sister pages (${orphanSpokes.slice(0, 6).join(', ')}) — causes GSC "URL is unknown to Google".`);
+    } else {
+      pass(`v7.18 Zero-Orphan Spoke Gate: All ${primaryToolSpokes.length} default-language tool spokes have >= 1 contextual inline link`);
+    }
+
+    const homeRoute = routes.find((r) => r.path === '/');
+    if (homeRoute && Array.isArray(homeRoute.howToSteps) && homeRoute.howToSteps.length > 0 && !indexHtml.includes('id="how-to-use"')) {
+      fail('v7.18 Visible HowTo Gate: "/" defines howToSteps in JSON-LD but dist/index.html is missing visible #how-to-use <ol> (sync prerender-routes.mjs v7.18).');
+    } else {
+      pass('v7.18 Visible HowTo Gate: HowTo JSON-LD matches visible #how-to-use steps');
+    }
+
+    const shortToolDescs = primarySpokes
+      .filter((r) => String(r.description || '').trim().length < 120)
+      .map((r) => `${r.path} (${String(r.description || '').trim().length}c)`);
+    if (shortToolDescs.length > 0) {
+      fail(`v7.18 SERP CTR Floor Gate: Default-language tool route meta description < 120 chars: ${shortToolDescs.slice(0, 5).join(', ')}`);
+    } else {
+      pass('v7.18 SERP CTR Floor Gate: All default-language tool routes have meta descriptions >= 120 chars');
+    }
+
+    const mdLeakFiles = [];
+    const walkDistHtml = (dir) => {
+      if (!existsSync(dir)) return;
+      for (const ent of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, ent.name);
+        if (ent.isDirectory()) walkDistHtml(full);
+        else if (ent.name.endsWith('.html')) {
+          const h = readFileSync(full, 'utf8');
+          if (/\]\((?:\/[^)\s]*|https?:\/\/[^)\s]+)\)/i.test(h)) {
+            mdLeakFiles.push(full.replace(`${repoDir}/`, ''));
+          }
+        }
+      }
+    };
+    walkDistHtml(join(repoDir, 'dist'));
+    if (mdLeakFiles.length > 0) {
+      fail(`v7.18 Markdown Render Gate: Raw unrendered Markdown link syntax found in ${mdLeakFiles.length} dist HTML file(s): ${mdLeakFiles.slice(0, 5).join(', ')}`);
+    } else {
+      pass('v7.18 Markdown Render Gate: Zero raw unrendered Markdown links across all dist/**/*.html files');
     }
 
     const expectedFeedback = `mailto:hello@${currentHost}`;

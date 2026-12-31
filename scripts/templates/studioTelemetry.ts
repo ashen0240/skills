@@ -70,6 +70,7 @@ const STUDIO_SIBLING_DOMAINS = new Set<string>([
   'safezonecrop.com',
   'splithue.com',
   'crispwebtools.com',
+  'mediametascrub.com',
 ]);
 
 const SAFE_TOKEN_RE = /^[a-z0-9][a-z0-9_.-]{0,47}$/i;
@@ -199,6 +200,90 @@ export function detectIsInAppWebView(): boolean {
   return false;
 }
 
+export function detectIsAutomatedBot(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  if (navigator.webdriver === true) return true;
+
+  const ua = (navigator.userAgent || '').trim();
+  if (/^WhatsApp\//i.test(ua)) {
+    return true;
+  }
+  if (
+    /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|SlimerJS|Cypress|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|StatusCake|DatadogSynthetics|Checkly|Screaming Frog|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|YandexBot|bingbot|Googlebot|DuckDuckBot|Baiduspider|Applebot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|python-requests|aiohttp|curl\/|wget\/|Go-http-client|axios\/|node-fetch|undici/i.test(
+      ua,
+    )
+  ) {
+    return true;
+  }
+
+  // Deterministic headless/automation environment leaks (<0.1ms, zero WebGL)
+  if (Array.isArray(navigator.languages) && navigator.languages.length === 0) {
+    return true;
+  }
+  if (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency === 0) {
+    return true;
+  }
+
+  if (typeof window !== 'undefined') {
+    const win = window as unknown as Record<string, unknown>;
+    if (
+      win.__playwright__binding__ !== undefined ||
+      win.__pwInitScripts !== undefined ||
+      win.callPhantom !== undefined ||
+      win._phantom !== undefined ||
+      win.__nightmare !== undefined ||
+      win.domAutomation === true ||
+      win.domAutomationController !== undefined
+    ) {
+      return true;
+    }
+
+    if (typeof document !== 'undefined') {
+      const doc = document as unknown as Record<string, unknown>;
+      if (
+        doc.__selenium_unwrapped !== undefined ||
+        doc.__webdriver_evaluate !== undefined ||
+        doc.__driver_evaluate !== undefined
+      ) {
+        return true;
+      }
+    }
+
+    if (
+      typeof window.outerWidth === 'number' &&
+      typeof window.outerHeight === 'number' &&
+      window.outerWidth === 0 &&
+      window.outerHeight === 0
+    ) {
+      return true;
+    }
+
+    if (window.screen) {
+      const sw = Number(window.screen.width || 0);
+      const sh = Number(window.screen.height || 0);
+      if (sw === 0 || sh === 0) {
+        return true;
+      }
+      if ((sw === 800 && sh === 600) || (sw === 1024 && sh === 1024)) {
+        return true;
+      }
+      // Linux Xvfb virtual framebuffer default (never Android)
+      if (/Linux/i.test(ua) && !/Android/i.test(ua) && sw === 1600 && sh === 1200) {
+        return true;
+      }
+      // Impossible spoofed mobile UA on large desktop monitor
+      if (
+        /\b(iPhone|iPod|Android.*Mobile)\b/i.test(ua) &&
+        Math.min(sw, sh) >= 1000 &&
+        Math.max(sw, sh) >= 1600
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 export function sanitizeEnumToken(raw: string, fallback = 'unknown'): string {
   const normalized = String(raw || '')
     .trim()
@@ -248,6 +333,7 @@ export function trackAppOpen(extra?: Readonly<Record<string, ParamValue>>): void
     route: getQueryStrippedRoute(),
     viewport_class: detectViewportClass(),
     is_webview: detectIsInAppWebView(),
+    is_bot: detectIsAutomatedBot(),
     has_shared_params: hasSharedParams,
     ...(extra ?? {}),
   });
@@ -323,15 +409,20 @@ export function trackFeatureError(params: {
 export function trackUiFriction(params: {
   readonly friction_kind: StudioFrictionKind;
   readonly target_id: string;
+  readonly feature_name?: string;
 }): void {
   if (frictionCount >= MAX_FRICTION_EVENTS_PER_SESSION) return;
   frictionCount += 1;
-  sendStudioEvent('ui_friction', {
+  const payload: Record<string, ParamValue> = {
     friction_kind: params.friction_kind,
     target_id: sanitizeEnumToken(params.target_id, 'unlabeled_element'),
     route: getQueryStrippedRoute(),
     viewport_class: detectViewportClass(),
-  });
+  };
+  if (params.feature_name) {
+    payload.feature_name = sanitizeEnumToken(params.feature_name);
+  }
+  sendStudioEvent('ui_friction', payload);
 }
 
 export function reportStudioException(

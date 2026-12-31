@@ -9,9 +9,14 @@
    - Alongside core head-term pages, ship **5–8 workflow-intent long-tail spokes** in `seo-routes.json` (e.g. `<tool-ecosystem>-<task>-checker`, `<legacy-incumbent>-alternative`) with answer-first descriptions, `Why` bullets, comparison/spec tables, deep FAQs, static `#root <h1>` fallback, and clean client routing so the brand-new `DR 0` domain wins immediate long-tail Google, Bing, and AI-search citations before head terms mature.
 2. **GA4-Clean UTM Attribution Links:**
    - Generate verified `200 OK` UTM URLs (`?utm_source=alternativeto`, `utm_source=reddit`, `utm_source=hn`, `utm_source=producthunt`, `utm_source=tiktok_bio`, `utm_source=ig_bio`, `utm_source=yt_shorts`) tested against client routing and `?z=` URL-state parsers.
-3. **High-DR Directory, GitHub & Seed Backlink Packet (`5–8` Authority Listings):**
-   - Add the live `.com` + top 2 spokes to the public `ashen0240/skills/README.md` (`Live Studio Products`) for an instant `DR 96` GitHub crawl signal, and verify Bing Webmaster Tools GSC import is completed so Bing/DDG/Yahoo/Ecosia/ChatGPT Search index all spokes.
-   - Package copy-paste-ready submission cards (tagline, `160`-char summary, `500`-char description, category tags, competitor tags *"100% free, 100% local browser alternative to `<Step 01 Incumbents>`"*, plus `og-image.png` + Desktop screenshot paths) for **AlternativeTo**, **Product Hunt**, **Hacker News (`Show HN`)**, **Uneed / BetaList / TinyLaunch**, and **2–3 niche curated directories / Awesome lists**.
+3. **Automated Tier-0 Submission & High-DR Directory Backlink Packet (`references/launch-directories.md`):**
+   - **Hard Privacy Rule:** NEVER publish or submit under personal handles (`ashen0240`) or personal email (`ashen0246@gmail.com`). Use strictly brand-only identities (`CrispWebTools`, `<ProductName>`, `hello@<domain>`, or a dedicated brand-only GitHub account token `$CRISPWEBTOOLS_GH_TOKEN`).
+   - Run the autonomous Tier-0 + brand-only GitHub hub runner:
+     `node ~/repos/skills/scripts/launch-submit.mjs apps/<slug>`
+     (automatically submits IndexNow, Bing `SubmitUrlBatch`, Wayback Machine archival, and — when `$CRISPWEBTOOLS_GH_TOKEN` is configured — updates the brand-only GitHub Pages hub, logging idempotent status to `apps/<slug>/submissions.json`).
+   - For Tier 1–4 login/CAPTCHA-gated high-DR directories (**AlternativeTo, SaaSHub, SourceForge, Capterra, G2, Softpedia, Product Hunt, Show HN, Peerlist, Fazier, DevHunt, Microlaunch, Uneed, Crunchbase, TOOOLS.design, `llms.txt` directories** — full 85+ registry in `scripts/data/launch-directories.json` and `references/launch-directories.md`), run the persistent-profile local autofill runner:
+     `node ~/repos/skills/scripts/launch-submit-local.mjs apps/<slug> --tier=1`
+     (auto-fills all brand-only fields + logo/OG uploads and pauses for human Sign-in / CAPTCHA / Submit, logging every completion to `apps/<slug>/submissions.json`).
 4. **Anti-Ban, Value-First Community Launch Posts (Day 1–3):**
    - Draft non-promotional, craft-first posts for **2–3 exact subreddits / X / niche forums** where Step 01 proved real user complaints exist (zero ChatGPT hype or spammy emojis).
 

@@ -5,19 +5,18 @@ import { dirname, resolve } from 'node:path';
 
 /**
  * Reusable Zero-Dependency Vite Multi-Route Static SEO, International (`hreflang`),
- * Bing `IndexNow`, & Answer-Engine (`/llms.txt` + `/llms-full.txt`) Pre-Renderer (`studio-pipeline` v7.14).
+ * Bing `IndexNow`, & Answer-Engine (`/llms.txt` + `/llms-full.txt` + Markdown Twins) Pre-Renderer (`studio-pipeline` v7.17).
  *
  * Copy into `<project>/scripts/prerender-routes.mjs` in Step 04 and wire:
  *   "build": "tsc -b && vite build && node scripts/prerender-routes.mjs"
  *
- * v7.14 Upgrades:
- * - Emits `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`
- *   (and `noindex, follow` when `route.noindex === true`), plus `og:image:width`/`height`/`alt`, `twitter:image:alt`, and GTM `preconnect`.
- * - Honest `<lastmod>` / `dateModified` derived from `route.dateModified` -> `config.lastModified` -> `git log -1 --format=%cs -- seo-routes.json`.
- * - Complete JSON-LD: `Organization.logo`, `SoftwareApplication.image`/`screenshot`, `AboutPage` on `/about/`, automatic legal-route exclusion.
- * - Clean internal linking: same-language tool spokes only in `#seo-related-tools`, separate `#seo-locale-switcher` and `#seo-legal-links`,
- *   contextual inline Markdown `[anchor](/path/)` support in `whyBullets` & `faqs`, lazy editorial visual, and `content-visibility: auto`.
- * - Auto-emits `dist/_worker.js` (`www -> apex 301` + `*.pages.dev` `X-Robots-Tag: noindex, nofollow`) and branded `dist/404.html`.
+ * v7.17 Upgrades (AI SEO / GEO):
+ * - Enriches `/llms-full.txt` with GFM `specTable` comparison/spec tables, `sections`, and `tldr` citation capsules.
+ * - Emits per-route token-lean Markdown twins (`dist/index.md` & `dist/<slug>/index.md`) with `<link rel="alternate" type="text/markdown">`
+ *   and `Accept: text/markdown` content negotiation + `Vary: Accept` + `.md` `X-Robots-Tag: noindex, follow` in `dist/_worker.js`.
+ * - Adds `#seo-tldr` answer-first citation capsule + `WebPage` `SpeakableSpecification` JSON-LD on public routes.
+ * - Expands `dist/robots.txt` with `Perplexity-User`, `Claude-SearchBot`, `Claude-User`, `DuckAssistBot`, `MistralAI-User`, and `Amazonbot`.
+ * - Preserves all v7.14–v7.16 gates (`max-image-preview:large`, honest git/config `lastmod`/`dateModified`, `www->apex 301`, lowercase 301, 410 Gone, `pages.dev` noindex, HTTP `Link` canonical).
  */
 
 const cwd = process.cwd();
@@ -53,7 +52,7 @@ function escHtml(str = '') {
 function renderInlineMarkup(str = '') {
   return escHtml(str)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]+)\)/g, (_, label, href) => {
+    .replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, (_, label, href) => {
       const isExternal = /^https?:\/\//i.test(href);
       const rel = isExternal ? ' rel="noopener"' : '';
       return `<a href="${href}"${rel} style="color:inherit;text-decoration:underline;text-underline-offset:3px">${label}</a>`;
@@ -139,6 +138,20 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       potentialAction: {
         '@type': 'UseAction',
         target: canonicalUrl,
+      },
+    });
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.h1 || route.title,
+      description: route.tldr || route.description,
+      inLanguage: routeLang,
+      dateModified: routeLastMod,
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#seo-tldr', '#frequently-asked-questions'],
       },
     });
   }
@@ -232,6 +245,11 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       });
     }
   }
+  const stripInlineMarkup = (str = '') =>
+    String(str)
+      .replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, '$1')
+      .replace(/`([^`]+)`/g, '$1');
+
   if (Array.isArray(route.howToSteps) && route.howToSteps.length > 0) {
     graph.push({
       '@type': 'HowTo',
@@ -240,8 +258,8 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       step: route.howToSteps.map((s, idx) => ({
         '@type': 'HowToStep',
         position: idx + 1,
-        name: typeof s === 'string' ? s : s.name,
-        text: typeof s === 'string' ? s : s.text,
+        name: stripInlineMarkup(typeof s === 'string' ? s : s.name),
+        text: stripInlineMarkup(typeof s === 'string' ? s : s.text),
       })),
     });
   }
@@ -251,8 +269,8 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       inLanguage: routeLang,
       mainEntity: route.faqs.map((f) => ({
         '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+        name: stripInlineMarkup(f.q),
+        acceptedAnswer: { '@type': 'Answer', text: stripInlineMarkup(f.a) },
       })),
     });
   }
@@ -397,8 +415,13 @@ for (const route of config.routes || []) {
       lang: routeLang,
       title: route.h1 || route.title,
       description: route.description,
+      tldr: route.tldr || '',
+      lead: route.lead || '',
       whyBullets: Array.isArray(route.whyBullets) ? route.whyBullets : [],
+      specTable: route.specTable && Array.isArray(route.specTable.headers) ? route.specTable : null,
+      sections: Array.isArray(route.sections) ? route.sections : [],
       faqs: Array.isArray(route.faqs) ? route.faqs : [],
+      dateModified: routeLastMod,
       includeAppSchema: route.includeAppSchema !== false && !legalOrInfo,
     });
   }
@@ -434,6 +457,7 @@ for (const route of config.routes || []) {
   const hasGtmPreconnect = /rel=["']preconnect["'][^>]+googletagmanager\.com/i.test(baseHtml);
   const hasFaviconIcoFile = existsSync(resolve(distDir, 'favicon.ico')) || existsSync(resolve(cwd, 'public', 'favicon.ico'));
   const hasFaviconIcoTag = /href=["']\/favicon\.ico["']/i.test(baseHtml);
+  const routeMdHref = normPath === '/' ? '/index.md' : `${normPath}index.md`;
 
   const headTags = [
     `<title>${escHtml(route.title)}</title>`,
@@ -444,6 +468,9 @@ for (const route of config.routes || []) {
     ...(hasGtmPreconnect ? [] : [`<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />`]),
     ...hreflangTags,
     `<link rel="alternate" type="text/markdown" href="/llms.txt" title="${escHtml(brandName)} LLM &amp; Agent Guide" />`,
+    ...(route.noindex !== true
+      ? [`<link rel="alternate" type="text/markdown" href="${escHtml(routeMdHref)}" title="${escHtml(route.h1 || route.title)} (Markdown)" />`]
+      : []),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="${escHtml(toOgLocale(routeLang))}" />`,
     `<meta property="og:site_name" content="${escHtml(brandName)}" />`,
@@ -607,9 +634,26 @@ for (const route of config.routes || []) {
             .join('')}</ul></nav>`
         : '';
 
+    const howToBlock =
+      Array.isArray(route.howToSteps) && route.howToSteps.length > 0
+        ? `<div id="how-to-use" style="margin:20px 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(
+            route.howToTitle || `How to Use ${route.h1 || brandName}`,
+          )}</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px">${route.howToSteps
+            .map((s) => {
+              const text = typeof s === 'string' ? s : s.text || s.name || '';
+              return `<li>${renderInlineMarkup(text)}</li>`;
+            })
+            .join('')}</ol></div>`
+        : '';
+
     const tabItems = [
       '<a href="#seo-overview" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Overview</a>',
     ];
+    if (howToBlock) {
+      tabItems.push(
+        '<a href="#how-to-use" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">How to Use</a>',
+      );
+    }
     if (specTableBlock) {
       tabItems.push(
         '<a href="#seo-specs" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Specs &amp; Comparison</a>',
@@ -637,28 +681,48 @@ for (const route of config.routes || []) {
     const customEditorial = route.editorialHtml || '';
     const leadBlock =
       route.lead && route.lead !== route.description
-        ? `<p style="margin:0 0 16px;opacity:0.92;font-weight:500">${escHtml(route.lead)}</p>`
+        ? `<p style="margin:0 0 16px;opacity:0.92;font-weight:500">${renderInlineMarkup(route.lead)}</p>`
         : '';
     const sectionsBlock =
       Array.isArray(route.sections) && route.sections.length > 0
         ? route.sections
             .map((sec) => {
-              const paras = Array.isArray(sec.paragraphs)
+              const rawParas = Array.isArray(sec.paragraphs)
                 ? sec.paragraphs
-                    .map((p) => `<p style="margin:0 0 12px;opacity:0.9">${p}</p>`)
-                    .join('')
-                : '';
+                : typeof sec.body === 'string' && sec.body.trim()
+                  ? [sec.body]
+                  : [];
+              const paras = rawParas
+                .map((p) => {
+                  const rendered = /<[a-z][^>]*>/i.test(String(p))
+                    ? String(p).replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, (_, label, href) => {
+                        const isExternal = /^https?:\/\//i.test(href);
+                        const rel = isExternal ? ' rel="noopener"' : '';
+                        return `<a href="${href}"${rel} style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(label)}</a>`;
+                      })
+                    : renderInlineMarkup(p);
+                  return `<p style="margin:0 0 12px;opacity:0.9">${rendered}</p>`;
+                })
+                .join('');
               return `<article style="margin:20px 0 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(sec.heading || '')}</h3>${paras}</article>`;
             })
             .join('')
+        : '';
+    const tldrText = route.tldr || route.description || '';
+    const tldrCapsule = tldrText
+      ? `<aside id="seo-tldr" data-citation-summary="true" aria-label="Quick Summary" style="margin:0 0 16px;padding:12px 14px;border-left:3px solid currentColor;background:rgba(148,163,184,0.08);border-radius:0 8px 8px 0"><p style="margin:0;opacity:0.94">${renderInlineMarkup(tldrText)}</p></aside>`
+      : '';
+    const descAfterTldr =
+      route.tldr && route.description && route.tldr !== route.description
+        ? `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>`
         : '';
     const editorialSection =
       `<section id="seo-editorial" aria-label="Overview, Specifications, and Frequently Asked Questions" style="max-width:960px;margin:48px auto;padding:28px 20px;border-top:1px solid rgba(148,163,184,0.22);font-family:inherit;line-height:1.6;content-visibility:auto;contain-intrinsic-size:auto 900px">` +
       `${breadcrumbHtml}${sectionTabsNav}` +
       `<div id="seo-overview"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 6px">${escHtml(route.h1 || route.title)}</h2>` +
       `${editorialMetaBar}` +
-      `<p style="margin:0 0 16px;opacity:0.88">${escHtml(route.description)}</p>` +
-      `${leadBlock}${whyBlock}${sectionsBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
+      `${tldrCapsule}${descAfterTldr}` +
+      `${leadBlock}${whyBlock}${howToBlock}${sectionsBlock}</div>${editorialVisualBlock}${wrappedSpecTable}${customEditorial}${faqDl}${relatedNav}${localeNav}${legalNav}${studioSiblingsNav}${feedbackBar}</section>`;
     if (emptyEditorialRe.test(html)) {
       html = html.replace(emptyEditorialRe, editorialSection);
     } else {
@@ -772,41 +836,120 @@ const llmsTxt = [
 
 writeFileSync(resolve(distDir, 'llms.txt'), llmsTxt);
 
+function stripHtmlToMarkdown(str = '') {
+  return String(str)
+    .replace(/<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, '[$2]($1)')
+    .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+    .replace(/<(?:strong|b)[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, '**$1**')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapeMdCell(cell = '') {
+  return stripHtmlToMarkdown(cell).replace(/\|/g, '\\|');
+}
+
+function renderSpecTableMarkdown(specTable) {
+  if (!specTable || !Array.isArray(specTable.headers) || specTable.headers.length === 0) return [];
+  const rows = Array.isArray(specTable.rows) ? specTable.rows : [];
+  if (rows.length === 0) return [];
+  const out = [];
+  if (specTable.title) out.push(`### ${specTable.title}`);
+  else out.push('### Specifications & Comparison');
+  out.push('');
+  out.push(`| ${specTable.headers.map(escapeMdCell).join(' | ')} |`);
+  out.push(`| ${specTable.headers.map(() => '---').join(' | ')} |`);
+  for (const row of rows) {
+    if (!Array.isArray(row)) continue;
+    const padded = specTable.headers.map((_, idx) => escapeMdCell(row[idx] ?? ''));
+    out.push(`| ${padded.join(' | ')} |`);
+  }
+  return out;
+}
+
+function renderRouteMarkdownLines(r, headingLevel = '##') {
+  const sub = headingLevel === '#' ? '##' : '###';
+  const block = [`${headingLevel} ${r.title}`, `URL: ${r.url}`, `Last Updated: ${r.dateModified || defaultLastMod}`, ''];
+  if (r.tldr) {
+    block.push(`> **Quick Summary:** ${r.tldr}`, '');
+  }
+  if (r.description && r.description !== r.tldr) {
+    block.push(r.description);
+  }
+  if (r.lead && r.lead !== r.description && r.lead !== r.tldr) {
+    block.push('', r.lead);
+  }
+  if (r.whyBullets.length > 0) {
+    block.push('', `${sub} Why Use This & Technical Advantages`, ...r.whyBullets.map((b) => `- ${b}`));
+  }
+  if (Array.isArray(r.sections) && r.sections.length > 0) {
+    for (const sec of r.sections) {
+      if (sec.heading) block.push('', `${sub} ${sec.heading}`);
+      if (Array.isArray(sec.paragraphs)) {
+        for (const p of sec.paragraphs) {
+          const clean = stripHtmlToMarkdown(p);
+          if (clean) block.push('', clean);
+        }
+      }
+    }
+  }
+  const tableLines = renderSpecTableMarkdown(r.specTable);
+  if (tableLines.length > 0) {
+    block.push('', ...tableLines.map((l) => (headingLevel === '#' && l.startsWith('### ') ? `## ${l.slice(4)}` : l)));
+  }
+  if (r.faqs.length > 0) {
+    block.push(
+      '',
+      `${sub} Frequently Asked Questions`,
+      ...r.faqs.flatMap((f) => [`**Q: ${f.q}**`, `A: ${f.a}`, '']),
+    );
+  }
+  return block;
+}
+
 const llmsFullSections = [
-  `# ${brandName} — Complete Technical Guide, Why It Works & FAQ Reference`,
+  `# ${brandName} — Complete Technical Guide, Specs & FAQ Reference`,
   '',
   `> Canonical Site: ${siteUrl}/ | Concise Agent Index: ${siteUrl}/llms.txt | Agent JSON: ${siteUrl}/.well-known/agent.json`,
   '',
   ...publicToolRoutes
     .filter((r) => r.includeAppSchema)
-    .flatMap((r) => {
-      const block = [`## ${r.title}`, `URL: ${r.url}`, '', r.description];
-      if (r.whyBullets.length > 0) {
-        block.push('', '### Why Use This & Technical Advantages', ...r.whyBullets.map((b) => `- ${b}`));
-      }
-      if (r.faqs.length > 0) {
-        block.push(
-          '',
-          '### Frequently Asked Questions',
-          ...r.faqs.flatMap((f) => [`**Q: ${f.q}**`, `A: ${f.a}`, '']),
-        );
-      }
-      block.push('---', '');
-      return block;
-    }),
+    .flatMap((r) => [...renderRouteMarkdownLines(r, '##'), '---', '']),
 ];
 
 writeFileSync(resolve(distDir, 'llms-full.txt'), llmsFullSections.join('\n'));
+
+// Emit per-route token-lean Markdown twins (`dist/index.md` & `dist/<slug>/index.md`) for Accept: text/markdown & AI retrieval
+for (const r of publicToolRoutes) {
+  const mdLines = [
+    ...renderRouteMarkdownLines(r, '#'),
+    '---',
+    `Canonical HTML: ${r.url} | Site Agent Guide: ${siteUrl}/llms.txt | Full Knowledge Base: ${siteUrl}/llms-full.txt`,
+    '',
+  ];
+  const mdFile =
+    r.path === '/'
+      ? resolve(distDir, 'index.md')
+      : resolve(distDir, r.path.slice(1), 'index.md');
+  mkdirSync(dirname(mdFile), { recursive: true });
+  writeFileSync(mdFile, mdLines.join('\n'));
+}
 
 // Emit `/.well-known/agent.json` (Machine-readable Agent Card + WebMCP tool catalog)
 const wellKnownDir = resolve(distDir, '.well-known');
 mkdirSync(wellKnownDir, { recursive: true });
 const agentJson = {
-  schemaVersion: '1.1',
+  schemaVersion: '1.2',
   name: brandName,
   url: `${siteUrl}/`,
   llmsTxtUrl: `${siteUrl}/llms.txt`,
   llmsFullTxtUrl: `${siteUrl}/llms-full.txt`,
+  markdownNegotiation: true,
   defaultLanguage: defaultLang,
   description: agentCfg.summary || rootRoute.description || '',
   authentication: { type: 'none', loginRequired: false, captcha: false },
@@ -825,58 +968,45 @@ const agentJson = {
     urlParameters: agentCfg.urlParams || [],
   },
   tools: webMcpTools,
-  routes: publicToolRoutes.map(({ path, url, lang, title, description }) => ({ path, url, lang, title, description })),
+  routes: publicToolRoutes.map(({ path, url, lang, title, description }) => ({
+    path,
+    url,
+    markdownUrl: path === '/' ? `${siteUrl}/index.md` : `${siteUrl}${path}index.md`,
+    lang,
+    title,
+    description,
+  })),
 };
 writeFileSync(resolve(wellKnownDir, 'agent.json'), JSON.stringify(agentJson, null, 2));
+
+const AI_AND_SEARCH_BOTS = [
+  '*',
+  'Googlebot',
+  'Bingbot',
+  'DuckDuckBot',
+  'DuckAssistBot',
+  'YandexBot',
+  'BraveBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'Claude-Web',
+  'PerplexityBot',
+  'Perplexity-User',
+  'MistralAI-User',
+  'Amazonbot',
+  'Meta-ExternalAgent',
+  'Google-Extended',
+  'Applebot-Extended',
+];
 
 writeFileSync(
   resolve(distDir, 'robots.txt'),
   [
-    'User-agent: *',
-    'Allow: /',
-    '',
-    'User-agent: Googlebot',
-    'Allow: /',
-    '',
-    'User-agent: Bingbot',
-    'Allow: /',
-    '',
-    'User-agent: DuckDuckBot',
-    'Allow: /',
-    '',
-    'User-agent: YandexBot',
-    'Allow: /',
-    '',
-    'User-agent: BraveBot',
-    'Allow: /',
-    '',
-    'User-agent: OAI-SearchBot',
-    'Allow: /',
-    '',
-    'User-agent: ChatGPT-User',
-    'Allow: /',
-    '',
-    'User-agent: GPTBot',
-    'Allow: /',
-    '',
-    'User-agent: ClaudeBot',
-    'Allow: /',
-    '',
-    'User-agent: Claude-Web',
-    'Allow: /',
-    '',
-    'User-agent: PerplexityBot',
-    'Allow: /',
-    '',
-    'User-agent: Meta-ExternalAgent',
-    'Allow: /',
-    '',
-    'User-agent: Google-Extended',
-    'Allow: /',
-    '',
-    'User-agent: Applebot-Extended',
-    'Allow: /',
-    '',
+    ...AI_AND_SEARCH_BOTS.flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', 'Disallow: /cdn-cgi/', '']),
     `Sitemap: ${siteUrl}/sitemap.xml`,
     `# LLMs-Txt: ${siteUrl}/llms.txt`,
     `# LLMs-Full-Txt: ${siteUrl}/llms-full.txt`,
@@ -909,7 +1039,17 @@ if (isApexCustomDomain) {
       workerPath,
       [
         `const GONE_PATHS = new Set(${JSON.stringify(goneList)});`,
+        "const NOINDEX_MACHINE_PATHS = new Set(['/llms.txt', '/llms-full.txt', '/.well-known/agent.json', '/ads.txt', '/manifest.webmanifest']);",
         'const ASSET_EXT_RE = /\\.[a-z0-9]{1,8}$/i;',
+        'function wantsMarkdown(request, pathname) {',
+        "  if (request.method !== 'GET' && request.method !== 'HEAD') return false;",
+        '  if (ASSET_EXT_RE.test(pathname)) return false;',
+        "  const accept = (request.headers.get('accept') || '').toLowerCase();",
+        "  if (!accept.includes('text/markdown')) return false;",
+        "  const mdIdx = accept.indexOf('text/markdown');",
+        "  const htmlIdx = accept.indexOf('text/html');",
+        '  return htmlIdx === -1 || mdIdx < htmlIdx;',
+        '}',
         'export default {',
         '  async fetch(request, env) {',
         '    const url = new URL(request.url);',
@@ -928,10 +1068,39 @@ if (isApexCustomDomain) {
         "        headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, follow' },",
         '      });',
         '    }',
+        '    if (wantsMarkdown(request, url.pathname)) {',
+        '      const mdUrl = new URL(url.toString());',
+        "      mdUrl.pathname = normalizedPath === '/' ? '/index.md' : normalizedPath + 'index.md';",
+        '      const mdRes = await env.ASSETS.fetch(new Request(mdUrl.toString(), request));',
+        '      if (mdRes.status === 200) {',
+        '        const mdHeaders = new Headers(mdRes.headers);',
+        "        mdHeaders.set('Content-Type', 'text/markdown; charset=utf-8');",
+        "        mdHeaders.set('Vary', 'Accept');",
+        "        mdHeaders.set('X-Robots-Tag', url.hostname.endsWith('.pages.dev') ? 'noindex, nofollow' : 'noindex, follow');",
+        `        mdHeaders.set('Link', '<https://${siteHost}' + normalizedPath + '>; rel="canonical"');`,
+        "        mdHeaders.set('Access-Control-Allow-Origin', '*');",
+        '        return new Response(mdRes.body, { status: 200, headers: mdHeaders });',
+        '      }',
+        '    }',
         '    const res = await env.ASSETS.fetch(request);',
+        '    const headers = new Headers(res.headers);',
         "    if (url.hostname.endsWith('.pages.dev')) {",
-        '      const headers = new Headers(res.headers);',
         "      headers.set('X-Robots-Tag', 'noindex, nofollow');",
+        '      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });',
+        '    }',
+        "    const lowerPath = url.pathname.toLowerCase();",
+        "    if (NOINDEX_MACHINE_PATHS.has(lowerPath) || lowerPath.endsWith('.md')) {",
+        "      headers.set('X-Robots-Tag', 'noindex, follow');",
+        "      if (lowerPath.endsWith('.md')) {",
+        "        headers.set('Content-Type', 'text/markdown; charset=utf-8');",
+        "        headers.set('Access-Control-Allow-Origin', '*');",
+        '      }',
+        '      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });',
+        '    }',
+        "    const ct = (res.headers.get('content-type') || '').toLowerCase();",
+        "    if (res.status === 200 && ct.includes('text/html') && !ASSET_EXT_RE.test(url.pathname)) {",
+        `      headers.set('Link', '<https://${siteHost}' + normalizedPath + '>; rel="canonical"');`,
+        "      headers.set('Vary', 'Accept');",
         '      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });',
         '    }',
         '    return res;',

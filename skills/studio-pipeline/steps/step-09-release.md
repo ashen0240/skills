@@ -9,12 +9,13 @@ Present a single crisp Go-Live Summary:
 1. **Staging App & Visual Gallery:** Live `https://<project-name>.pages.dev` (or Hub preview URL) + `08-QA-Visual-Gallery.pdf`.
 2. **Cutover Mode Approval:**
    - **Mode A (Default — Existing Live Hub `.com` Subfolder `<hub>.com/<tool-slug>/`):** **`$0` domain spend, `0` new DNS/GA4/GSC setup!** Founder approves merging/deploying `/<tool-slug>/` + its `5–15` sub-spokes directly onto the live Hub `.com` (immediately inheriting the Hub's `DR`, GA4 property, GSC verification, and active header-bidding ad stack!).
-   - **Mode B (Bootstrapping One of Our 2–4 Core Hub `.com`s or Approved Breakout Standalone `.com`):** Founder buys `<domain>.com` on **Cloudflare Registrar** (~`$10.44/yr`), attaches apex + `www -> apex` HTTPS + Cloudflare Email Routing, creates the Hub's GA4 Property under `ashen0246@gmail.com`, and deploys with `VITE_SITE_URL=https://<domain>.com` + `VITE_GA_MEASUREMENT_ID=G-...`.
+   - **Mode B (Bootstrapping One of Our 2–4 Core Hub `.com`s or Approved Breakout Standalone `.com`):** Founder buys `<domain>.com` on an **independent registrar** (default: **Porkbun** `~$11/yr`, or Namecheap / Spaceship — **NEVER Cloudflare Registrar** so domain ownership stays decoupled from hosting), points the domain's nameservers to Cloudflare for DNS + Pages hosting + Cloudflare Email Routing, creates the GA4 Property under `ashen0246@gmail.com`, and deploys with `VITE_SITE_URL=https://<domain>.com` + `VITE_GA_MEASUREMENT_ID=G-...`.
+3. **Cloudflare Hosting Account Placement (from Step 03A Risk Check):** Confirm whether this product deploys to the **Main Studio Cloudflare Account** (`da317bf0f09554a6e1d17b319533608f` — default for clean 100% client-side static tools) or requires an **Isolated Account / Alternate Host** (required if any Step 03A abuse/DMCA/proxy/ownership risk trigger fired).
 
-## Actions (Once `.com` Is Purchased)
-1. **Custom DNS, Forced HTTPS & Email Routing:**
-   - Attach `<domain>.com` and `www.<domain>.com` (with canonical `www -> apex` redirect + forced HTTPS) to the Cloudflare Pages project (`main` auto-deploy).
-   - Enable **Cloudflare Email Routing** (`feedback@<domain>.com` & `support@<domain>.com` -> central Gmail) + SPF/DKIM/DMARC if Resend outbound email is active.
+## Actions (Once `.com` Is Purchased at Independent Registrar & Pointed to Cloudflare NS)
+1. **Custom DNS, Forced HTTPS, `email_obfuscation: off` & Email Routing (`setup-seo-dns.mjs`):**
+   - Add `<domain>.com` as a zone in Cloudflare, update the nameservers at the independent registrar (Porkbun/Namecheap) to Cloudflare's assigned NS pair, and attach `<domain>.com` and `www.<domain>.com` (with canonical `www -> apex` redirect + forced HTTPS) to the Cloudflare Pages project (`main` auto-deploy).
+   - Enable **Cloudflare Email Routing** (`hello@<domain>.com` -> `ashen0246@gmail.com`) + SPF/DKIM/`_dmarc` TXT, and **disable Cloudflare `email_obfuscation` (`off`)** via `setup-seo-dns.mjs` so Cloudflare never injects `/cdn-cgi/l/email-protection` links (which trigger Google Search Console 404s).
 2. **Google Analytics 4 (GA4-Only) Property Creation & Env Cutover:**
    - Create a dedicated **GA4 Property** for `<domain>.com` under `ashen0246@gmail.com` (**do NOT enable Cloudflare Web Analytics**).
    - Set `VITE_SITE_URL=https://<domain>.com` and `VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX` in Cloudflare Pages production env vars, run `VITE_SITE_URL=https://<domain>.com VITE_GA_MEASUREMENT_ID=G-... npm run build` (so `scripts/prerender-routes.mjs` regenerates `.com` canonicals, `/llms.txt`, `/.well-known/agent.json`, `sitemap.xml`, `robots.txt`, and `https://<domain>.com/og-image.png`), and deploy to production.

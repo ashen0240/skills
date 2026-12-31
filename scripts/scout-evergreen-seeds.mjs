@@ -2,50 +2,52 @@
 /**
  * scout-evergreen-seeds.mjs — Pure Random-Dictionary, Traffic-First ($0/mo) Evergreen Miner (Track B).
  *
- * ZERO vertical boxes, ZERO positive tool-word steering ("calculator"/"converter"), ZERO post-Bing noise filtering.
+ * Uses Google Ads Keyword Planner API v26 (`KeywordPlanIdeaService.GenerateKeywordIdeas`) via
+ * `studio-seo-bot` Service Account (`config/remote-hubs.json` -> `googleAds.customerId`) for EXACT
+ * Google US monthly search volumes, 12-month trends, competition index, and CPC — zero Bing proxy math!
  *
- * Threshold Derivation (Why --min-bing-exact=3000 primary / 12,000 cluster?):
+ * Threshold Derivation (Why --min-monthly-searches=15000 primary / 75,000 cluster?):
  *   - Studio Core Business Model absolute minimum (Easy SERP, Day-1 Stripe Pass, No AIO):
  *       $30/day = $900/mo ÷ $0.12/visit = 7,500 site visits/mo
  *       7,500 visits/mo ÷ 10% Top-3 CTR = 75,000 Google cluster searches/mo
- *   - Bing Webmaster API returns 90-day US exact impressions (~5%–8.3% of US Google volume):
- *       Est. Monthly Google Searches = (Bing 90d Exact / 3 months) × (12x to 20x) = Bing 90d Exact × (4 to 6.7)
- *   - Working backwards from 75,000 Google searches/mo:
- *       Combined cluster floor (primary + 3–5 sub-keywords) = 75,000 ÷ 6.7 ≈ 11,200 → ≥ 12,000 Bing 90d exact
- *       Single primary keyword floor (25%–50% of cluster)   = ≥ 3,000 Bing 90d exact (~12k–20k/mo on 1 term alone)
- *       (If Google AIO appears at 4% CTR, cluster floor is 2.5x higher: ≥ 30,000 Bing 90d exact.
- *        Repeat-habit daily games are exempt down to ≥ 1,500 Bing 90d exact due to direct return visits.)
+ *   - Single primary keyword floor (20%–50% of cluster) = ≥ 15,000 Google US monthly searches
+ *     (If Google AIO appears at 4% CTR, cluster floor is 2.5x higher: ≥ 187,500/mo.
+ *      Repeat-habit daily games are exempt down to ≥ 7,500/mo due to direct return visits.)
  *
  * Rate-Limit Resilience:
- *   - Adaptive RatePacer (AIMD): honors Retry-After, retries 429/503/ThrottleUser/ThrottleIP with exponential
- *     jitter backoff, automatically slows down global pacing whenever retries occur, and trips a circuit
- *     breaker on sustained throttling instead of hammering endpoints.
- *   - 24h local Bing disk cache (`/tmp/bing-kw-cache.json`) eliminates duplicate Bing quota burn.
+ *   - GoogleAdsPacer enforces KeywordPlanIdeaService's 1 QPS cap (default 0.85 QPS), retries
+ *     429/503/RESOURCE_EXHAUSTED with exponential jitter backoff, and trips a circuit breaker on
+ *     sustained throttling.
+ *   - 24h local disk cache (`/tmp/google-ads-kw-cache.json`) eliminates duplicate API calls.
  *
  * Usage:
  *   node scripts/scout-evergreen-seeds.mjs --out=/tmp/evergreen-traffic-seeds.json
- *   node scripts/scout-evergreen-seeds.mjs --batch-size=30 --min-bing-exact=3000 --target=40 --max-batches=4
- *   node scripts/scout-evergreen-seeds.mjs --drill="roblox" --min-bing-exact=3000 --out=/tmp/evergreen-drill.json
+ *   node scripts/scout-evergreen-seeds.mjs --batch-size=30 --min-monthly-searches=15000 --target=40 --max-batches=4
+ *   node scripts/scout-evergreen-seeds.mjs --drill="roblox" --min-monthly-searches=15000 --out=/tmp/evergreen-drill.json
  */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  GoogleAdsPacer,
+  generateKeywordIdeas,
+  resolveGoogleAdsCustomerId,
+} from './lib/google-ads-keywords.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const BING_API_KEY = (process.env.BING_WEBMASTER_API_KEY || '').trim();
 const DEFAULT_DICT_PATH = path.join(__dirname, 'data', 'english-20k-clean.txt');
-const DEFAULT_CACHE_PATH = '/tmp/bing-kw-cache.json';
+const DEFAULT_CACHE_PATH = '/tmp/google-ads-kw-cache.json';
 const CACHE_TTL_MS = 24 * 3600_000;
 const STOPWORDS = new Set(['a', 'an', 'the', 'to', 'for', 'of', 'in', 'on', 'with', 'and', 'or', 'free', 'online', 'tool']);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-class AdaptivePacer {
-  constructor(name, { initialQps = 0.5, minQps = 0.05, maxRetries = 3, breakerThreshold = 5 } = {}) {
+class AutocompletePacer {
+  constructor(name, { initialQps = 1.5, minQps = 0.1, maxRetries = 3, breakerThreshold = 5 } = {}) {
     this.name = name;
     this.qps = initialQps;
     this.minQps = minQps;
@@ -67,45 +69,31 @@ class AdaptivePacer {
     if (waitMs > 0) await sleep(waitMs);
   }
 
-  async fetchJson(url, timeoutMs = 8000) {
+  async fetchJson(url, timeoutMs = 6000) {
     if (this.tripped) return { ok: false, status: 429, error: `${this.name}: circuit breaker tripped`, data: null };
-
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       await this.waitForSlot();
       try {
         const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-        const text = await res.text();
-        const isBingThrottle = /ThrottleUser|ThrottleIP/i.test(text);
-
-        if (res.status === 429 || res.status === 503 || isBingThrottle) {
+        if (res.status === 429 || res.status === 503) {
           this.throttledHits++;
-          // Slow down global pace by 10% on every rate-limit hit
-          this.qps = Math.max(this.minQps, Number((this.qps * 0.9).toFixed(4)));
+          this.qps = Math.max(this.minQps, Number((this.qps * 0.85).toFixed(4)));
           if (attempt < this.maxRetries) {
             this.retries++;
-            const retryAfterSec = Number(res.headers.get('retry-after') || 0);
-            const backoffMs = retryAfterSec > 0
-              ? Math.min(10000, retryAfterSec * 1000)
-              : Math.min(8000, 1000 * (2 ** attempt) + Math.floor(Math.random() * 400));
-            await sleep(backoffMs);
+            await sleep(Math.min(8000, 1000 * (2 ** attempt) + Math.floor(Math.random() * 400)));
             continue;
           }
           this.consecutiveHardFails++;
           if (this.consecutiveHardFails >= this.breakerThreshold) this.tripped = true;
-          return { ok: false, status: res.status, error: isBingThrottle ? 'Bing Throttle' : `HTTP ${res.status}`, data: null };
-        }
-
-        if (!res.ok) {
           return { ok: false, status: res.status, error: `HTTP ${res.status}`, data: null };
         }
-
-        const data = JSON.parse(text);
+        if (!res.ok) return { ok: false, status: res.status, error: `HTTP ${res.status}`, data: null };
+        const data = await res.json();
         this.consecutiveHardFails = 0;
         return { ok: true, status: res.status, error: null, data };
       } catch (err) {
         if (attempt < this.maxRetries) {
           this.retries++;
-          this.qps = Math.max(this.minQps, Number((this.qps * 0.9).toFixed(4)));
           await sleep(800 * (attempt + 1));
           continue;
         }
@@ -132,20 +120,23 @@ function parseArgs(argv) {
     drill: null,
     drillMinFreq: 25,
     drillBigrams: null,
-    drillBingLimit: 40,
+    drillSeedLimit: 40,
     dictPath: DEFAULT_DICT_PATH,
     cachePath: DEFAULT_CACHE_PATH,
     noCache: false,
     cursorPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_DICT_CURSOR.json'),
     noCursor: false,
-    qps: 0.5, // Default 0.5 QPS (1 request every 2s); auto-slows 10% on any rate-limit hit
+    qps: 0.85, // KeywordPlanIdeaService hard cap is 1 QPS
     batchSize: 30,
     maxBatches: 4,
     target: 40,
-    minBingExact: 3000,
+    minMonthlySearches: 15000,
+    vaultFloor: 5000,
     maxResults: 120,
-    concurrency: 2,
+    pageSize: 10000,
     ledgerPath: path.join(os.homedir(), 'repos', 'web-apps', 'STUDIO_IDEA_LEDGER.jsonl'),
+    keywordsVaultPath: path.join(os.homedir(), 'repos', 'web-apps', 'data', 'STUDIO_KEYWORDS.jsonl'),
+    noKeywordsVault: false,
     out: null,
   };
   for (const arg of argv.slice(2)) {
@@ -157,8 +148,8 @@ function parseArgs(argv) {
       opts.drillMinFreq = Math.max(5, Number(arg.split('=')[1]) || 25);
     } else if (arg.startsWith('--drill-bigrams=')) {
       opts.drillBigrams = Math.max(10, Number(arg.split('=')[1]) || 60);
-    } else if (arg.startsWith('--drill-bing-limit=')) {
-      opts.drillBingLimit = Math.max(10, Number(arg.split('=')[1]) || 40);
+    } else if (arg.startsWith('--drill-limit=') || arg.startsWith('--drill-bing-limit=')) {
+      opts.drillSeedLimit = Math.max(10, Number(arg.split('=')[1]) || 40);
     } else if (arg.startsWith('--dict=')) {
       opts.dictPath = arg.slice('--dict='.length).trim();
     } else if (arg === '--no-cache') {
@@ -168,30 +159,33 @@ function parseArgs(argv) {
     } else if (arg === '--no-cursor') {
       opts.noCursor = true;
     } else if (arg.startsWith('--qps=')) {
-      opts.qps = Math.max(0.05, Number(arg.split('=')[1]) || 0.5);
+      opts.qps = Math.min(0.95, Math.max(0.1, Number(arg.split('=')[1]) || 0.85));
     } else if (arg.startsWith('--batch-size=')) {
       opts.batchSize = Math.max(5, Number(arg.split('=')[1]) || 30);
     } else if (arg.startsWith('--max-batches=')) {
       opts.maxBatches = Math.max(1, Math.min(10, Number(arg.split('=')[1]) || 4));
     } else if (arg.startsWith('--target=')) {
       opts.target = Math.max(1, Number(arg.split('=')[1]) || 40);
+    } else if (arg.startsWith('--min-monthly-searches=')) {
+      opts.minMonthlySearches = Number(arg.split('=')[1]) || 15000;
     } else if (arg.startsWith('--min-bing-exact=')) {
-      opts.minBingExact = Number(arg.split('=')[1]) || 3000;
+      // Backwards-compatible alias: convert legacy Bing 90d exact floor to Google monthly (~5x)
+      opts.minMonthlySearches = (Number(arg.split('=')[1]) || 3000) * 5;
     } else if (arg.startsWith('--max=')) {
       opts.maxResults = Number(arg.split('=')[1]) || 120;
-    } else if (arg.startsWith('--concurrency=')) {
-      opts.concurrency = Math.max(1, Math.min(8, Number(arg.split('=')[1]) || 2));
+    } else if (arg.startsWith('--page-size=')) {
+      opts.pageSize = Math.max(20, Math.min(10000, Number(arg.split('=')[1]) || 10000));
     } else if (arg.startsWith('--ledger=')) {
       opts.ledgerPath = arg.slice('--ledger='.length).trim();
+    } else if (arg.startsWith('--keywords-vault=')) {
+      opts.keywordsVaultPath = arg.slice('--keywords-vault='.length).trim();
+    } else if (arg === '--no-keywords-vault') {
+      opts.noKeywordsVault = true;
     } else if (arg.startsWith('--out=')) {
       opts.out = arg.slice('--out='.length).trim();
     }
   }
   return opts;
-}
-
-function isoDateDaysAgo(days) {
-  return new Date(Date.now() - days * 86400_000).toISOString().slice(0, 10);
 }
 
 function normKey(q) {
@@ -200,7 +194,7 @@ function normKey(q) {
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, ' ')
       .split(/\s+/)
-      .filter((t) => t.length > 1 && !STOPWORDS.has(t))
+      .filter((t) => t.length > 1 && !STOPWORDS.has(t)),
   )].sort().join(' ');
 }
 
@@ -246,6 +240,21 @@ function loadBlockedLedgerSet(ledgerPath) {
     }
   }
   return blocked;
+}
+
+function loadKeywordsVaultSet(vaultPath) {
+  const set = new Set();
+  if (!vaultPath || !fs.existsSync(vaultPath)) return set;
+  try {
+    const lines = fs.readFileSync(vaultPath, 'utf8').split('\n').filter(Boolean);
+    for (const line of lines) {
+      try {
+        const row = JSON.parse(line);
+        if (row.kw) set.add(String(row.kw).toLowerCase().trim());
+      } catch {}
+    }
+  } catch {}
+  return set;
 }
 
 // Partition the sorted A-Z dictionary into 4 equal quartiles (Q1 a-d, Q2 d-l, Q3 l-r, Q4 r-z)
@@ -314,7 +323,6 @@ function saveCursor(cursorPath, cursor) {
 }
 
 function drawFromFourCursors(quartiles, cursor, batchSize) {
-  // If all 4 quartiles finished, wrap cleanly to next cycle
   if (cursor.cursors.every((c, i) => c.offset >= quartiles[i].words.length)) {
     cursor.cycle += 1;
     cursor.cursors.forEach((c) => { c.offset = 0; });
@@ -366,41 +374,44 @@ function getCommonBigrams(dictWords, minFreq) {
 }
 
 async function main() {
-  if (!BING_API_KEY) {
-    console.error('❌ BING_WEBMASTER_API_KEY is not set in environment.');
+  const opts = parseArgs(process.argv);
+
+  let customerId;
+  try {
+    customerId = await resolveGoogleAdsCustomerId();
+  } catch (err) {
+    console.error(`❌ Google Ads API unavailable: ${err.message}`);
     process.exit(1);
   }
 
-  const opts = parseArgs(process.argv);
   const blockedLedger = loadBlockedLedgerSet(opts.ledgerPath);
+  const vaultKeywords = (!opts.noKeywordsVault && opts.keywordsVaultPath)
+    ? loadKeywordsVaultSet(opts.keywordsVaultPath)
+    : new Set();
+  let vaultKeywordsAdded = 0;
   const cache = opts.noCache ? {} : loadCache(opts.cachePath);
-  const bingPacer = new AdaptivePacer('bing', { initialQps: opts.qps, minQps: 0.05 });
-  const acPacer = new AdaptivePacer('google_autocomplete', { initialQps: opts.qps, minQps: 0.05 });
+  const adsPacer = new GoogleAdsPacer({ initialQps: opts.qps, minQps: 0.1 });
+  const acPacer = new AutocompletePacer('google_autocomplete', { initialQps: 1.5, minQps: 0.1 });
 
   let cacheHits = 0;
   let cacheDirty = false;
 
-  async function fetchBingRelated(word) {
+  async function fetchGoogleKeywordIdeasForWord(word) {
     if (!opts.noCache && cache[word]) {
       cacheHits++;
       return { word, error: null, items: cache[word].items };
     }
-    const startDate = isoDateDaysAgo(90);
-    const endDate = isoDateDaysAgo(1);
-    const url = `https://ssl.bing.com/webmaster/api.svc/json/GetRelatedKeywords?q=${encodeURIComponent(word)}&country=us&language=en-US&startDate=${startDate}&endDate=${endDate}&apikey=${encodeURIComponent(BING_API_KEY)}`;
-    const res = await bingPacer.fetchJson(url, 8000);
+    const res = await generateKeywordIdeas([word], {
+      lang: 'en',
+      pageSize: opts.pageSize,
+      pacer: adsPacer,
+    });
     if (!res.ok) return { word, error: res.error, items: [] };
-    const rows = Array.isArray(res.data?.d) ? res.data.d : [];
-    const items = rows.map((r) => ({
-      query: String(r.Query || '').trim().toLowerCase(),
-      bing90dExact: Number(r.Impressions || 0),
-      bing90dBroad: Number(r.BroadImpressions || 0),
-    }));
     if (!opts.noCache) {
-      cache[word] = { ts: Date.now(), items };
+      cache[word] = { ts: Date.now(), items: res.items };
       cacheDirty = true;
     }
-    return { word, error: null, items };
+    return { word, error: null, items: res.items };
   }
 
   async function fetchGoogleAutocomplete(prefix) {
@@ -411,33 +422,26 @@ async function main() {
   }
 
   let dict = [];
-  let topHalf = [];
-  let bottomHalf = [];
   if (!opts.words || opts.drill) {
     if (!fs.existsSync(opts.dictPath)) {
       console.error(`❌ Dictionary file not found: ${opts.dictPath}`);
       process.exit(1);
     }
     dict = fs.readFileSync(opts.dictPath, 'utf8').split(/\r?\n/).map((w) => w.trim()).filter(Boolean);
-    const splitIdx = Math.floor(dict.length * 0.55);
-    topHalf = dict.slice(0, splitIdx);
-    bottomHalf = dict.slice(splitIdx);
   }
 
   let drillMeta = null;
   if (opts.drill) {
     let bigrams = getCommonBigrams(dict, opts.drillMinFreq);
     if (opts.drillBigrams && opts.drillBigrams < bigrams.length) {
-      // Shuffle and slice if a cap was requested
       bigrams = [...bigrams].sort(() => Math.random() - 0.5).slice(0, opts.drillBigrams);
     }
-    // Pace Google Autocomplete at concurrency=3 with adaptive slowdown on any 429
     const acLists = await mapPool(bigrams, 3, (bg) => fetchGoogleAutocomplete(`${opts.drill} ${bg}`));
     const seenChild = new Set();
     const childSeeds = [];
-    for (let rank = 0; rank < 3 && childSeeds.length < opts.drillBingLimit; rank++) {
+    for (let rank = 0; rank < 3 && childSeeds.length < opts.drillSeedLimit; rank++) {
       for (const list of acLists) {
-        if (childSeeds.length >= opts.drillBingLimit) break;
+        if (childSeeds.length >= opts.drillSeedLimit) break;
         const phrase = list[rank];
         if (!phrase || seenChild.has(phrase) || phrase === opts.drill) continue;
         seenChild.add(phrase);
@@ -447,9 +451,10 @@ async function main() {
     opts.words = childSeeds;
     drillMeta = {
       rootWord: opts.drill,
+      drillDepth: opts.drill.split(/\s+/).length + 1,
       commonBigramsQueried: bigrams.length,
       autocompletePhrasesFound: new Set(acLists.flat()).size,
-      childSeedsSentToBing: childSeeds.length,
+      childSeedsSentToGoogleAds: childSeeds.length,
       autocompletePacer: acPacer.stats(),
     };
   }
@@ -467,7 +472,7 @@ async function main() {
   const maxLoops = opts.words ? 1 : opts.maxBatches;
 
   for (let b = 0; b < maxLoops; b++) {
-    if (bingPacer.tripped) break;
+    if (adsPacer.tripped) break;
     batchesRun++;
 
     let batchWords;
@@ -476,7 +481,6 @@ async function main() {
     } else if (useCursor) {
       batchWords = drawFromFourCursors(quartiles, cursor, opts.batchSize);
     } else {
-      // Ephemeral 4-quartile draw when --no-cursor is passed
       const tempCursor = loadCursor(null, quartiles);
       tempCursor.cursors.forEach((c) => { c.offset = Math.floor(Math.random() * Math.max(1, c.size - opts.batchSize)); });
       batchWords = drawFromFourCursors(quartiles, tempCursor, opts.batchSize);
@@ -484,7 +488,13 @@ async function main() {
 
     wordsPolled.push(...batchWords);
 
-    const responses = await mapPool(batchWords, opts.concurrency, fetchBingRelated);
+    // Sequential through GoogleAdsPacer (1 QPS hard cap on KeywordPlanIdeaService)
+    const responses = [];
+    for (const w of batchWords) {
+      if (adsPacer.tripped) break;
+      responses.push(await fetchGoogleKeywordIdeasForWord(w));
+    }
+
     for (const res of responses) {
       if (res.error) {
         errors++;
@@ -492,7 +502,33 @@ async function main() {
       }
       for (const item of res.items) {
         totalRaw++;
-        if (!item.query || item.bing90dExact < opts.minBingExact) continue;
+
+        // Append every scraped keyword >= 5,000 Google monthly searches to the studio keywords vault
+        if (item.query && item.avgMonthlySearches >= opts.vaultFloor && opts.keywordsVaultPath && !opts.noKeywordsVault) {
+          const lk = item.query.trim().toLowerCase();
+          if (!vaultKeywords.has(lk)) {
+            vaultKeywords.add(lk);
+            vaultKeywordsAdded++;
+            const row = {
+              kw: lk,
+              seed: res.word,
+              source: 'google_ads',
+              googleMonthlySearches: item.avgMonthlySearches,
+              competition: item.competition,
+              competitionIndex: item.competitionIndex,
+              cpcLowUsd: item.lowTopOfPageBidUsd,
+              cpcHighUsd: item.highTopOfPageBidUsd,
+              trend3mPct: item.trend3mPct,
+              date: new Date().toISOString().slice(0, 10),
+            };
+            try {
+              fs.mkdirSync(path.dirname(opts.keywordsVaultPath), { recursive: true });
+              fs.appendFileSync(opts.keywordsVaultPath, JSON.stringify(row) + '\n');
+            } catch {}
+          }
+        }
+
+        if (!item.query || item.avgMonthlySearches < opts.minMonthlySearches) continue;
 
         const nk = normKey(item.query);
         if (blockedLedger.has(item.query) || (nk && blockedLedger.has(nk))) {
@@ -502,27 +538,29 @@ async function main() {
 
         const existing = merged.get(item.query);
         if (existing) {
-          existing.bing90dExact = Math.max(existing.bing90dExact, item.bing90dExact);
-          existing.bing90dBroad = Math.max(existing.bing90dBroad, item.bing90dBroad);
+          existing.googleMonthlySearches = Math.max(existing.googleMonthlySearches, item.avgMonthlySearches);
           if (!existing.fromWords.includes(res.word)) existing.fromWords.push(res.word);
         } else {
-          const estGoogleMonthlyLow = Math.round(item.bing90dExact * 4);
-          const estGoogleMonthlyHigh = Math.round(item.bing90dExact * 6.7);
           merged.set(item.query, {
             query: item.query,
             fromWords: [res.word],
-            bing90dExact: item.bing90dExact,
-            bing90dBroad: item.bing90dBroad,
-            estGoogleMonthlyLow,
-            estGoogleMonthlyHigh,
+            googleMonthlySearches: item.avgMonthlySearches,
+            competition: item.competition,
+            competitionIndex: item.competitionIndex,
+            cpcLowUsd: item.lowTopOfPageBidUsd,
+            cpcHighUsd: item.highTopOfPageBidUsd,
+            trend3mPct: item.trend3mPct,
           });
         }
       }
     }
 
-    // Save 4 cursors after each completed batch so progress is preserved even if a later batch trips
-    if (useCursor && !bingPacer.tripped) {
+    if (useCursor && !adsPacer.tripped) {
       saveCursor(opts.cursorPath, cursor);
+    }
+    if (cacheDirty) {
+      saveCache(opts.cachePath, cache);
+      cacheDirty = false;
     }
 
     if (merged.size >= opts.target) break;
@@ -532,7 +570,7 @@ async function main() {
 
   const perWordCount = {};
   const ranked = [...merged.values()]
-    .sort((a, b) => b.bing90dExact - a.bing90dExact)
+    .sort((a, b) => b.googleMonthlySearches - a.googleMonthlySearches)
     .filter((item) => {
       const w = item.fromWords[0];
       perWordCount[w] = (perWordCount[w] || 0) + 1;
@@ -557,21 +595,24 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     track: 'B_EVERGREEN',
-    source: opts.drill ? 'bigram_drill_bing_unfiltered' : '4_quartile_dictionary_bing_unfiltered',
+    provider: 'google_ads_keyword_planner',
+    customerId,
+    source: opts.drill ? 'bigram_drill_google_ads_unfiltered' : '4_quartile_dictionary_google_ads_unfiltered',
     drill: drillMeta,
     dictionarySize: dict.length,
     dictionaryProgress: dictProgress,
-    minBing90dExact: opts.minBingExact,
-    clusterFloorBing90dExact: 12000,
+    minGoogleMonthlySearches: opts.minMonthlySearches,
+    clusterFloorGoogleMonthlySearches: 75000,
     batchesRun,
     wordsPolled,
     pacer: {
-      bing: bingPacer.stats(),
+      googleAds: adsPacer.stats(),
       cacheHits,
     },
     counts: {
       wordsSampled: wordsPolled.length,
       rawExpanded: totalRaw,
+      newKeywordsVaultAdded: vaultKeywordsAdded,
       ledgerSkipped,
       qualifiedAboveFloor: ranked.length,
       errors,
@@ -583,18 +624,23 @@ async function main() {
   if (opts.out) {
     fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
     fs.writeFileSync(opts.out, json);
-    console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minBingExact} Bing 90d exact (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
+    console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minMonthlySearches.toLocaleString()} Google monthly searches (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
+    if (opts.keywordsVaultPath && !opts.noKeywordsVault) {
+      console.log(`🔑 Keywords Vault: ${vaultKeywordsAdded} new keywords (>=${opts.vaultFloor.toLocaleString()}/mo) appended to ${opts.keywordsVaultPath}`);
+    }
     if (dictProgress) {
       const qStr = dictProgress.cursors.map((c) => `${c.id}(${c.range}): ${c.offset}/${c.size}`).join(', ');
       console.log(`📖 Dictionary progress: ${dictProgress.offset.toLocaleString()} / ${dictProgress.dictionarySize.toLocaleString()} (${dictProgress.percentComplete}%, Cycle ${dictProgress.cycle}) [${qStr}]`);
     }
-    console.log(JSON.stringify({ ...report.counts, pacer: report.pacer }, null, 2));
+    if (adsPacer.throttledHits > 0 || adsPacer.tripped) {
+      console.log(`⚠️ Google Ads pacer: throttled=${adsPacer.throttledHits}, retries=${adsPacer.retries}, finalQps=${adsPacer.qps}, tripped=${adsPacer.tripped}`);
+    }
   } else {
     console.log(json);
   }
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.error('❌ scout-evergreen-seeds failed:', err);
   process.exit(1);
 });

@@ -32,12 +32,12 @@ Every app copies `~/repos/skills/scripts/templates/studioTelemetry.ts` to `src/l
 - **Missing-Feature Signal Hygiene:** When a user drops or selects an unsupported file format, emit `trackFeatureError('<feature>', { error_code: 'unsupported_ext_<ext>', recoverable: true })` (lowercase extension only, max 10 alphanumeric chars, **never** the filename).
 
 ### Canonical 10 Events
-1. `app_open` (`route`, `viewport_class`, `is_webview`, `has_shared_params`)
-2. `input_loaded` (`input_source`, `feature_name`, `route`)
-3. `feature_used` (`feature_name`, `input_mode`, `is_sample`, `ms_to_first_action`, `route`)
-4. `output_exported` (**Key Event**) (`feature_name`, `output_format`, `ms_since_load`, `is_sample`, `route`)
+1. `app_open` (`route`, `viewport_class`, `is_webview`, `is_bot`, `has_shared_params`)
+2. `input_loaded` (**Key Event**, `ONCE_PER_SESSION`) (`input_source`, `feature_name`, `route`)
+3. `feature_used` (**Key Event**, `ONCE_PER_SESSION`) (`feature_name`, `input_mode`, `is_sample`, `ms_to_first_action`, `route`)
+4. `output_exported` (**Key Event**, `ONCE_PER_EVENT`) (`feature_name`, `output_format`, `ms_since_load`, `is_sample`, `route`)
 5. `feature_error` (`feature_name`, `error_code`, `recoverable`, `route`)
-6. `ui_friction` (`friction_kind`, `target_id`, `route`, `viewport_class`)
+6. `ui_friction` (`friction_kind`, `target_id`, `feature_name`, `route`, `viewport_class`)
 7. `web_vital` (`metric_name`, `metric_value`, `metric_rating`, `viewport_class`)
 8. `sibling_link_clicked` (`target_domain`, `route`)
 9. `consent_updated` (`consent_choice`, `route`)
@@ -47,9 +47,9 @@ Every app copies `~/repos/skills/scripts/templates/studioTelemetry.ts` to `src/l
 
 ## 3. Zero-Click GA4 Schema & Dashboard Auto-Registration (`sync-seo-google.mjs`)
 
-Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **Step 11** automatically provisions **all 15 Event-Scoped Custom Dimensions**, **all 3 Event-Scoped Custom Metrics**, **`output_exported` Key Event**, GSC verification + sitemap submission, `Studio Observability Hub` Sheet row, **AND** auto-registers the product into `apps/web-studio-operations/src/config/products.json`:
+Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **Step 11** automatically provisions **all 16 Event-Scoped Custom Dimensions**, **all 3 Event-Scoped Custom Metrics**, **all 3 canonical Key Events** (`output_exported`, `input_loaded`, `feature_used`), GSC verification + sitemap submission, `Studio Observability Hub` Sheet row, **AND** auto-registers the product into `apps/web-studio-operations/src/config/products.json`:
 
-### A. 15 Canonical Event-Scoped Custom Dimensions
+### A. 16 Canonical Event-Scoped Custom Dimensions
 1. `feature_name`
 2. `input_source`
 3. `output_format`
@@ -63,8 +63,9 @@ Running **`node ~/repos/skills/scripts/sync-seo-google.mjs apps/<slug>`** in **S
 11. `route`
 12. `viewport_class`
 13. `is_webview` *(Display Name: `"In App WebView"` — no hyphens per GA4 Admin API rule)*
-14. `input_mode`
-15. `is_sample`
+14. `is_bot` *(Display Name: `"Is Automated Bot"` — zero-WebGL `<0.1ms` stealth-headless detector flagging `navigator.webdriver`, automation globals, empty `navigator.languages`, `hardwareConcurrency === 0`, `outerWidth === 0`, Linux `1600x1200` Xvfb, `800x600`/`1024x1024`, and spoofed mobile-on-desktop; never suppresses GA4 events client-side — powers `Bot Traffic %` and Product debotting in `Web Studio Operations`)*
+15. `input_mode`
+16. `is_sample`
 
 ### B. 3 Canonical Event-Scoped Custom Metrics
 1. `ms_to_first_action` (`MILLISECONDS`)
