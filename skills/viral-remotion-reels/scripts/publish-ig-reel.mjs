@@ -4,7 +4,7 @@
  *
  * Capabilities:
  *  1. `--dry-run`: Full preflight QA of `.mp4` (1080x1920, H.264/AAC, 3s-90s duration, -14 LUFS loudness window),
- *     optional `*-Cover.png` (1080x1920 with 3:4 & 1:1 grid safety), and caption Monetization Optionality check!
+ *     optional `*-Cover.png` (1080x1920 with 3:4 & 1:1 grid safety), and 2,200-char caption limit check!
  *  2. Direct Local Binary Resumable Upload (`upload_type: "resumable"` -> `rupload.facebook.com/ig-api-upload/v21.0`)
  *     via Official Meta Instagram Graph API — uploads local `.mp4` directly from disk WITHOUT needing an S3 bucket!
  *     (Also supports `--video-url` / `--cover-url` when hosted on Cloudflare R2 / Pages.)

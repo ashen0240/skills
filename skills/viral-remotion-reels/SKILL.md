@@ -4,7 +4,7 @@ description: >-
   ReelFactory v5.0 pure-AI vertical motion-UI video engine (1080x1920 @ 30fps)
   for Remotion + 100% ElevenLabs v3 single-take voiceovers. Implements 4 pinned
   design systems (Minimalistic, Blueprint, Bouncy, Tech), progressive word-by-word
-  Gaussian blur-in captions, 49 zero-micro-chrome motion components, scribe_v1
+  Gaussian blur-in captions, 50 zero-micro-chrome motion components, scribe_v1
   canonical brand ASR gate, -14 LUFS mastering, 0.5s machine QA, and blind
   Video X vs. Video Y pairwise DhSXCN0uq96.mp4 critic gating.
 ---
@@ -16,7 +16,7 @@ You are engineering a **designed, pure-AI motion-graphics & interactive-UI Reel 
 > **Core Philosophy (Why v5.0 Matches `DhSXCN0uq96.mp4` Frame-for-Frame and Syllable-for-Syllable):**
 > 1. **100% Real ElevenLabs Single-Take Studio Voice + Ordered Canonical Brand `scribe_v1` ASR Gate (`scripts/generate-vo.mjs` + `src/products/product-registry.json`):** Non-ElevenLabs TTS fallbacks are permanently banned (`ttsProvider === "elevenlabs"` enforced by `audit-reel.mjs`). Enforces `<= 18`-word conversational breath beats, expands compound domains with plain spaces (`"safe zone crop dot com"` -> displayed as `"safezonecrop.com"`), and verifies exact ordered spoken syllables + zero spoken `"dash"` via `scribe_v1` ASR.
 > 2. **Progressive Word-by-Word Gaussian Blur-In Captions (`EditorialCaptions.tsx`):** Compact `1–4` word single-line beats in **100% pure geometric `Geist` sans** (`#64748B` gray context + `#0F172A` bold ink + max `1` `#2563EB` accent word). Unspoken words remain completely unmounted (`opacity: 0`) until `5` frames before speech, expanding smoothly and snapping from `blur(9.5px) -> 0px` right as spoken — zero pre-parked blurry ghost blocks!
-> 3. **49 Zero-Micro-Chrome Vector Motion Components & Fluid Scale Choreography (`COMPONENT_CATALOG.md`):** Bold chunky vector silhouettes (`0–4` stage words `>=26–48px`, zero `<22px` fake phone text), `1.5s–2.4s` camera scale/morph cadence (zero `>2.5s` static park-and-pan holds!), and live on-camera healing with staggered follow-through physics.
+> 3. **50 Zero-Micro-Chrome Vector Motion Components & Fluid Scale Choreography (`COMPONENT_CATALOG.md`):** Bold chunky vector silhouettes (`0–4` stage words `>=26–48px`, zero `<22px` fake phone text), `1.5s–2.4s` camera scale/morph cadence (zero `>2.5s` static park-and-pan holds!), and live on-camera healing with staggered follow-through physics.
 > 4. **True Blind Anonymized Side-by-Side `.mp4` Pairwise Critics (`RUBRIC.md` v5.0 + `workflows/build_reel.py`):** `Critic A` and `Critic B` watch & listen to **both `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` AND our candidate `.mp4`** anonymized as `Video X` and `Video Y`, enforcing hard `<= 6.0` / `0.0` defect score caps and `<= 1.5`-point max per-dimension gap vs `DhSXCN0uq96`.
 > 5. **Closed-Loop Publishing & Analytics (`04 · POST` + `05 · LEARN`):** Automated Meta Graph API Trial-Reel / Feed publisher (`scripts/publish-ig-reel.mjs`) + own-account & theme-matched competitor performance analyzer (`skills/ig-reels-scout/scripts/analyze_accounts.py`).
 
@@ -95,7 +95,7 @@ Write **3 candidate Hook Stacks** using distinct proven formulas (`Pain + Identi
 - **Gate 1:** Zero `hookscore.py` dealbreaker flags (`"Hey guys"`, `"Stop scrolling"`, `"In this video"`, hashtags/emojis), zero product/website in `clips[0]`, and **`>= 90.0 / 100` from BOTH `Gemini Neon (Medium)` Script Critics (`SCRIPT_RUBRIC.md`)**.
 
 ### Step 2 — Script Anti-Slop & Sentence-Per-Picture Gate
-- Keep utility/product Reels tight (`45–95` words / `15–28s`) or 5-step deep dives (`95–150` words / `30–46s`).
+- Keep standard utility/product Reels razor-tight (`38–55` words / `14–21s`, hard cap `> 58` words per `SCRIPT_RUBRIC.md` `S9`) or optional multi-step deep dives up to `95` words (`28–36s`).
 - **One visual idea per sentence** — every sentence maps to one concrete drawing or UI state transformation. End on the final visual action/URL or comment trigger with zero summary fluff.
 - **Entertainment-First, Universal Hook Rule & Strict 3-Tier Sell Rule:**
   - **Universal Hook Rule (ALL Tiers):** **NEVER** mention or show the website/product being sold in the opening Hook (`clips[0]` / `0–3s`) — even for `HARD_SELL` or `MEDIUM_SELL`.
@@ -134,7 +134,7 @@ run_workflow(
 )
 ```
 
-Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles using the **49-component catalog** (`~/repos/reels-factory/COMPONENT_CATALOG.md`):
+Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles using the **50-component catalog** (`~/repos/reels-factory/COMPONENT_CATALOG.md`):
 - **Phase 0 — Conversational Scripter & ElevenLabs Director (`agents/scripter.md`):** Writes `5–6` crisp `<= 16`-word plain-English beats, synthesizes 100% real ElevenLabs `1.0x` single-take VO, and passes the ordered `product-registry.json` `scribe_v1` ASR gate.
 - **Phase 1 — Fluid Kinetic Story-World Director (`agents/world-director.md`):** Builds `<CompId>.tsx` + `<CompId>Cover` in one unified brain — bold chunky vector silhouettes (`0–4` stage words `>= 26–48px`, zero `< 22px` phone micro-chrome), `1.5s–2.4s` camera scale/morph cadence (zero `> 2.5s` static outer holds), live on-camera healing with staggered follow-through physics, and progressive word-by-word `<EditorialCaptions />`.
 - **Phase 2 — H.264 Render, `3:4` Grid Cover, `-14.0 LUFS` Master & v5.0 Machine QA (`scripts/master-audio.mjs` + `scripts/audit-reel.mjs`):**
@@ -142,7 +142,7 @@ Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles usin
   2. **0.5s Motion, Contrast & IG Safe-Zone Gates:** Extracts `0.5s` (`15`-frame) stills + `*-Contact-Sheet.png`, rejecting `> 1.0s` frozen spots, full-frame thrash, blank frames, top/bottom IG HUD collisions, and loudness drift outside `-14.0 LUFS`.
 - **Phases 3 & 4 — True Blind `Video X vs. Video Y` `.mp4` Pairwise Double-Critic Loop (`agents/scene-reviewer.md` + `RUBRIC.md` v5.0):**
   - `Critic A` and `Critic B` watch & listen to **BOTH `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` AND the candidate `.mp4`** shuffled anonymously as `Video X` and `Video Y` (with pass cutoffs hidden).
-  - Python unblinds the scores, enforces hard `<= 7.0` caps on any dimension with a logged `"major"` defect, requires `0/10` veto on any visual/verbal brand mismatch, and loops targeted voice/world fixes (`<= 4` rounds) until **BOTH** critics score `>= 90/100`, `minDimension >= 8/10`, and `<= 1.5`-pt max deficit per category vs `DhSXCN0uq96`.
+  - Python unblinds the scores, enforces hard `<= 6.0` caps on any dimension with a logged `"major"` defect, requires `0/10` veto on any visual/verbal brand mismatch, and loops targeted voice/world fixes (`<= 4` rounds) until **BOTH** critics score `>= 90/100`, `minDimension >= 8/10`, and `<= 1.5`-pt max deficit per category vs `DhSXCN0uq96`.
 
 ### Step 5 — Clean Folder Hygiene, Dual-Mode Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
 - **Clean Folder Rule:** Keep **ONLY final `.mp4` files** at the top level of `out/<product>/` and `Products/<Product>/Reels/`; place all Contact Sheets, Cover PNGs, and Rubric JSON/PDF reports inside `storyboards/` (`Storyboards/` on Drive).

@@ -1,7 +1,7 @@
-# Step 13: Create, Render & Publish Pure-AI Reels (`ReelFactory v5.0` · Live `.com` · ElevenLabs-Only `1.0x` VO · 3-Act Persistent Worlds · 49-Component Catalog)
+# Step 13: Create, Render & Publish Pure-AI Reels (`ReelFactory v5.0` · Live `.com` · ElevenLabs-Only `1.0x` VO · 3-Act Persistent Worlds · 50-Component Catalog)
 
 ## Context to Load
-- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v5.0`), **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`100`-pt 10-dimension rubric), **`~/repos/reels-factory/COMPONENT_CATALOG.md`** (49 theme-aware motion & literal real-world stage primitives), and **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`**.
+- **MANDATORY FIRST READ:** `~/repos/skills/skills/viral-remotion-reels/SKILL.md` (`v5.0`), **`~/repos/skills/skills/viral-remotion-reels/RUBRIC.md`** (`100`-pt 10-dimension rubric), **`~/repos/reels-factory/COMPONENT_CATALOG.md`** (50 theme-aware motion & literal real-world stage primitives), and **`~/repos/skills/references/benchmarks/reels/active-benchmarks.json`**.
 - ONLY `.studio/drive-manifest.json` + **live `https://<domain>.com`** (locked in Step 09!) + Step 12's social UTM tags + centralized factory `~/repos/reels-factory`.
 - **Why Reels Run Here in Grow (`Step 13`):** Because `https://<domain>.com` is already purchased, live, and indexed in GSC (`Steps 09–11`), every ElevenLabs single-take voiceover (`"open <domain> dot com"`), `<CleanPromptEndCard domain="<domain>.com" />`, and `2x` Playwright capture (`scripts/capture-app-states.mjs`) targets the **real production `.com`** with zero wasted ElevenLabs credits!
 - **HARD RULES:**
@@ -18,8 +18,8 @@
 ## 2. Build & Gate 4–5 Distinct Starter Reels (`workflows/build_batch.py` via `run_workflow`)
 Build **4 to 5 distinct Reels** spanning all 4 pinned styles (`minimalistic`, `blueprint`, `bouncy`, `tech`) and Hard / Medium / Subtle angles:
 1. **Pre-Flight Script Gates (`hookscore.py` + `beats.py --reel` + `detect.py --reel`):**
-   - Draft 3 Hook Stacks per Reel (`0–3s` Hook -> `3–7s` Lock-in -> `<10s` Something to wait for) and pick the top scorer (`hookscore.py >= 70`).
-   - Write `4–5` complete, flowing plain-English sentences (`46–60` words, `<=18` words/clause, `0` choppy 2-word fragments, `0` cryptic pixel jargon, `<=15–20%` natural `.com` payoff), passing `beats.py --reel` and `detect.py --reel` (`PASS`).
+   - Draft 3 Hook Stacks per Reel (`0–3s` Hook -> `3–7s` Lock-in -> `<10s` Something to wait for) and pick the top scorer (`hookscore.py >= 75`).
+   - Write `5–7` crisp spoken beats (`38–55` words total, `<=18` words/clause, `0` choppy 2-word fragments, `0` cryptic pixel jargon, `<=15–20%` natural `.com` payoff), passing `beats.py --reel` and `detect.py --reel` (`PASS`).
 2. **Stage A — Evolving Storyline Diversity Gate + `eleven_v3` Voice Preview -> MANDATORY HUMAN STORYBOARD GATE (`storyboardApproved: false`):**
    - Pull `>= 40%` of the batch's `formatSourceId` + `storyArchetype` from `active-benchmarks.json` -> `weeklyRotatingFormats[]` alongside `goldenFormats[]`, enforcing **Entertaining Reels First, Ads Second** (`hookscore.py >= 75`, zero dry tutorial openers, **NEVER** putting the product or website in the opening Hook `clips[0]` across ANY tier) and the **Strict 3-Tier Product Callout Contract**:
      - **`1 SOFT_SELL`:** `100%` pure entertaining story/phenomenon — **ZERO verbal product/domain mention in audio**; product name (`canonicalBrand` / `<domain>.com`) MUST still appear **subtly placed on screen**.
@@ -31,7 +31,7 @@ Build **4 to 5 distinct Reels** spanning all 4 pinned styles (`minimalistic`, `b
    - Once the user approves (or tweaks) the Storyboard Deck, re-invoke **`run_workflow`** on `~/repos/skills/skills/viral-remotion-reels/workflows/build_batch.py` (`storyboardApproved: true`, `Cwd="~/repos/reels-factory"`):
      - **Phase 1 (`agents/world-director.md` in `parallel()`):** Builds unified **3-Act Persistent Visual Story Worlds** passing the **Sound-Off Mute Test** with zero `<22px` micro-chrome.
      - **Phase 2:** Registers in `src/Root.tsx`, renders `.mp4` + `3:4` `-Cover.png`, masters audio to **`-14.0 LUFS`**, and passes **`0.5s` Machine QA** (`scripts/audit-reel.mjs`).
-     - **Phases 3 & 4 (`agents/scene-reviewer.md` + `RUBRIC.md` v5.1 in `parallel()`):** Spawns **2 blind side-by-side `Video X vs. Video Y` `.mp4` pairwise critics per Reel** against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` until **BOTH** score **`totalScore >= 90/100`**, **`minDimensionScore >= 8/10`**, and `<= 1.5`-pt max dimension gap.
+     - **Phases 3 & 4 (`agents/scene-reviewer.md` + `RUBRIC.md` v5.0 in `parallel()`):** Spawns **2 blind side-by-side `Video X vs. Video Y` `.mp4` pairwise critics per Reel** against `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` until **BOTH** score **`totalScore >= 90/100`**, **`minDimensionScore >= 8/10`**, and `<= 1.5`-pt max dimension gap.
 
 ## 3. Clean Drive Folder Hygiene & Dual-Mode Publishing Packet
 1. **Clean Folder Hygiene (`ONLY Final MP4s at Top Level`):**

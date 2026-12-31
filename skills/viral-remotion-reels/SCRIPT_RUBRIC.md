@@ -84,7 +84,7 @@ Never grade in a vacuum. Compare every candidate script word-for-word and rhythm
 ### `S8` — `eleven_v3` Vocal Prosody, Warmth & Brisk Breath Flow (`.mp3` Audio Audit) (`0–10`)
 - **`9.0–10.0`:** Listening directly to `<slug>-full-vo.mp3`, the `eleven_v3` voice sounds genuinely human, expressive, and briskly conversational (`voiceSpeed ~1.07`) — punchy on short pivot lines, gliding smoothly across `~135ms` inter-sentence breaths matching `@reelfactory.dev` momentum, with crystal-clear pronunciation of every number and domain syllable.
 - **HARD CAP `<= 6.0`:**
-  - Monotone, sluggish, or theatrical infomercial announcer read; awkward `> 300ms` dead-air cue-card pauses; slurred or clipped words in the `.mp3`.
+  - Monotone, sluggish, or theatrical infomercial announcer read; awkward `> 320ms` dead-air cue-card pauses; slurred or clipped words in the `.mp3`.
 
 ### `S9` — Ruthless Word Economy & Rhythm Variety (`0–10`)
 - **`9.0–10.0`:** `38–55` words total (`15–21s`), zero filler padding (*"right now"*, *"basically"*, *"actually"*, *"straight over"* used twice), and dynamic cadence mixing medium setups (`8–11w`) with short 2–5 word punches (*"Zero clicks."*, *"Both turn olive."*, *"Watch why."*).

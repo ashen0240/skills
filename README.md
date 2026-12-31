@@ -1,6 +1,6 @@
 # Studio Skills & ReelFactory v5.0 Monorepo (`ashen0240/skills`)
 
-Single-repo portable setup containing **all 4 Antigravity studio skills**, **100% pure-AI `@reelfactory.dev` golden benchmarks**, and the **49-component React/Remotion + ElevenLabs Motion-UI Video Engine (`reels-factory/`)** so any laptop is ready in one command.
+Single-repo portable setup containing **all 4 Antigravity studio skills**, **100% pure-AI `@reelfactory.dev` golden benchmarks**, and the **50-component React/Remotion + ElevenLabs Motion-UI Video Engine (`reels-factory/`)** so any laptop is ready in one command.
 
 ## 1-Command Setup on Any Laptop or Remote Cloud Agent (macOS / Linux)
 
@@ -24,20 +24,20 @@ What `./install.sh` sets up automatically (zero manual secret wrangling!):
 
 ## Repository Structure
 
-- **`skills/studio-pipeline/` (`v7.6`)** — Unified 17-step 100% all-browser, traffic-first Mid/High portfolio pipeline (`$5–$12+` header-bidding RPM utilities & viral daily browser games), Impeccable non-AI UI build (`OBVIOUSLY_AI_UI: NO` Turing Veto Gate + Figma/Notion UI bar), Agent-First Web (`WebMCP` + `/llms.txt` + `/.well-known/agent.json`), Lauren Tan ESLint/verifier gates, 2-agent browser/post-deploy QA, GA4/GSC/SEO, & post-launch ReelFactory v5.0 Reels (`Step 13`).
+- **`skills/studio-pipeline/` (`v7.18`)** — Unified 17-step 100% all-browser, traffic-first Mid/High portfolio pipeline (`$5–$12+` header-bidding RPM utilities & viral daily browser games), Impeccable non-AI UI build (`OBVIOUSLY_AI_UI: NO` Turing Veto Gate + Figma/Notion UI bar), Agent-First Web (`WebMCP` + `/llms.txt` + `/.well-known/agent.json`), Lauren Tan ESLint/verifier gates, 2-agent browser/post-deploy QA, GA4/GSC/SEO, & post-launch ReelFactory v5.0 Reels (`Step 13`).
 - **`skills/viral-remotion-reels/` (`v5.0`)** — Complete ReelFactory-parity pure-AI video pipeline:
-  - `RUBRIC.md` (`v5.0`) — Calibrated 10-dimension blind pairwise rubric anchored to `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` with hard `<= 6.0` / `0.0` defect score caps and zero-tolerance visual/verbal brand accuracy.
-  - `agents/{scripter,world-director,scene-reviewer}.md` — 3-agent unified architecture (Conversational Scripter -> Fluid Kinetic World Director -> Blind Anonymized `Video X vs. Video Y` `.mp4` Pairwise Critics).
+  - `RUBRIC.md` (`v5.0`) & `SCRIPT_RUBRIC.md` (`v5.3`) — Calibrated 10-dimension blind pairwise rubric anchored to `Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` with hard `<= 6.0` / `0.0` defect score caps and zero-tolerance visual/verbal brand accuracy.
+  - `agents/{scripter,script-reviewer,world-director,scene-reviewer}.md` — Script & Voice Critics (`Gemini Neon (Medium)`) + Unified Conversational Scripter -> Fluid Kinetic World Director -> Blind Anonymized `Video X vs. Video Y` `.mp4` Pairwise Critics.
   - `workflows/{build_reel,build_batch}.py` — `run_workflow` single-Reel and parallel-batch orchestrators.
-  - `scripts/publish-ig-reel.mjs` — Automated Meta Graph API `v21.0` Trial-Reel / Feed publisher & schedule queue (`04 · POST`).
+  - `scripts/{publish-ig-reel,publish-tiktok,publish-youtube-short}.mjs` — Automated Meta Graph API `v21.0` Trial-Reel / Feed, TikTok & YouTube Shorts publishers & schedule queue (`04 · POST`).
 - **`skills/ig-reels-scout/` (`v4.0`)** — Broad IG keyword/hashtag product-Reel scout + auto-snowball watchlist (`scout_outliers.py`), strict 5-point `M1–M5` product-selling Motion-UI mimic gate before outlier/views/likes/comments ranking, and own-account winner/dropoff analyzer (`05 · LEARN`, `analyze_accounts.py`).
 - **`skills/impeccable-ui/` (`v7.6`)** — Anti-AI typography & UI/UX craft floor, Agent-First WebMCP ergonomics, and Figma/Notion workspace benchmark gate.
 - **`reels-factory/` (`v5.0`)** — Remotion `1080×1920 @ 30fps` Motion-UI engine:
-  - `COMPONENT_CATALOG.md` & `src/shared/` — **49 zero-micro-chrome motion components** + 4 pinned styles (`minimalistic`, `blueprint`, `bouncy`, `tech`) + progressive word-by-word Gaussian blur-in `<EditorialCaptions />`.
+  - `COMPONENT_CATALOG.md` & `src/shared/` — **50 zero-micro-chrome motion components** + 4 pinned styles (`minimalistic`, `blueprint`, `bouncy`, `tech`) + progressive word-by-word Gaussian blur-in `<EditorialCaptions />`.
   - `src/products/product-registry.json` — Locked canonical brand spelling, `.com` domain, and ordered spoken syllable sequence.
   - `scripts/` — `generate-vo.mjs` (100% ElevenLabs single-take VO + ordered `scribe_v1` ASR gate), `master-audio.mjs` (`-14.0 LUFS` ITU-R BS.1770-4 master), `audit-reel.mjs` (ElevenLabs + Brand + `0.5s` machine QA + Contact Sheets), `capture-app-states.mjs` (`2x` Playwright captures).
 - **`references/benchmarks/reels/golden/`** — 100% AI `@reelfactory.dev` golden `.mp4` and Contact Sheet benchmarks (`Golden-01-IG-DhSXCN0uq96-ReelFactory-Launch.mp4` + 4 pinned style benchmarks).
-- **`scripts/`** — `verify-repo-gates.mjs`, `export-step-pdf.mjs`, `upload-drive-safe.mjs`, `prerender-routes.mjs`, `pack-pages-deploy.mjs`.
+- **`scripts/`** — `verify-repo-gates.mjs`, `fleet-audit.mjs`, `export-step-pdf.mjs`, `upload-drive-safe.mjs`, `prerender-routes.mjs`, `pack-pages-deploy.mjs`, `sync-deploys-snapshot.mjs`, `generate-postop-dashboard.mjs`.
 
 ## Live Studio Products
 - **[SplitHue](https://splithue.com/)** — Scientifically accurate colorblind simulator (Machado 2009 & Brettel 1997) with side-by-side and interactive split slider views across all 8 vision types:

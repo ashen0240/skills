@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __scriptsDir = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.14).
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.18).
  * Enforces mechanically BEFORE LLM Critics run:
  *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
  *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
@@ -113,6 +113,11 @@ for (const file of srcFiles) {
       hasSelfClosingAgentLiveStatus = true;
       fail(
         `Self-closing <output id="agent-live-status" ... /> in ${file} leaves textContent empty! Render JSON inside children (<output id="agent-live-status" ...>{stateJson}</output>) so sandboxed browser agents can read textContent.`,
+      );
+    }
+    if (/<pre\b(?=[^>]*id=["']agent-live-status["'])(?=[^>]*aria-live=)[^>]*>/i.test(text)) {
+      fail(
+        `Raw JSON <pre id="agent-live-status" aria-live="..."> in ${file} causes screen readers to read raw JSON punctuation aloud on every keystroke. Remove aria-live from raw JSON <pre> and keep aria-live="polite" on a concise human-readable status label.`,
       );
     }
   }
@@ -255,6 +260,26 @@ if (existsSync(indexHtmlPath) && existsSync(indexCssPath)) {
     );
   } else {
     pass('Intentional human-studio webfont loaded (@font-face present)');
+  }
+}
+
+const publicFontsDir = join(repoDir, 'public', 'fonts');
+if (existsSync(publicFontsDir)) {
+  const fontFiles = readdirSync(publicFontsDir).filter((f) => f.endsWith('.woff2'));
+  if (fontFiles.length > 0) {
+    const refSources = [
+      existsSync(indexHtmlPath) ? readFileSync(indexHtmlPath, 'utf8') : '',
+      existsSync(indexCssPath) ? readFileSync(indexCssPath, 'utf8') : '',
+      ...srcFiles.map((f) => readFileSync(f, 'utf8')),
+    ].join('\n');
+    const unusedWoff2 = fontFiles.filter((f) => !refSources.includes(f));
+    if (unusedWoff2.length > 0) {
+      fail(
+        `Unused self-hosted font bloat in public/fonts/: ${unusedWoff2.join(', ')} (remove unused .woff2 files or reference them in src/index.css).`,
+      );
+    } else {
+      pass(`Zero unused .woff2 font bloat in public/fonts/ (${fontFiles.length} referenced)`);
+    }
   }
 }
 
@@ -1185,7 +1210,7 @@ try {
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.14 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.18 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);

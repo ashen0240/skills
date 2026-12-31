@@ -432,7 +432,7 @@ def calibrate_script_critic(raw_rev):
     for d in raw_rev.get("defects", []):
         dk = d.get("dimension")
         if dk in dims and d.get("severity") == "major":
-            dims[dk] = min(dims[dk], 7.0)
+            dims[dk] = min(dims[dk], 6.0)
     feels_ad = bool(raw_rev.get("feelsLikeAd", False))
     ai_syntax = bool(raw_rev.get("hasAiCopywriterSyntax", False))
     tier_ok = bool(raw_rev.get("tierContractFollowed", True))
@@ -548,7 +548,7 @@ def unblind_and_calibrate_critic(raw_rev, cand_label, pspec, sell_tier="MEDIUM_S
     for d in cand_defects:
         dim = d.get("dimension")
         if dim in cand_dims and d.get("severity") == "major":
-            cand_dims[dim] = min(cand_dims[dim], 7.0)
+            cand_dims[dim] = min(cand_dims[dim], 6.0)
 
     c_dom = (pspec or {}).get("canonicalDomain", "")
     c_brand = (pspec or {}).get("canonicalBrand", "")
