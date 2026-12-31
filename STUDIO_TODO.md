@@ -18,7 +18,7 @@
 - [x] `[ops]` Connect Antigravity Quota Sync on laptop (direct Google Sheets push so Cloudflare Access never blocks 5-min updates).
 - [x] `[ops]` Add `GITHUB_TODO_TOKEN` to `web-studio-operations` Pages secrets and redeploy for live 2-way dashboard task sync.
 - [x] `[ops]` **Fleet-Wide Bounce-Rate Reduction Pass (6 apps, zero accounting tricks):** Eliminated empty upload walls on CleanPage PDF & MediaMetaScrub (auto-loaded interactive samples with silent telemetry), added instant on-page Quick-Check Utilities (WCAG Contrast, Aspect Ratio, World Clock) + Workflow Guides to CrispWebTools, added Platform Safe-Zone Guides & fixed mobile header truncation on SafeZoneCrop, fixed SplitHue mobile footer occlusion, touch targets (`>=36-44px`), `/colorblind-simulator/` 301 redirect & CVD guides strip, fixed TimezoneBar clipped desktop corridors & zero-occlusion mobile consent bar, and gated prod GA4 off `localhost`/`*.pages.dev` across all 5 live apps.
-- [ ] `[splithue]` **Disable Cloudflare Web Analytics automatic RUM injection on `splithue.com`** (eliminates the `static.cloudflareinsights.com` CSP console error on every pageview — `$CLOUDFLARE_API_TOKEN` lacks `rum/site_info` scope: HTTP 10000 auth error).
+- [x] `[splithue]` Disabled Cloudflare Web Analytics automatic RUM injection on `splithue.com` (removed CSP-violating `static.cloudflareinsights.com` beacon; verified 0 hits across apex/`www`/spokes + all 5 domains) and added a browser-UA RUM beacon probe to `check-seo-health.mjs` so it can never silently return on any site.
 
 ---
 

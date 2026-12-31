@@ -218,6 +218,13 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
     checkWwwRedirect(domain),
     probeCrawlers(cleanSiteUrl),
   ]);
+  // Cloudflare Web Analytics auto-injection only fires for real-browser requests (UA + Accept: text/html),
+  // so bot-UA fetches above never see it. Probe with a browser UA to catch CSP-violating RUM beacons.
+  const browserHome = await fetchStatus(`${cleanSiteUrl}/?rum_probe=${Date.now()}`, {
+    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  });
+  const hasCfRumBeacon = browserHome.ok && /static\.cloudflareinsights\.com|data-cf-beacon/i.test(browserHome.text);
   const cfEmailObf = await checkCfEmailObfuscation(dns.zoneId);
 
   const sitemapUrls = (sitemap.text.match(/<loc>/g) || []).length;
@@ -250,6 +257,9 @@ async function auditSite({ siteUrl, brand, indexNowKey = '', spokePaths = [], ga
     issues.push(`Accept: text/markdown probe failed (HTTP ${homeMd.status}, content-type "${homeMd.contentType || 'none'}")`);
   } else if (!homeMd.xRobotsTag.includes('noindex')) {
     issues.push(`Accept: text/markdown missing X-Robots-Tag: noindex, follow (got "${homeMd.xRobotsTag || 'none'}")`);
+  }
+  if (hasCfRumBeacon) {
+    issues.push('Cloudflare Web Analytics auto-injects static.cloudflareinsights.com beacon (violates strict CSP, duplicates GA4) — dash: Web analytics → Manage site → Disable/Delete');
   }
   if (home.ok && home.text.includes('/cdn-cgi/l/email-protection')) {
     issues.push('Homepage HTML contains Cloudflare /cdn-cgi/l/email-protection link (causes GSC 404s; disable email_obfuscation)');
