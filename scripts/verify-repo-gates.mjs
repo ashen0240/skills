@@ -1145,18 +1145,34 @@ if (stage === 'prod') {
     }
 
     const expectedFeedback = `mailto:hello@${currentHost}`;
-    const hasFeedbackInUi = srcFiles.some(
-      (f) =>
-        (f.includes('/src/components/') || f.endsWith('/src/App.tsx')) &&
-        !f.endsWith('.test.tsx') &&
-        readFileSync(f, 'utf8').includes(expectedFeedback),
+    const uiSourceFiles = srcFiles.filter(
+      (f) => (f.includes('/src/components/') || f.endsWith('/src/App.tsx')) && !f.endsWith('.test.tsx'),
     );
+    let hasFeedbackInHeader = false;
+    let feedbackHiddenOnMobile = false;
+    for (const f of uiSourceFiles) {
+      const text = readFileSync(f, 'utf8');
+      const headerMatches = text.match(/<header[\s\S]*?<\/header>/gi) || [];
+      for (const hdr of headerMatches) {
+        if (!hdr.includes(expectedFeedback) && !hdr.includes('mailto:${')) continue;
+        // Extract the <a ...> opening tag(s) containing mailto:
+        const anchors = hdr.match(/<a\b[^>]*href=(?:"[^"]*mailto:[^"]*"|'[^']*mailto:[^']*'|\{`mailto:[^`]*`\})[^>]*>/gi) || [];
+        for (const tag of anchors) {
+          hasFeedbackInHeader = true;
+          if (/\b(?:hidden|sr-only|hide-mobile)\b/i.test(tag) || /display\s*:\s*['"]?none/i.test(tag)) {
+            feedbackHiddenOnMobile = true;
+          }
+        }
+      }
+    }
     if (currentHost && !indexHtml.includes(expectedFeedback)) {
-      fail(`v7.14 Trust & Feedback Gate: dist/index.html missing feedback email link (${expectedFeedback}).`);
-    } else if (currentHost && !hasFeedbackInUi) {
-      fail(`v7.14 Trust & Feedback Gate: React app UI (src/components/** or src/App.tsx) missing visible above-the-fold feedback email link (${expectedFeedback}). Never bury help/feedback email only in the prerendered SEO footer.`);
+      fail(`v7.19 Trust & Feedback Gate: dist/index.html missing feedback email link (${expectedFeedback}).`);
+    } else if (currentHost && !hasFeedbackInHeader) {
+      fail(`v7.19 Trust & Feedback Gate: React <header> missing always-visible above-the-fold feedback link (${expectedFeedback}). Never bury feedback email only in a footer or non-header component.`);
+    } else if (currentHost && feedbackHiddenOnMobile) {
+      fail(`v7.19 Trust & Feedback Gate: Header feedback link (${expectedFeedback}) uses 'hidden' or 'sr-only' class (hiding it on mobile). It MUST remain visible and clickable at ALL viewports (desktop & mobile).`);
     } else if (currentHost) {
-      pass(`v7.14 Trust & Feedback Gate: Visible feedback email (${expectedFeedback}) verified in React UI & dist/index.html`);
+      pass(`v7.19 Trust & Feedback Gate: Always-visible header feedback email (${expectedFeedback}) verified on desktop & mobile (zero hidden/sr-only)`);
     }
 
     // Hard Rule: Zero third-party outbound / affiliate links in seo-routes.json
