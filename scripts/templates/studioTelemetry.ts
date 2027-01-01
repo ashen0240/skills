@@ -1,6 +1,6 @@
 /**
  * Canonical Studio GA4-Only Observability & Zero-PII Telemetry Module
- * Standard version: studio-pipeline v7.9
+ * Standard version: studio-pipeline v7.24 (EEA/UK/CH Consent Mode v2 + stealth-headless is_bot)
  *
  * Covers all 9 post-launch studio questions in a single GA4 property ($0/mo, zero extra SDKs):
  *  1. Traffic & Acquisition (GA4 + native GSC link; pair with Cloudflare Edge for ad-block delta)

@@ -5,24 +5,28 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * Mechanical Dual-Critic & Pre-Deploy QA Receipt Recorder & Verifier (`v7.22`).
+ * Mechanical Dual-Critic, Legal/Security, Defect Disposition & Cold-Audit QA Receipt Recorder & Verifier (`v7.24` · `schemaVersion: 3`).
  *
- * Promotes the studio's Dual-Critic & Pre-Deploy QA rule from prose to a Tier-1
+ * Promotes the studio's Dual-Critic & Pre-Deploy QA rules from prose to a Tier-1
  * deterministic exit-code gate:
  *   - Computes a deterministic SHA-256 fingerprint of all source/public/SEO files
- *     in `appDir` (excluding `dist/`, `node_modules/`, `.studio/`, `.git/`).
+ *     in `appDir` (excluding `dist/`, `node_modules/`, `.studio/`, `.git/`, `.DS_Store`).
  *   - Any edit to app source files immediately invalidates `.studio/qa-receipt.json`.
  *   - Enforces:
- *       * Two distinct critic subagent IDs (`criticA.subagentId !== criticB.subagentId`)
+ *       * Distinct subagent IDs across Critic A, Critic B, Legal Bot, and Security Bot
  *       * `criticA.score >= 85` and `criticA.agentUsabilityPass === true`
  *       * `criticB.score >= 85`, `criticB.obviouslyAiUi === false`, `criticB.matchesBenchmarkQuality === true`
+ *       * `legalSignOff.pass === true` and `securitySignOff.pass === true`
  *       * Non-empty `browserQa.subagentId`
+ *       * 3-Rule Defect Disposition (`0` open Critical/High/Medium; max `2` allowlisted Low `wont_fix`)
+ *       * v7.24 Cold Audit (`zeroHintPrompt === true`, `surfaceCount >= 6`, `lightModeVerified === true`)
  *
  * CLI Usage:
  *   node ~/repos/skills/scripts/record-qa-receipt.mjs <appDir> \
  *     --critic-a-id <id> --critic-a-score <0-100> --agent-pass <true|false> \
  *     --critic-b-id <id> --critic-b-score <0-100> --obviously-ai <true|false> --benchmark <true|false> \
- *     --browser-id <id> [--renderer-2d <true|false>]
+ *     --browser-id <id> --legal-id <id> --legal-pass <true|false> --security-id <id> --security-pass <true|false> \
+ *     --defects-file <defects.json> --surface-count <N> --light-verified <true|false> --zero-hint <true|false>
  */
 
 const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', '.studio', '.vite', 'coverage']);

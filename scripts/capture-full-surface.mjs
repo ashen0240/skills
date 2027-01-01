@@ -8,9 +8,10 @@
  *   node ~/repos/skills/scripts/capture-full-surface.mjs <baseUrl> <outDir> [--routes "/,/pdf-workbench/,..."] [--light-key "cleanfilekit:theme"]
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { findChromeBinary } from './lib/runtime-bins.mjs';
 
 const args = process.argv.slice(2);
 const baseUrl = (args[0] || '').replace(/\/+$/, '');
@@ -32,15 +33,10 @@ const port = Number(getFlag('--port', String(9230 + Math.floor(Math.random() * 5
 
 mkdirSync(outDir, { recursive: true });
 const userDataDir = mkdtempSync(join(tmpdir(), 'studio-surface-cdp-'));
-const chromeBin = [
-  process.env.CHROME_BIN,
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-  '/usr/bin/chromium-browser',
-].find((p) => p && existsSync(p));
+const chromeBin = findChromeBinary();
 
 if (!chromeBin) {
-  console.error('Chrome/Chromium binary not found.');
+  console.error('Chrome/Chromium binary not found (checked CHROME_BIN, macOS/Linux system paths, and Remotion headless shell).');
   process.exit(1);
 }
 

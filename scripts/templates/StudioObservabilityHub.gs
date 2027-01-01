@@ -1,6 +1,6 @@
 /**
  * Studio Observability Hub — Centralized GA4 + Search Console + Cloudflare Aggregator
- * Standard: studio-pipeline v7.9 (ashen0240/skills)
+ * Standard: studio-pipeline v7.23 (ashen0240/skills)
  *
  * ONE-TIME SETUP (2 minutes, $0/mo, zero external API keys):
  * 1. Create a new Google Sheet named "Studio Observability Hub" in your Drive (ashen0246@gmail.com).

@@ -13,7 +13,7 @@
 
 ---
 
-## Track A — Full 14-Point On-Site SEO, GSC Indexing Hard Gates & AI SEO / GEO Audit (`references/seo-qa-checklist.md` `v7.23`)
+## Track A — Full 14-Point On-Site SEO, GSC Indexing Hard Gates & AI SEO / GEO Audit (`references/seo-qa-checklist.md` `v7.24`)
 Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/prerender-routes.mjs`:
 1. Zero-drift `scripts/prerender-routes.mjs` (byte-identical to `skills/scripts/prerender-routes.mjs` `v7.17`), `<link rel="canonical" href="https://<domain>/" />` in source `index.html`, and zero stale `public/` files shadowed by `prerender-routes.mjs`.
 2. `dist/_worker.js` enforces `www -> apex 301`, uppercase non-asset paths -> lowercase `301`, `410 Gone`, `Accept: text/markdown` content negotiation with `Vary: Accept`, `*.pages.dev` `X-Robots-Tag: noindex, nofollow`, `X-Robots-Tag: noindex, follow` on machine files & `.md` twins (`/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `/ads.txt`, `/manifest.webmanifest`, `*.md`), and `Link: <https://<host><path>>; rel="canonical"` on `200 text/html` responses.
@@ -66,8 +66,8 @@ Spawn a separate isolated **Security Auditor** (`invoke_subagent`, distinct from
 ---
 
 ## Adversarial Prompt Rules & Blocking Contract
-- Every Pre-Deploy QA Agent (Critic A, Critic B, Legal Bot, Security Bot) prompt MUST open adversarially: *"You are an independent adversarial auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
-- On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, **`LEGAL_SIGN_OFF: FAIL`**, or **`SECURITY_SIGN_OFF: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the failing auditor until all tracks pass, then record the fresh receipt via `record-qa-receipt.mjs` (`--critic-a-id`, `--critic-b-id`, `--browser-id`, `--legal-id`, `--security-id`) and verify `verify-repo-gates.mjs apps/<slug> --stage=prod --require-qa` exits `0`.
+- Every Pre-Deploy QA Agent (Critic A, Critic B, Legal Bot, Security Bot) prompt MUST open adversarially and cold (Zero-Hint `v7.24` rule — never list *"fixes just made"* or pre-digested PASS summaries; always supply `capture-full-surface.mjs` Desktop+Mobile Dark+Light `>= 6` surfaces): *"You are an independent adversarial auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
+- On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, **`LEGAL_SIGN_OFF: FAIL`**, or **`SECURITY_SIGN_OFF: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the failing auditor until all tracks pass, then record the fresh `schemaVersion: 3` receipt via `record-qa-receipt.mjs` (`--critic-a-id`, `--critic-b-id`, `--browser-id`, `--legal-id`, `--security-id`, `--defects-file`, `--surface-count`, `--light-verified true`, `--zero-hint true`) and verify `verify-repo-gates.mjs apps/<slug> --stage=prod --require-qa` exits `0`.
 - **Concurrent-Agent & Post-Rebase Rule (B1 Cross-Chat Guardrail):**
   - `pack-pages-deploy.mjs` mechanically enforces `HEAD === live origin/main` (both pre-upload and pre-deploy-flip) and requires `dist/` to be newer than every tracked file in `apps/<slug>/`.
   - If `git push` or `pack-pages-deploy.mjs` is rejected because another chat/agent pushed newer commits to `origin/main`, you MUST `git pull --rebase origin main`. If any incoming commit touched the same `apps/<slug>/`, you MUST rebuild (`npm run build`), re-run tests, and **re-run the Pre-Deploy QA Agents on the merged tree** before pushing and deploying—never deploy a pre-rebase build or unverified merge.
