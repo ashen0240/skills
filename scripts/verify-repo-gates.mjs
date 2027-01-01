@@ -8,7 +8,7 @@ import { verifyQaReceipt } from './record-qa-receipt.mjs';
 const __scriptsDir = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.22).
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.24).
  * Enforces mechanically BEFORE LLM Critics run:
  *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
  *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
@@ -759,7 +759,7 @@ if (stage === 'prod' || stage === 'release') {
       try { return new URL(seoCfg.siteUrl).host.replace(/^www\./, '').toLowerCase(); } catch { return ''; }
     })();
     const hubDomain = 'crispwebtools.com';
-    const smallerDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'timezonebar.com', 'mediametascrub.com'].filter((d) => d !== currentHost);
+    const smallerDomains = [...ownedStudioDomains].filter((d) => d !== hubDomain && d !== currentHost);
     if (currentHost === hubDomain) {
       const linkedSpokes = smallerDomains.filter((d) => indexHtml.includes(`https://${d}`));
       if (linkedSpokes.length < 2) {
@@ -1045,8 +1045,8 @@ if (stage === 'prod' || stage === 'release') {
       }
 
       // Zero studio-domain links missing a trailing slash in src/ (prevents unnecessary 301/308 hops)
-      const studioDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'crispwebtools.com', 'timezonebar.com', 'mediametascrub.com'];
-      const noSlashRe = new RegExp(`href=["']https://(?:${studioDomains.map((d) => d.replace('.', '\\.')).join('|')})["']`, 'i');
+      const studioDomains = [...ownedStudioDomains];
+      const noSlashRe = new RegExp(`href=["']https://(?:${studioDomains.map((d) => d.replace(/\./g, '\\.')).join('|')})["']`, 'i');
       const noSlashHits = [];
       const walkSrc = (dir) => {
         if (!existsSync(dir)) return;
@@ -1894,7 +1894,7 @@ try {
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.23 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.24 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);
