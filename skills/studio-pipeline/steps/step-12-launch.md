@@ -20,6 +20,8 @@
      (auto-fills all brand-only fields + logo/OG uploads and pauses for human Sign-in / CAPTCHA / Submit, logging every completion to `apps/<slug>/submissions.json`).
 4. **Anti-Ban, Value-First Community Launch Posts (Day 1–3):**
    - Draft non-promotional, craft-first posts for **2–3 exact subreddits / X / niche forums** where Step 01 proved real user complaints exist (zero ChatGPT hype or spammy emojis).
+5. **Optional Backlink Multiplier — Reproducible Benchmark Study (Flagship Hubs Only, No Generic Blogging):**
+   - Never run a generic informational blog (AI Overviews absorb `"what is / how to"` queries and `DR 0` blogs earn zero links). Instead, for flagship hubs with a deterministic `src/core/` engine, optionally publish **1 original, reproducible mini-study** on the product's own domain (never a mixed `crispwebtools.com` blog) by running the actual engine on **20–50 real public examples/datasets** (e.g., auditing 30 open-source UI/chart palettes with SplitHue's engine) — **zero fabricated stats** — with a clean findings table linking straight into the live tool, then share on Show HN, niche subreddits, and newsletters to earn real referring domains.
 
 ## Mandatory Step PDF & Blind Adversarial `QA/Step-12-Launch/Turn-N` Bot Reports
 1. Upload verbatim `Turn-<N>-Critic-A-Rubric.pdf` + `Turn-<N>-Critic-B-Freeform.pdf` (blind critics) to `QA/Step-12-Launch/` via `node ~/repos/skills/scripts/upload-drive-safe.mjs`.
