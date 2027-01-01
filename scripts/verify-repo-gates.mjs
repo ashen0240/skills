@@ -1639,15 +1639,253 @@ try {
     }
   }
 
-  // 5d. Mechanical Dual-Critic & Browser QA Receipt Gate (--require-qa)
+  // 5d. v7.23 GSC Indexing Hard Gates (Eliminates Duplicate w/o Canonical, 404, Page w/ Redirect & Crawled-Not-Indexed)
+  if (stage === 'prod') {
+    const distDir = join(repoDir, 'dist');
+    const seoRoutesPath = join(repoDir, 'seo-routes.json');
+    if (existsSync(distDir) && existsSync(seoRoutesPath)) {
+      const seoCfg = JSON.parse(readFileSync(seoRoutesPath, 'utf8'));
+      const siteOrigin = String(seoCfg.siteUrl || '').replace(/\/+$/, '');
+      if (siteOrigin && /^https?:\/\//i.test(siteOrigin)) {
+        const distHtmlFiles = [];
+        const walkDistHtml = (dir) => {
+          for (const entry of readdirSync(dir)) {
+            const full = join(dir, entry);
+            const st = statSync(full);
+            if (st.isDirectory()) walkDistHtml(full);
+            else if (entry.endsWith('.html')) distHtmlFiles.push(full);
+          }
+        };
+        walkDistHtml(distDir);
+
+        const distRedirectsPath = join(distDir, '_redirects');
+        const redirectSources = new Set();
+        if (existsSync(distRedirectsPath)) {
+          for (const line of readFileSync(distRedirectsPath, 'utf8').split('\n')) {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith('#')) continue;
+            const src = trimmed.split(/\s+/)[0];
+            if (src && src.startsWith('/')) {
+              redirectSources.add(src);
+              redirectSources.add(src.replace(/\/+$/, '') || '/');
+            }
+          }
+        }
+
+        const sitemapPath = join(distDir, 'sitemap.xml');
+        const sitemapText = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
+        const sitemapLocs = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+        const sitemapSet = new Set(sitemapLocs);
+
+        const missingCanon = [];
+        const mismatchCanon = [];
+        const ogUrlMismatch = [];
+        const brokenInternalLinks = [];
+        const redirectInternalLinks = [];
+        const nonSlashInternalLinks = [];
+        const missingFromSitemap = [];
+        const noindexInSitemap = [];
+        const redirectInSitemap = [];
+        const thinPages = [];
+        const inboundCounts = new Map();
+        const indexablePaths = new Set();
+
+        for (const htmlFile of distHtmlFiles) {
+          const rel = relative(distDir, htmlFile).replace(/\\/g, '/');
+          if (rel === '404.html') continue;
+          const routePath = rel === 'index.html' ? '/' : `/${rel.replace(/\/index\.html$/, '/')}`;
+          const expectedUrl = `${siteOrigin}${routePath}`;
+          const html = readFileSync(htmlFile, 'utf8');
+          const isNoindex = /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html);
+
+          const canonM = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+          if (!canonM) {
+            missingCanon.push(routePath);
+          } else if (canonM[1] !== expectedUrl) {
+            mismatchCanon.push(`${routePath} (got ${canonM[1]})`);
+          }
+
+          if (!isNoindex) {
+            indexablePaths.add(routePath);
+            const ogUrlM = html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)["']/i);
+            if (ogUrlM && ogUrlM[1] !== expectedUrl) {
+              ogUrlMismatch.push(`${routePath} (og:url=${ogUrlM[1]})`);
+            }
+            if (!sitemapSet.has(expectedUrl)) {
+              missingFromSitemap.push(routePath);
+            }
+            const edM = html.match(/<section[^>]+id=["']seo-editorial["'][^>]*>([\s\S]*?)<\/section>/i);
+            const textOnly = (edM ? edM[1] : html)
+              .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+              .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            const wordCount = textOnly ? textOnly.split(' ').length : 0;
+            const isUtilityOrLegal =
+              routePath === '/sitemap/' || /^\/(?:privacy|terms|contact)\/$/.test(routePath);
+            if (!isUtilityOrLegal && wordCount < 250) {
+              thinPages.push(`${routePath} (${wordCount}w < 250w)`);
+            }
+          } else if (sitemapSet.has(expectedUrl)) {
+            noindexInSitemap.push(routePath);
+          }
+
+          // Parse all internal href="/..." links across rendered HTML
+          const hrefMatches = [...html.matchAll(/<a\b[^>]*\bhref=["'](\/[^"'#?]*)["']/gi)].map((m) => m[1]);
+          for (const rawHref of hrefMatches) {
+            if (
+              rawHref === '/' ||
+              rawHref.startsWith('/assets/') ||
+              rawHref.startsWith('/fonts/') ||
+              rawHref.startsWith('/samples/') ||
+              /\.(?:txt|xml|json|md|png|jpg|jpeg|webp|svg|ico|pdf|webmanifest)$/i.test(rawHref)
+            ) {
+              continue;
+            }
+            if (!rawHref.endsWith('/')) {
+              nonSlashInternalLinks.push(`${routePath} -> ${rawHref}`);
+            }
+            const normHref = rawHref.endsWith('/') ? rawHref : `${rawHref}/`;
+            if (redirectSources.has(rawHref) || redirectSources.has(normHref)) {
+              redirectInternalLinks.push(`${routePath} -> ${rawHref}`);
+            }
+            const targetIndex = join(distDir, normHref.replace(/^\/+/, ''), 'index.html');
+            const targetDirect = join(distDir, rawHref.replace(/^\/+/, ''));
+            if (!existsSync(targetIndex) && !existsSync(targetDirect)) {
+              brokenInternalLinks.push(`${routePath} -> ${rawHref}`);
+            }
+            if (normHref !== routePath) {
+              inboundCounts.set(normHref, (inboundCounts.get(normHref) || 0) + 1);
+            }
+          }
+        }
+
+        for (const loc of sitemapLocs) {
+          try {
+            const u = new URL(loc);
+            if (!u.pathname.endsWith('/')) {
+              nonSlashInternalLinks.push(`sitemap.xml -> ${u.pathname}`);
+            }
+            if (redirectSources.has(u.pathname)) {
+              redirectInSitemap.push(u.pathname);
+            }
+            const targetIndex =
+              u.pathname === '/'
+                ? join(distDir, 'index.html')
+                : join(distDir, u.pathname.replace(/^\/+/, ''), 'index.html');
+            if (!existsSync(targetIndex)) {
+              brokenInternalLinks.push(`sitemap.xml -> ${u.pathname}`);
+            }
+          } catch {
+            brokenInternalLinks.push(`sitemap.xml -> invalid(${loc})`);
+          }
+        }
+
+        // Gate 1: Exact Self-Referencing Canonical & og:url Parity
+        if (missingCanon.length > 0 || mismatchCanon.length > 0 || ogUrlMismatch.length > 0) {
+          fail(
+            `v7.23 GSC Canonical Gate: Duplicate-without-canonical risk — missing=[${missingCanon.join(', ')}] mismatch=[${mismatchCanon.join(', ')}] og:url=[${ogUrlMismatch.join(', ')}]`,
+          );
+        } else {
+          pass(
+            `v7.23 GSC Canonical Gate: All ${distHtmlFiles.length - 1} static HTML routes have exact self-referencing canonical + og:url parity`,
+          );
+        }
+
+        // Gate 2: Zero Broken Internal Links (404) & Zero Internal Redirect Hops
+        if (
+          brokenInternalLinks.length > 0 ||
+          redirectInternalLinks.length > 0 ||
+          nonSlashInternalLinks.length > 0
+        ) {
+          fail(
+            `v7.23 GSC Link & Redirect Gate: broken404=[${brokenInternalLinks.slice(0, 6).join(', ')}] redirectLinks=[${redirectInternalLinks.slice(0, 6).join(', ')}] missingSlash=[${nonSlashInternalLinks.slice(0, 6).join(', ')}]`,
+          );
+        } else {
+          pass(
+            'v7.23 GSC Link & Redirect Gate: Zero broken 404 links, zero links to _redirects sources, and 100% trailing-slash internal URLs',
+          );
+        }
+
+        // Gate 3: Exact sitemap.xml <-> Indexable HTML Parity
+        if (missingFromSitemap.length > 0 || noindexInSitemap.length > 0 || redirectInSitemap.length > 0) {
+          fail(
+            `v7.23 GSC Sitemap Parity Gate: missingFromSitemap=[${missingFromSitemap.join(', ')}] noindexInSitemap=[${noindexInSitemap.join(', ')}] redirectInSitemap=[${redirectInSitemap.join(', ')}]`,
+          );
+        } else {
+          pass(
+            `v7.23 GSC Sitemap Parity Gate: 100% 1:1 parity across ${sitemapLocs.length} indexable sitemap URLs (zero noindex/404/redirect entries)`,
+          );
+        }
+
+        // Gate 4: Anti-Thin-Page & Internal Link Equity Gate (Crawled-Not-Indexed Prevention)
+        const lowInbound = [];
+        for (const p of indexablePaths) {
+          if (p === '/' || p === '/es/' || p === '/de/' || p === '/sitemap/') continue;
+          const cnt = inboundCounts.get(p) || 0;
+          if (cnt < 2) lowInbound.push(`${p} (${cnt} inbound)`);
+        }
+        if (thinPages.length > 0 || lowInbound.length > 0) {
+          fail(
+            `v7.23 GSC Anti-Thin-Page Gate: thinPages=[${thinPages.join(', ')}] lowInbound(<2)=[${lowInbound.join(', ')}]`,
+          );
+        } else {
+          pass(
+            `v7.23 GSC Anti-Thin-Page Gate: All indexable pages >= 250 editorial words and >= 2 inbound internal links`,
+          );
+        }
+
+        // Gate 5: Health / Vision Screening Legal Disclaimer Gate
+        const screeningRouteRe = /\/(?:color-blind-test|ishihara|farnsworth-d15|vision-test|hearing-test|medical-test|health-screening)/i;
+        const screeningRoutes = (seoCfg.routes || []).filter((r) => screeningRouteRe.test(String(r.path || '')));
+        if (screeningRoutes.length > 0) {
+          const disclaimerRe =
+            /(?:not\s+(?:a\s+)?(?:clinical\s+)?medical\s+(?:diagnos|test|device|advice)|not\s+a\s+substitute\s+for\s+(?:an?\s+)?(?:in-person|clinical|medical)|no\s+(?:constituye|es)\s+(?:un\s+)?diagn[oó]stico\s+m[eé]dico|keine\s+medizinische\s+diagnose|kein\s+medizinprodukt)/i;
+          const prohibitedClaimRe = /\b(?:fda\s+(?:approved|cleared)|certified\s+medical\s+diagnosis|clinical\s+diagnosis\s+guaranteed)\b/i;
+          const srcCorpus = srcFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
+          const legalIssues = [];
+          if (!disclaimerRe.test(srcCorpus)) {
+            legalIssues.push('src/ missing explicit "not a medical diagnosis" disclaimer');
+          }
+          if (prohibitedClaimRe.test(srcCorpus)) {
+            legalIssues.push('src/ contains prohibited clinical/FDA claim');
+          }
+          const termsRoute = (seoCfg.routes || []).find((r) => String(r.path || '') === '/terms/');
+          const termsText = JSON.stringify(termsRoute || {});
+          if (!disclaimerRe.test(termsText)) {
+            legalIssues.push('/terms/ missing explicit medical non-diagnosis disclaimer');
+          }
+          for (const sr of screeningRoutes) {
+            const blob = JSON.stringify(sr);
+            if (!disclaimerRe.test(blob)) {
+              legalIssues.push(`${sr.path} missing explicit "not a medical diagnosis" disclaimer in seo-routes.json`);
+            }
+            if (prohibitedClaimRe.test(blob)) {
+              legalIssues.push(`${sr.path} contains prohibited clinical/FDA claim`);
+            }
+          }
+          if (legalIssues.length > 0) {
+            fail(`v7.23 Legal Screening Disclaimer Gate: ${legalIssues.join('; ')}`);
+          } else {
+            pass(
+              `v7.23 Legal Screening Disclaimer Gate: Explicit "not a medical diagnosis" disclaimer verified across src/, /terms/, and all ${screeningRoutes.length} screening route(s)`,
+            );
+          }
+        }
+      }
+    }
+  }
+
+  // 5e. Mechanical Dual-Critic + Legal + Security QA Receipt Gate (--require-qa)
   if (requireQa) {
     const qaRes = verifyQaReceipt(repoDir);
     if (!qaRes.ok) {
-      fail(`v7.22 Dual-Critic QA Receipt Gate: ${qaRes.reason}`);
+      fail(`v7.23 Pre-Deploy QA Receipt Gate: ${qaRes.reason}`);
     } else {
       const { criticA, criticB } = qaRes.receipt;
       pass(
-        `v7.22 Dual-Critic QA Receipt Gate: Verified fresh receipt (Critic A ${criticA.score}/100, Critic B ${criticB.score}/100, Benchmark=YES, Agent=YES)`,
+        `v7.23 Pre-Deploy QA Receipt Gate: Verified fresh receipt (Critic A ${criticA.score}/100, Critic B ${criticB.score}/100, Legal=PASS, Security=PASS, Benchmark=YES, Agent=YES)`,
       );
     }
   }
@@ -1656,7 +1894,7 @@ try {
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.22 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.23 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);

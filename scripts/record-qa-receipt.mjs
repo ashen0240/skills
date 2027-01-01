@@ -92,12 +92,23 @@ export function verifyQaReceipt(appDir) {
   const a = receipt.criticA || {};
   const b = receipt.criticB || {};
   const br = receipt.browserQa || {};
+  const legal = receipt.legalSignOff || {};
+  const security = receipt.securitySignOff || {};
 
   if (!a.subagentId || !b.subagentId || !br.subagentId) {
     return { ok: false, reason: 'QA receipt missing required subagent IDs (criticA, criticB, browserQa).' };
   }
+  if (!legal.subagentId || !security.subagentId) {
+    return {
+      ok: false,
+      reason: 'QA receipt missing required v7.23 Legal & Security sign-off subagent IDs (--legal-id, --security-id).',
+    };
+  }
   if (String(a.subagentId).trim() === String(b.subagentId).trim()) {
     return { ok: false, reason: 'QA receipt invalid: Critic A and Critic B must be two distinct isolated subagents.' };
+  }
+  if (String(legal.subagentId).trim() === String(security.subagentId).trim()) {
+    return { ok: false, reason: 'QA receipt invalid: Legal Bot and Security Bot must be two distinct isolated subagents.' };
   }
   if (typeof a.score !== 'number' || a.score < 85) {
     return { ok: false, reason: `Critic A score ${a.score} < 85 threshold.` };
@@ -113,6 +124,12 @@ export function verifyQaReceipt(appDir) {
   }
   if (b.matchesBenchmarkQuality !== true) {
     return { ok: false, reason: 'Critic B veto: MATCHES_BENCHMARK_QUALITY must be true.' };
+  }
+  if (legal.pass !== true) {
+    return { ok: false, reason: 'Legal Bot veto: LEGAL_SIGN_OFF must be PASS (--legal-pass true).' };
+  }
+  if (security.pass !== true) {
+    return { ok: false, reason: 'Security Bot veto: SECURITY_SIGN_OFF must be PASS (--security-pass true).' };
   }
 
   // v7.23 3-Rule Defect Disposition Gate: zero unaddressed Critic feedback
@@ -192,7 +209,9 @@ if (isMain) {
   const args = process.argv.slice(2);
   const appArg = args[0];
   if (!appArg || appArg.startsWith('--')) {
-    console.error('Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... --defects-file <defects.json> --surface-count <N> --light-verified true --zero-hint true');
+    console.error(
+      'Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... --legal-id ... --legal-pass true --security-id ... --security-pass true --defects-file <defects.json> --surface-count <N> --light-verified true --zero-hint true',
+    );
     process.exit(1);
   }
   const getFlag = (name, fallback = '') => {
@@ -228,6 +247,14 @@ if (isMain) {
     browserQa: {
       subagentId: getFlag('--browser-id'),
       verifiedRenderer2d: parseBool(getFlag('--renderer-2d', 'true')),
+    },
+    legalSignOff: {
+      subagentId: getFlag('--legal-id'),
+      pass: parseBool(getFlag('--legal-pass', 'false')),
+    },
+    securitySignOff: {
+      subagentId: getFlag('--security-id'),
+      pass: parseBool(getFlag('--security-pass', 'false')),
     },
     coldAudit: {
       zeroHintPrompt: parseBool(getFlag('--zero-hint', 'true')),

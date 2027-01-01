@@ -274,7 +274,7 @@ function buildJsonLd(route, normPath, canonicalUrl, routeLang, ogImageUrl, route
       })),
     });
   }
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
 const STUDIO_HUB_DOMAIN = 'crispwebtools.com';
@@ -1065,7 +1065,15 @@ if (isApexCustomDomain) {
         '    if (GONE_PATHS.has(normalizedPath)) {',
         `      return new Response('<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><title>410 Gone — ${escHtml(brandName)}</title></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:64px auto;padding:0 20px"><h1>410 — Page Permanently Removed</h1><p>This page has been permanently removed. <a href="/">Return to ${escHtml(brandName)}</a>.</p></body></html>', {`,
         '        status: 410,',
-        "        headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, follow' },",
+        "        headers: {",
+        "          'Content-Type': 'text/html; charset=utf-8',",
+        "          'X-Robots-Tag': 'noindex, follow',",
+        "          'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',",
+        "          'X-Content-Type-Options': 'nosniff',",
+        "          'X-Frame-Options': 'DENY',",
+        "          'Referrer-Policy': 'strict-origin-when-cross-origin',",
+        "          'Content-Security-Policy': \"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'\",",
+        '        },',
         '      });',
         '    }',
         '    if (wantsMarkdown(request, url.pathname)) {',

@@ -8,12 +8,12 @@
 
 | Mode | When to Use | What Runs | Verdict Format |
 |---|---|---|---|
-| **`full` (Default)** | Every deploy unless the user explicitly asks to expedite / *"run lighter validation"*. | **All 3 Tracks (A + B + C):** Full 14-point On-Site SEO/AEO/Security checklist + Full Workflow Browser/UI/Agent-Readiness QA (on local `vite preview` whenever UI/CSS/DOM/routes changed) + Build/Test/Diff Hygiene. | `PRE_DEPLOY_QA_VERDICT: PASS` or `FAIL` |
-| **`light` (Expedited)** | Only when the user explicitly requests *"expedite"*, *"run lighter validation"*, or *"light QA"*. | **Fast Diff-Scoped Audit (`<60s`):** Build + `verify-repo-gates.mjs --stage=prod` + diff-scoped review of touched files + critical invariants (title quality/length, `dist/404.html`, `dist/_worker.js`, headers/CSP/caching, zero secrets). Skips multi-viewport browser walkthrough. | `PRE_DEPLOY_QA_VERDICT: PASS (LIGHT)` or `FAIL` |
+| **`full` (Default)** | Every deploy unless the user explicitly asks to expedite / *"run lighter validation"*. | **All 5 Tracks (A + B + C + D + E):** Full 14-point On-Site SEO/AEO/GSC Indexing Hard Gates + Full Workflow Browser/UI/Agent-Readiness QA + Build/Test/Diff Hygiene + **Independent Legal & Compliance Bot (`LEGAL_SIGN_OFF`)** + **Independent Security Bot (`SECURITY_SIGN_OFF`)**. | `PRE_DEPLOY_QA_VERDICT: PASS`, `LEGAL_SIGN_OFF: PASS`, `SECURITY_SIGN_OFF: PASS` |
+| **`light` (Expedited)** | Only when the user explicitly requests *"expedite"*, *"run lighter validation"*, or *"light QA"*. | **Fast Diff-Scoped Audit (`<60s`):** Build + `verify-repo-gates.mjs --stage=prod` (incl. v7.23 GSC Indexing & Legal Disclaimer hard gates) + diff-scoped review of touched files + critical invariants (title quality/length, `dist/404.html`, `dist/_worker.js`, headers/CSP/caching, zero secrets). Skips multi-viewport browser walkthrough. | `PRE_DEPLOY_QA_VERDICT: PASS (LIGHT)` or `FAIL` |
 
 ---
 
-## Track A — Full 14-Point On-Site SEO, AI SEO / GEO & Security Audit (`references/seo-qa-checklist.md` `v7.17`)
+## Track A — Full 14-Point On-Site SEO, GSC Indexing Hard Gates & AI SEO / GEO Audit (`references/seo-qa-checklist.md` `v7.23`)
 Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/prerender-routes.mjs`:
 1. Zero-drift `scripts/prerender-routes.mjs` (byte-identical to `skills/scripts/prerender-routes.mjs` `v7.17`), `<link rel="canonical" href="https://<domain>/" />` in source `index.html`, and zero stale `public/` files shadowed by `prerender-routes.mjs`.
 2. `dist/_worker.js` enforces `www -> apex 301`, uppercase non-asset paths -> lowercase `301`, `410 Gone`, `Accept: text/markdown` content negotiation with `Vary: Accept`, `*.pages.dev` `X-Robots-Tag: noindex, nofollow`, `X-Robots-Tag: noindex, follow` on machine files & `.md` twins (`/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `/ads.txt`, `/manifest.webmanifest`, `*.md`), and `Link: <https://<host><path>>; rel="canonical"` on `200 text/html` responses.
@@ -27,8 +27,12 @@ Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/
 10. Editorial depth: comparison spoke w/ `specTable`, reference/cheat-sheet spoke, `ads.txt`, `#seo-tldr` citation capsule, `#seo-section-tabs`, FAQs (`>= 6`/`>= 4`), lazy `#seo-editorial-visual`.
 11. Full International SEO: `<html lang>`, `og:locale`, `hreflang="x-default"` + `>= 2` localized routes in HTML & `sitemap.xml`, AND **100% localized interactive React UI (`src/core/i18n.ts`)** verified on `/es/` and `/de/` in Track B browser QA.
 12. AEO & Agent discovery: `dist/llms.txt`, `dist/llms-full.txt` (including GFM `specTable` tables & `sections`), per-route Markdown twins (`dist/index.md` + `dist/<slug>/index.md` with `<link rel="alternate" type="text/markdown">`), `dist/.well-known/agent.json`, `dist/<indexNowKey>.txt`, and `dist/robots.txt` (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `DuckAssistBot`, `MistralAI-User`, `Amazonbot`, `LLMs-Txt:`, `Disallow: /cdn-cgi/`), plus Cloudflare `email_obfuscation: off`.
-13. Headers & performance: CSP, HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, immutable `/assets/*` & `/fonts/*`, `ACAO: *` + `Cache-Control` on `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `content-visibility: auto`, GTM `preconnect`.
-14. `node ~/repos/skills/scripts/verify-repo-gates.mjs apps/<slug> --stage=prod` exits `0`.
+13. **v7.23 GSC Indexing Hard Gates (Mechanically Enforced in `verify-repo-gates.mjs`):**
+    - **Canonical & `og:url` 1:1 Parity:** Every indexable `dist/**/*.html` has exact self-referencing `<link rel="canonical">` matching `og:url` (eliminates *Duplicate without user-selected canonical*).
+    - **Zero Internal 404s & Zero Redirect Hops:** Every internal `<a href="/...">` across `dist/**/*.html` resolves to a real `dist/` file, never points to a `_redirects` source, and uses trailing `/` (eliminates *Not found (404)* and *Page with redirect*).
+    - **Exact Sitemap 1:1 Parity:** Every indexable HTML route is in `sitemap.xml` and zero `noindex`/404/redirect URLs appear in `sitemap.xml`.
+    - **Anti-Thin-Page & Inbound Link Floor:** Every indexable tool/hub route has `>= 250` editorial words and `>= 2` inbound internal links (eliminates *Crawled - currently not indexed*).
+14. Headers, performance & gate exit: CSP, HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, immutable `/assets/*` & `/fonts/*`, `ACAO: *` + `Cache-Control` on `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `content-visibility: auto`, GTM `preconnect`, AND `node ~/repos/skills/scripts/verify-repo-gates.mjs apps/<slug> --stage=prod --require-qa` exits `0`.
 
 ## Track B — Thorough Functional, UI Craft & Agent-Readiness Audit (`full` Mode)
 *(Matches the rigor of `references/two-agent-browser-qa.md` on local `vite preview` whenever UI, CSS, components, or routes changed):*
@@ -46,13 +50,26 @@ Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/
 - `npm run lint && npm run typecheck && npm test && npm run build` pass cleanly for every changed app.
 - `git diff` reviewed for unintended edits, mangled copy, or committed secrets.
 
+## Track D — Independent Legal & Compliance Sign-Off Bot (`full` Mode, Required in `qa-receipt.json`)
+Spawn an isolated **Legal & Compliance Auditor** (`invoke_subagent`) to review `src/`, `seo-routes.json`, `/privacy/`, `/terms/`, `/about/`, and exported outputs, returning **`LEGAL_SIGN_OFF: PASS`** or **`FAIL`**:
+- **Domain Disclaimers:** Any health/vision/medical screening tool MUST visibly display **"Not a medical diagnosis"** (in-app stage/result card, exported PNG/HTML reports, `/terms/`, and every static screening SEO route) and make zero FDA/clinical diagnostic or occupational-certification claims. Financial/legal/tax calculators MUST display clear non-advice disclaimers.
+- **IP, Copyright & Trademark Non-Affiliation:** Zero copied third-party plates, proprietary datasets, or infringing trademarks; descriptive references to standard methodologies (e.g., Ishihara-style, Farnsworth D-15 CIELUV, WCAG) explicitly clarify non-affiliation with trademark holders where relevant.
+- **Privacy, Camera & Children's Data (COPPA/GDPR Truthfulness):** `/privacy/` and `/terms/` accurately match every live feature (local files, live camera/video frames, zero server-side PII/PHI storage, zero data collection on Kids tools, honest GA4 Consent Mode v2 & AdSense disclosure).
+- **Zero Personal Identity Exposure:** Zero personal handles (`ashen0240`) or personal emails (`ashen0246@gmail.com`) in public code, copy, metadata, or exports.
+
+## Track E — Independent Security Sign-Off Bot (`full` Mode, Required in `qa-receipt.json`)
+Spawn a separate isolated **Security Auditor** (`invoke_subagent`, distinct from Legal Bot) to audit `src/`, `public/_headers`, `functions/`, `scripts/`, and dependencies, returning **`SECURITY_SIGN_OFF: PASS`** or **`FAIL`**:
+- **XSS & Injection Defense:** Zero unsafe `dangerouslySetInnerHTML`/`innerHTML`/`eval`/`new Function`; SVG uploads sanitized (`svgSanitize.ts`) stripping `<script>`, `<foreignObject>`, event handlers, and external refs; exported HTML reports & SVG badges strictly `escapeHtml`/`escapeXml`-escaped with embedded `default-src 'none'` CSP; URL inputs validated strictly against `^https?://`.
+- **Headers, CSP & Permissions:** `public/_headers` enforces strict CSP (with exact minimal grants like `media-src 'self' blob:` only when needed), HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and least-privilege `Permissions-Policy`.
+- **Client/Worker DoS & SSRF Bounds:** Bounded file sizes, frame/page caps, memory budgets, `URL.revokeObjectURL` cleanup, zero SSRF or unbounded `Promise.all(...fetch())` Workers fan-out, fail-closed auth on private endpoints, and zero committed secrets/tokens.
+
 ---
 
 ## Adversarial Prompt Rules & Blocking Contract
-- Every Pre-Deploy QA Agent prompt MUST open adversarially: *"You are an independent adversarial Pre-Deploy QA Auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
-- On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the Pre-Deploy QA Agent until `PASS` (or `PASS (LIGHT)` if expedited).
+- Every Pre-Deploy QA Agent (Critic A, Critic B, Legal Bot, Security Bot) prompt MUST open adversarially: *"You are an independent adversarial auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
+- On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, **`LEGAL_SIGN_OFF: FAIL`**, or **`SECURITY_SIGN_OFF: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the failing auditor until all tracks pass, then record the fresh receipt via `record-qa-receipt.mjs` (`--critic-a-id`, `--critic-b-id`, `--browser-id`, `--legal-id`, `--security-id`) and verify `verify-repo-gates.mjs apps/<slug> --stage=prod --require-qa` exits `0`.
 - **Concurrent-Agent & Post-Rebase Rule (B1 Cross-Chat Guardrail):**
   - `pack-pages-deploy.mjs` mechanically enforces `HEAD === live origin/main` (both pre-upload and pre-deploy-flip) and requires `dist/` to be newer than every tracked file in `apps/<slug>/`.
-  - If `git push` or `pack-pages-deploy.mjs` is rejected because another chat/agent pushed newer commits to `origin/main`, you MUST `git pull --rebase origin main`. If any incoming commit touched the same `apps/<slug>/`, you MUST rebuild (`npm run build`), re-run tests, and **re-run the Pre-Deploy QA Agent on the merged tree** before pushing and deploying—never deploy a pre-rebase build or unverified merge.
+  - If `git push` or `pack-pages-deploy.mjs` is rejected because another chat/agent pushed newer commits to `origin/main`, you MUST `git pull --rebase origin main`. If any incoming commit touched the same `apps/<slug>/`, you MUST rebuild (`npm run build`), re-run tests, and **re-run the Pre-Deploy QA Agents on the merged tree** before pushing and deploying—never deploy a pre-rebase build or unverified merge.
   - Within a single chat, if parallel subagents edit the same app, integrate all changes through one coordinator and run one combined build + Pre-Deploy QA pass on the merged tree before deploying.
 - After deploy succeeds, run `check-seo-health.mjs` for live endpoint verification (fast `<5s` live smoke check).
