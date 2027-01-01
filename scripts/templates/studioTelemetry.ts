@@ -51,7 +51,7 @@ export type StudioWebVitalRating = 'good' | 'needs_improvement' | 'poor';
 export type StudioConsentChoice = 'granted' | 'denied';
 
 type GtagCommand = 'js' | 'config' | 'event' | 'consent';
-type ParamValue = string | number | boolean;
+type ParamValue = string | number | boolean | readonly string[];
 
 declare global {
   interface Window {
