@@ -52,7 +52,8 @@ function escHtml(str = '') {
 function renderInlineMarkup(str = '') {
   return escHtml(str)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, (_, label, href) => {
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+|mailto:[^)\s]+))\)/g, (_, label, href) => {
       const isExternal = /^https?:\/\//i.test(href);
       const rel = isExternal ? ' rel="noopener"' : '';
       return `<a href="${href}"${rel} style="color:inherit;text-decoration:underline;text-underline-offset:3px">${label}</a>`;
