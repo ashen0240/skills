@@ -409,6 +409,45 @@ if (webglFiles.length > 0) {
   } else {
     pass('Cross-Browser Gate: WebGL progressive retry + zero-WebGL 2D Canvas software fallback verified');
   }
+
+  // iOS Safari WebKit WebGL Texture Stride & AVIF IOSurface Guard
+  const texUploadFiles = allSrcText.filter(({ text }) => /\.texImage2D\s*\(/.test(text));
+  for (const { file, text } of texUploadFiles) {
+    const hasUnpackAlign1 = /pixelStorei\s*\(\s*[^,]+UNPACK_ALIGNMENT\s*,\s*1\s*\)/.test(text);
+    if (!hasUnpackAlign1) {
+      fail(
+        `Cross-Browser Gate (iOS Safari WebGL): ${file} calls texImage2D() without gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1) — causes horizontal scanline shearing on odd-width images (e.g. 1023x574) in iOS WebKit.`,
+      );
+    }
+    const takesHtmlImage = /\bHTMLImageElement\b/.test(text);
+    const normalizesVia2dCanvas =
+      /\.getContext\(\s*['"]2d['"]\s*\)/.test(text) && /\.drawImage\s*\(/.test(text);
+    const uploadsRawImageVar =
+      /\.texImage2D\s*\([^)]*,\s*(?:image|img|imageElement|imgEl)\s*\)/.test(text);
+    if (takesHtmlImage && (!normalizesVia2dCanvas || uploadsRawImageVar)) {
+      fail(
+        `Cross-Browser Gate (iOS Safari WebGL): ${file} uploads raw HTMLImageElement directly to texImage2D() — rasterize through an offscreen 2D <canvas> first so iOS WebKit hands WebGL tightly-packed RGBA pixels instead of hardware IOSurface/AVIF buffers.`,
+      );
+    }
+  }
+  if (texUploadFiles.length > 0) {
+    const indexHtmlSrc = existsSync(join(repoDir, 'index.html'))
+      ? readFileSync(join(repoDir, 'index.html'), 'utf8')
+      : '';
+    const builtInAvifRefs = [
+      ...allSrcText
+        .filter(({ file, text }) => !/\.test\.[jt]sx?$/.test(file) && /['"`][^'"`]*\.avif(?:[?#][^'"`]*)?['"`]/i.test(text))
+        .map((x) => x.file),
+      ...(/['"`][^'"`]*\.avif(?:[?#][^'"`]*)?['"`]/i.test(indexHtmlSrc) ? ['index.html'] : []),
+    ];
+    if (builtInAvifRefs.length > 0) {
+      fail(
+        `Cross-Browser Gate (iOS Safari WebGL): WebGL app references built-in .avif asset(s) in ${builtInAvifRefs.join(', ')} — serve built-in samples as .webp/.png to avoid iOS Safari AVIF ImageIO subsampling & IOSurface texture corruption.`,
+      );
+    } else {
+      pass('Cross-Browser Gate (iOS Safari WebGL): UNPACK_ALIGNMENT=1, 2D-canvas texture normalization, and non-AVIF built-in samples verified');
+    }
+  }
 } else {
   pass('Cross-Browser Gate: zero unguarded Chromium-only APIs or brittle WebGL dependencies');
 }

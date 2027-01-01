@@ -25,8 +25,9 @@ Loaded ONLY by **`Step 08` (`*.pages.dev` Staging QA)**, **`Step 10` (Live `.com
 ### Test Agent B — Mobile / iOS WebView Ergonomics & Adversarial "Break It" Tester (`390×844`)
 1. **Dedicated Mobile & iOS In-App WebView Ergonomics (No Squished Desktop):**
    - Measure **0px horizontal overflow** across every DOM node (`minLeft >= 0`, `maxRight <= 390`), **`>=44px`** primary touch targets, **`>=16px`** mobile `<input>`/`<select>`/`<textarea>` computed `font-size`, `touch-action: none` sliders, `100dvh` + `env(safe-area-inset-bottom)` dock clearance, and **zero desktop keyboard hints** (`Hold Space`, `⌘V`).
-2. **Adversarial "Break It" Stress Pass:**
+2. **Adversarial "Break It" Stress Pass & WebKit/Canvas Pixel-Sanity Check:**
    - Submit blank inputs, malformed strings/URLs, oversized/corrupt/wrong-MIME files, spam rapid double-clicks, test `Empty` state + `Undo` toast restoration, and refresh mid-flow to confirm persistence.
+   - **WebGL/Canvas Odd-Width & WebKit Pixel-Sanity (for any image/canvas/WebGL app):** Remember that iOS Safari WebGL texture stride corruption throws **0 console/JS errors**. Verify built-in samples are WebP/PNG (never AVIF fed into WebGL), test an **odd-width image (e.g., `1023×574`)** across both WebGL and `?renderer=2d` fallback modes, inspect rendered `<canvas>` pixels/screenshots for horizontal scanline shearing, and run a Playwright WebKit check whenever WebKit is available.
    - Capture fresh numbered `390×780` mobile PNG screenshots (`mobile-01-...png`) and assert **0 console errors** + **0 uncaught page exceptions**.
 
 ---
