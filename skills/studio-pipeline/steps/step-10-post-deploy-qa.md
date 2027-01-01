@@ -1,17 +1,23 @@
-# Step 10: Post-Deploy Live `.com` 2-Agent QA, Agent-Operability, Non-AI Veto & 12h Uptime Monitor
+# Step 10: Post-Deploy Live `.com` Cutover Smoke, SEO Health & 12h Uptime Monitor
 
 ## Context to Load
-- ONLY Step 02's `SPEC.md` + `seo-routes.json` + live `https://<domain>.com` + `.studio/drive-manifest.json` + **`references/two-agent-browser-qa.md`** (`v7.6`).
+- Live `https://<domain>.com` + `.studio/drive-manifest.json`.
+- **Why Smoke-Only (No Duplicate 4-Agent UI Rerun):** Because `Step 09` flips ONLY `VITE_SITE_URL` + `VITE_GA_MEASUREMENT_ID` (zero code/UI/HTML changes after `Step 08`'s full 4-Agent QA + Dual-Critics + Legal/Security sign-off), `Step 10` verifies live `.com` cutover health in `<2 min` without duplicating `Step 08`. *(If ANY code/UI edit was made after `Step 08`, re-run `Step 08` / `steps/edit-product.md` first.)*
 
 ## Actions
-1. **Run Internal 2-Agent Exhaustive Browser QA Squad Against Live `https://<domain>.com` (`references/two-agent-browser-qa.md`):**
-   - **Test Agent A (Desktop `1440×900` Light + Dark + Live `https://<domain>.com/llms.txt`, `/.well-known/agent.json`, & `WebMCP` / `__AGENT_TOOLS__` / `#agent-live-status` `textContent` Cold Agent Operability Test -> `AGENT_USABILITY_PASS: YES`)** verifies `www -> apex` HTTPS redirect, CSP (`font-src 'self'`, GA4 allowlisted) / HSTS, all spokes, legal pages, absolute `og-image.png`, GA4 load, and 100% BDD flows (`0` console/page errors).
-   - **Test Agent B (Mobile / iOS WebView `390×844` + Adversarial Break-It Pass)** verifies `0px` horizontal overflow, `>=44px` hitboxes, `>=16px` inputs, and safe-area docks (`0` console/page errors).
-2. **Wire Zero-Cost 12-Hour Synthetic Uptime & Backend Keep-Alive Monitor (`.github/workflows/uptime-monitor.yml`):**
-   - Scheduled GitHub Actions workflow (`cron: '17 */12 * * *'`) pinging `/`, `/llms.txt`, `/sitemap.xml`, and `/api/health` (if backend exists).
+1. **Deterministic Live `.com` Health & SEO Verification (`<10s`):**
+   - Run `node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>` — verifies HTTP `200` on `/`, spokes, `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `/sitemap.xml`, `/robots.txt`, `/og-image.png`, `www -> apex 301`, HTTP `Link: rel="canonical"`, `X-Robots-Tag: noindex, follow` on machine files, CSP/HSTS headers, and `email_obfuscation: off`.
+   - If the app has `functions/` or `_worker.js`, run a live HTTP check against every Worker endpoint on `https://<domain>.com`.
+2. **Fast Single-Agent Live Browser Smoke (`<2 min`):**
+   - Run **1 browser subagent** on live `https://<domain>.com` (Desktop + Mobile) confirming:
+     - `0` console errors, `0` uncaught page errors, `0` failed network requests, `0px` mobile horizontal overflow
+     - Live core action + export completes cleanly and `window.__AGENT_TOOLS__` / `#agent-live-status` returns valid JSON
+     - Live GA4 `gtag` loads cleanly with the production Measurement ID.
+3. **Wire Zero-Cost 12-Hour Synthetic Uptime Monitor (`.github/workflows/uptime-monitor.yml`):**
+   - Scheduled GitHub Actions workflow (`cron: '17 */12 * * *'`) pinging `/`, `/llms.txt`, `/sitemap.xml`, and any Worker health endpoint.
 
-## Mandatory Landscape PDF & Hard `OBVIOUSLY_AI_UI: NO` + `MATCHES_BENCHMARK_QUALITY: YES` + `AGENT_USABILITY_PASS: YES` Gate
-- Upload all **4 verbatim bot PDFs** per turn to `QA/Step-10-Post-Deploy-QA/` via `upload-drive-safe.mjs upload-many` and Landscape `10-Post-Deploy-QA.pdf` (`--landscape`) to `<productFolderId>`; loop until Critic A `>=85%`, Critic B `>=85%`, **`OBVIOUSLY_AI_UI: NO`**, **`MATCHES_BENCHMARK_QUALITY: YES`**, and **`AGENT_USABILITY_PASS: YES`**.
+## Automated Gate (Objective Pass/Fail)
+- `check-seo-health.mjs apps/<slug>` exits `0`, live browser smoke reports `0` console/page/network errors, and uptime workflow is committed.
 
 ## Human Gate
 **NONE — 100% Automated.** Advances directly to `Step 11`.

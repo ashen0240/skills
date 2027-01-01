@@ -1,4 +1,4 @@
-# Step 05: Build Core Logic, 100% BDD Unit Tests & 200-Run Fuzz Suite
+# Step 05: Build Core Logic, 100% BDD Unit Tests & Conditional Fuzz Suite
 
 ## Context to Load
 - ONLY Step 02's `SPEC.md` (`Given / When / Then` BDD criteria) + Step 03A's `ARCHITECTURE.md` + `.studio/drive-manifest.json`.
@@ -6,11 +6,12 @@
 ## Actions (Expert Frameworks: *Clean Architecture*, *Kent C. Dodds Testing Trophy*, *Lauren Tan*)
 1. **Pure Domain Core (`src/core/` — *Robert C. Martin Clean Architecture*):**
    - Implement pure domain models, math/algorithms, state reducers, parsers, URL-state serializers, and versioned storage schemas inside `src/core/` with **ZERO React, DOM, UI, or browser-global references** (enforced mechanically by `eslint.config.js`).
-2. **Co-Located Behavior Tests (*Kent C. Dodds* & *Martin Fowler*):**
+2. **Co-Located Behavior & Edge-Case Tests (*Kent C. Dodds* & *Martin Fowler*):**
    - Place `.test.ts` files directly alongside each module (`src/core/foo.ts` + `src/core/foo.test.ts`).
-   - Test **public input/output contracts** covering **100% of Step 02's `Given / When / Then` BDD acceptance criteria** — zero mocking of internal private helpers.
-3. **Property-Based / Fuzz Testing (`fast-check` + Vitest):**
-   - Run **200+ randomized input/action sequences** per core algorithm, parser, and state reducer asserting domain invariants never break (`!Number.isNaN`, finite bounds, lossless serialize/deserialize + corrupt-JSON fallback, idempotent undo/redo). Lock any shrunk counterexample as a permanent regression test.
+   - Test **public input/output contracts** covering **100% of Step 02's `Given / When / Then` BDD acceptance criteria**, plus non-zero offsets, boundary values, malformed/empty inputs, and corrupt-JSON storage fallbacks — zero mocking of internal private helpers.
+3. **Property-Based / Fuzz Testing (Conditional — Required for Parsers, File/Binary/PDF/SVG Transforms & Complex Reducers):**
+   - If the app parses untrusted user files/strings (PDF, SVG, CSV, EXIF, JSON/YAML, image/canvas pipelines) or runs a multi-step undo/redo state engine, run **200+ randomized input/action sequences** (`fast-check` + Vitest) asserting domain invariants never break (`!Number.isNaN`, finite bounds, lossless round-trip, idempotent undo/redo) and lock any shrunk counterexample as a regression test.
+   - For simpler calculators/converters/UI utilities, targeted edge-case unit tests in Action 2 are sufficient.
 4. **Pre-Critic Deterministic Verification (`<1s`):**
    - Run `npm test && npm run lint && npx tsc --noEmit && node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=core` — must exit `0` BEFORE spawning Blind Critics!
 

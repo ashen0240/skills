@@ -43,14 +43,14 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
   - Every Critic prompt MUST begin: *"You are an independent adversarial auditor inspecting an unverified draft. Assume at least 3 concrete flaws exist. Identify every real defect, UX friction, missing edge case, agent-usability gap, legal/compliance gap, security/policy gap, or AI-slop tell before assigning a strict, honest 0–100 score."*
 - **Progression Threshold (Enforced by Router Only):**
   - **`>=85%` from BOTH critics** on **`00`, `01`**;
-  - **`>=85%` from BOTH critics + `OBVIOUSLY_AI_UI: NO` + `MATCHES_BENCHMARK_QUALITY: YES`** on **`03B` (ALL 3 options)**, **+ `AGENT_USABILITY_PASS: YES` + `LEGAL_SIGN_OFF: PASS` + `SECURITY_SIGN_OFF: PASS`** on **`08`**, and **+ `AGENT_USABILITY_PASS: YES`** on **`10`, `15`**;
+  - **`>=85%` from BOTH critics + `OBVIOUSLY_AI_UI: NO` + `MATCHES_BENCHMARK_QUALITY: YES`** on **`03B` (ALL 3 options)**, **+ `AGENT_USABILITY_PASS: YES` + `LEGAL_SIGN_OFF: PASS` + `SECURITY_SIGN_OFF: PASS`** on **`08`**, and **+ `AGENT_USABILITY_PASS: YES`** on **`15`**;
   - **`>=90/100` (`minDimension >= 8/10`) from BOTH multimodal `.mp4` critics** on **`13` (ALL 4–5 MP4s)**;
   - **`>=80%` from BOTH critics** on **`02`, `03A`, `05`, `07`, `11`, `12`, `14`**;
-  - **Deterministic Machine Exit `0`** on **`04`, `06` (`--stage=ui` + local WebMCP smoke), and `09` (DNS/HTTPS/env cutover check, verified visually right after in `Step 10`)**.
+  - **Deterministic Machine Exit `0`** on **`04`, `06` (`--stage=ui` + local WebMCP smoke), `09` (DNS/HTTPS/env cutover check), and `10` (fast live `.com` smoke + `check-seo-health.mjs` + 12h uptime monitor)**.
 - **Zero Partial Re-Verify & Zero Unaddressed Critic Feedback (Mechanical v7.23 Defect Disposition Gate):**
   - If **any** Critic/Judge fails (`MATCHES_BENCHMARK_QUALITY: NO`, `OBVIOUSLY_AI_UI: YES`, `AGENT_USABILITY_PASS: NO`, or score below threshold), you MUST re-run **that exact Critic/Judge** on fresh post-fix artifacts/screenshots until it returns `YES`/`PASS`.
   - **Even when scores clear `>=85%`**, EVERY `Critical`, `High`, or `Medium` defect from **EITHER** Critic MUST be fixed and re-verified (`0` open), and EVERY `Low` defect MUST be fixed by default or logged in `.studio/qa-receipt.json` `defects[]` with an allowlisted reason (`conflicts_with_spec`, `contradicts_other_critic`, or `purely_subjective_style`, max 2; `"minor"`/`"deferred"`/`"v2"` rejected).
-  - Before deploying or declaring Step 08 / Step 10 complete, record `.studio/qa-receipt.json` (via `record-qa-receipt.mjs --defects-file ...`) + `.studio/gate-receipts.json` and verify **`node ~/repos/skills/scripts/verify-repo-gates.mjs <appDir> --stage=release`** exits `0`.
+  - Before deploying or declaring Step 08 complete, record `.studio/qa-receipt.json` (via `record-qa-receipt.mjs --defects-file ...`) + `.studio/gate-receipts.json` and verify **`node ~/repos/skills/scripts/verify-repo-gates.mjs <appDir> --stage=release`** exits `0`.
 - **Mandatory `QA/` Google Drive Bot Folder & Milestone `00-Executive-Summary.pdf` Rule:** Upload verbatim per-turn PDFs sequentially via **`node ~/repos/skills/scripts/upload-drive-safe.mjs`** (`upload-many` supported) inside `QA/<Step-Folder>/` (**NEVER overwrite Turn 1 when uploading Turn 2**). Only generate/refresh `00-Executive-Summary.pdf` at **Human Gate milestones (`Steps 01`, `09`, `14`, `15`)** to avoid redundant mid-build PDF/Drive churn.
 
 ---
@@ -73,10 +73,10 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 | **05** | Build | Automated | `steps/step-05-core.md` | `05-Core-and-Tests.pdf` + `QA/Step-05-Core/` |
 | **06** | Build | Automated (UI Machine Gate) | `steps/step-06-ui.md` + `impeccable-ui` | `06-UI-Build.pdf` (`--landscape`, + WebMCP/OG) + `QA/Step-06-UI-Build/` |
 | **07** | Build | Automated | `steps/step-07-prod.md` | `07-Prod-and-SEO-Wiring.pdf` (GA4, `/llms.txt`, SEO/CWV) + `QA/Step-07-Prod-Wiring/` |
-| **07B** | Optimize | Automated (2-Bot Parity & Perf QA) | `steps/step-07b-optimize.md` | `07B-Optimization-Report.pdf` (Low-End CPU/3G + 100% Visual Parity) + `QA/Step-07B-Optimize/` |
+| **07B** | Optimize | Conditional *(CWV Rescue Only)* | `steps/step-07b-optimize.md` | *(On-demand ONLY if `Step 08` fails `LCP > 2.5s` or `INP > 200ms`)* |
 | **08** | Verify | Automated (4-Agent QA) | `steps/step-08-qa.md` + `impeccable-ui` | `08-QA-Visual-Gallery.pdf` (`--landscape`, `*.pages.dev`) + `QA/Step-08-Staging-QA/` |
 | **09** | Ship | **Human Gate #3 (Go-Live)** | `steps/step-09-release.md` | `09-Release.pdf` + `00-Executive-Summary.pdf` + `QA/Step-09-Release/` |
-| **10** | Ship | Automated (4-Agent QA) | `steps/step-10-post-deploy-qa.md` | `10-Post-Deploy-QA.pdf` (`--landscape`, live `.com` + Uptime) + `QA/Step-10-Post-Deploy-QA/` |
+| **10** | Ship | Automated (Live Smoke) | `steps/step-10-post-deploy-qa.md` | *(Fast `<2m` live `.com` smoke + `check-seo-health.mjs` + 12h uptime monitor; no duplicate 4-agent UI rerun)* |
 | **11** | Ship | Automated | `steps/step-11-live-ga4-gsc.md` | `11-Live-GA4-and-GSC.pdf` (GA4 Beacons, Search Console, Registry) + `QA/Step-11-Live-GA4-and-GSC/` |
 | **12** | Grow | Automated | `steps/step-12-launch.md` | `12-Launch-and-Backlinks.pdf` (UTMs, DR0 Directories, Communities) + `QA/Step-12-Launch/` |
 | **13** | Grow | **Human Gate #4 (Storyboards)** | `steps/step-13-reels.md` + `viral-remotion-reels` | `13-Reels-Plan.pdf` (`--landscape`) + `5 MP4s in Reels/` + `QA/Step-13-Reels/` |

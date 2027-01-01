@@ -1,6 +1,6 @@
-# Step 07B: Performance, Low-End Device & Flaky Network Optimization (100% Visual Parity + 2-Bot QA Gate)
+# Step 07B (Conditional): Performance, Low-End Device & Flaky Network Optimization
 
-> **Placement:** Runs **immediately after Step 07 (final site draft)** and **before Step 08 (Staging QA)** so every production build is hardened for low-end devices (slow CPU/GPU, low RAM) and poor/flaky networks (3G / Slow 4G) *before* Staging QA & Go-Live.
+> **Conditional Placement (CWV Rescue Only):** Standard perf hygiene (code-splitting heavy engines, `font-display: swap`, WebP visuals, Web Workers for heavy loops) is built directly during `Steps 06–07`. Run this dedicated optimization pass **ONLY** if `Step 08` flags `LCP > 2.5s`, `INP > 200ms`, or main-thread jank on low-end mobile/CPU — skip it on already-fast static apps.
 
 ## Context to Load
 - ONLY the target app directory (`apps/<slug>/`), `package.json`, `vite.config.ts`, `index.html`, `public/_headers`, `src/index.css`, and `.studio/drive-manifest.json`.
