@@ -35,8 +35,10 @@ description: >-
 Every non-machine step (all steps except deterministic machine gates `Step 04`, `Step 06`, and `Step 09` post-cutover check, plus `Step 13` which runs `viral-remotion-reels`'s `>=90/100` 10-dimension multimodal `.mp4` double-critic gate) spawns **two fresh, isolated critic subagents** (plus **2 parallel Browser QA subagents** on `Steps 08`, `10`, and `15`):
 1. **Critic A — Structured Rubric & Agent-Readiness Auditor:** Grades every required section, automated gate log, `AGENT_USABILITY_PASS`, or visual frame -> outputs **Confidence Score (0–100%)** + itemized defects.
 2. **Critic B — Freeform Devil's Advocate & Blind "Human-or-AI" Turing Veto Judge:** Attacks from raw customer / design-director / mobile-user instinct -> outputs **`OBVIOUSLY_AI_UI: YES | NO`** + **`MATCHES_BENCHMARK_QUALITY: YES | NO`** (on UI steps `03B`, `08`, `10`, `15`) + **Confidence Score (0–100%)**.
-- **BLIND ADVERSARIAL PROMPT CONTRACT (ANTI-RUBBER-STAMP RULE):**
-  - **NEVER** tell Critic A or Critic B the required passing score (`80%` / `85%`).
+- **BLIND ADVERSARIAL & ZERO-HINT COLD-START PROMPT CONTRACT (ANTI-BIAS RULE — v7.24):**
+  - **NEVER** tell Critic A, Critic B, or Cold Browser QA the required passing score (`80%` / `85%`), **NEVER** list *"the fixes I just made"*, and **NEVER** paste pre-digested *"77/77 PASS / 0 errors"* summaries that anchor the Critic into confirmation bias. Give Critics ONLY the live URL / app path / full-surface PNG matrix and let them audit cold like a skeptical stranger.
+  - **Full-Surface Screenshot Matrix (`scripts/capture-full-surface.mjs`):** Always capture Desktop + Mobile, **both Dark & Light modes**, and **every primary & secondary sub-tab/route** (`>= 6` surfaces, zero cherry-picking).
+  - **Unscripted Cold Stranger Browser QA:** Give the final Browser QA agent ONLY the live URL (zero fix checklist) and instruct it to roam every tab, toggle Light/Dark, test Desktop + Mobile, and try edge-case inputs to break the app.
   - Every Critic prompt MUST begin: *"You are an independent adversarial auditor inspecting an unverified draft. Assume at least 3 concrete flaws exist. Identify every real defect, UX friction, missing edge case, agent-usability gap, security/policy gap, or AI-slop tell before assigning a strict, honest 0–100 score."*
 - **Progression Threshold (Enforced by Router Only):**
   - **`>=85%` from BOTH critics** on **`00`, `01`**;

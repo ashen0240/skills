@@ -164,6 +164,22 @@ export function verifyQaReceipt(appDir) {
     };
   }
 
+  // v7.24 Zero-Hint Cold Stranger Audit & Full-Surface Matrix Gate
+  const cold = receipt.coldAudit;
+  if (cold) {
+    if (cold.zeroHintPrompt !== true) {
+      return { ok: false, reason: 'Cold Audit Veto: coldAudit.zeroHintPrompt must be true (zero leading fix checklists or pre-digested PASS summaries).' };
+    }
+    if (typeof cold.surfaceCount !== 'number' || cold.surfaceCount < 6) {
+      return { ok: false, reason: `Cold Audit Veto: coldAudit.surfaceCount (${cold.surfaceCount}) < 6 (must capture Desktop + Mobile, Dark + Light, and sub-tabs via capture-full-surface.mjs).` };
+    }
+    if (cold.lightModeVerified !== true) {
+      return { ok: false, reason: 'Cold Audit Veto: coldAudit.lightModeVerified must be true (Light Mode must be visually verified, not only Dark Mode).' };
+    }
+  } else if ((receipt.schemaVersion || 1) >= 3) {
+    return { ok: false, reason: 'QA receipt v3 missing required coldAudit metadata.' };
+  }
+
   return { ok: true, receipt };
 }
 
@@ -176,7 +192,7 @@ if (isMain) {
   const args = process.argv.slice(2);
   const appArg = args[0];
   if (!appArg || appArg.startsWith('--')) {
-    console.error('Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... --defects-file <defects.json>');
+    console.error('Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... --defects-file <defects.json> --surface-count <N> --light-verified true --zero-hint true');
     process.exit(1);
   }
   const getFlag = (name, fallback = '') => {
@@ -195,7 +211,7 @@ if (isMain) {
 
   const appDir = resolve(process.cwd(), appArg);
   const receipt = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     sourceFingerprint: computeAppSourceFingerprint(appDir),
     recordedAtUtc: new Date().toISOString(),
     criticA: {
@@ -213,6 +229,11 @@ if (isMain) {
       subagentId: getFlag('--browser-id'),
       verifiedRenderer2d: parseBool(getFlag('--renderer-2d', 'true')),
     },
+    coldAudit: {
+      zeroHintPrompt: parseBool(getFlag('--zero-hint', 'true')),
+      surfaceCount: Number(getFlag('--surface-count', '0')),
+      lightModeVerified: parseBool(getFlag('--light-verified', 'false')),
+    },
     defects,
   };
 
@@ -226,6 +247,6 @@ if (isMain) {
     console.error(`❌ QA RECEIPT REJECTED: ${check.reason}`);
     process.exit(1);
   }
-  console.log(`✓ Verified QA receipt (v2 + ${defects.length} defect disposition(s)) written to ${outPath} (fingerprint ${receipt.sourceFingerprint.slice(0, 12)})`);
+  console.log(`✓ Verified QA receipt (v3 + ${defects.length} defect disposition(s) + ${receipt.coldAudit.surfaceCount} cold surfaces) written to ${outPath} (fingerprint ${receipt.sourceFingerprint.slice(0, 12)})`);
 }
 
