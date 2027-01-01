@@ -437,20 +437,29 @@ if (!existsSync(headersFile)) {
 const llmsTxtPath = join(distDir, 'llms.txt');
 const llmsFullTxtPath = join(distDir, 'llms-full.txt');
 const agentJsonPath = join(distDir, '.well-known', 'agent.json');
+const findUnescapedHtmlPlaceholders = (md) => {
+  const stripped = md.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+  const matches = stripped.match(/<\/?[A-Za-z][A-Za-z0-9_-]*(?:\s[^>\n]*)?\/?>/g) || [];
+  return matches.filter((m) => !/^<(?:https?:\/\/|mailto:)/i.test(m));
+};
 if (!existsSync(llmsTxtPath)) {
   fail('Missing dist/llms.txt (Agent Discovery Markdown manifest — emitted by prerender-routes.mjs v7.7)');
 } else {
   const llms = readFileSync(llmsTxtPath, 'utf8');
+  const rawTags = findUnescapedHtmlPlaceholders(llms);
   if (!llms.includes('__AGENT_TOOLS__') || !llms.includes('modelContext')) {
     fail('dist/llms.txt must document WebMCP (`modelContext`) and `window.__AGENT_TOOLS__` for visiting agents');
+  } else if (rawTags.length > 0) {
+    fail(`dist/llms.txt contains unescaped HTML-like tags/placeholders outside backticks (${rawTags.slice(0, 5).join(', ')}). Wrap templates/placeholders in backticks.`);
   } else {
-    pass('dist/llms.txt verified with WebMCP & URL deep-link agent documentation');
+    pass('dist/llms.txt verified with WebMCP, URL deep-link agent documentation, and zero raw HTML-like tags');
   }
 }
 if (!existsSync(llmsFullTxtPath)) {
   fail('Missing dist/llms-full.txt (Full "Why" + Specs + FAQ citation knowledge base — upgrade scripts/prerender-routes.mjs to v7.17)');
 } else {
   const llmsFull = readFileSync(llmsFullTxtPath, 'utf8');
+  const rawFullTags = findUnescapedHtmlPlaceholders(llmsFull);
   const seoCfgForLlms = existsSync(join(repoDir, 'seo-routes.json'))
     ? JSON.parse(readFileSync(join(repoDir, 'seo-routes.json'), 'utf8'))
     : null;
@@ -461,8 +470,10 @@ if (!existsSync(llmsFullTxtPath)) {
   );
   if (hasAnySpecTable && !llmsFull.includes('| --- |')) {
     fail('v7.17 AI SEO Gate: dist/llms-full.txt is missing GFM specTable Markdown tables (upgrade scripts/prerender-routes.mjs to v7.17)');
+  } else if (rawFullTags.length > 0) {
+    fail(`dist/llms-full.txt contains unescaped HTML-like tags/placeholders outside backticks (${rawFullTags.slice(0, 5).join(', ')}). Wrap templates/placeholders in backticks.`);
   } else {
-    pass('dist/llms-full.txt verified with full AEO "Why", GFM spec tables & FAQ knowledge base');
+    pass('dist/llms-full.txt verified with full AEO "Why", GFM spec tables, FAQ knowledge base, and zero raw HTML-like tags');
   }
 }
 
@@ -1276,7 +1287,8 @@ if (stage === 'prod') {
       const text = readFileSync(f, 'utf8');
       const h1Tags = text.match(/<h1\b[^>]*>/gi) || [];
       for (const tag of h1Tags) {
-        if (/\b(?:hidden|sr-only|hide-mobile)\b/i.test(tag)) {
+        const sanitizedTag = tag.replace(/overflow(?:-[xy]|[XY])?\s*:\s*['"]?hidden['"]?/gi, '');
+        if (/\b(?:hidden|sr-only|hide-mobile)\b/i.test(sanitizedTag)) {
           hiddenH1File = f.slice(repoDir.length + 1);
         }
       }
