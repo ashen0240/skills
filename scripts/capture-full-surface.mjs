@@ -139,12 +139,18 @@ function slugifyRoute(route) {
       await send('Page.navigate', { url });
       await sleep(item.waitMs);
 
-      // Force theme deterministically for Light/Dark matrix verification
+      // Force theme deterministically for Light/Dark matrix verification (clicking real React toggle if present)
       if (item.theme === 'light' || item.theme === 'dark') {
         const expr = `(() => {
-          document.documentElement.setAttribute('data-theme', ${JSON.stringify(item.theme)});
-          document.documentElement.classList.toggle('dark', ${JSON.stringify(item.theme === 'dark')});
-          ${lightStorageKey ? `try { localStorage.setItem(${JSON.stringify(lightStorageKey)}, ${JSON.stringify(item.theme)}); } catch {}` : ''}
+          const want = ${JSON.stringify(item.theme)};
+          const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+          if (cur !== want) {
+            const btn = document.querySelector('button[title="Light mode"], button[title="Dark mode"], button[aria-label*="light" i], button[aria-label*="dark" i]');
+            if (btn) btn.click();
+          }
+          document.documentElement.setAttribute('data-theme', want);
+          document.documentElement.classList.toggle('dark', want === 'dark');
+          ${lightStorageKey ? `try { localStorage.setItem(${JSON.stringify(lightStorageKey)}, want); } catch {}` : ''}
           return document.documentElement.getAttribute('data-theme');
         })()`;
         await send('Runtime.evaluate', { expression: expr });
