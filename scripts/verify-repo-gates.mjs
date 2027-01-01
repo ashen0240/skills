@@ -1764,7 +1764,10 @@ try {
               .replace(/<[^>]+>/g, ' ')
               .replace(/\s+/g, ' ')
               .trim();
-            const wordCount = textOnly ? textOnly.split(' ').length : 0;
+            const cjkChars = (textOnly.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g) || []).length;
+            const nonCjkText = textOnly.replace(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]+/g, ' ').trim();
+            const nonCjkWords = nonCjkText ? nonCjkText.split(/\s+/).length : 0;
+            const wordCount = Math.round(nonCjkWords + cjkChars / 2);
             const isUtilityOrLegal =
               routePath === '/sitemap/' || /^\/(?:privacy|terms|contact)\/$/.test(routePath);
             if (!isUtilityOrLegal && wordCount < 250) {
