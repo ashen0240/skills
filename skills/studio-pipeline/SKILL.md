@@ -44,6 +44,10 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
   - **`>=90/100` (`minDimension >= 8/10`) from BOTH multimodal `.mp4` critics** on **`13` (ALL 4–5 MP4s)**;
   - **`>=80%` from BOTH critics** on **`02`, `03A`, `05`, `07`, `11`, `12`, `14`**;
   - **Deterministic Machine Exit `0`** on **`04`, `06` (`--stage=ui` + local WebMCP smoke), and `09` (DNS/HTTPS/env cutover check, verified visually right after in `Step 10`)**.
+- **Zero Partial Re-Verify, Zero Corroborated `Medium+` Bug Skip & Mechanical Release Receipt (Hard Rule):**
+  - If **any** Critic/Judge fails (`MATCHES_BENCHMARK_QUALITY: NO`, `OBVIOUSLY_AI_UI: YES`, `AGENT_USABILITY_PASS: NO`, or score below threshold), you MUST re-run **that exact Critic/Judge** on fresh post-fix artifacts/screenshots until it returns `YES`/`PASS` — re-running only Browser QA after fixing a Visual Judge failure does **not** clear the Visual Judge gate.
+  - If **both** Critics corroborate a real functional/security defect rated **`Medium` or higher**, you MUST fix it with a regression test before advancing — even if both numeric scores cleared `>=80%`.
+  - Before declaring Step 08 / Step 10 complete, write `.studio/gate-receipts.json` with the verified post-fix `qaCommitSha` and all passing verdicts, and verify **`node ~/repos/skills/scripts/verify-repo-gates.mjs <appDir> --stage=release`** exits `0`.
 - **Mandatory `QA/` Google Drive Bot Folder & Milestone `00-Executive-Summary.pdf` Rule:** Upload verbatim per-turn PDFs sequentially via **`node ~/repos/skills/scripts/upload-drive-safe.mjs`** (`upload-many` supported) inside `QA/<Step-Folder>/` (**NEVER overwrite Turn 1 when uploading Turn 2**). Only generate/refresh `00-Executive-Summary.pdf` at **Human Gate milestones (`Steps 01`, `09`, `14`, `15`)** to avoid redundant mid-build PDF/Drive churn.
 
 ---

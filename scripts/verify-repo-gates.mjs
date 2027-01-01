@@ -721,7 +721,7 @@ if (!existsSync(secHeadersPath)) {
 }
 
 // 3b. v7.12 On-Site SEO Depth Gate (Comparison/Alternative spoke, /about/ E-E-A-T, Organization JSON-LD, Overview/FAQ tabs, Sibling Mesh)
-if (stage === 'prod') {
+if (stage === 'prod' || stage === 'release') {
   const seoRoutesFile = join(repoDir, 'seo-routes.json');
   const distIndexFile = join(repoDir, 'dist', 'index.html');
   if (existsSync(seoRoutesFile) && existsSync(distIndexFile)) {
@@ -841,7 +841,8 @@ if (stage === 'prod') {
     } else if (!existsSync(i18nPath)) {
       fail('v7.21 International UI Gate (#9): Localized routes exist in seo-routes.json, but src/core/i18n.ts is missing (must localize interactive UI strings on localized routes).');
     } else {
-      const i18nText = readFileSync(i18nPath, 'utf8');
+      const i18nFiles = srcFiles.filter((f) => /\/src\/core\/(?:.*\/)?i18n\.ts$/.test(f));
+      const i18nText = i18nFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
       const localeCodes = [...new Set(localizedRoutes.map((r) => String(r.path || '').match(/^\/([a-z]{2})\//i)?.[1]?.toLowerCase()).filter(Boolean))];
       const missingLocaleKeys = localeCodes.filter((code) => !new RegExp(`\\b${code}\\s*:`).test(i18nText));
       const uiViews = srcFiles.filter((f) => (f.includes('/src/components/') || f.endsWith('/src/App.tsx')) && !f.endsWith('.test.tsx'));
@@ -1415,6 +1416,136 @@ if (stage === 'prod') {
       fail(`Hard Rule (Zero Third-Party Links): Forbidden outbound/affiliate link(s) in seo-routes.json: ${badSeoLinks.join(', ')}`);
     } else {
       pass('Hard Rule (Zero Third-Party Links): Zero third-party/affiliate links in seo-routes.json');
+    }
+
+    // v7.22 Gate A: Tailwind v4 `hidden` vs. Unlayered CSS `display:` Collision Guard
+    const cssFiles = walkFiles(join(repoDir, 'src'), ['.css']);
+    const unlayeredDisplayClasses = new Set();
+    for (const cf of cssFiles) {
+      const rawCss = readFileSync(cf, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      // Track brace depth to only inspect top-level (unlayered, non-@media) class rules
+      let depth = 0;
+      let i = 0;
+      while (i < rawCss.length) {
+        const openIdx = rawCss.indexOf('{', i);
+        if (openIdx === -1) break;
+        const header = rawCss.slice(i, openIdx).trim();
+        // Find matching closing brace
+        let j = openIdx + 1;
+        let localDepth = 1;
+        while (j < rawCss.length && localDepth > 0) {
+          if (rawCss[j] === '{') localDepth++;
+          else if (rawCss[j] === '}') localDepth--;
+          j++;
+        }
+        const body = rawCss.slice(openIdx + 1, j - 1);
+        if (depth === 0 && !header.startsWith('@')) {
+          if (/\bdisplay\s*:\s*(?:flex|inline-flex|grid|inline-grid|block|inline-block|table)\b/i.test(body)) {
+            for (const sel of header.split(',')) {
+              const simpleClass = /^\.([a-zA-Z_-][a-zA-Z0-9_-]*)$/.exec(sel.trim());
+              if (simpleClass) unlayeredDisplayClasses.add(simpleClass[1]);
+            }
+          }
+        }
+        i = j;
+      }
+    }
+    if (unlayeredDisplayClasses.size > 0) {
+      const hiddenCollisions = [];
+      for (const sf of srcFiles.filter((f) => f.endsWith('.tsx'))) {
+        const text = readFileSync(sf, 'utf8');
+        const classMatches = text.match(/className\s*=\s*(?:"[^"]*"|'[^']*'|`[^`]*`)/g) || [];
+        for (const cm of classMatches) {
+          if (!/\bhidden\b/.test(cm)) continue;
+          for (const cls of unlayeredDisplayClasses) {
+            const clsRe = new RegExp(`(?:^|["'\`\\s])${cls}(?:["'\`\\s]|$)`);
+            if (clsRe.test(cm)) {
+              hiddenCollisions.push(`${sf.slice(repoDir.length + 1)} (.${cls} + hidden)`);
+            }
+          }
+        }
+      }
+      if (hiddenCollisions.length > 0) {
+        fail(`v7.22 Tailwind v4 Cascade Gate: Unlayered CSS display class combined with Tailwind 'hidden' (unlayered CSS beats @layer utilities in Tailwind v4): ${[...new Set(hiddenCollisions)].join(', ')}`);
+      } else {
+        pass('v7.22 Tailwind v4 Cascade Gate: Zero unlayered CSS display: vs Tailwind hidden collisions');
+      }
+    }
+
+    // v7.22 Gate B: Local PDF.js standard_fonts Asset Guard (prevents silent live 404 console errors)
+    const srcCorpusAll = srcFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
+    const stdFontRef = /\/pdfjs\/([^'"`\s]+standard_fonts\/?)/i.exec(srcCorpusAll);
+    if (stdFontRef) {
+      const relFontDir = `pdfjs/${stdFontRef[1].replace(/\/+$/, '')}`;
+      const distFontDir = join(distDir, relFontDir);
+      const fontFiles = existsSync(distFontDir)
+        ? readdirSync(distFontDir).filter((f) => /\.(?:ttf|otf|pfb|woff2?)$/i.test(f))
+        : [];
+      if (fontFiles.length === 0) {
+        fail(`v7.22 PDF.js Fonts Gate: src/ references /${relFontDir}/ but dist/${relFontDir}/ has 0 bundled font files (.ttf/.pfb). Copy node_modules/pdfjs-dist/standard_fonts/*.ttf into public/${relFontDir}/ and add /pdfjs/* to public/_routes.json.`);
+      } else {
+        pass(`v7.22 PDF.js Fonts Gate: dist/${relFontDir}/ bundles ${fontFiles.length} local standard font file(s)`);
+      }
+    }
+  }
+}
+
+// 3B. v7.22 Release Stage Gate (`--stage=release`): Mechanically verifies `.studio/gate-receipts.json`
+if (stage === 'release') {
+  const receiptPath = join(repoDir, '.studio', 'gate-receipts.json');
+  if (!existsSync(receiptPath)) {
+    fail('v7.22 Release Gate: Missing .studio/gate-receipts.json — run Step 08 Browser QA + Blind Visual Judge on live staging and record verified verdicts before release.');
+  } else {
+    try {
+      const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'));
+      const vj = receipt.visualJudge || {};
+      const bq = receipt.browserQa || {};
+      const pd = receipt.preDeployQa || {};
+
+      if (vj.obviouslyAiUi !== 'NO') {
+        fail(`v7.22 Release Gate: visualJudge.obviouslyAiUi must be "NO" (got ${JSON.stringify(vj.obviouslyAiUi)})`);
+      }
+      if (vj.matchesBenchmarkQuality !== 'YES') {
+        fail(`v7.22 Release Gate: visualJudge.matchesBenchmarkQuality must be "YES" (got ${JSON.stringify(vj.matchesBenchmarkQuality)})`);
+      }
+      if (typeof vj.score !== 'number' || vj.score < 85) {
+        fail(`v7.22 Release Gate: visualJudge.score must be >= 85 (got ${JSON.stringify(vj.score)})`);
+      }
+      if (bq.agentUsabilityPass !== 'YES') {
+        fail(`v7.22 Release Gate: browserQa.agentUsabilityPass must be "YES" (got ${JSON.stringify(bq.agentUsabilityPass)})`);
+      }
+      if (bq.consoleErrors !== 0 || bq.pageErrors !== 0 || bq.cspViolations !== 0) {
+        fail(`v7.22 Release Gate: browserQa must have 0 console/page/CSP errors (got console=${bq.consoleErrors}, page=${bq.pageErrors}, csp=${bq.cspViolations})`);
+      }
+      if (pd.verdict !== 'PASS') {
+        fail(`v7.22 Release Gate: preDeployQa.verdict must be "PASS" (got ${JSON.stringify(pd.verdict)})`);
+      }
+      if (typeof receipt.openCorroboratedMediumPlusBugs !== 'number' || receipt.openCorroboratedMediumPlusBugs !== 0) {
+        fail(`v7.22 Release Gate: openCorroboratedMediumPlusBugs must be 0 (got ${JSON.stringify(receipt.openCorroboratedMediumPlusBugs)})`);
+      }
+
+      // Verify receipt commit SHA covers all app source/public changes (no unverified code drift!)
+      const qaSha = String(receipt.qaCommitSha || '').trim();
+      if (!qaSha || !/^[0-9a-f]{7,40}$/i.test(qaSha)) {
+        fail(`v7.22 Release Gate: qaCommitSha missing or invalid (${JSON.stringify(qaSha)})`);
+      } else {
+        try {
+          const drift = execFileSync(
+            'git',
+            ['diff', '--name-only', `${qaSha}..HEAD`, '--', 'src', 'public', 'index.html', 'seo-routes.json', 'package.json'],
+            { cwd: repoDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+          ).trim();
+          if (drift) {
+            fail(`v7.22 Release Gate: Unverified code changes since qaCommitSha ${qaSha}: ${drift.split('\n').join(', ')}. Re-run QA & Visual Judge and update .studio/gate-receipts.json.`);
+          } else {
+            pass(`v7.22 Release Gate: .studio/gate-receipts.json verified (Visual Judge ${vj.score}/100 YES/NO, Browser QA 0 errors, Pre-Deploy PASS, 0 open Medium+ bugs, SHA ${qaSha.slice(0, 7)})`);
+          }
+        } catch {
+          fail(`v7.22 Release Gate: Could not verify git diff against qaCommitSha ${qaSha}`);
+        }
+      }
+    } catch (err) {
+      fail(`v7.22 Release Gate: Invalid JSON in .studio/gate-receipts.json (${err.message})`);
     }
   }
 }

@@ -206,22 +206,48 @@ if (ext !== '.html' && ext !== '.htm') {
   htmlSourcePath = tempHtmlPath;
 }
 
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-pdf-chrome-'));
+
 try {
-  execFileSync(
-    chromeBin,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-sandbox',
-      '--no-pdf-header-footer',
-      `--print-to-pdf=${absOut}`,
-      `file://${htmlSourcePath}`,
-    ],
-    { stdio: 'pipe', timeout: 30000 },
-  );
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      execFileSync(
+        chromeBin,
+        [
+          '--headless=new',
+          '--disable-gpu',
+          '--no-sandbox',
+          '--no-first-run',
+          '--no-default-browser-check',
+          `--user-data-dir=${userDataDir}`,
+          '--no-pdf-header-footer',
+          `--print-to-pdf=${absOut}`,
+          `file://${htmlSourcePath}`,
+        ],
+        { stdio: 'pipe', timeout: 35000 },
+      );
+      if (fs.existsSync(absOut) && fs.statSync(absOut).size > 0) {
+        lastErr = null;
+        break;
+      }
+      lastErr = new Error(`Chrome exited 0 but PDF was missing or empty: ${absOut}`);
+    } catch (err) {
+      lastErr = err;
+    }
+    if (attempt < 2) {
+      // Brief backoff before retry on transient D-Bus / headless startup collision
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);
+    }
+  }
+  if (lastErr) {
+    throw lastErr;
+  }
   console.log(`Generated PDF: ${absOut}`);
 } finally {
   if (tempHtmlPath && fs.existsSync(tempHtmlPath)) {
     fs.unlinkSync(tempHtmlPath);
   }
+  fs.rmSync(userDataDir, { recursive: true, force: true });
 }
+
