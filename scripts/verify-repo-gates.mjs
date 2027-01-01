@@ -3,11 +3,12 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyQaReceipt } from './record-qa-receipt.mjs';
 
 const __scriptsDir = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.18).
+ * Deterministic <1s Pre-Critic Verification, Anti-AI-Slop & Agent-Readiness Gate (`studio-pipeline` v7.22).
  * Enforces mechanically BEFORE LLM Critics run:
  *   1. Lauren Tan Grok Build boundaries: zero TODO/FIXME, zero raw `useEffect` in UI views, zero meta-label leaks.
  *   2. Impeccable Anti-AI-Slop UI & Non-AI Typography:
@@ -17,12 +18,20 @@ const __scriptsDir = dirname(fileURLToPath(import.meta.url));
  *      - Intentional human-studio sans-serif loaded (`Geist`, `Switzer`, `Satoshi`, `General Sans`, `Manrope`, `Figtree`, etc.)
  *   3. Agent-First Web (`AEO` + `/llms.txt` + `/.well-known/agent.json` + `WebMCP` / `__AGENT_TOOLS__` + `#agent-live-status`).
  *   4. Brand/OG exact dimensions (`180x180`, `1200x630`), OWASP CSP/HSTS (`100%` GA4-only), and pre-rendered SEO routes.
+ *   5. v7.22 Core Principle #1 & Hard Mechanical Gates:
+ *      - Safari-hostile WebGL `preserveDrawingBuffer: true` ban
+ *      - WebMCP full `WorkspaceMode` coverage
+ *      - Full `i18n` view coverage when `src/core/i18n.ts` exists
+ *      - `--require-qa` mechanical Dual-Critic & Browser QA receipt verification
  *
  * Usage:
- *   node ~/repos/skills/scripts/verify-repo-gates.mjs <repoDir> [--stage=core|ui|prod]
+ *   node ~/repos/skills/scripts/verify-repo-gates.mjs <repoDir> [--stage=core|ui|prod] [--require-qa]
  */
 
-const [, , repoArg = '.', stageArg = '--stage=prod'] = process.argv;
+const cliArgs = process.argv.slice(2);
+const repoArg = cliArgs.find((a) => !a.startsWith('--')) || '.';
+const stageArg = cliArgs.find((a) => a.startsWith('--stage=')) || '--stage=prod';
+const requireQa = cliArgs.includes('--require-qa');
 const repoDir = resolve(process.cwd(), repoArg);
 const stage = (stageArg.split('=')[1] || 'prod').toLowerCase();
 
@@ -1414,10 +1423,84 @@ try {
   fail('App directory is not inside a git repo with an `origin` remote — move into ~/repos/web-apps/apps/<slug>/ and push to origin/main.');
 }
 
+// 5. v7.22 Hard Craft, Anti-Half-Bake & Dual-Critic Receipt Gates
+{
+  // 5a. Safari-Hostile WebGL Ban (`preserveDrawingBuffer: true`)
+  const badWebglFiles = [];
+  for (const file of srcFiles) {
+    const text = readFileSync(file, 'utf8');
+    if (/preserveDrawingBuffer\s*:\s*true\b/.test(text)) {
+      badWebglFiles.push(relative(repoDir, file));
+    }
+  }
+  if (badWebglFiles.length > 0) {
+    fail(`v7.22 Cross-Browser WebGL Gate: Safari-hostile 'preserveDrawingBuffer: true' found in ${badWebglFiles.join(', ')}`);
+  } else {
+    pass('v7.22 Cross-Browser WebGL Gate: Zero Safari-hostile preserveDrawingBuffer: true calls in src/');
+  }
+
+  // 5b. WebMCP Full WorkspaceMode Coverage Gate
+  const schemaPath = join(repoDir, 'src', 'core', 'state', 'schema.ts');
+  const agentToolsPath = join(repoDir, 'src', 'lib', 'agentTools.ts');
+  if (existsSync(schemaPath) && existsSync(agentToolsPath)) {
+    const schemaText = readFileSync(schemaPath, 'utf8');
+    const agentText = readFileSync(agentToolsPath, 'utf8');
+    const modeMatch = schemaText.match(/export\s+type\s+WorkspaceMode\s*=\s*([^;]+);/);
+    if (modeMatch) {
+      const modes = [...modeMatch[1].matchAll(/'([a-z0-9-]+)'/gi)].map((m) => m[1]);
+      const missingModes = modes.filter((m) => !agentText.includes(`'${m}'`));
+      if (missingModes.length > 0) {
+        fail(`v7.22 WebMCP Coverage Gate: WorkspaceMode(s) missing from src/lib/agentTools.ts: ${missingModes.join(', ')}`);
+      } else if (modes.length > 0) {
+        pass(`v7.22 WebMCP Coverage Gate: All ${modes.length} WorkspaceMode(s) exposed in src/lib/agentTools.ts`);
+      }
+    }
+  }
+
+  // 5c. Core Principle #1: Full i18n View Coverage Gate (no half-localized English views on /es/ & /de/)
+  const i18nPath = join(repoDir, 'src', 'core', 'i18n.ts');
+  const appPath = join(repoDir, 'src', 'App.tsx');
+  if (existsSync(i18nPath) && existsSync(appPath)) {
+    const appText = readFileSync(appPath, 'utf8');
+    const importedComponents = [...appText.matchAll(/from\s+['"]\.\/components\/([A-Za-z0-9_-]+)['"]/g)]
+      .map((m) => m[1])
+      .filter((name) => name !== 'ErrorBoundary');
+    const unlocalized = [];
+    for (const comp of new Set(importedComponents)) {
+      const compPath = join(repoDir, 'src', 'components', `${comp}.tsx`);
+      if (!existsSync(compPath)) continue;
+      const compText = readFileSync(compPath, 'utf8');
+      if (!/\b(strings|locale|getUiStrings|resolveLocale)\b/.test(compText)) {
+        unlocalized.push(`src/components/${comp}.tsx`);
+      }
+    }
+    if (unlocalized.length > 0) {
+      fail(
+        `v7.22 Core Principle #1 i18n Completeness Gate: App.tsx renders component(s) without i18n (strings/locale) wiring: ${unlocalized.join(', ')}. Localize ALL primary views before finishing!`,
+      );
+    } else if (importedComponents.length > 0) {
+      pass(`v7.22 Core Principle #1 i18n Completeness Gate: All ${new Set(importedComponents).size} primary UI view(s) wired to i18n`);
+    }
+  }
+
+  // 5d. Mechanical Dual-Critic & Browser QA Receipt Gate (--require-qa)
+  if (requireQa) {
+    const qaRes = verifyQaReceipt(repoDir);
+    if (!qaRes.ok) {
+      fail(`v7.22 Dual-Critic QA Receipt Gate: ${qaRes.reason}`);
+    } else {
+      const { criticA, criticB } = qaRes.receipt;
+      pass(
+        `v7.22 Dual-Critic QA Receipt Gate: Verified fresh receipt (Critic A ${criticA.score}/100, Critic B ${criticB.score}/100, Benchmark=YES, Agent=YES)`,
+      );
+    }
+  }
+}
+
 finish();
 
 function finish() {
-  console.log(`\n=== verify-repo-gates v7.18 (${stage.toUpperCase()}) ===`);
+  console.log(`\n=== verify-repo-gates v7.22 (${stage.toUpperCase()}) ===`);
   for (const c of checks) console.log(c);
   if (failures.length > 0) {
     console.error(`\nFAILED ${failures.length} deterministic gate check(s):`);

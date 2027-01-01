@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, posix, relative, resolve } from 'node:path';
+import { verifyQaReceipt } from './record-qa-receipt.mjs';
 
 /**
  * Zero-Token-Bloat Cloudflare Pages Direct Upload Packer & Asset Uploader (`v7.3`).
@@ -153,6 +154,14 @@ function assertGitSynced(distDir) {
 
   assertLiveOriginMainParity(repoCwd, originUrl, 'pre-upload');
   assertDistFresh(repoCwd, distDir);
+
+  if (!process.argv.includes('--skip-qa-receipt')) {
+    const qaCheck = verifyQaReceipt(repoCwd);
+    if (!qaCheck.ok) {
+      console.error(`❌ DUAL-CRITIC QA RECEIPT GATE FAILED: ${qaCheck.reason}`);
+      process.exit(1);
+    }
+  }
 
   return { repoCwd, originUrl };
 }
