@@ -1,4 +1,4 @@
-# Studio Observability Standard (`studio-pipeline` v7.10)
+# Studio Observability Standard (`studio-pipeline` v7.17)
 
 **Single-Pane-of-Glass Principle:** Every studio product runs **100% Google Analytics 4 (`gtag.js` ONLY)** on the client (zero extra SDKs, `$0/mo`, zero PII, strict CSP) with **Google Search Console** + **GA4 Data & Realtime APIs** + **synthetic edge probes** automatically unified in **`Web Studio Operations`** (`https://web-studio-operations.pages.dev`, `apps/web-studio-operations`).
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 2. Standardized Studio Event Contract (`scripts/templates/studioTelemetry.ts` v7.10)
+## 2. Standardized Studio Event Contract (`scripts/templates/studioTelemetry.ts` v7.17)
 
 Every app copies `~/repos/skills/scripts/templates/studioTelemetry.ts` to `src/lib/studioTelemetry.ts`:
 - **DOM `data-ga-id` Fallback & Single-Config Hygiene:** Resolves `VITE_GA4_MEASUREMENT_ID` / `VITE_GA_MEASUREMENT_ID` **or** `<script src="/consent-init.js" data-ga-id="G-...">`, avoids duplicate `gtag('config')` when `consent-init.js` already configured GA4, and **always** fires `trackAppOpen()` on boot.

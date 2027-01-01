@@ -68,7 +68,9 @@ if [ -n "${DIRTY}" ]; then
     COMMIT_MSG="chore(skills-sync): auto-sync updates (${AREAS})"
   fi
 
-  git commit -m "${COMMIT_MSG}" >> "${LOG_FILE}" 2>&1
+  GIT_AUTHOR_NAME="Antigravity" GIT_AUTHOR_EMAIL="noreply@github.com" \
+    GIT_COMMITTER_NAME="Antigravity" GIT_COMMITTER_EMAIL="noreply@github.com" \
+    git commit -m "${COMMIT_MSG}" >> "${LOG_FILE}" 2>&1
   log "COMMITTED: ${COMMIT_MSG}"
 fi
 
