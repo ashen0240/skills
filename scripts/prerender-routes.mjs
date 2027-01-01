@@ -507,12 +507,21 @@ for (const route of config.routes || []) {
     .replace('</head>', `    ${headTags}\n  </head>`);
 
   if (/<div\s+id=["']root["']\s*><\/div>/i.test(html)) {
-    const staticRootFallback = `<div id="root" style="min-height:100dvh;display:flow-root"><main style="max-width:960px;margin:0 auto;padding:24px 20px"><h1>${escHtml(route.h1 || route.title)}</h1><p>${escHtml(route.description)}</p></main></div>`;
+    const rootStyle = legalOrInfo ? 'display:flow-root' : 'min-height:100dvh;display:flow-root';
+    const staticRootFallback = `<div id="root" style="${rootStyle}"><main style="max-width:960px;margin:0 auto;padding:24px 20px"><h1>${escHtml(route.h1 || route.title)}</h1><p>${escHtml(route.description)}</p></main></div>`;
     html = html.replace(/<div\s+id=["']root["']\s*><\/div>/i, staticRootFallback);
   } else if (/<section\s+id=["']studio-root["'][^>]*><\/section>/i.test(html)) {
     html = html.replace(
       /(<section\s+id=["']studio-root["'][^>]*>)<\/section>/i,
-      `$1<div style="max-width:960px;margin:0 auto;padding:24px 20px"><h1>${escHtml(route.h1 || route.title)}</h1><p>${escHtml(route.description)}</p></div></section>`,
+      (_, openTag) => {
+        const cleanOpen = legalOrInfo
+          ? openTag
+              .replace(/\bszc-studio-shell\b/g, 'szc-studio-shell-trust')
+              .replace(/\bor-studio-shell\b/g, 'or-studio-shell-compact')
+              .replace(/aria-label=["'][^"']*Workbench[^"']*["']/i, `aria-label="${escHtml(brandName)} navigation"`)
+          : openTag;
+        return `${cleanOpen}<div style="max-width:960px;margin:0 auto;padding:24px 20px"><h1>${escHtml(route.h1 || route.title)}</h1><p>${escHtml(route.description)}</p></div></section>`;
+      },
     );
   }
 
