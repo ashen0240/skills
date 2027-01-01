@@ -64,13 +64,12 @@ function runGit(cwd, gitArgs) {
 export function detectRiskSurfaces(appDir, baseRef = '') {
   const absDir = resolve(appDir);
   const receiptPath = join(absDir, '.studio', 'qa-receipt.json');
-  const isInitialLaunch = !existsSync(receiptPath);
 
   const repoRoot = runGit(absDir, ['rev-parse', '--show-toplevel']);
   if (!repoRoot) {
     return {
       baseRef: baseRef || 'unknown',
-      isInitialLaunch,
+      isInitialLaunch: true,
       changedFiles: [],
       legalRequired: true,
       legalReasons: ['Not inside a git repo — defaulting to Legal Bot required'],
@@ -80,9 +79,9 @@ export function detectRiskSurfaces(appDir, baseRef = '') {
   }
 
   const relAppDir = relative(repoRoot, absDir).replace(/\\/g, '/') || '.';
+  const hasOriginMain = Boolean(runGit(repoRoot, ['rev-parse', '--verify', 'origin/main']));
   let resolvedBase = baseRef;
   if (!resolvedBase) {
-    const hasOriginMain = Boolean(runGit(repoRoot, ['rev-parse', '--verify', 'origin/main']));
     const headSha = runGit(repoRoot, ['rev-parse', 'HEAD']);
     const originSha = hasOriginMain ? runGit(repoRoot, ['rev-parse', 'origin/main']) : '';
     const dirty = Boolean(runGit(repoRoot, ['status', '--porcelain', '--', relAppDir]));
@@ -94,6 +93,12 @@ export function detectRiskSurfaces(appDir, baseRef = '') {
       resolvedBase = runGit(repoRoot, ['rev-parse', '--verify', 'HEAD~1']) ? 'HEAD~1' : 'HEAD';
     }
   }
+
+  // Initial launch = no prior QA receipt shipped on origin/main (or at resolvedBase if no remote)
+  const relReceipt = relAppDir === '.' ? '.studio/qa-receipt.json' : `${relAppDir}/.studio/qa-receipt.json`;
+  const priorRef = hasOriginMain ? 'origin/main' : resolvedBase;
+  const hasPriorShippedReceipt = Boolean(runGit(repoRoot, ['cat-file', '-e', `${priorRef}:${relReceipt}`]) || runGit(repoRoot, ['ls-tree', '-r', '--name-only', priorRef, '--', relReceipt]));
+  const isInitialLaunch = !existsSync(receiptPath) || !hasPriorShippedReceipt;
 
   const trackedDiff = runGit(repoRoot, ['diff', '--name-only', resolvedBase, '--', relAppDir])
     .split('\n')
@@ -110,8 +115,8 @@ export function detectRiskSurfaces(appDir, baseRef = '') {
   const securityReasons = [];
 
   if (isInitialLaunch) {
-    legalReasons.push('Initial launch (no prior .studio/qa-receipt.json)');
-    securityReasons.push('Initial launch (no prior .studio/qa-receipt.json)');
+    legalReasons.push(`Initial launch (no prior shipped .studio/qa-receipt.json at ${priorRef})`);
+    securityReasons.push(`Initial launch (no prior shipped .studio/qa-receipt.json at ${priorRef})`);
   }
 
   for (const file of changedFiles) {
@@ -231,10 +236,10 @@ export function verifyQaReceipt(appDir) {
   const securitySkipped = security.skipped === true;
 
   if (legalSkipped) {
-    if (workflow !== 'edit' || !riskAudit || riskAudit.legalRequired !== false) {
+    if (workflow !== 'edit' || !riskAudit || riskAudit.isInitialLaunch !== false || riskAudit.legalRequired !== false) {
       return {
         ok: false,
-        reason: 'Legal Bot skip rejected: Legal Bot may only be skipped on workflow="edit" when riskAudit.legalRequired === false.',
+        reason: 'Legal Bot skip rejected: Legal Bot is mandatory on initial launch and may only be skipped on workflow="edit" when riskAudit.isInitialLaunch === false and riskAudit.legalRequired === false.',
       };
     }
   } else {
@@ -247,10 +252,10 @@ export function verifyQaReceipt(appDir) {
   }
 
   if (securitySkipped) {
-    if (workflow !== 'edit' || !riskAudit || riskAudit.securityRequired !== false) {
+    if (workflow !== 'edit' || !riskAudit || riskAudit.isInitialLaunch !== false || riskAudit.securityRequired !== false) {
       return {
         ok: false,
-        reason: 'Security Bot skip rejected: Security Bot may only be skipped on workflow="edit" when riskAudit.securityRequired === false.',
+        reason: 'Security Bot skip rejected: Security Bot is mandatory on initial launch and may only be skipped on workflow="edit" when riskAudit.isInitialLaunch === false and riskAudit.securityRequired === false.',
       };
     }
   } else {

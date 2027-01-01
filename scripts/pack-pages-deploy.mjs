@@ -155,14 +155,6 @@ function assertGitSynced(distDir) {
   assertLiveOriginMainParity(repoCwd, originUrl, 'pre-upload');
   assertDistFresh(repoCwd, distDir);
 
-  if (!process.argv.includes('--skip-qa-receipt')) {
-    const qaCheck = verifyQaReceipt(repoCwd);
-    if (!qaCheck.ok) {
-      console.error(`❌ DUAL-CRITIC QA RECEIPT GATE FAILED: ${qaCheck.reason}`);
-      process.exit(1);
-    }
-  }
-
   return { repoCwd, originUrl };
 }
 
@@ -228,6 +220,16 @@ async function main() {
   let gitMeta = null;
   if (!allowUnpushed) {
     gitMeta = assertGitSynced(distDir);
+  }
+
+  // HARD UNBYPASSABLE GATE: Every deploy MUST have a fresh, valid .studio/qa-receipt.json
+  // (on initial launch: Browser QA + Dual-Critics + Legal Bot + Security Bot are ALL mandatory;
+  //  on edit: Browser QA + Dual-Critics mandatory, Legal/Security mechanically risk-gated).
+  const appDirForQa = dirname(distDir);
+  const qaCheck = verifyQaReceipt(appDirForQa);
+  if (!qaCheck.ok) {
+    console.error(`❌ QA RECEIPT GATE FAILED (UNBYPASSABLE): ${qaCheck.reason}`);
+    process.exit(1);
   }
 
   const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
