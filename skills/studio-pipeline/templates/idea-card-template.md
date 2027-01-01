@@ -22,9 +22,9 @@
 *(Formula: `(Cluster Vol × Effective Top-3 CTR [10% No AIO (20% #1) | 4% w/ AIO] ÷ 30) × $/Visit` · **Tier-1 US/UK/CA/AU Share:** `__%` [discount non-Tier-1 `$/Visit` by `5×`] — clears Tier floor `≥$___/day`.)*
 
 ## 4. Business Model
-- **Mode:** `Display Ads Only` | `Free Core + Day-1 $9–$49 Stripe Pass` | `Hybrid`
-- **Est. Session Dwell:** `<e.g. ~90s active tweaking/comparison — clears ≥30–45s ad-refresh bar | or N/A (Stripe pass)>`
-- **Free vs. Paid Line:** `<Exact everyday action that stays 100% free (no watermark) vs. exact batch/pro/export unlock if paid, or "100% free ad-supported" if Ads Only.>`
+- **Launch Mode:** `100% Free & Client-Side (Zero Paywalls / Zero Stripe)` · **Post-Traction (`Step 15`) Path:** `Display Ads Only` | `Display Ads + Optional $9–$49 Stripe Pass`
+- **Est. Session Dwell:** `<e.g. ~90s active tweaking/comparison — clears ≥30–45s ad-refresh bar>`
+- **Post-Traction Paid Upside (if any):** `<"100% free ad-supported" if Ads Only, or exact Step 15 pro/batch unlock + honest WTP proof if Hybrid.>`
 - **Day-1 Discovery:** Instant Bing/IndexNow + GSC + sibling link` (+ shareable URL loop / optional $20 ≤$0.40-CPC test if applicable)`.
 
 ## 5. Live Competition & Entrenchment Audit (Top 5 Fetched)
