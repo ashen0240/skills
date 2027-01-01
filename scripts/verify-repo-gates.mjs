@@ -1616,15 +1616,17 @@ try {
   const appPath = join(repoDir, 'src', 'App.tsx');
   if (existsSync(i18nPath) && existsSync(appPath)) {
     const appText = readFileSync(appPath, 'utf8');
-    const importedComponents = [...appText.matchAll(/from\s+['"]\.\/components\/([A-Za-z0-9_-]+)['"]/g)]
+    const importedComponents = [
+      ...appText.matchAll(/(?:from\s+|import\s*\(\s*)['"]\.\/components\/([A-Za-z0-9_/-]+)['"]/g),
+    ]
       .map((m) => m[1])
-      .filter((name) => name !== 'ErrorBoundary');
+      .filter((name) => name !== 'ErrorBoundary' && !name.endsWith('/ErrorBoundary'));
     const unlocalized = [];
     for (const comp of new Set(importedComponents)) {
       const compPath = join(repoDir, 'src', 'components', `${comp}.tsx`);
       if (!existsSync(compPath)) continue;
       const compText = readFileSync(compPath, 'utf8');
-      if (!/\b(strings|locale|getUiStrings|resolveLocale)\b/.test(compText)) {
+      if (!/\b(strings|locale|getUiStrings|getSuiteChromeStrings|resolveLocale)\b/.test(compText)) {
         unlocalized.push(`src/components/${comp}.tsx`);
       }
     }
