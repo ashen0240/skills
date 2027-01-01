@@ -7,7 +7,7 @@
 
 ## Threshold Derivation (Why `15,000/mo` Primary / `75,000/mo` Cluster Google Monthly Searches?)
 Derived directly from the **[Studio Core Business Model](https://docs.google.com/document/d/1EW1-m5EG7Lw7qg50Oe1HUoGVJQnUr6xYJm-88n5RppE/edit)** absolute floor (`$30/day` Easy SERP):
-- **Target:** `$30/day` = `$900/mo` ÷ `$0.12/visit` (Stripe Pass) = **`7,500` site visits/mo**.
+- **Target:** `$30/day` (`$900/mo`) = **`60k–400k` site visits/mo (Ads-first, default)** or **`7,500+` site visits/mo (only if high-WTP post-traction `Step 15` Stripe upside is proven; initial launch is always 100% free)**.
 - **Search Volume Needed:** `7,500` visits/mo ÷ `10%` Top-3 CTR (No AIO) = **`75,000` Google cluster searches/mo**.
 - **Exact Floors (via Google Ads Keyword Planner API v26 — no Bing proxy multiplier needed):**
   - **Combined Cluster (`primary + 3–5 sub-keywords`):** **`≥ 75,000` Google US monthly searches** *(or **`≥ 187,500/mo`** if Google AIO appears at 4% CTR)*.
