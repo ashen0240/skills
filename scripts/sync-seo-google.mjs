@@ -5,16 +5,17 @@ import { fileURLToPath } from 'node:url';
 import { getGoogleSaToken } from './lib/google-sa-auth.mjs';
 
 /**
- * Zero-Click Google Search Console + GA4 + Observability Hub Sync (`studio-pipeline` v7.9).
+ * Zero-Click Google Search Console + Bing Webmaster + GA4 + Observability Hub Sync (`studio-pipeline` v7.24).
  *
  * Uses the studio Service Account (`studio-seo-sa.json`, hydrated from private Drive `_Secrets`)
- * + `$CLOUDFLARE_API_TOKEN` to automate Step 11 end-to-end with zero manual clicks:
+ * + `$CLOUDFLARE_API_TOKEN` + `$BING_WEBMASTER_API_KEY` to automate Step 11 end-to-end with zero manual clicks:
  *   1. GSC Domain auto-verification via Site Verification API + Cloudflare DNS TXT (if unverified)
  *   2. GSC Sitemap submission (`PUT /webmasters/v3/sites/sc-domain:<domain>/sitemaps/...`)
- *   3. GSC URL Inspection across `/` and all SEO spokes (reports exact indexing/crawl state)
- *   4. GA4 Property auto-discovery by Measurement ID (`G-...`), 10 canonical Custom Dimensions +
- *      `output_exported` Key Event provisioning, and 7-day GA4 Data API check
- *   5. Studio Observability Hub Google Sheet `Sites` tab auto-upsert (Sheets API)
+ *   3. GSC URL Inspection across `/` and all SEO spokes (classifies Indexed/PendingCrawl/Warning/ActionableError with GOOGLE_REASON vs WEBSITE_ISSUE)
+ *   4. Bing Webmaster auto-verify + sitemap + SubmitUrlBatch
+ *   5. GA4 Property auto-discovery by Measurement ID (`G-...`), 16 canonical Custom Dimensions +
+ *      3 Custom Metrics + 3 Key Events (`output_exported`, `input_loaded`, `feature_used`) provisioning, and 7-day GA4 Data API check
+ *   6. Studio Observability Hub Google Sheet `Sites` tab auto-upsert + `web-studio-operations` `products.json` registration
  *
  * Usage:
  *   node ~/repos/skills/scripts/sync-seo-google.mjs <appDir> [--inspect-only] [--no-inspect] [--json]
