@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-31",
+  "schemaVersion": 2,
+  "updatedAt": "2027-01-01",
   "directories": [
     {
       "id": "startupcollections",
@@ -11,7 +11,11 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://startupcollections.com/submit-product/",
-      "notes": "Free Google Form — select No for $10 skip-queue sponsorship"
+      "notes": "Free Google Form — select No for $10 skip-queue sponsorship",
+      "minAppPriority": "low",
+      "status": "active",
+      "cooldownDays": 0,
+      "maxPending": null
     },
     {
       "id": "launchpedia",
@@ -22,7 +26,11 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://launchpedia.co/submit/",
-      "notes": "Free Tally form, no login or CAPTCHA"
+      "notes": "Free Tally form, no login or CAPTCHA",
+      "minAppPriority": "low",
+      "status": "active",
+      "cooldownDays": 0,
+      "maxPending": null
     },
     {
       "id": "aitoolsdirectory",
@@ -33,7 +41,15 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://aitoolsdirectory.com/submit-tool",
-      "notes": "Verified open free Paperform, no login or CAPTCHA"
+      "notes": "Verified open free Paperform, no login or CAPTCHA",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": null,
+      "nicheTags": [
+        "ai",
+        "suite"
+      ]
     },
     {
       "id": "alternativeto",
@@ -44,7 +60,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://alternativeto.net/manage-item/",
-      "notes": "#1 priority — tag direct competitors (Coblis, Smallpdf, World Time Buddy, Kapwing)"
+      "notes": "#1 priority — tag direct competitors (Coblis, Smallpdf, World Time Buddy, Kapwing)",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 14,
+      "maxPending": 2
     },
     {
       "id": "saashub",
@@ -55,7 +75,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.saashub.com/services/submit",
-      "notes": "#1 priority — evergreen software alternatives traffic"
+      "notes": "#1 priority — evergreen software alternatives traffic",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": 2
     },
     {
       "id": "sourceforge",
@@ -66,7 +90,11 @@
       "auth": "login",
       "captcha": true,
       "submitUrl": "https://sourceforge.net/p/add_project",
-      "notes": "High-DR software catalog"
+      "notes": "High-DR software catalog",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 14,
+      "maxPending": null
     },
     {
       "id": "capterra",
@@ -77,7 +105,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://app.g2digitalmarkets.com/get-listed/start",
-      "notes": "Single Gartner vendor flow covers Capterra, Software Advice & GetApp"
+      "notes": "Single Gartner vendor flow covers Capterra, Software Advice & GetApp",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "g2",
@@ -88,7 +120,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://g2.com",
-      "notes": "B2B/web utility software profile"
+      "notes": "B2B/web utility software profile",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "softpedia",
@@ -99,7 +135,11 @@
       "auth": "login",
       "captcha": true,
       "submitUrl": "https://www.softpedia.com/user/submit.shtml",
-      "notes": "High-DR dofollow web app listing"
+      "notes": "High-DR dofollow web app listing",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 14,
+      "maxPending": null
     },
     {
       "id": "softonic",
@@ -110,7 +150,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://developers.softonic.com/",
-      "notes": "Developer software catalog"
+      "notes": "Developer software catalog",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 14,
+      "maxPending": null
     },
     {
       "id": "goodfirms",
@@ -121,7 +165,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.goodfirms.co/get-listed",
-      "notes": "Software directory profile"
+      "notes": "Software directory profile",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "trustradius",
@@ -132,7 +180,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.trustradius.com/",
-      "notes": "High-DR dofollow software profile"
+      "notes": "High-DR dofollow software profile",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "stackshare",
@@ -143,7 +195,14 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://stackshare.io",
-      "notes": "Developer & design tool stacks"
+      "notes": "Developer & design tool stacks",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 14,
+      "maxPending": null,
+      "nicheTags": [
+        "dev"
+      ]
     },
     {
       "id": "findstack",
@@ -154,7 +213,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://findstack.com/get-listed",
-      "notes": "SaaS & utility directory"
+      "notes": "SaaS & utility directory",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 14,
+      "maxPending": null
     },
     {
       "id": "alternativeme",
@@ -165,7 +228,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://alternative.me/how-to/submit-software/",
-      "notes": "Software alternatives directory"
+      "notes": "Software alternatives directory",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 14,
+      "maxPending": null
     },
     {
       "id": "saasworthy",
@@ -176,7 +243,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://saasworthy.com",
-      "notes": "Dofollow SaaS directory"
+      "notes": "Dofollow SaaS directory",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "crozdesk",
@@ -187,7 +258,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://vendor.revleads.com/user/signup",
-      "notes": "Business software directory"
+      "notes": "Business software directory",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "softwareworld",
@@ -198,7 +273,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.softwareworld.co/",
-      "notes": "Dofollow software catalog"
+      "notes": "Dofollow software catalog",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "serchen",
@@ -209,7 +288,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.serchen.com/get-listed/",
-      "notes": "Dofollow cloud & web tools directory"
+      "notes": "Dofollow cloud & web tools directory",
+      "minAppPriority": "high",
+      "status": "b2b_enterprise",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "sitelike",
@@ -220,7 +303,11 @@
       "auth": "none",
       "captcha": true,
       "submitUrl": "https://www.sitelike.org/add-site",
-      "notes": "Similar-sites directory"
+      "notes": "Similar-sites directory",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "producthunt",
@@ -231,7 +318,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.producthunt.com/launch",
-      "notes": "Launch day + permanent product page"
+      "notes": "Launch day + permanent product page",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 21,
+      "maxPending": 1,
+      "humanCommunity": true
     },
     {
       "id": "showhn",
@@ -242,7 +334,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://news.ycombinator.com/submit",
-      "notes": "High-intent developer traffic; use brand-only account"
+      "notes": "High-intent developer traffic; use brand-only account",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 21,
+      "maxPending": 1,
+      "humanCommunity": true
     },
     {
       "id": "devpost",
@@ -253,7 +350,15 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://devpost.com/software/new",
-      "notes": "Project showcase for developer/design tools"
+      "notes": "Project showcase for developer/design tools",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": null,
+      "nicheTags": [
+        "dev",
+        "design"
+      ]
     },
     {
       "id": "fazier",
@@ -264,7 +369,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://fazier.com/",
-      "notes": "Free launch tier with dofollow link"
+      "notes": "Free Basic tier requires reciprocal footer embed badge",
+      "minAppPriority": "medium",
+      "status": "badge_required",
+      "cooldownDays": 7,
+      "maxPending": null
     },
     {
       "id": "indiehackers",
@@ -275,7 +384,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.indiehackers.com/products",
-      "notes": "Permanent product profile"
+      "notes": "Permanent product profile",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 14,
+      "maxPending": 1,
+      "humanCommunity": true
     },
     {
       "id": "peerlist",
@@ -286,7 +400,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://peerlist.io/launchpad",
-      "notes": "Weekly Monday launches for dev/design tools"
+      "notes": "Weekly Monday launches for dev/design tools",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 14,
+      "maxPending": 1
     },
     {
       "id": "peerpush",
@@ -297,7 +415,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://peerpush.com/",
-      "notes": "Free dofollow indie launch board"
+      "notes": "Free dofollow indie launch board",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 2,
+      "maxPending": null
     },
     {
       "id": "tinylaunch",
@@ -308,7 +430,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.tinylaunch.com/",
-      "notes": "Weekly free dofollow launches"
+      "notes": "Weekly free dofollow launches",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": 1
     },
     {
       "id": "orynth",
@@ -319,7 +445,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.orynth.dev/projects/submit",
-      "notes": "Free dofollow project directory"
+      "notes": "Requires verifying an X (Twitter) account before submitting",
+      "minAppPriority": "medium",
+      "status": "x_verify_required",
+      "cooldownDays": 7,
+      "maxPending": null
     },
     {
       "id": "auraplusplus",
@@ -330,7 +460,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://auraplusplus.com/projects/submit",
-      "notes": "Free project showcase"
+      "notes": "Free project showcase",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "betterlaunch",
@@ -341,7 +475,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.betterlaunch.co/submit",
-      "notes": "Free dofollow launch directory"
+      "notes": "Free dofollow launch directory",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "launchit",
@@ -352,7 +490,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://launchit.fast/submit",
-      "notes": "Free dofollow launch queue"
+      "notes": "Free tier requires reciprocal backlink badge + long queue",
+      "minAppPriority": "medium",
+      "status": "badge_required",
+      "cooldownDays": 7,
+      "maxPending": null
     },
     {
       "id": "openhunts",
@@ -363,7 +505,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://openhunts.com/projects/submit",
-      "notes": "Free Product Hunt alternative"
+      "notes": "Free Product Hunt alternative",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "pitchwall",
@@ -374,7 +520,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://pitchwall.co/submit",
-      "notes": "High-traffic free product board"
+      "notes": "High-traffic free product board",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "whatlaunchedtoday",
@@ -385,7 +535,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://whatlaunched.today/submit",
-      "notes": "Daily free dofollow launch listing"
+      "notes": "Daily free dofollow launch listing",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 2,
+      "maxPending": null
     },
     {
       "id": "productwatch",
@@ -396,7 +550,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://productwatch.io/product/submit",
-      "notes": "Free dofollow product listing"
+      "notes": "Free dofollow product listing",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 2,
+      "maxPending": null
     },
     {
       "id": "devhunt",
@@ -407,7 +565,14 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://devhunt.org/",
-      "notes": "Weekly developer tool launches"
+      "notes": "Weekly developer tool launches",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": 1,
+      "nicheTags": [
+        "dev"
+      ]
     },
     {
       "id": "launchingnext",
@@ -418,7 +583,11 @@
       "auth": "none",
       "captcha": true,
       "submitUrl": "https://www.launchingnext.com/submit/",
-      "notes": "Free — no login, arithmetic CAPTCHA"
+      "notes": "Free — no login, arithmetic CAPTCHA",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "uneed",
@@ -429,7 +598,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.uneed.best/",
-      "notes": "Free queue resumes Jan 1, 2027"
+      "notes": "Free queue resumes Jan 1, 2027",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 14,
+      "maxPending": 1
     },
     {
       "id": "microlaunch",
@@ -440,7 +613,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://microlaunch.net/",
-      "notes": "Free monthly launch queue"
+      "notes": "Paid-only ($39+) as of 2027 (no free launch tier)",
+      "minAppPriority": "high",
+      "status": "paid_only",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "betalist",
@@ -451,7 +628,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://betalist.com/submit",
-      "notes": "Best for newly launched tools"
+      "notes": "Paid-only as of 2027 (no free tier)",
+      "minAppPriority": "high",
+      "status": "paid_only",
+      "cooldownDays": 30,
+      "maxPending": null
     },
     {
       "id": "startupbuffer",
@@ -462,7 +643,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://startupbuffer.com/site/submit",
-      "notes": "Free dofollow startup listing"
+      "notes": "Free dofollow startup listing",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null
     },
     {
       "id": "crunchbase",
@@ -473,7 +658,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.crunchbase.com/",
-      "notes": "Submit CrispWebTools Studio company profile once"
+      "notes": "Submit CrispWebTools Studio company profile once",
+      "minAppPriority": "high",
+      "status": "active",
+      "studioOnly": true,
+      "cooldownDays": 30,
+      "maxPending": 1
     },
     {
       "id": "trustpilot",
@@ -484,7 +674,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://business.trustpilot.com/",
-      "notes": "Brand citation & review profile"
+      "notes": "Brand citation & review profile",
+      "minAppPriority": "high",
+      "status": "active",
+      "studioOnly": true,
+      "cooldownDays": 30,
+      "maxPending": 1
     },
     {
       "id": "f6s",
@@ -495,7 +690,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.f6s.com/",
-      "notes": "Startup studio profile"
+      "notes": "Startup studio profile",
+      "minAppPriority": "high",
+      "status": "active",
+      "studioOnly": true,
+      "cooldownDays": 30,
+      "maxPending": 1
     },
     {
       "id": "startupranking",
@@ -506,7 +706,12 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://www.startupranking.com/startup/create",
-      "notes": "Dofollow startup profile"
+      "notes": "Dofollow startup profile",
+      "minAppPriority": "high",
+      "status": "active",
+      "studioOnly": true,
+      "cooldownDays": 30,
+      "maxPending": 1
     },
     {
       "id": "futuretools",
@@ -517,7 +722,14 @@
       "auth": "none",
       "captcha": true,
       "submitUrl": "https://futuretools.io/submit-a-tool",
-      "notes": "Free — no login, Cloudflare Turnstile CAPTCHA"
+      "notes": "Free — no login, Cloudflare Turnstile CAPTCHA",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": null,
+      "nicheTags": [
+        "ai"
+      ]
     },
     {
       "id": "siteefy",
@@ -528,7 +740,15 @@
       "auth": "none",
       "captcha": true,
       "submitUrl": "https://siteefy.com/submit-tool",
-      "notes": "Web & AI tools directory"
+      "notes": "Web & AI tools directory",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": null,
+      "nicheTags": [
+        "ai",
+        "web"
+      ]
     },
     {
       "id": "landbook",
@@ -539,7 +759,14 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://land-book.com/submission-guidelines",
-      "notes": "Dofollow clean web design showcase"
+      "notes": "Dofollow clean web design showcase",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 14,
+      "maxPending": null,
+      "nicheTags": [
+        "design"
+      ]
     },
     {
       "id": "10015productfinder",
@@ -550,7 +777,11 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://10015.io/product-finder/submit",
-      "notes": "Browser utilities directory"
+      "notes": "Browser utilities directory",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": null
     },
     {
       "id": "tooolsdesign",
@@ -561,7 +792,16 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://www.toools.design/suggest-a-tool",
-      "notes": "Dofollow design tools (SplitHue, SafeZoneCrop)"
+      "notes": "Dofollow design tools (SplitHue, SafeZoneCrop)",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 7,
+      "maxPending": null,
+      "nicheTags": [
+        "design",
+        "accessibility",
+        "creator"
+      ]
     },
     {
       "id": "onepagelove",
@@ -572,7 +812,14 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://onepagelove.com/submit",
-      "notes": "Human-only curated gallery (explicitly bans AI agent submissions)"
+      "notes": "Human-only curated gallery (explicitly bans AI agent submissions)",
+      "minAppPriority": "high",
+      "status": "active",
+      "cooldownDays": 14,
+      "maxPending": null,
+      "nicheTags": [
+        "design"
+      ]
     },
     {
       "id": "llmstxthub",
@@ -583,18 +830,26 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://llmstxthub.com/",
-      "notes": "Every studio app ships /llms.txt"
+      "notes": "Every studio app ships /llms.txt",
+      "minAppPriority": "low",
+      "status": "active",
+      "cooldownDays": 0,
+      "maxPending": null
     },
     {
       "id": "llmstxtcloud",
       "name": "llms.txt Cloud Directory",
       "tier": 4,
       "dr": 45,
-      "follow": "dofollow",
+      "follow": "nofollow",
       "auth": "none",
-      "captcha": false,
-      "submitUrl": "https://directory.llmstxt.cloud/",
-      "notes": "Every studio app ships /llms.txt"
+      "captcha": true,
+      "submitUrl": "https://directory.llmstxt.cloud/submit",
+      "notes": "Free waitlist (1-3 mo, nofollow) protected by Cloudflare Turnstile",
+      "minAppPriority": "low",
+      "status": "turnstile_waitlist",
+      "cooldownDays": 0,
+      "maxPending": null
     },
     {
       "id": "llmshubde",
@@ -605,7 +860,11 @@
       "auth": "none",
       "captcha": false,
       "submitUrl": "https://llmshub.de/en/directory/",
-      "notes": "Free llms.txt directory"
+      "notes": "Free llms.txt directory",
+      "minAppPriority": "low",
+      "status": "active",
+      "cooldownDays": 0,
+      "maxPending": null
     },
     {
       "id": "agenticskills",
@@ -616,7 +875,25 @@
       "auth": "login",
       "captcha": false,
       "submitUrl": "https://agenticskills.io/submit",
-      "notes": "WebMCP / agent-ready apps directory"
+      "notes": "WebMCP / agent-ready apps directory",
+      "minAppPriority": "medium",
+      "status": "active",
+      "cooldownDays": 3,
+      "maxPending": null,
+      "nicheTags": [
+        "webmcp",
+        "agent"
+      ]
     }
-  ]
+  ],
+  "spamGuard": {
+    "maxStudioSubmissionsPerDay": 15,
+    "maxStudioSubmissionsPerWeek": 45,
+    "maxHumanCommunityPostsPer14Days": 1,
+    "priorityLevels": {
+      "high": "Flagship apps with strong differentiation & organic demand — eligible for ALL active directories including human-moderated communities and 1-at-a-time queues (Product Hunt, Show HN, AlternativeTo, Indie Hackers, Peerlist, SaaSHub, TinyLaunch, Uneed).",
+      "medium": "Solid evergreen utilities — eligible for free dofollow/indie launch boards (PeerPush, What Launched Today, Product Watch, Better Launch, TOOOLS.design, DevHunt, OpenHunts, PitchWall, Startup Buffer, 10015) + all low-priority Tier 0 & niche directories.",
+      "low": "Quick/experimental or narrow niche utilities — ONLY automated Tier 0 (IndexNow, Wayback, brand-github-hub, Startup Collections, Launchpedia, llmshub.de, llms.txt Hub) + relevant niche directories/awesome-lists."
+    }
+  }
 }

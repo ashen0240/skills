@@ -168,7 +168,11 @@ async function runWayback() {
     return;
   }
   try {
-    const r = await fetch(`https://web.archive.org/save/${siteUrl}/`, { method: 'GET', redirect: 'manual' });
+    const r = await fetch(`https://web.archive.org/save/${siteUrl}/`, {
+      method: 'GET',
+      redirect: 'manual',
+      signal: AbortSignal.timeout(20000),
+    });
     const loc = r.headers.get('content-location') || r.headers.get('location') || '';
     if (r.status === 200 || r.status === 302) {
       const snapUrl = loc.startsWith('http') ? loc : loc ? `https://web.archive.org${loc}` : `https://web.archive.org/web/*/${siteUrl}/`;

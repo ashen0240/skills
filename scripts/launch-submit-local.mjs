@@ -13,7 +13,9 @@
  *   node ~/repos/skills/scripts/launch-submit-local.mjs <appDir> [--tier=1|2|3|4|all] [--only=alternativeto,saashub] [--profile=~/.crispwebtools-browser] [--dry-run]
  */
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
@@ -26,12 +28,15 @@ const FORBIDDEN_IDENTITIES = ['ashen0240', 'ashen0246@gmail.com'];
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const force = args.includes('--force');
-const tierArg = (args.find((a) => a.startsWith('--tier=')) || '--tier=1').slice('--tier='.length);
+const includeInactive = args.includes('--include-inactive');
+const tierArg = (args.find((a) => a.startsWith('--tier=')) || '--tier=all').slice('--tier='.length);
+const priorityArg = (args.find((a) => a.startsWith('--priority=')) || '').slice('--priority='.length).trim().toLowerCase();
 const onlyArg = args.find((a) => a.startsWith('--only='));
 const onlySet = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)) : null;
 const profileArg = (args.find((a) => a.startsWith('--profile=')) || '').slice('--profile='.length);
 const profileDir = resolve(profileArg ? profileArg.replace(/^~/, homedir()) : join(homedir(), '.crispwebtools-browser'));
 const appArg = args.find((a) => !a.startsWith('--'));
+const PRIORITY_RANK = { low: 1, medium: 2, high: 3 };
 
 if (!appArg) {
   console.error('Usage: node scripts/launch-submit-local.mjs <appDir> [--tier=1|2|3|4|all] [--only=id1,id2] [--profile=~/.crispwebtools-browser] [--dry-run]');
@@ -51,8 +56,17 @@ const siteUrl = String(seoCfg.siteUrl || '').replace(/\/+$/, '');
 const domain = new URL(siteUrl).host.replace(/^www\./i, '').toLowerCase();
 const brandName = seoCfg.brandName || basename(appDir);
 const contactEmail = `hello@${domain}`;
+function trimToWordBoundary(text, maxLen = 120) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen + 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = lastSpace > 40 ? sliced.slice(0, lastSpace) : clean.slice(0, maxLen);
+  return base.replace(/[,;:\-–—]+$/, '').trim();
+}
+
 const homeRoute = (seoCfg.routes || []).find((r) => r.path === '/') || {};
-const tagline = (seoCfg.tagline || homeRoute.description || '').slice(0, 120);
+const tagline = trimToWordBoundary(seoCfg.tagline || homeRoute.description || '', 120);
 const longDesc = [homeRoute.description, homeRoute.lead].filter(Boolean).join(' ').trim() || tagline;
 const iconPath = [join(appDir, 'public', 'icon-512.png'), join(appDir, 'public', 'apple-touch-icon.png')].find((p) => existsSync(p)) || '';
 const ogPath = [join(appDir, 'public', 'og-image.png'), join(appDir, 'dist', 'og-image.png')].find((p) => existsSync(p)) || '';
@@ -75,19 +89,30 @@ function saveLedger() {
   writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
 }
 
+const appPriority = PRIORITY_RANK[priorityArg]
+  ? priorityArg
+  : PRIORITY_RANK[(ledger.priority || seoCfg.priority || '').toLowerCase()]
+    ? (ledger.priority || seoCfg.priority).toLowerCase()
+    : 'medium';
+const appRank = PRIORITY_RANK[appPriority];
+const isStudioHub = Boolean(ledger.isStudioHub || basename(appDir) === 'crispwebtools');
+
 const targets = registry.directories.filter((d) => {
   if (onlySet) return onlySet.has(d.id.toLowerCase());
-  if (tierArg === 'all') return d.tier >= 1 && d.tier <= 4;
+  if (!includeInactive && d.status && d.status !== 'active') return false;
+  if (d.studioOnly && !isStudioHub) return false;
+  if (appRank < (PRIORITY_RANK[d.minAppPriority] || 2)) return false;
+  if (tierArg === 'all') return d.tier >= 0 && d.tier <= 4;
   return String(d.tier) === String(tierArg);
 }).filter((d) => force || ledger.entries[d.id]?.status !== 'submitted');
 
-console.log(`\n=== launch-submit-local.mjs :: ${brandName} (${siteUrl}/) ===`);
+console.log(`\n=== launch-submit-local.mjs :: ${brandName} (${siteUrl}/) [priority=${appPriority.toUpperCase()}] ===`);
 console.log(`  Brand Email: ${contactEmail}`);
 console.log(`  Tagline:     ${tagline}`);
 console.log(`  Icon:        ${iconPath || '(none)'}`);
 console.log(`  OG Image:    ${ogPath || '(none)'}`);
 console.log(`  Profile:     ${profileDir}`);
-console.log(`  Queue:       ${targets.length} directory(ies) [tier=${tierArg}]`);
+console.log(`  Queue:       ${targets.length} active directory(ies) [tier=${tierArg}, priority=${appPriority}]`);
 
 if (targets.length === 0) {
   console.log('\nAll matching directories are already marked submitted in submissions.json (pass --force to revisit).');
@@ -150,10 +175,32 @@ async function autofillPage(page) {
   return filled;
 }
 
+async function loadPlaywright() {
+  try {
+    return await import('playwright');
+  } catch {
+    const candidates = [
+      join(homedir(), '.local', 'playwright', 'node_modules', 'playwright', 'package.json'),
+    ];
+    try {
+      const globalRoot = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
+      candidates.unshift(join(globalRoot, 'playwright', 'package.json'));
+    } catch {
+      // Ignore npm root lookup failure
+    }
+    for (const pkgPath of candidates) {
+      if (existsSync(pkgPath)) {
+        return createRequire(pkgPath)('playwright');
+      }
+    }
+    throw new Error('Playwright not found in local, global, or ~/.local/playwright');
+  }
+}
+
 async function main() {
   let chromium;
   try {
-    ({ chromium } = await import('playwright'));
+    ({ chromium } = await loadPlaywright());
   } catch {
     console.error('\n[launch-submit-local] Playwright is not installed in this Node path.');
     console.error('Install once locally with: npm i -g playwright && npx playwright install chromium');

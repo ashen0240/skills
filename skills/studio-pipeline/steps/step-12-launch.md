@@ -9,15 +9,32 @@
    - Alongside core head-term pages, ship **5–8 workflow-intent long-tail spokes** in `seo-routes.json` (e.g. `<tool-ecosystem>-<task>-checker`, `<legacy-incumbent>-alternative`) with answer-first descriptions, `Why` bullets, comparison/spec tables, deep FAQs, static `#root <h1>` fallback, and clean client routing so the brand-new `DR 0` domain wins immediate long-tail Google, Bing, and AI-search citations before head terms mature.
 2. **GA4-Clean UTM Attribution Links:**
    - Generate verified `200 OK` UTM URLs (`?utm_source=alternativeto`, `utm_source=reddit`, `utm_source=hn`, `utm_source=producthunt`, `utm_source=tiktok_bio`, `utm_source=ig_bio`, `utm_source=yt_shorts`) tested against client routing and `?z=` URL-state parsers.
-3. **Automated Tier-0 Submission & High-DR Directory Backlink Packet (`references/launch-directories.md`):**
-   - **Hard Privacy Rule:** NEVER publish or submit under personal handles (`ashen0240`) or personal email (`ashen0246@gmail.com`). Use strictly brand-only identities (`CrispWebTools`, `<ProductName>`, `hello@<domain>`, or a dedicated brand-only GitHub account token `$CRISPWEBTOOLS_GH_TOKEN`).
+3. **Priority-Gated, Anti-Spam 3-Lane Launch & Backlink Workflow (`scripts/data/launch-directories.json` v2):**
+   - **Hard Privacy Rule:** NEVER publish or submit under personal handles (`ashen0240`) or personal email (`ashen0246@gmail.com`). Use strictly brand-only identities (`CrispWebTools`, `<ProductName>`, `hello@<domain>` for public contact, `dev@crispwebtools.com` for private directory logins, or `$CRISPWEBTOOLS_GH_TOKEN` for brand-only GitHub PRs).
    - **Human-Sounding, Zero-Bot-Tone PRs & Submissions (Hard Rule):** Every GitHub PR, directory description, and community post MUST read like a concise, matter-of-fact human developer wrote it — zero AI-buzzword fluff, zero marketing hype, zero em-dash spam, zero bulleted sales pitches. Keep PR bodies to 2–3 plain sentences explaining what the tool does, where it was placed, and offering to adjust wording if preferred.
-   - Run the autonomous Tier-0 + brand-only GitHub hub runner:
-     `node ~/repos/skills/scripts/launch-submit.mjs apps/<slug>`
-     (automatically submits IndexNow, Bing `SubmitUrlBatch`, Wayback Machine archival, and — when `$CRISPWEBTOOLS_GH_TOKEN` is configured — updates the brand-only GitHub Pages hub, logging idempotent status to `apps/<slug>/submissions.json`).
-   - For Tier 1–4 login/CAPTCHA-gated high-DR directories (**AlternativeTo, SaaSHub, SourceForge, Capterra, G2, Softpedia, Product Hunt, Show HN, Peerlist, Fazier, DevHunt, Microlaunch, Uneed, Crunchbase, TOOOLS.design, `llms.txt` directories** — full 85+ registry in `scripts/data/launch-directories.json` and `references/launch-directories.md`), run the persistent-profile local autofill runner:
-     `node ~/repos/skills/scripts/launch-submit-local.mjs apps/<slug> --tier=1`
-     (auto-fills all brand-only fields + logo/OG uploads and pauses for human Sign-in / CAPTCHA / Submit, logging every completion to `apps/<slug>/submissions.json`).
+   - **Step 12.0 — Set App Priority & Check Aggregate Anti-Spam Guard FIRST (Mandatory):**
+     - Assign `"priority": "high" | "medium" | "low"` in `apps/<slug>/submissions.json` (and `"isStudioHub": true` only for `crispwebtools`) based on Step 00b/01 commercial & organic potential:
+       - **`high` (flagship apps):** Eligible for ALL active directories including human-moderated launches & 1-at-a-time FIFO queues (`Product Hunt`, `Show HN`, `AlternativeTo`, `Indie Hackers`, `Peerlist`, `SaaSHub`, `TinyLaunch`, `Uneed`).
+       - **`medium` (solid utilities):** Eligible for free indie/dofollow boards (`PeerPush`, `What Launched Today`, `Product Watch`, `Better Launch`, `TOOOLS.design`, `DevHunt`, `OpenHunts`, `PitchWall`, `Startup Buffer`, `10015`) + Lane A + Lane C niche directories.
+       - **`low` (quick/narrow utilities):** ONLY Lane A automated Tier-0 + Lane C niche directories. NEVER spend 1-at-a-time or human-moderated slots on low-priority apps.
+     - Run the studio-wide anti-spam & priority router before submitting anywhere:
+       `node ~/repos/skills/scripts/submissions-matrix.mjs --for-app=<slug>`
+     - Respect aggregate studio limits (`<=15` directory submissions/24h, `<=45`/7d across ALL apps, `<=1` human-moderated community launch per 14d, plus per-directory `cooldownDays` and `maxPending` FIFO queues). If `THROTTLED` or `QUEUE_FULL`/`COOLDOWN`, do NOT force-submit — log and wait for the cooldown window.
+   - **Lane A — Launch-Day Auto-Run (All Priorities: `low`, `medium`, `high`):**
+     - `node ~/repos/skills/scripts/launch-submit.mjs apps/<slug>`
+       (IndexNow, Bing `SubmitUrlBatch`, Wayback Machine archival, and brand-only GitHub hub when `$CRISPWEBTOOLS_GH_TOKEN` is set; plus verified free Tier-0 open forms: `Startup Collections`, `Launchpedia`, `llmshub.de`, `llms.txt Hub`).
+   - **Lane B — Priority-Gated Core Free Directories (`medium` & `high` only, Site-First):**
+     - Only target `status: "active"` directories in `scripts/data/launch-directories.json` (skip `paid_only`, `b2b_enterprise`, `badge_required`, `turnstile_waitlist` unless explicitly requested).
+     - Prefer **site-first** batching via browser agent (1 login per site, letting sites auto-fetch favicons/OG images when supported, running 1 site at a time when local uploads are required) or the persistent-profile local runner:
+       `node ~/repos/skills/scripts/launch-submit-local.mjs apps/<slug> [--priority=high|medium|low]`
+     - Studio-level profiles (`studioOnly: true`: `Startup Ranking`, `Crunchbase`, `F6S`, `Trustpilot`) are submitted **once** for `CrispWebTools`, never per app.
+   - **Lane C — Per-App Niche Directory & Awesome-List Discovery (All Priorities, 3–8 high-intent targets):**
+     - Before closing Step 12, discover **3–8 niche-specific directories, curated lists, or GitHub `awesome-*` repos** tailored to this app's category and Step 01 competitors:
+       - Queries: `"submit a tool" <niche>`, `"suggest a tool" <niche>`, `site:github.com "awesome-<niche>"`, `"<competitor> alternatives"`.
+       - Examples: Design/A11y (`TOOOLS.design`, `awesome-accessibility`, `awesome-design-tools`), PDF/Privacy (`awesome-pdf`, `awesome-privacy`), Video/Creators (`TOOOLS.design`, creator tool lists), Remote/Productivity (`awesome-remote-job`).
+     - Log every niche submission (URL, PR number, status) into `apps/<slug>/submissions.json` so `submissions-matrix.mjs` tracks both core and niche backlinks in one place.
+   - **Sync Dashboard Snapshot:** After logging submissions, refresh the studio matrix snapshot and push `apps/*/submissions.json` to `ashen0240/web-apps`:
+     `node ~/repos/skills/scripts/submissions-matrix.mjs --write-json=~/repos/web-apps/apps/web-studio-operations/public/submissions-matrix.json`
 4. **Anti-Ban, Value-First Community Launch Posts (Day 1–3):**
    - Draft non-promotional, craft-first posts for **2–3 exact subreddits / X / niche forums** where Step 01 proved real user complaints exist (zero ChatGPT hype or spammy emojis).
 5. **Optional Backlink Multiplier — Reproducible Benchmark Study (Flagship Hubs Only, No Generic Blogging):**
