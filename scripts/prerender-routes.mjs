@@ -393,7 +393,7 @@ const localizedRootRoutes = (config.routes || [])
   }));
 
 const legalRoutes = (config.routes || [])
-  .filter((r) => r.noindex !== true && isLegalOrInfoRoute(normalizePath(r.path)))
+  .filter((r) => isLegalOrInfoRoute(normalizePath(r.path)))
   .map((r) => ({
     path: normalizePath(r.path),
     label: r.breadcrumbName || r.h1 || r.title || normalizePath(r.path).replace(/^\/|\/$/g, ''),
@@ -693,16 +693,7 @@ for (const route of config.routes || []) {
                   ? [sec.body]
                   : [];
               const paras = rawParas
-                .map((p) => {
-                  const rendered = /<[a-z][^>]*>/i.test(String(p))
-                    ? String(p).replace(/\[([^\]]+)\]\(((?:\/[^)\s]*|https?:\/\/[^)\s]+))\)/g, (_, label, href) => {
-                        const isExternal = /^https?:\/\//i.test(href);
-                        const rel = isExternal ? ' rel="noopener"' : '';
-                        return `<a href="${href}"${rel} style="color:inherit;text-decoration:underline;text-underline-offset:3px">${escHtml(label)}</a>`;
-                      })
-                    : renderInlineMarkup(p);
-                  return `<p style="margin:0 0 12px;opacity:0.9">${rendered}</p>`;
-                })
+                .map((p) => `<p style="margin:0 0 12px;opacity:0.9">${renderInlineMarkup(p)}</p>`)
                 .join('');
               return `<article style="margin:20px 0 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(sec.heading || '')}</h3>${paras}</article>`;
             })
