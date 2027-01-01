@@ -332,7 +332,7 @@ async function ensureGscVerifiedAndSitemap(token, zoneId) {
 
 function classifyGscInspection(u) {
   if (u.error) {
-    return { bucket: 'API_ERROR', reason: u.error };
+    return { bucket: 'API_ERROR', causeOwner: 'API_ERROR', reason: u.error };
   }
   const verdict = String(u.verdict || 'UNKNOWN').toUpperCase();
   const cov = String(u.coverageState || 'UNKNOWN');
@@ -345,15 +345,27 @@ function classifyGscInspection(u) {
     Boolean(u.googleCanonical && u.userCanonical && norm(u.googleCanonical) !== norm(u.userCanonical));
 
   if (verdict === 'PASS') {
-    return { bucket: 'INDEXED', reason: `${cov}${u.lastCrawlTime ? ` (crawled ${u.lastCrawlTime.slice(0, 10)})` : ''}` };
+    return {
+      bucket: 'INDEXED',
+      causeOwner: 'OK',
+      reason: `${cov}${u.lastCrawlTime ? ` (crawled ${u.lastCrawlTime.slice(0, 10)})` : ''}`,
+    };
   }
 
-  // Actionable technical blockers (Google told us exactly what failed)
+  // Website Issues: concrete technical blockers on our site that we must fix, QA, and deploy
   if (robots === 'DISALLOWED' || covLower.includes('blocked by robots')) {
-    return { bucket: 'ACTIONABLE_ERROR', reason: `Blocked by robots.txt (robotsTxtState=${robots}, coverageState="${cov}")` };
+    return {
+      bucket: 'ACTIONABLE_ERROR',
+      causeOwner: 'WEBSITE_ISSUE',
+      reason: `WEBSITE ISSUE — Blocked by robots.txt (robotsTxtState=${robots}, coverageState="${cov}")`,
+    };
   }
   if (idxState.includes('DISALLOWED') || idxState.includes('NOINDEX') || covLower.includes('noindex')) {
-    return { bucket: 'ACTIONABLE_ERROR', reason: `Blocked by noindex directive (indexingState=${idxState}, coverageState="${cov}")` };
+    return {
+      bucket: 'ACTIONABLE_ERROR',
+      causeOwner: 'WEBSITE_ISSUE',
+      reason: `WEBSITE ISSUE — Blocked by noindex directive (indexingState=${idxState}, coverageState="${cov}")`,
+    };
   }
   if (
     covLower.includes('404') ||
@@ -365,38 +377,51 @@ function classifyGscInspection(u) {
     fetchState.includes('ACCESS_DENIED') ||
     fetchState.includes('BLOCKED')
   ) {
-    return { bucket: 'ACTIONABLE_ERROR', reason: `Fetch/HTTP error (pageFetchState=${fetchState || 'N/A'}, coverageState="${cov}")` };
+    return {
+      bucket: 'ACTIONABLE_ERROR',
+      causeOwner: 'WEBSITE_ISSUE',
+      reason: `WEBSITE ISSUE — Fetch/HTTP error (pageFetchState=${fetchState || 'N/A'}, coverageState="${cov}")`,
+    };
   }
   if (covLower.includes('redirect')) {
-    return { bucket: 'ACTIONABLE_ERROR', reason: `Page with redirect (coverageState="${cov}", googleCanonical=${u.googleCanonical || 'none'})` };
+    return {
+      bucket: 'ACTIONABLE_ERROR',
+      causeOwner: 'WEBSITE_ISSUE',
+      reason: `WEBSITE ISSUE — Page with redirect (coverageState="${cov}", googleCanonical=${u.googleCanonical || 'none'})`,
+    };
   }
   if (canonicalMismatch || covLower.includes('duplicate') || covLower.includes('alternate page')) {
     return {
       bucket: 'ACTIONABLE_ERROR',
-      reason: `Canonical/duplicate conflict (coverageState="${cov}", userCanonical=${u.userCanonical || 'none'}, googleCanonical=${u.googleCanonical || 'none'})`,
+      causeOwner: 'WEBSITE_ISSUE',
+      reason: `WEBSITE ISSUE — Canonical/duplicate conflict (coverageState="${cov}", userCanonical=${u.userCanonical || 'none'}, googleCanonical=${u.googleCanonical || 'none'})`,
     };
   }
 
-  // Crawled by Googlebot, no technical error, but not indexed yet -> Warning
+  // Crawled by Googlebot, HTTP fetch OK, no technical error -> Google-side evaluation / authority queue
+  // (Agent still checks verify-repo-gates.mjs for thin copy / <2 inbound links to confirm it is not a website content gap)
   if (covLower.includes('crawled - currently not indexed') || (u.lastCrawlTime && fetchState === 'SUCCESSFUL')) {
     const crawlDate = u.lastCrawlTime ? u.lastCrawlTime.slice(0, 10) : 'unknown date';
     return {
       bucket: 'WARNING_NOT_INDEXED',
-      reason: `Crawled on ${crawlDate} (${u.crawledAs || 'Googlebot'}, fetch=${fetchState || 'OK'}) but not indexed yet — review copy depth, internal links, or domain authority`,
+      causeOwner: 'GOOGLE_REASON',
+      reason: `GOOGLE REASON (verify copy/links) — Crawled on ${crawlDate} (${u.crawledAs || 'Googlebot'}, fetch=${fetchState || 'OK'}) with zero technical errors, but Google has not indexed it yet`,
     };
   }
 
-  // Not crawled yet (normal async queue)
+  // Not crawled yet -> pure Google-side discovery queue
   if (!u.lastCrawlTime || covLower.includes('discovered - currently not indexed') || covLower.includes('unknown to google')) {
     return {
       bucket: 'PENDING_CRAWL',
-      reason: `Not crawled yet (${cov}; pageFetchState=${fetchState || 'UNSPECIFIED'}) — waiting in Googlebot discovery queue (no error)`,
+      causeOwner: 'GOOGLE_REASON',
+      reason: `GOOGLE REASON — Not crawled yet (${cov}; pageFetchState=${fetchState || 'UNSPECIFIED'}) — waiting in Googlebot crawl queue`,
     };
   }
 
   return {
     bucket: 'WARNING_NOT_INDEXED',
-    reason: `${cov} (verdict=${verdict}, fetch=${fetchState || 'N/A'}, robots=${robots || 'N/A'}, indexing=${idxState || 'N/A'})`,
+    causeOwner: 'GOOGLE_REASON',
+    reason: `GOOGLE REASON — ${cov} (verdict=${verdict}, fetch=${fetchState || 'N/A'}, robots=${robots || 'N/A'}, indexing=${idxState || 'N/A'})`,
   };
 }
 
@@ -678,6 +703,8 @@ async function main() {
     report.indexingSummary = {
       total: report.urlInspection.length,
       indexed: report.urlInspection.filter((u) => u.bucket === 'INDEXED').length,
+      websiteIssues: report.urlInspection.filter((u) => u.causeOwner === 'WEBSITE_ISSUE').length,
+      googleReasons: report.urlInspection.filter((u) => u.causeOwner === 'GOOGLE_REASON').length,
       pendingCrawl: report.urlInspection.filter((u) => u.bucket === 'PENDING_CRAWL').length,
       warningNotIndexed: report.urlInspection.filter((u) => u.bucket === 'WARNING_NOT_INDEXED').length,
       actionableErrors: report.urlInspection.filter((u) => u.bucket === 'ACTIONABLE_ERROR').length,
@@ -718,12 +745,12 @@ async function main() {
   if (report.urlInspection && report.indexingSummary) {
     const s = report.indexingSummary;
     console.log(
-      `  GSC URL Inspection (${s.total} URLs): Indexed=${s.indexed} | PendingCrawl=${s.pendingCrawl} | WarningNotIndexed=${s.warningNotIndexed} | ActionableErrors=${s.actionableErrors}${s.apiErrors ? ` | ApiErrors=${s.apiErrors}` : ''}`,
+      `  GSC URL Inspection (${s.total} URLs): Indexed=${s.indexed} | WebsiteIssues=${s.websiteIssues} | GoogleReasons=${s.googleReasons} (PendingCrawl=${s.pendingCrawl}, CrawledNotIndexed=${s.warningNotIndexed})${s.apiErrors ? ` | ApiErrors=${s.apiErrors}` : ''}`,
     );
     const groups = [
-      ['ACTIONABLE_ERROR', 'Actionable Errors (Fix Needed)'],
-      ['WARNING_NOT_INDEXED', 'Warnings (Crawled, Not Indexed Yet)'],
-      ['PENDING_CRAWL', 'Pending Initial Crawl (Normal Queue)'],
+      ['ACTIONABLE_ERROR', 'WEBSITE ISSUES (Auto-Fix, Final QA & Deploy)'],
+      ['WARNING_NOT_INDEXED', 'GOOGLE REASONS — Crawled, Not Indexed Yet (Check Copy/Links)'],
+      ['PENDING_CRAWL', 'GOOGLE REASONS — Pending Initial Crawl (Normal Queue)'],
       ['API_ERROR', 'API Inspection Errors'],
     ];
     for (const [bucket, label] of groups) {
