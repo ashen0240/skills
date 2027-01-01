@@ -30,10 +30,14 @@ node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.85 --batch-size=30
     ```
   - **3-Deep (Targeted Only):** Pass a 2-word phrase (`--drill="<word1 word2>" --drill-bigrams=40`) **ONLY** when a 2-deep drill still returns mostly mega-broad brand/nav terms (`>500k/mo`) **and** uncovers a large 2-word sub-cluster (`>50k/mo`, e.g. `roblox script`, `floor plan`) whose actual tool intent is buried one level deeper. Never run 3-deep on small `<20k/mo` terms (hits `0`-volume long tail).
 
-## 2. Iterative Stop Condition (`Quota = 1–3`, Must Clear `≥ 75,000/mo` Cluster Floor)
-- Scan `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.
-- **Anti-Conflation Rule (MANDATORY):** The `≥ 15,000/mo` primary / `≥ 75,000/mo` cluster Google monthly search floor MUST apply to the **actual interactive/tool/game query itself** (verified via `seo-demand-audit.mjs` / Google Ads `GenerateKeywordHistoricalMetrics`), **NEVER** to a generic navigational brand (`petit planet`) or encyclopedia/shopping head term (`famous landmarks`, `laminate flooring`) whose actual tool/quiz sub-queries have `0` volume.
-- **Do NOT stop early with `0` on the first batch** if you haven't checked a second random batch: if Batch 1 yields `0` valid interactive web-app angles, re-run `scout-evergreen-seeds.mjs` up to **3 total passes** to hunt for **`1–3` net-new candidates** whose combined cluster clears **`≥ 75,000` Google monthly searches** (`≥ 15,000/mo` on primary; or `≥ 7,500/mo` for repeat-habit daily games).
+## 2. Iterative Stop Condition (`Quota = 1–3` Total, Single-Tool OR Shared-Engine Hub, Must Clear `≥ 75,000/mo` Cluster Floor)
+- Scan **both** `candidates` (`>=15,000/mo` single terms) **and** `hubClusters` (`>=3` sibling spokes `>=5,000/mo` with anchor `>=10,000/mo` and combined sum `>=75,000/mo`) in `/tmp/evergreen-traffic-seeds.json` for **ANY** interactive web-app shape (games, daily puzzles, simulators, companion tools for established ecosystems like Roblox/Minecraft/Shopify/Notion/etc., visualizers, builders, converters, calculators, trackers) where live Top-5 SERPs are **weak, paywalled, watermarked, login-gated, upload-only, or static blogs/spreadsheets/forums**.
+- **Shared-Engine Hub Rule (Anti-Frankenstein — see `references/compounding-hub-ideation.md`):** You may package `3–6` related interactive spokes into a **Compounding Hub (`shape: "hub"`)** ONLY when:
+  1. All spokes share **one core client-side engine or data model** (e.g., 2D canvas/grid studio, multi-variable life/money comparator, print-ready event/league organizer, or physical safety/spec calculator — never unrelated random utilities glued together).
+  2. The hub clears the **exact same verified cluster floor** (`≥ 75,000` Google US monthly searches combined, or `≥ 187,500/mo` if Google AIO appears), with an anchor spoke `≥ 10,000/mo` and `≥ 2` sibling spokes `≥ 5,000/mo` each.
+  3. Every spoke's volume is verified on the **actual interactive/tool query** (strict Anti-Conflation Rule below). Keep the total daily handoff lean (`1–3` total candidates across single + hub; never inflate quota).
+- **Anti-Conflation Rule (MANDATORY):** The `≥ 15,000/mo` primary (`≥ 10,000/mo` hub anchor) / `≥ 75,000/mo` cluster Google monthly search floor MUST apply to the **actual interactive/tool/game query itself** (verified via `seo-demand-audit.mjs` / Google Ads `GenerateKeywordHistoricalMetrics`), **NEVER** to a generic navigational brand (`petit planet`) or encyclopedia/shopping head term (`famous landmarks`, `laminate flooring`) whose actual tool/quiz sub-queries have `0` volume.
+- **Do NOT stop early with `0` on the first batch** if you haven't checked a second random batch: if Batch 1 yields `0` valid interactive web-app angles, re-run `scout-evergreen-seeds.mjs` up to **3 total passes** to hunt for **`1–3` net-new candidates** whose combined cluster clears **`≥ 75,000` Google monthly searches** (`≥ 15,000/mo` on single-tool primary, `≥ 10,000/mo` anchor + `≥ 2` `≥ 5,000/mo` spokes for hubs, or `≥ 7,500/mo` for repeat-habit daily games).
 - **Monetization Bias (Soft Preference — Not Hard Ban):** Prefer **100% free, Ads-only** ideas (high traffic or high-CPC RPM + `≥30–45s` dwell) over Stripe-reliant ideas whenever possible; only lean on a paid Stripe tier when willingness to pay is unmistakably proven (e.g., B2B/prosumer workflows, `$10k+` decisions, or proven paid-template markets).
 - If after 3 full passes `0` genuine candidates clear the traffic + SERP bar, stop honestly with `"candidates": []` and `"shortfallReason"`.
 
@@ -48,9 +52,11 @@ node ~/repos/skills/scripts/scout-evergreen-seeds.mjs --qps=0.85 --batch-size=30
     "candidates": [
       {
         "track": "B_EVERGREEN",
+        "shape": "single | hub",
         "vertical": "inferred category (e.g. gaming | creator | smb | music | design | companion_tool)",
-        "query": "exact primary search query from Google Ads Keyword Planner",
+        "query": "exact primary/anchor search query from Google Ads Keyword Planner",
         "subQueries": ["related query 1", "related query 2"],
+        "features": ["Primary (/): ...", "Spoke (/...): ... (required when shape === 'hub')"],
         "googleMonthlySearches": 74000,
         "clusterGoogleMonthlySearches": 148000,
         "cpcLowUsd": 0.45,

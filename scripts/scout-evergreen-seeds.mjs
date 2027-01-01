@@ -464,6 +464,10 @@ async function main() {
   const cursor = useCursor ? loadCursor(opts.cursorPath, quartiles) : null;
   const wordsPolled = [];
   const merged = new Map();
+  const bySeedWord = new Map(); // seedWord -> Map<normKey, item> for hub cluster rollup (>=5k/mo spokes)
+  const HUB_SPOKE_FLOOR = 5000;
+  const HUB_ANCHOR_FLOOR = 10000;
+  const HUB_CLUSTER_FLOOR = 75000;
   let batchesRun = 0;
   let totalRaw = 0;
   let ledgerSkipped = 0;
@@ -528,13 +532,33 @@ async function main() {
           }
         }
 
-        if (!item.query || item.avgMonthlySearches < opts.minMonthlySearches) continue;
+        if (!item.query || item.avgMonthlySearches < HUB_SPOKE_FLOOR) continue;
 
         const nk = normKey(item.query);
         if (blockedLedger.has(item.query) || (nk && blockedLedger.has(nk))) {
           ledgerSkipped++;
           continue;
         }
+
+        // Collect unblocked >=5k/mo spokes per seed word (deduped by normKey) for Hub Cluster rollup
+        if (nk) {
+          if (!bySeedWord.has(res.word)) bySeedWord.set(res.word, new Map());
+          const seedMap = bySeedWord.get(res.word);
+          const prevSpoke = seedMap.get(nk);
+          if (!prevSpoke || item.avgMonthlySearches > prevSpoke.googleMonthlySearches) {
+            seedMap.set(nk, {
+              query: item.query,
+              googleMonthlySearches: item.avgMonthlySearches,
+              competition: item.competition,
+              competitionIndex: item.competitionIndex,
+              cpcLowUsd: item.lowTopOfPageBidUsd,
+              cpcHighUsd: item.highTopOfPageBidUsd,
+              trend3mPct: item.trend3mPct,
+            });
+          }
+        }
+
+        if (item.avgMonthlySearches < opts.minMonthlySearches) continue;
 
         const existing = merged.get(item.query);
         if (existing) {
@@ -578,6 +602,26 @@ async function main() {
     })
     .slice(0, opts.maxResults);
 
+  // Build deterministic Hub Clusters: >=3 distinct spokes (>=5k/mo), anchor >=10k/mo, top-6 sum >=75k/mo
+  const hubClusters = [];
+  for (const [seedWord, spokeMap] of bySeedWord.entries()) {
+    const spokes = [...spokeMap.values()].sort((a, b) => b.googleMonthlySearches - a.googleMonthlySearches);
+    if (spokes.length < 3 || spokes[0].googleMonthlySearches < HUB_ANCHOR_FLOOR) continue;
+    const topSpokes = spokes.slice(0, 6);
+    const combinedMonthlySearches = topSpokes.reduce((sum, s) => sum + s.googleMonthlySearches, 0);
+    if (combinedMonthlySearches < HUB_CLUSTER_FLOOR) continue;
+    hubClusters.push({
+      seedWord,
+      anchorQuery: topSpokes[0].query,
+      anchorMonthlySearches: topSpokes[0].googleMonthlySearches,
+      spokeCount: topSpokes.length,
+      combinedMonthlySearches,
+      topSpokes,
+    });
+  }
+  hubClusters.sort((a, b) => b.combinedMonthlySearches - a.combinedMonthlySearches);
+  const topHubClusters = hubClusters.slice(0, 25);
+
   const totalCycleOffset = useCursor ? cursor.cursors.reduce((acc, c) => acc + c.offset, 0) : 0;
   const dictProgress = useCursor
     ? {
@@ -602,7 +646,9 @@ async function main() {
     dictionarySize: dict.length,
     dictionaryProgress: dictProgress,
     minGoogleMonthlySearches: opts.minMonthlySearches,
-    clusterFloorGoogleMonthlySearches: 75000,
+    hubAnchorFloorGoogleMonthlySearches: HUB_ANCHOR_FLOOR,
+    hubSpokeFloorGoogleMonthlySearches: HUB_SPOKE_FLOOR,
+    clusterFloorGoogleMonthlySearches: HUB_CLUSTER_FLOOR,
     batchesRun,
     wordsPolled,
     pacer: {
@@ -615,16 +661,18 @@ async function main() {
       newKeywordsVaultAdded: vaultKeywordsAdded,
       ledgerSkipped,
       qualifiedAboveFloor: ranked.length,
+      qualifiedHubClusters: topHubClusters.length,
       errors,
     },
     candidates: ranked,
+    hubClusters: topHubClusters,
   };
 
   const json = JSON.stringify(report, null, 2);
   if (opts.out) {
     fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
     fs.writeFileSync(opts.out, json);
-    console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minMonthlySearches.toLocaleString()} Google monthly searches (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
+    console.log(`Wrote ${ranked.length} net-new queries >= ${opts.minMonthlySearches.toLocaleString()}/mo + ${topHubClusters.length} hub clusters >= ${HUB_CLUSTER_FLOOR.toLocaleString()}/mo (${wordsPolled.length} seeds, ${cacheHits} cache hits) to ${opts.out}`);
     if (opts.keywordsVaultPath && !opts.noKeywordsVault) {
       console.log(`🔑 Keywords Vault: ${vaultKeywordsAdded} new keywords (>=${opts.vaultFloor.toLocaleString()}/mo) appended to ${opts.keywordsVaultPath}`);
     }
