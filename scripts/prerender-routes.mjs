@@ -791,7 +791,17 @@ if (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
 const rootRoute = (config.routes || []).find((r) => normalizePath(r.path) === '/') || config.routes?.[0] || {};
 const agentCfg = config.agentConfig || {};
 const urlParamsLines = Array.isArray(agentCfg.urlParams)
-  ? agentCfg.urlParams.map((p) => `- \`${p.param}\`: ${p.description}${p.example ? ` (e.g. \`${p.example}\`)` : ''}`).join('\n')
+  ? agentCfg.urlParams
+      .map((p) => {
+        const key = p.param || p.name || 'param';
+        const suffix = p.example
+          ? ` (e.g. \`${p.example}\`)`
+          : Array.isArray(p.values) && p.values.length
+            ? ` (values: \`${p.values.join('`, `')}\`)`
+            : '';
+        return `- \`?${key}=\`: ${p.description}${suffix}`;
+      })
+      .join('\n')
   : '- Supports stateless URL query parameters for deep-linking pre-configured states.';
 const webMcpTools = Array.isArray(agentCfg.tools) ? agentCfg.tools : [];
 const toolsMdLines =
