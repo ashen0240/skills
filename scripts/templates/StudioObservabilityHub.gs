@@ -5,16 +5,21 @@
  * ONE-TIME SETUP (2 minutes, $0/mo, zero external API keys):
  * 1. Create a new Google Sheet named "Studio Observability Hub" in your Drive (ashen0246@gmail.com).
  * 2. Open Extensions -> Apps Script, paste this entire file, and Save.
- * 3. In the left sidebar under "Services (+)", add:
+ * 3. In Project Settings (gear icon), enable "Show appsscript.json manifest file in editor",
+ *    then paste `StudioObservabilityHub.appsscript.json` (grants `webmasters` scope so Apps Script
+ *    can auto-add every site to your personal Google Search Console UI as you).
+ * 4. In the left sidebar under "Services (+)", add:
  *      - Google Analytics Admin API  (identifier: AnalyticsAdmin)
  *      - Google Analytics Data API   (identifier: AnalyticsData)
- * 4. Run `setupStudioObservabilityHub` once and grant permissions.
+ * 5. Run `setupStudioObservabilityHub` once and grant permissions.
  *    -> Automatically creates all 6 tabs, discovers all your GA4 Property IDs, and sets a daily 7am sync trigger.
- * 5. Run `provisionAllGa4CustomDimensions` once.
- *    -> Automatically registers all 10 canonical Studio Custom Dimensions + marks `output_exported` as a Key Event
+ * 6. Run `registerAllSitesInMyGsc` once (also runs automatically inside the daily 7am `syncAllSitesTelemetry` trigger).
+ *    -> Automatically adds every active domain in `Sites` to your personal Google Search Console UI!
+ * 7. Run `provisionAllGa4CustomDimensions` once.
+ *    -> Automatically registers all 16 canonical Studio Custom Dimensions + marks `output_exported` as a Key Event
  *       across EVERY GA4 property in one click!
- * 6. Run `syncAllSitesTelemetry` (or wait for the daily 7am trigger).
- * 7. Connect this single Google Sheet to Google Looker Studio (lookerstudio.google.com) for 1 unified dashboard across all sites!
+ * 8. Run `syncAllSitesTelemetry` (or wait for the daily 7am trigger).
+ * 9. Connect this single Google Sheet to Google Looker Studio (lookerstudio.google.com) for 1 unified dashboard across all sites!
  *
  * OPTIONAL CLOUDFLARE EDGE SYNC:
  * - In Apps Script -> Project Settings -> Script Properties, add:
@@ -64,6 +69,7 @@ function onOpen() {
     .addItem('2. Auto-Register 16 GA4 Custom Dimensions (All Sites)', 'provisionAllGa4CustomDimensions')
     .addItem('3. Sync All Sites Now (7-Day GA4 + GSC + CF)', 'syncAllSitesTelemetry')
     .addItem('4. Submit All Sitemaps to Google Search Console', 'submitAllSitemapsToGsc')
+    .addItem('5. Add All Sites to My Google Search Console UI', 'registerAllSitesInMyGsc')
     .addToUi();
 }
 
@@ -266,8 +272,18 @@ function syncAllSitesTelemetry() {
   var statusLines = [];
 
   var cfToken = PropertiesService.getScriptProperties().getProperty('CLOUDFLARE_ANALYTICS_TOKEN') || '';
+  var myGscSites = listMyGscSites_();
 
   sites.forEach(function (site) {
+    if (site.gscSiteUrl && myGscSites && !myGscSites[site.gscSiteUrl.toLowerCase()]) {
+      var addRes = addSiteToMyGsc_(site.gscSiteUrl);
+      if (addRes.ok) {
+        myGscSites[site.gscSiteUrl.toLowerCase()] = true;
+        Logger.log('Auto-added to personal GSC UI: ' + site.gscSiteUrl);
+      } else {
+        Logger.log('Auto-add to personal GSC UI failed (' + site.gscSiteUrl + '): ' + addRes.message);
+      }
+    }
     var ga = site.ga4PropertyId ? fetchGa4SiteMetrics_(site.ga4PropertyId, LOOKBACK_DAYS) : emptyGa4Metrics_();
     var gsc = site.gscSiteUrl ? fetchGscSiteMetrics_(site.gscSiteUrl, LOOKBACK_DAYS) : emptyGscMetrics_();
     var cf = (cfToken && site.cfZoneId) ? fetchCloudflareEdge_(cfToken, site.cfZoneId, LOOKBACK_DAYS) : { uniques: '', requests: '' };
@@ -582,6 +598,85 @@ function submitAllSitemapsToGsc() {
   var msg = summary.length > 0 ? summary.join('\n') : 'No active sites found in Sites tab.';
   Logger.log(msg);
   notifyUi_('GSC Sitemap Submission', msg);
+}
+
+/**
+ * Adds every active domain in `Sites` to the signed-in user's personal Google Search Console UI
+ * (PUT /webmasters/v3/sites/sc-domain:<domain>). Because `sync-seo-google.mjs` already delegates
+ * verified ownership to ashen0246@gmail.com via Site Verification API, these properties verify
+ * automatically with zero DNS steps and appear immediately in search.google.com/search-console.
+ */
+function registerAllSitesInMyGsc() {
+  var sites = readActiveSites_();
+  var existing = listMyGscSites_();
+  var summary = [];
+
+  sites.forEach(function (site) {
+    var gscUrl = site.gscSiteUrl || (site.domain ? 'sc-domain:' + site.domain : '');
+    if (!gscUrl) {
+      summary.push(site.product + ': SKIPPED (missing GSC_Site_URL and Domain)');
+      return;
+    }
+    if (existing && existing[gscUrl.toLowerCase()]) {
+      summary.push(site.product + ': ALREADY_IN_GSC (' + gscUrl + ')');
+      return;
+    }
+    var res = addSiteToMyGsc_(gscUrl);
+    if (res.ok) {
+      summary.push(site.product + ': ADDED (' + gscUrl + ')');
+    } else {
+      summary.push(site.product + ': ERROR — ' + res.message);
+    }
+  });
+
+  var msg = summary.length > 0 ? summary.join('\n') : 'No active sites found in Sites tab.';
+  Logger.log(msg);
+  notifyUi_('Personal Google Search Console Sync', msg);
+}
+
+function listMyGscSites_() {
+  try {
+    var resp = UrlFetchApp.fetch('https://www.googleapis.com/webmasters/v3/sites', {
+      method: 'get',
+      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+      muteHttpExceptions: true,
+    });
+    if (resp.getResponseCode() !== 200) {
+      Logger.log('listMyGscSites_ HTTP ' + resp.getResponseCode() + ': ' + String(resp.getContentText() || '').slice(0, 160));
+      return null;
+    }
+    var data = JSON.parse(resp.getContentText());
+    var map = {};
+    (data.siteEntry || []).forEach(function (entry) {
+      if (entry.siteUrl) map[String(entry.siteUrl).toLowerCase()] = true;
+    });
+    return map;
+  } catch (e) {
+    Logger.log('listMyGscSites_ error: ' + e.message);
+    return null;
+  }
+}
+
+function addSiteToMyGsc_(siteUrl) {
+  var endpoint = 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(siteUrl);
+  try {
+    var resp = UrlFetchApp.fetch(endpoint, {
+      method: 'put',
+      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+      muteHttpExceptions: true,
+    });
+    var code = resp.getResponseCode();
+    if (code === 200 || code === 204) {
+      return { ok: true, status: code, message: 'OK' };
+    }
+    return {
+      ok: false,
+      status: code,
+      message: 'HTTP ' + code + ' — ' + String(resp.getContentText() || '').slice(0, 160),
+    };
+  } catch (e) {
+    return { ok: false, status: 0, message: e.message };
+  }
 }
 
 /* ==================== OPTIONAL CLOUDFLARE EDGE HELPER ==================== */
