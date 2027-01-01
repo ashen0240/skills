@@ -1,6 +1,6 @@
 # ReelFactory Weekly Performance & Learning Digest
 
-- **Generated At:** `2026-12-31T20:43:31Z`
+- **Generated At:** `2027-01-01T21:03:15Z`
 - **Indexed Reels in Ledger:** `11` total · `0` published · `0` with live cohort snapshots
 - **Active Benchmark Week:** `2026-W53` · **Self-Golden Promoted:** `0`
 
