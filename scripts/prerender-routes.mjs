@@ -360,12 +360,12 @@ function selectTopicalRelatedRoutes(currentRoute, allSameLangCandidates, maxLink
 }
 
 const EDITORIAL_I18N = {
-  en: { lastUpdated: 'Last updated', verifiedBy: (b) => `Verified by the ${b} Engineering Team`, allGuides: 'Browse all tools & guides', sitemap: 'Sitemap' },
-  es: { lastUpdated: 'Última actualización', verifiedBy: (b) => `Verificado por el equipo de ingeniería de ${b}`, allGuides: 'Ver todas las herramientas y guías', sitemap: 'Mapa del sitio' },
-  de: { lastUpdated: 'Zuletzt aktualisiert', verifiedBy: (b) => `Geprüft vom ${b}-Entwicklungsteam`, allGuides: 'Alle Tools & Anleitungen ansehen', sitemap: 'Sitemap' },
-  pt: { lastUpdated: 'Última atualização', verifiedBy: (b) => `Verificado pela equipe de engenharia do ${b}`, allGuides: 'Ver todas as ferramentas e guias', sitemap: 'Mapa do site' },
-  ja: { lastUpdated: '最終更新日', verifiedBy: (b) => `${b} エンジニアリングチーム検証済み`, allGuides: 'すべてのツールとガイドを見る', sitemap: 'サイトマップ' },
-  fr: { lastUpdated: 'Dernière mise à jour', verifiedBy: (b) => `Vérifié par l’équipe d’ingénierie ${b}`, allGuides: 'Voir tous les outils et guides', sitemap: 'Plan du site' },
+  en: { lastUpdated: 'Last updated', verifiedBy: (b) => `Verified by the ${b} Engineering Team`, allGuides: 'Browse all tools & guides', sitemap: 'Sitemap', faqTitle: 'Frequently Asked Questions', overview: 'Overview', howToUse: 'How to Use', languages: 'Languages:', feedbackPrompt: 'Questions, bug reports, or feedback? Email' },
+  es: { lastUpdated: 'Última actualización', verifiedBy: (b) => `Verificado por el equipo de ingeniería de ${b}`, allGuides: 'Ver todas las herramientas y guías', sitemap: 'Mapa del sitio', faqTitle: 'Preguntas frecuentes', overview: 'Resumen', howToUse: 'Cómo usar', languages: 'Idiomas:', feedbackPrompt: '¿Preguntas, errores o comentarios? Escribe a' },
+  de: { lastUpdated: 'Zuletzt aktualisiert', verifiedBy: (b) => `Geprüft vom ${b}-Entwicklungsteam`, allGuides: 'Alle Tools & Anleitungen ansehen', sitemap: 'Sitemap', faqTitle: 'Häufig gestellte Fragen', overview: 'Übersicht', howToUse: 'Anleitung', languages: 'Sprachen:', feedbackPrompt: 'Fragen, Fehlerberichte oder Feedback? E-Mail an' },
+  pt: { lastUpdated: 'Última atualização', verifiedBy: (b) => `Verificado pela equipe de engenharia do ${b}`, allGuides: 'Ver todas as ferramentas e guias', sitemap: 'Mapa do site', faqTitle: 'Perguntas frequentes', overview: 'Visão geral', howToUse: 'Como usar', languages: 'Idiomas:', feedbackPrompt: 'Dúvidas, bugs ou feedback? Envie um e-mail para' },
+  ja: { lastUpdated: '最終更新日', verifiedBy: (b) => `${b} エンジニアリングチーム検証済み`, allGuides: 'すべてのツールとガイドを見る', sitemap: 'サイトマップ', faqTitle: 'よくある質問', overview: '概要', howToUse: '使い方', languages: '言語:', feedbackPrompt: 'ご質問や不具合報告はこちら:' },
+  fr: { lastUpdated: 'Dernière mise à jour', verifiedBy: (b) => `Vérifié par l’équipe d’ingénierie ${b}`, allGuides: 'Voir tous les outils et guides', sitemap: 'Plan du site', faqTitle: 'Foire aux questions', overview: 'Aperçu', howToUse: 'Mode d’emploi', languages: 'Langues :', feedbackPrompt: 'Questions, bugs ou retours ? Écrivez à' },
 };
 
 const liveStudioSiblings = loadLiveStudioSiblings(siteUrl);
@@ -576,7 +576,7 @@ for (const route of config.routes || []) {
     const faqDl =
       Array.isArray(route.faqs) && route.faqs.length > 0
         ? `<div id="frequently-asked-questions" style="margin-top:24px"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 12px">${escHtml(
-            route.faqTitle || 'Frequently Asked Questions',
+            route.faqTitle || editorialI18n.faqTitle,
           )}</h3><dl style="display:grid;gap:16px;margin:0">${route.faqs
             .map(
               (f) =>
@@ -618,7 +618,7 @@ for (const route of config.routes || []) {
     }
     const localeNav =
       localeLinks.length > 0
-        ? `<nav id="seo-locale-switcher" aria-label="Languages" style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.84rem;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><span style="font-weight:700;opacity:0.78">Languages:</span>${localeLinks.join('')}</nav>`
+        ? `<nav id="seo-locale-switcher" aria-label="Languages" style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.84rem;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><span style="font-weight:700;opacity:0.78">${escHtml(editorialI18n.languages)}</span>${localeLinks.join('')}</nav>`
         : '';
 
     const legalNavItems = [
@@ -647,7 +647,7 @@ for (const route of config.routes || []) {
     const howToBlock =
       Array.isArray(route.howToSteps) && route.howToSteps.length > 0
         ? `<div id="how-to-use" style="margin:20px 0"><h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px">${escHtml(
-            route.howToTitle || `How to Use ${route.h1 || brandName}`,
+            route.howToTitle || `${editorialI18n.howToUse}: ${route.h1 || brandName}`,
           )}</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px">${route.howToSteps
             .map((s) => {
               const text = typeof s === 'string' ? s : s.text || s.name || '';
@@ -657,11 +657,11 @@ for (const route of config.routes || []) {
         : '';
 
     const tabItems = [
-      '<a href="#seo-overview" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">Overview</a>',
+      `<a href="#seo-overview" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">${escHtml(editorialI18n.overview)}</a>`,
     ];
     if (howToBlock) {
       tabItems.push(
-        '<a href="#how-to-use" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">How to Use</a>',
+        `<a href="#how-to-use" style="display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);color:inherit;text-decoration:none;font-size:0.84rem;font-weight:600">${escHtml(editorialI18n.howToUse)}</a>`,
       );
     }
     if (specTableBlock) {
@@ -687,7 +687,7 @@ for (const route of config.routes || []) {
     const editorialMetaBar = `<p id="seo-editorial-meta" style="margin:0 0 14px;font-size:0.8rem;opacity:0.72">${escHtml(editorialI18n.lastUpdated)}: <time datetime="${escHtml(routeLastMod)}">${escHtml(routeLastMod)}</time> &middot; ${escHtml(editorialI18n.verifiedBy(brandName))}</p>`;
     const wrappedSpecTable = specTableBlock ? `<div id="seo-specs">${specTableBlock}</div>` : '';
     const feedbackEmail = `hello@${new URL(siteUrl).host.replace(/^www\./, '').toLowerCase()}`;
-    const feedbackBar = `<p id="seo-feedback-contact" style="margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.86rem;opacity:0.82">Questions, bug reports, or feedback? Email <a href="mailto:${escHtml(feedbackEmail)}" style="color:inherit;text-decoration:underline">${escHtml(feedbackEmail)}</a>.</p>`;
+    const feedbackBar = `<p id="seo-feedback-contact" style="margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(148,163,184,0.14);font-size:0.86rem;opacity:0.82">${escHtml(editorialI18n.feedbackPrompt)} <a href="mailto:${escHtml(feedbackEmail)}" style="color:inherit;text-decoration:underline">${escHtml(feedbackEmail)}</a>.</p>`;
     const customEditorial = route.editorialHtml || '';
     const leadBlock =
       route.lead && route.lead !== route.description
