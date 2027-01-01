@@ -63,6 +63,49 @@ function readPngDimensions(pngPath) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
+// 0. v7.24 Skills Freshness Gate: ensure ashen0240/skills is synced with origin/main (unless --offline)
+if (!cliArgs.includes('--offline')) {
+  const skillsRoot = resolve(__scriptsDir, '..');
+  try {
+    const localHead = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: skillsRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 2000,
+    }).trim();
+    const remoteOut = execFileSync('git', ['ls-remote', 'origin', 'refs/heads/main'], {
+      cwd: skillsRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 4000,
+    }).trim();
+    const remoteHead = remoteOut.split(/\s+/)[0] || '';
+    if (remoteHead && localHead && remoteHead !== localHead) {
+      let behind = false;
+      try {
+        execFileSync('git', ['merge-base', '--is-ancestor', remoteHead, localHead], {
+          cwd: skillsRoot,
+          stdio: 'ignore',
+          timeout: 2000,
+        });
+      } catch {
+        behind = true;
+      }
+      if (behind) {
+        fail(
+          `v7.24 Skills Freshness Gate: ashen0240/skills is behind origin/main (local ${localHead.slice(0, 7)} vs origin ${remoteHead.slice(0, 7)}). Run ~/repos/skills/scripts/sync-from-github.sh before running QA or gates!`,
+        );
+      } else {
+        pass(`v7.24 Skills Freshness Gate: ashen0240/skills is up-to-date/ahead of origin/main (${localHead.slice(0, 7)})`);
+      }
+    } else if (localHead) {
+      pass(`v7.24 Skills Freshness Gate: ashen0240/skills synced with origin/main (${localHead.slice(0, 7)})`);
+    }
+  } catch {
+    // Non-git or offline environment — skip remote parity check gracefully
+  }
+}
+
 // 1. Codebase-as-a-Garden, Lauren Tan View-Effect Ban & Agent Interface Presence
 const srcFiles = walkFiles(join(repoDir, 'src'), ['.ts', '.tsx']);
 let rawViewUseEffects = 0;

@@ -674,13 +674,34 @@ export function initStudioTelemetry(config: StudioTelemetryConfig = {}): void {
       };
     }
 
-    window.gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: config.consentDefault ?? 'granted',
-      wait_for_update: 500,
-    });
+    const hasExistingConsentDefault = Array.isArray(window.dataLayer)
+      ? window.dataLayer.some((entry) => {
+          const arr = entry as unknown as ArrayLike<unknown>;
+          return Boolean(arr && arr[0] === 'consent' && arr[1] === 'default');
+        })
+      : false;
+
+    if (!hasExistingConsentDefault) {
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: [
+          'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE',
+          'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+          'GB', 'CH',
+        ],
+        wait_for_update: 500,
+      });
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: config.consentDefault ?? 'granted',
+        wait_for_update: 500,
+      });
+    }
 
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
