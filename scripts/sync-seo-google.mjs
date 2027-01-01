@@ -330,6 +330,76 @@ async function ensureGscVerifiedAndSitemap(token, zoneId) {
   return out;
 }
 
+function classifyGscInspection(u) {
+  if (u.error) {
+    return { bucket: 'API_ERROR', reason: u.error };
+  }
+  const verdict = String(u.verdict || 'UNKNOWN').toUpperCase();
+  const cov = String(u.coverageState || 'UNKNOWN');
+  const covLower = cov.toLowerCase();
+  const robots = String(u.robotsTxtState || '').toUpperCase();
+  const idxState = String(u.indexingState || '').toUpperCase();
+  const fetchState = String(u.pageFetchState || '').toUpperCase();
+  const norm = (s) => (s ? String(s).replace(/\/+$/, '') : '');
+  const canonicalMismatch =
+    Boolean(u.googleCanonical && u.userCanonical && norm(u.googleCanonical) !== norm(u.userCanonical));
+
+  if (verdict === 'PASS') {
+    return { bucket: 'INDEXED', reason: `${cov}${u.lastCrawlTime ? ` (crawled ${u.lastCrawlTime.slice(0, 10)})` : ''}` };
+  }
+
+  // Actionable technical blockers (Google told us exactly what failed)
+  if (robots === 'DISALLOWED' || covLower.includes('blocked by robots')) {
+    return { bucket: 'ACTIONABLE_ERROR', reason: `Blocked by robots.txt (robotsTxtState=${robots}, coverageState="${cov}")` };
+  }
+  if (idxState.includes('DISALLOWED') || idxState.includes('NOINDEX') || covLower.includes('noindex')) {
+    return { bucket: 'ACTIONABLE_ERROR', reason: `Blocked by noindex directive (indexingState=${idxState}, coverageState="${cov}")` };
+  }
+  if (
+    covLower.includes('404') ||
+    covLower.includes('not found') ||
+    fetchState.includes('NOT_FOUND') ||
+    fetchState.includes('SOFT_404') ||
+    fetchState.includes('SERVER_ERROR') ||
+    fetchState.includes('REDIRECT_ERROR') ||
+    fetchState.includes('ACCESS_DENIED') ||
+    fetchState.includes('BLOCKED')
+  ) {
+    return { bucket: 'ACTIONABLE_ERROR', reason: `Fetch/HTTP error (pageFetchState=${fetchState || 'N/A'}, coverageState="${cov}")` };
+  }
+  if (covLower.includes('redirect')) {
+    return { bucket: 'ACTIONABLE_ERROR', reason: `Page with redirect (coverageState="${cov}", googleCanonical=${u.googleCanonical || 'none'})` };
+  }
+  if (canonicalMismatch || covLower.includes('duplicate') || covLower.includes('alternate page')) {
+    return {
+      bucket: 'ACTIONABLE_ERROR',
+      reason: `Canonical/duplicate conflict (coverageState="${cov}", userCanonical=${u.userCanonical || 'none'}, googleCanonical=${u.googleCanonical || 'none'})`,
+    };
+  }
+
+  // Crawled by Googlebot, no technical error, but not indexed yet -> Warning
+  if (covLower.includes('crawled - currently not indexed') || (u.lastCrawlTime && fetchState === 'SUCCESSFUL')) {
+    const crawlDate = u.lastCrawlTime ? u.lastCrawlTime.slice(0, 10) : 'unknown date';
+    return {
+      bucket: 'WARNING_NOT_INDEXED',
+      reason: `Crawled on ${crawlDate} (${u.crawledAs || 'Googlebot'}, fetch=${fetchState || 'OK'}) but not indexed yet — review copy depth, internal links, or domain authority`,
+    };
+  }
+
+  // Not crawled yet (normal async queue)
+  if (!u.lastCrawlTime || covLower.includes('discovered - currently not indexed') || covLower.includes('unknown to google')) {
+    return {
+      bucket: 'PENDING_CRAWL',
+      reason: `Not crawled yet (${cov}; pageFetchState=${fetchState || 'UNSPECIFIED'}) — waiting in Googlebot discovery queue (no error)`,
+    };
+  }
+
+  return {
+    bucket: 'WARNING_NOT_INDEXED',
+    reason: `${cov} (verdict=${verdict}, fetch=${fetchState || 'N/A'}, robots=${robots || 'N/A'}, indexing=${idxState || 'N/A'})`,
+  };
+}
+
 async function inspectGscUrls(token) {
   const routes = (seoConfig.routes || []).filter((r) => r.noindex !== true);
   const urls = routes.map((r) => {
@@ -343,16 +413,24 @@ async function inspectGscUrls(token) {
       body: JSON.stringify({ inspectionUrl: url, siteUrl: gscSiteUrl, languageCode: 'en-US' }),
     });
     if (!res.ok) {
-      results.push({ url, error: `HTTP ${res.status}: ${res.json?.error?.message || res.text}` });
+      const entry = { url, error: `HTTP ${res.status}: ${res.json?.error?.message || res.text}` };
+      results.push({ ...entry, ...classifyGscInspection(entry) });
     } else {
       const idx = res.json?.inspectionResult?.indexStatusResult || {};
-      results.push({
+      const entry = {
         url,
         verdict: idx.verdict || 'UNKNOWN',
         coverageState: idx.coverageState || 'UNKNOWN',
+        robotsTxtState: idx.robotsTxtState || null,
+        indexingState: idx.indexingState || null,
+        pageFetchState: idx.pageFetchState || null,
+        crawledAs: idx.crawledAs || null,
         lastCrawlTime: idx.lastCrawlTime || null,
+        userCanonical: idx.userCanonical || null,
         googleCanonical: idx.googleCanonical || null,
-      });
+        sitemap: Array.isArray(idx.sitemap) ? idx.sitemap : [],
+      };
+      results.push({ ...entry, ...classifyGscInspection(entry) });
     }
   }
   return results;
@@ -597,6 +675,14 @@ async function main() {
   }
   if (!noInspect) {
     report.urlInspection = await inspectGscUrls(token);
+    report.indexingSummary = {
+      total: report.urlInspection.length,
+      indexed: report.urlInspection.filter((u) => u.bucket === 'INDEXED').length,
+      pendingCrawl: report.urlInspection.filter((u) => u.bucket === 'PENDING_CRAWL').length,
+      warningNotIndexed: report.urlInspection.filter((u) => u.bucket === 'WARNING_NOT_INDEXED').length,
+      actionableErrors: report.urlInspection.filter((u) => u.bucket === 'ACTIONABLE_ERROR').length,
+      apiErrors: report.urlInspection.filter((u) => u.bucket === 'API_ERROR').length,
+    };
   }
 
   if (asJson) {
@@ -629,11 +715,24 @@ async function main() {
   if (report.dashboardRegistry) {
     console.log(`  Web Studio Operations Registry: ${report.dashboardRegistry.updated ? 'UPDATED (products.json)' : report.dashboardRegistry.reason}`);
   }
-  if (report.urlInspection) {
-    console.log(`  GSC URL Inspection (${report.urlInspection.length} URLs):`);
-    for (const u of report.urlInspection) {
-      if (u.error) console.log(`    - ${u.url}: ERROR (${u.error})`);
-      else console.log(`    - ${u.url}: ${u.verdict} — ${u.coverageState}${u.lastCrawlTime ? ` (last crawl ${u.lastCrawlTime})` : ''}`);
+  if (report.urlInspection && report.indexingSummary) {
+    const s = report.indexingSummary;
+    console.log(
+      `  GSC URL Inspection (${s.total} URLs): Indexed=${s.indexed} | PendingCrawl=${s.pendingCrawl} | WarningNotIndexed=${s.warningNotIndexed} | ActionableErrors=${s.actionableErrors}${s.apiErrors ? ` | ApiErrors=${s.apiErrors}` : ''}`,
+    );
+    const groups = [
+      ['ACTIONABLE_ERROR', 'Actionable Errors (Fix Needed)'],
+      ['WARNING_NOT_INDEXED', 'Warnings (Crawled, Not Indexed Yet)'],
+      ['PENDING_CRAWL', 'Pending Initial Crawl (Normal Queue)'],
+      ['API_ERROR', 'API Inspection Errors'],
+    ];
+    for (const [bucket, label] of groups) {
+      const items = report.urlInspection.filter((u) => u.bucket === bucket);
+      if (items.length === 0) continue;
+      console.log(`    [${label}] (${items.length}):`);
+      for (const u of items) {
+        console.log(`      - ${u.url}: ${u.reason}`);
+      }
     }
   }
 }
