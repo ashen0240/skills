@@ -55,7 +55,11 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 
 ---
 
-## Step Router (18 Cohesive Steps — Zero Post-QA HTML Edits, Reels in Grow Phase After `.com` Is Live)
+## Workflow Router: Create New Product (`00–15`) vs. Edit Product (`E1–E3`)
+
+- **Creating a new product?** Follow **Steps `00–15`** below (all 4 Human Gates: `01`, `03B`, `09`, `13`).
+- **Editing or expanding an existing product?** Use **`steps/edit-product.md` (`E1 → E3`)** — Scope & Risk Check → Implement & Mechanical Gate → Risk-Based Pre-Deploy QA & Ship (shares the exact same `verify-repo-gates.mjs`, `pre-deploy-qa.md`, and `record-qa-receipt.mjs`; Legal & Security LLM bots run only when `record-qa-receipt.mjs --check-risk` flags a risk surface).
+- **Fleet-wide surgical patch across existing apps?** Use **`steps/fleet-patch.md`**.
 
 | Step | Phase | Gate Mode | Read ONLY This File (+ Companion Skill) | Main Drive PDF + `QA/<Step>/` Bot Folder |
 | :---: | :--- | :--- | :--- | :--- |
@@ -78,8 +82,8 @@ Every non-machine step (all steps except deterministic machine gates `Step 04`, 
 | **13** | Grow | **Human Gate #4 (Storyboards)** | `steps/step-13-reels.md` + `viral-remotion-reels` | `13-Reels-Plan.pdf` (`--landscape`) + `5 MP4s in Reels/` + `QA/Step-13-Reels/` |
 | **14** | Grow | Automated Report *(Pause Only if Kill/Pivot)* | `steps/step-14-review.md` | `14-Day7-and-Day30-Review.pdf` + `00-Executive-Summary.pdf` + `QA/Step-14-Review/` |
 | **15** | Scale | Automated *(Pause Only for Ad-Network Enrollment)* | `steps/step-15-monetize.md` | `15-Monetization-Scale.pdf` (`--landscape`) + `00-Executive-Summary.pdf` + `QA/Step-15-Monetization-Scale/` |
+| **Edit** | Maintain / Expand | Risk-Based (`E1 → E3`) | `steps/edit-product.md` | *(No Drive PDF churn — Scope & `--check-risk` → Implement & mechanical gate → Browser QA + Dual-Critics + risk-triggered Legal/Security → deploy)* |
 | **Fleet** | Maintain | Automated (Delta Only) | `steps/fleet-patch.md` | *(No PDF/Drive churn — surgical delta across failing/target apps only)* |
-| **Expand** | Upgrade | Mandatory Mini-Pipeline | `02 → 03A → 05 → 06 → 07 → 08` | *(NEVER build major new features ad hoc: update `SPEC.md` + `ARCHITECTURE.md` → `src/core/` + tests → UI + `i18n` + WebMCP → `seo-routes.json` + telemetry + `verify-repo-gates.mjs` → isolated `full` Pre-Deploy QA before deploy)* |
 
 > **4-Gate Lean Human Flow (Idea → Live Site → Reels):** Only **4 blocking human gates** pause execution end-to-end: **Step 01** (Go/No-Go + Name), **Step 03B** (Pick 1 of 3 UIs), **Step 09** (Domain Buy), and **Step 13** (Reels Storyboards/Voiceovers). Everything else runs autonomously (`Step 00` is optional; `Step 14` delivers an automated report and pauses only if recommending Kill/Pivot; `Step 15` pauses only for AdSense/Mediavine/Raptive account enrollment).
 

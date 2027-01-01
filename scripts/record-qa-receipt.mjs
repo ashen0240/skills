@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * Mechanical Dual-Critic, Legal/Security, Defect Disposition & Cold-Audit QA Receipt Recorder & Verifier (`v7.24` · `schemaVersion: 3`).
+ * Mechanical Dual-Critic, Risk-Based Legal/Security, Defect Disposition & Cold-Audit QA Receipt Recorder & Verifier (`v7.25` · `schemaVersion: 3`).
  *
  * Promotes the studio's Dual-Critic & Pre-Deploy QA rules from prose to a Tier-1
  * deterministic exit-code gate:
@@ -13,24 +14,141 @@ import { fileURLToPath } from 'node:url';
  *     in `appDir` (excluding `dist/`, `node_modules/`, `.studio/`, `.git/`, `.DS_Store`).
  *   - Any edit to app source files immediately invalidates `.studio/qa-receipt.json`.
  *   - Enforces:
- *       * Distinct subagent IDs across Critic A, Critic B, Legal Bot, and Security Bot
+ *       * Distinct subagent IDs across Critic A, Critic B, and any non-skipped Legal/Security Bots
  *       * `criticA.score >= 85` and `criticA.agentUsabilityPass === true`
  *       * `criticB.score >= 85`, `criticB.obviouslyAiUi === false`, `criticB.matchesBenchmarkQuality === true`
- *       * `legalSignOff.pass === true` and `securitySignOff.pass === true`
+ *       * On `create` workflow (default / Step 08): BOTH Legal Bot and Security Bot are mandatory (`PASS`).
+ *       * On `edit` workflow (`steps/edit-product.md`): Legal Bot and Security Bot are mechanically
+ *         triggered by `detectRiskSurfaces()` on the git diff; `--legal-skip` / `--security-skip` are
+ *         accepted ONLY when zero matching risk surfaces were touched.
  *       * Non-empty `browserQa.subagentId`
  *       * 3-Rule Defect Disposition (`0` open Critical/High/Medium; max `2` allowlisted Low `wont_fix`)
  *       * v7.24 Cold Audit (`zeroHintPrompt === true`, `surfaceCount >= 6`, `lightModeVerified === true`)
  *
  * CLI Usage:
+ *   # Inspect risk surfaces before running QA (Step E1):
+ *   node ~/repos/skills/scripts/record-qa-receipt.mjs <appDir> --check-risk [--base-ref origin/main]
+ *
+ *   # Record receipt (Create workflow — Legal & Security mandatory):
  *   node ~/repos/skills/scripts/record-qa-receipt.mjs <appDir> \
  *     --critic-a-id <id> --critic-a-score <0-100> --agent-pass <true|false> \
  *     --critic-b-id <id> --critic-b-score <0-100> --obviously-ai <true|false> --benchmark <true|false> \
  *     --browser-id <id> --legal-id <id> --legal-pass <true|false> --security-id <id> --security-pass <true|false> \
  *     --defects-file <defects.json> --surface-count <N> --light-verified <true|false> --zero-hint <true|false>
+ *
+ *   # Record receipt (Edit workflow — Legal/Security skippable ONLY if --check-risk confirms false):
+ *   node ~/repos/skills/scripts/record-qa-receipt.mjs <appDir> --workflow edit \
+ *     --critic-a-id <id> --critic-a-score <0-100> --agent-pass <true|false> \
+ *     --critic-b-id <id> --critic-b-score <0-100> --obviously-ai <true|false> --benchmark <true|false> \
+ *     --browser-id <id> [--legal-skip | --legal-id <id> --legal-pass true] [--security-skip | --security-id <id> --security-pass true] \
+ *     --defects-file <defects.json> --surface-count <N> --light-verified <true|false> --zero-hint <true|false>
  */
 
 const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', '.studio', '.vite', 'coverage']);
 const IGNORE_FILES = new Set(['.DS_Store']);
+
+const LEGAL_PATH_RE = /(?:^|\/)(?:privacy|terms|about|legal|disclaimer|consent|coppa|gdpr|seo-routes\.json|SPEC\.md)|(?:export.*(?:pdf|html|report)|camera|webcam|media)/i;
+const LEGAL_DIFF_RE = /\b(?:Not a medical diagnosis|medical|clinical|FDA|privacy policy|terms of service|getUserMedia|mediaDevices|trademark|copyright|disclaimer|COPPA|GDPR|AdSense|ads\.txt)\b/i;
+
+const SECURITY_PATH_RE = /(?:^|\/)(?:public\/_headers|_worker\.js|functions\/|package\.json|package-lock\.json|scripts\/)|(?:sanitize|svg|parser|upload|import|export|auth|worker|fetch|proxy)/i;
+const SECURITY_DIFF_RE = /\b(?:dangerouslySetInnerHTML|innerHTML|outerHTML|eval\s*\(|new Function|Content-Security-Policy|X-Frame-Options|Permissions-Policy|fetch\s*\(|createObjectURL|DOMParser|sanitize|postMessage|window\.open|<iframe)\b/i;
+
+function runGit(cwd, gitArgs) {
+  try {
+    return execFileSync('git', gitArgs, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+}
+
+export function detectRiskSurfaces(appDir, baseRef = '') {
+  const absDir = resolve(appDir);
+  const receiptPath = join(absDir, '.studio', 'qa-receipt.json');
+  const isInitialLaunch = !existsSync(receiptPath);
+
+  const repoRoot = runGit(absDir, ['rev-parse', '--show-toplevel']);
+  if (!repoRoot) {
+    return {
+      baseRef: baseRef || 'unknown',
+      isInitialLaunch,
+      changedFiles: [],
+      legalRequired: true,
+      legalReasons: ['Not inside a git repo — defaulting to Legal Bot required'],
+      securityRequired: true,
+      securityReasons: ['Not inside a git repo — defaulting to Security Bot required'],
+    };
+  }
+
+  const relAppDir = relative(repoRoot, absDir).replace(/\\/g, '/') || '.';
+  let resolvedBase = baseRef;
+  if (!resolvedBase) {
+    const hasOriginMain = Boolean(runGit(repoRoot, ['rev-parse', '--verify', 'origin/main']));
+    const headSha = runGit(repoRoot, ['rev-parse', 'HEAD']);
+    const originSha = hasOriginMain ? runGit(repoRoot, ['rev-parse', 'origin/main']) : '';
+    const dirty = Boolean(runGit(repoRoot, ['status', '--porcelain', '--', relAppDir]));
+    if (hasOriginMain && (headSha !== originSha || dirty)) {
+      resolvedBase = 'origin/main';
+    } else if (dirty) {
+      resolvedBase = 'HEAD';
+    } else {
+      resolvedBase = runGit(repoRoot, ['rev-parse', '--verify', 'HEAD~1']) ? 'HEAD~1' : 'HEAD';
+    }
+  }
+
+  const trackedDiff = runGit(repoRoot, ['diff', '--name-only', resolvedBase, '--', relAppDir])
+    .split('\n')
+    .filter(Boolean);
+  const untracked = runGit(repoRoot, ['ls-files', '--others', '--exclude-standard', '--', relAppDir])
+    .split('\n')
+    .filter(Boolean);
+
+  const changedFiles = [...new Set([...trackedDiff, ...untracked])]
+    .map((f) => (relAppDir === '.' ? f : f.replace(new RegExp(`^${relAppDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/`), '')))
+    .filter((f) => !f.startsWith('.studio/') && !f.startsWith('dist/'));
+
+  const legalReasons = [];
+  const securityReasons = [];
+
+  if (isInitialLaunch) {
+    legalReasons.push('Initial launch (no prior .studio/qa-receipt.json)');
+    securityReasons.push('Initial launch (no prior .studio/qa-receipt.json)');
+  }
+
+  for (const file of changedFiles) {
+    if (LEGAL_PATH_RE.test(file)) {
+      legalReasons.push(`Touched legal risk path: ${file}`);
+    }
+    if (SECURITY_PATH_RE.test(file)) {
+      securityReasons.push(`Touched security risk path: ${file}`);
+    }
+  }
+
+  if (changedFiles.length > 0) {
+    const diffText = runGit(repoRoot, ['diff', '-U0', resolvedBase, '--', relAppDir]);
+    const addedLines = diffText
+      .split('\n')
+      .filter((line) => line.startsWith('+') && !line.startsWith('+++'))
+      .join('\n');
+    if (LEGAL_DIFF_RE.test(addedLines)) {
+      const m = addedLines.match(LEGAL_DIFF_RE);
+      legalReasons.push(`Diff added legal/compliance keyword: "${m?.[0]}"`);
+    }
+    if (SECURITY_DIFF_RE.test(addedLines)) {
+      const m = addedLines.match(SECURITY_DIFF_RE);
+      securityReasons.push(`Diff added security-sensitive pattern: "${m?.[0]}"`);
+    }
+  }
+
+  return {
+    baseRef: resolvedBase,
+    isInitialLaunch,
+    changedFiles,
+    legalRequired: legalReasons.length > 0,
+    legalReasons,
+    securityRequired: securityReasons.length > 0,
+    securityReasons,
+  };
+}
 
 function collectFiles(rootDir, currentDir = rootDir, acc = []) {
   if (!existsSync(currentDir)) return acc;
@@ -94,6 +212,8 @@ export function verifyQaReceipt(appDir) {
     };
   }
 
+  const workflow = receipt.workflow === 'edit' ? 'edit' : 'create';
+  const riskAudit = receipt.riskAudit || null;
   const a = receipt.criticA || {};
   const b = receipt.criticB || {};
   const br = receipt.browserQa || {};
@@ -103,16 +223,46 @@ export function verifyQaReceipt(appDir) {
   if (!a.subagentId || !b.subagentId || !br.subagentId) {
     return { ok: false, reason: 'QA receipt missing required subagent IDs (criticA, criticB, browserQa).' };
   }
-  if (!legal.subagentId || !security.subagentId) {
-    return {
-      ok: false,
-      reason: 'QA receipt missing required v7.23 Legal & Security sign-off subagent IDs (--legal-id, --security-id).',
-    };
-  }
   if (String(a.subagentId).trim() === String(b.subagentId).trim()) {
     return { ok: false, reason: 'QA receipt invalid: Critic A and Critic B must be two distinct isolated subagents.' };
   }
-  if (String(legal.subagentId).trim() === String(security.subagentId).trim()) {
+
+  const legalSkipped = legal.skipped === true;
+  const securitySkipped = security.skipped === true;
+
+  if (legalSkipped) {
+    if (workflow !== 'edit' || !riskAudit || riskAudit.legalRequired !== false) {
+      return {
+        ok: false,
+        reason: 'Legal Bot skip rejected: Legal Bot may only be skipped on workflow="edit" when riskAudit.legalRequired === false.',
+      };
+    }
+  } else {
+    if (!legal.subagentId) {
+      return { ok: false, reason: 'QA receipt missing required Legal Bot subagent ID (--legal-id).' };
+    }
+    if (legal.pass !== true) {
+      return { ok: false, reason: 'Legal Bot veto: LEGAL_SIGN_OFF must be PASS (--legal-pass true).' };
+    }
+  }
+
+  if (securitySkipped) {
+    if (workflow !== 'edit' || !riskAudit || riskAudit.securityRequired !== false) {
+      return {
+        ok: false,
+        reason: 'Security Bot skip rejected: Security Bot may only be skipped on workflow="edit" when riskAudit.securityRequired === false.',
+      };
+    }
+  } else {
+    if (!security.subagentId) {
+      return { ok: false, reason: 'QA receipt missing required Security Bot subagent ID (--security-id).' };
+    }
+    if (security.pass !== true) {
+      return { ok: false, reason: 'Security Bot veto: SECURITY_SIGN_OFF must be PASS (--security-pass true).' };
+    }
+  }
+
+  if (!legalSkipped && !securitySkipped && String(legal.subagentId).trim() === String(security.subagentId).trim()) {
     return { ok: false, reason: 'QA receipt invalid: Legal Bot and Security Bot must be two distinct isolated subagents.' };
   }
   if (typeof a.score !== 'number' || a.score < 85) {
@@ -129,12 +279,6 @@ export function verifyQaReceipt(appDir) {
   }
   if (b.matchesBenchmarkQuality !== true) {
     return { ok: false, reason: 'Critic B veto: MATCHES_BENCHMARK_QUALITY must be true.' };
-  }
-  if (legal.pass !== true) {
-    return { ok: false, reason: 'Legal Bot veto: LEGAL_SIGN_OFF must be PASS (--legal-pass true).' };
-  }
-  if (security.pass !== true) {
-    return { ok: false, reason: 'Security Bot veto: SECURITY_SIGN_OFF must be PASS (--security-pass true).' };
   }
 
   // v7.23 3-Rule Defect Disposition Gate: zero unaddressed Critic feedback
@@ -215,7 +359,7 @@ if (isMain) {
   const appArg = args[0];
   if (!appArg || appArg.startsWith('--')) {
     console.error(
-      'Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... --legal-id ... --legal-pass true --security-id ... --security-pass true --defects-file <defects.json> --surface-count <N> --light-verified true --zero-hint true',
+      'Usage: node record-qa-receipt.mjs <appDir> [--check-risk] [--workflow create|edit] [--base-ref origin/main] --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... [--legal-skip | --legal-id ... --legal-pass true] [--security-skip | --security-id ... --security-pass true] --defects-file <defects.json> --surface-count <N> --light-verified true --zero-hint true',
     );
     process.exit(1);
   }
@@ -223,6 +367,34 @@ if (isMain) {
     const idx = args.indexOf(name);
     return idx !== -1 && idx + 1 < args.length ? args[idx + 1] : fallback;
   };
+  const hasFlag = (name) => args.includes(name);
+
+  const appDir = resolve(process.cwd(), appArg);
+  const baseRef = getFlag('--base-ref', '');
+
+  if (hasFlag('--check-risk')) {
+    const risk = detectRiskSurfaces(appDir, baseRef);
+    console.log(JSON.stringify(risk, null, 2));
+    process.exit(0);
+  }
+
+  const workflow = getFlag('--workflow', 'create').toLowerCase() === 'edit' ? 'edit' : 'create';
+  const riskAudit = detectRiskSurfaces(appDir, baseRef);
+  const legalSkip = hasFlag('--legal-skip');
+  const securitySkip = hasFlag('--security-skip');
+
+  if (legalSkip && (workflow !== 'edit' || riskAudit.legalRequired)) {
+    console.error(
+      `❌ --legal-skip REJECTED (workflow=${workflow}): ${riskAudit.legalReasons.join('; ') || 'Legal Bot is mandatory on create workflow.'}`,
+    );
+    process.exit(1);
+  }
+  if (securitySkip && (workflow !== 'edit' || riskAudit.securityRequired)) {
+    console.error(
+      `❌ --security-skip REJECTED (workflow=${workflow}): ${riskAudit.securityReasons.join('; ') || 'Security Bot is mandatory on create workflow.'}`,
+    );
+    process.exit(1);
+  }
 
   let defects = [];
   const defectsFile = getFlag('--defects-file');
@@ -233,11 +405,12 @@ if (isMain) {
     defects = JSON.parse(defectsJson);
   }
 
-  const appDir = resolve(process.cwd(), appArg);
   const receipt = {
     schemaVersion: 3,
+    workflow,
     sourceFingerprint: computeAppSourceFingerprint(appDir),
     recordedAtUtc: new Date().toISOString(),
+    riskAudit,
     criticA: {
       subagentId: getFlag('--critic-a-id'),
       score: Number(getFlag('--critic-a-score', '0')),
@@ -253,14 +426,18 @@ if (isMain) {
       subagentId: getFlag('--browser-id'),
       verifiedRenderer2d: parseBool(getFlag('--renderer-2d', 'true')),
     },
-    legalSignOff: {
-      subagentId: getFlag('--legal-id'),
-      pass: parseBool(getFlag('--legal-pass', 'false')),
-    },
-    securitySignOff: {
-      subagentId: getFlag('--security-id'),
-      pass: parseBool(getFlag('--security-pass', 'false')),
-    },
+    legalSignOff: legalSkip
+      ? { skipped: true, reason: 'no_risk_surface_touched', pass: true }
+      : {
+          subagentId: getFlag('--legal-id'),
+          pass: parseBool(getFlag('--legal-pass', 'false')),
+        },
+    securitySignOff: securitySkip
+      ? { skipped: true, reason: 'no_risk_surface_touched', pass: true }
+      : {
+          subagentId: getFlag('--security-id'),
+          pass: parseBool(getFlag('--security-pass', 'false')),
+        },
     coldAudit: {
       zeroHintPrompt: parseBool(getFlag('--zero-hint', 'true')),
       surfaceCount: Number(getFlag('--surface-count', '0')),
@@ -279,6 +456,8 @@ if (isMain) {
     console.error(`❌ QA RECEIPT REJECTED: ${check.reason}`);
     process.exit(1);
   }
-  console.log(`✓ Verified QA receipt (v3 + ${defects.length} defect disposition(s) + ${receipt.coldAudit.surfaceCount} cold surfaces) written to ${outPath} (fingerprint ${receipt.sourceFingerprint.slice(0, 12)})`);
+  const legalTag = legalSkip ? 'legal:skipped' : 'legal:PASS';
+  const secTag = securitySkip ? 'security:skipped' : 'security:PASS';
+  console.log(`✓ Verified QA receipt (v3 · ${workflow} · ${legalTag} · ${secTag} · ${defects.length} defect(s) · ${receipt.coldAudit.surfaceCount} cold surfaces) written to ${outPath} (fingerprint ${receipt.sourceFingerprint.slice(0, 12)})`);
 }
 
