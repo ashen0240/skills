@@ -5,7 +5,7 @@
 - ONLY Step 02's `SPEC.md` + `seo-routes.json` + `.studio/drive-manifest.json`.
 
 ## Actions
-1. **Layer 1 — Deterministic Code, ESLint, Fuzz, Pre-Render & `verify-repo-gates.mjs` (`v7.18`) Gate:**
+1. **Layer 1 — Deterministic Code, ESLint, Fuzz, Pre-Render & `verify-repo-gates.mjs` (`v7.22`) Gate:**
    - Run `npm run lint` (`--max-warnings 0`), `npx tsc --noEmit`, `npm test`, `VITE_SITE_URL=https://<project-name>.pages.dev npm run build`, **`node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod`**, and `npm audit --omit=dev --audit-level=high` (all exit `0`).
 2. **Layer 2 — Zero-Token-Bloat Cloudflare Pages Staging Deploy (`https://<project-name>.pages.dev`):**
    - Deploy via `cloudflare_cloudflare` MCP (`upload-token`) + `pack-pages-deploy.mjs --upload-with-jwt "<JWT>"` + MCP `POST .../deployments`.
@@ -15,6 +15,7 @@
 4. **Layer 4 — Blind Dual-Critics + Hard `OBVIOUSLY_AI_UI: NO` & `MATCHES_BENCHMARK_QUALITY: YES` Veto Gate & Visual Gallery:**
    - Upload all **4 verbatim bot report PDFs** per turn to `QA/Step-08-Staging-QA/` via `upload-drive-safe.mjs upload-many`.
    - **Progression requires ALL FIVE:** Critic A `>=85%`, Critic B `>=85%`, **`OBVIOUSLY_AI_UI: NO`**, **`MATCHES_BENCHMARK_QUALITY: YES`**, and **`AGENT_USABILITY_PASS: YES`**.
+   - Stamp the mechanical QA receipt (`node ~/repos/skills/scripts/record-qa-receipt.mjs . --critic-a-id <id> --critic-a-score <score> --agent-pass true --critic-b-id <id> --critic-b-score <score> --obviously-ai false --benchmark true --browser-id <id>`) and re-run `node ~/repos/skills/scripts/verify-repo-gates.mjs . --stage=prod --require-qa` (exits `0`).
    - Render Landscape `08-QA-Visual-Gallery.pdf` (`--landscape`) and upload to `<productFolderId>`.
 
 ## Human Gate

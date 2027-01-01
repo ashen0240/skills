@@ -5,7 +5,7 @@
 - **Zero Code Mutation Rule:** Step 11 performs **zero HTML/JS edits** (preserving Step 10's Post-Deploy QA sign-off). It verifies live `.com` GA4 network beacons, registers the domain in Google Search Console + Bing/IndexNow so SEO indexing begins immediately, and wires reciprocal Cross-Portfolio Sibling Backlinks.
 
 ## Actions (Expert Frameworks: *Dave McClure's AARRR* + *Google's HEART UX Framework*)
-1. **Single-Pane GA4 & `Web Studio Operations` Schema (`references/observability-standard.md` v7.10, `$0/mo`, Zero PII):**
+1. **Single-Pane GA4 & `Web Studio Operations` Schema (`references/observability-standard.md` v7.17, `$0/mo`, Zero PII):**
    - Document the live GA4 Data Dictionary covering all 10 standardized studio events (`app_open`, `input_loaded`, `feature_used`, `output_exported`, `feature_error`, `ui_friction`, `web_vital`, `sibling_link_clicked`, `consent_updated`, `exception`) plus any app-specific events (**100% GA4-only — zero Cloudflare Web Analytics JS**).
    - Confirm all **16 canonical Event-Scoped Custom Dimensions** (`feature_name`, `input_source`, `output_format`, `error_code`, `error_source`, `friction_kind`, `target_id`, `metric_name`, `metric_rating`, `target_domain`, `route`, `viewport_class`, `is_webview`, `is_bot`, `input_mode`, `is_sample`), **3 Event-Scoped Custom Metrics** (`ms_to_first_action`, `ms_since_load`, `metric_value`), and **3 Key Events** (`output_exported` `ONCE_PER_EVENT`, `input_loaded` `ONCE_PER_SESSION`, `feature_used` `ONCE_PER_SESSION`).
 2. **Live `.com` GA4 Network Beacon Verification:**

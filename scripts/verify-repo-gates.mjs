@@ -748,7 +748,7 @@ if (stage === 'prod') {
       try { return new URL(seoCfg.siteUrl).host.replace(/^www\./, '').toLowerCase(); } catch { return ''; }
     })();
     const hubDomain = 'crispwebtools.com';
-    const smallerDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'timezonebar.com', 'mediametascrub.com'].filter((d) => d !== currentHost);
+    const smallerDomains = [...ownedStudioDomains].filter((d) => d !== hubDomain && d !== currentHost);
     if (currentHost === hubDomain) {
       const linkedSpokes = smallerDomains.filter((d) => indexHtml.includes(`https://${d}`));
       if (linkedSpokes.length < 2) {
@@ -1033,8 +1033,8 @@ if (stage === 'prod') {
       }
 
       // Zero studio-domain links missing a trailing slash in src/ (prevents unnecessary 301/308 hops)
-      const studioDomains = ['splithue.com', 'cleanpagepdf.com', 'safezonecrop.com', 'crispwebtools.com', 'timezonebar.com', 'mediametascrub.com'];
-      const noSlashRe = new RegExp(`href=["']https://(?:${studioDomains.map((d) => d.replace('.', '\\.')).join('|')})["']`, 'i');
+      const studioDomains = [...ownedStudioDomains];
+      const noSlashRe = new RegExp(`href=["']https://(?:${studioDomains.map((d) => d.replace(/\./g, '\\.')).join('|')})["']`, 'i');
       const noSlashHits = [];
       const walkSrc = (dir) => {
         if (!existsSync(dir)) return;

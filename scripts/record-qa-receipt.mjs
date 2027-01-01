@@ -26,12 +26,13 @@ import { fileURLToPath } from 'node:url';
  */
 
 const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', '.studio', '.vite', 'coverage']);
+const IGNORE_FILES = new Set(['.DS_Store']);
 
 function collectFiles(rootDir, currentDir = rootDir, acc = []) {
   if (!existsSync(currentDir)) return acc;
   const entries = readdirSync(currentDir).sort();
   for (const entry of entries) {
-    if (IGNORE_DIRS.has(entry)) continue;
+    if (IGNORE_DIRS.has(entry) || IGNORE_FILES.has(entry)) continue;
     const full = join(currentDir, entry);
     const st = statSync(full);
     if (st.isDirectory()) {

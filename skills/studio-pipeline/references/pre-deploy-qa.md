@@ -13,7 +13,7 @@
 
 ---
 
-## Track A — Full 14-Point On-Site SEO, AI SEO / GEO & Security Audit (`references/seo-qa-checklist.md` `v7.17`)
+## Track A — Full 14-Point On-Site SEO, AI SEO / GEO & Security Audit (`references/seo-qa-checklist.md` `v7.22`)
 Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/prerender-routes.mjs`:
 1. Zero-drift `scripts/prerender-routes.mjs` (byte-identical to `skills/scripts/prerender-routes.mjs` `v7.17`), `<link rel="canonical" href="https://<domain>/" />` in source `index.html`, and zero stale `public/` files shadowed by `prerender-routes.mjs`.
 2. `dist/_worker.js` enforces `www -> apex 301`, uppercase non-asset paths -> lowercase `301`, `410 Gone`, `Accept: text/markdown` content negotiation with `Vary: Accept`, `*.pages.dev` `X-Robots-Tag: noindex, nofollow`, `X-Robots-Tag: noindex, follow` on machine files & `.md` twins (`/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, `/ads.txt`, `/manifest.webmanifest`, `*.md`), and `Link: <https://<host><path>>; rel="canonical"` on `200 text/html` responses.
@@ -51,6 +51,7 @@ Verify mechanically against `dist/`, `public/`, `seo-routes.json`, and `scripts/
 ## Adversarial Prompt Rules & Blocking Contract
 - Every Pre-Deploy QA Agent prompt MUST open adversarially: *"You are an independent adversarial Pre-Deploy QA Auditor. Assume at least 3 concrete defects exist in this pending deploy until you mechanically prove otherwise. Do NOT edit files."*
 - On **`PRE_DEPLOY_QA_VERDICT: FAIL`**, deployment is **hard-blocked**: fix every defect, rebuild, and re-run the Pre-Deploy QA Agent until `PASS` (or `PASS (LIGHT)` if expedited).
+- After `full` Pre-Deploy QA & Blind Dual-Critic pass on UI/app releases, stamp `.studio/qa-receipt.json` via `node ~/repos/skills/scripts/record-qa-receipt.mjs` and confirm `verify-repo-gates.mjs apps/<slug> --stage=prod --require-qa` exits `0`.
 - **Concurrent-Agent & Post-Rebase Rule (B1 Cross-Chat Guardrail):**
   - `pack-pages-deploy.mjs` mechanically enforces `HEAD === live origin/main` (both pre-upload and pre-deploy-flip) and requires `dist/` to be newer than every tracked file in `apps/<slug>/`.
   - If `git push` or `pack-pages-deploy.mjs` is rejected because another chat/agent pushed newer commits to `origin/main`, you MUST `git pull --rebase origin main`. If any incoming commit touched the same `apps/<slug>/`, you MUST rebuild (`npm run build`), re-run tests, and **re-run the Pre-Deploy QA Agent on the merged tree** before pushing and deploying—never deploy a pre-rebase build or unverified merge.

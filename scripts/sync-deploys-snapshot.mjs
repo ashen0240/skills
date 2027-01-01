@@ -21,6 +21,9 @@ const SITE_META = {
   timezonebar: { name: 'TimezoneBar', domain: 'timezonebar.com', accent: '#f59e0b' },
   safezonecrop: { name: 'SafeZoneCrop', domain: 'safezonecrop.com', accent: '#ec4899' },
   crispwebtools: { name: 'CrispWebTools', domain: 'crispwebtools.com', accent: '#8b5cf6' },
+  mediametascrub: { name: 'MediaMetaScrub', domain: 'mediametascrub.pages.dev', accent: '#06b6d4' },
+  cleanfilekit: { name: 'CleanFileKit', domain: 'cleanfilekit.pages.dev', accent: '#14b8a6' },
+  ugcwear: { name: 'UGCWear', domain: 'ugcwear.pages.dev', accent: '#f97316' },
   'web-studio-operations': { name: 'Web Studio Operations', domain: 'web-studio-operations.pages.dev', accent: '#10b981' },
   tableview: { name: 'TableView', domain: 'tableview.pages.dev', accent: '#06b6d4' },
 };

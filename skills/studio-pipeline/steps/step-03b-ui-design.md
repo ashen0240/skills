@@ -16,7 +16,8 @@
    - Cowan's `<=4` grouping via recessed segmented tracks + `<details>` progressive disclosure; crisp `1.75px`-stroke inline `<svg>` icons; sentence-case labels; dedicated Desktop (`1440×900`) vs. Mobile/WebView (`390×844`) shells; authoritative below-the-fold specification table + FAQ.
 
 ## Mandatory Landscape Screenshot PDF & Blind `OBVIOUSLY_AI_UI: NO` Veto Gate
-1. Capture **6 unclipped `2x` PNG screenshots** via CDP (`1280×800@2x` Desktop + `390×780@2x` Mobile).
+1. **Pre-Critic Deterministic Layout Gate (`<5s`):** Before capturing screenshots or spawning critics, verify `ui-candidates.html` in headless Chromium across all 3 options at Desktop (`1280×800`) and Mobile (`390×780`): `0px` horizontal overflow (`scrollWidth <= innerWidth`), zero header/nav text wrapping or clipping, zero overlapping sticky docks over content, `>= 4.5:1` text contrast, and only 1 primary solid CTA per world.
+2. Capture **6 unclipped `2x` PNG screenshots** via CDP (`1280×800@2x` Desktop + `390×780@2x` Mobile).
 2. Spawn Blind Critic A & **Blind Critic B (Turing & Benchmark Veto Judge)**: Critic A MUST verify **true structural/layout divergence** across all 3 options (vetoing color-only reskins); Critic B MUST score each option AND output **`OBVIOUSLY_AI_UI_OPT1: NO`, `OBVIOUSLY_AI_UI_OPT2: NO`, `OBVIOUSLY_AI_UI_OPT3: NO`** plus **`MATCHES_BENCHMARK_QUALITY_OPT1: YES`, `MATCHES_BENCHMARK_QUALITY_OPT2: YES`, `MATCHES_BENCHMARK_QUALITY_OPT3: YES`**. Any `OBVIOUSLY_AI_UI: YES`, `MATCHES_BENCHMARK_QUALITY: NO`, or color-only reskin caps that option at `<=65%` and forces a redesign until **ALL 3 options pass both vetoes and score `>=85%` from BOTH critics**!
 3. Upload `Turn-<N>-Critic-*.pdf` to `QA/Step-03B-UI-Design/` and Landscape `03B-Design-System.pdf` (`--landscape`) to `<productFolderId>`.
 

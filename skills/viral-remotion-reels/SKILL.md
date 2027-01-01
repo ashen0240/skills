@@ -30,7 +30,7 @@ Every frame obeys a locked vertical grid so Instagram's HUD never collides with 
 | :--- | :--- | :--- |
 | **`0 – 245px`** | Full bleed grid | **Top IG HUD Clearance** — pure studio grid only (clears Reels camera, back chevron, and top gradient). |
 | **`278 – 316px`** | Centered (`90 – 990px`) | **Optional `<ChapterPillBar />`** — minimalist progress strip `(01)` `[ 02 · STEP ]` `(03)` `(04)` on multi-step/structured beats (`28px` height, tracked `12px` `Geist Mono`). |
-| **`336 – 500px`** | `90 – 990px` (`900px` max) | **`<EditorialCaptions />` (Upper-Third Anchor)** — borderless `2–5` word phrases (`1–2` lines, `48–56px` `Geist`, `-0.028em` tracking, `1.18` line-height). **ZERO** dark pill containers, **ZERO** `#FACC15` comic stickers, **ZERO** drop shadows! |
+| **`336 – 500px`** | `90 – 990px` (`900px` max) | **`<EditorialCaptions />` (Upper-Third Anchor)** — borderless `1–4` word single-line beats (`48–56px` `Geist`, `-0.028em` tracking, `1.18` line-height). **ZERO** dark pill containers, **ZERO** `#FACC15` comic stickers, **ZERO** drop shadows! |
 | **`530 – 1520px`** | `84 – 996px` (`912px` stage) | **Programmatic UI & Diagram Stage** — crisp `2–2.5px` vector cards, live sparkline grids, wireframe schematics, or `2x` product UI windows with curved cursor interactions and depth-of-field background blur. |
 | **`1530 – 1920px`** | Full bleed grid | **Bottom IG HUD Clearance (`390px` clean margin)** — pure studio grid so Instagram's account handle, caption lines, and audio marquee never overlap your work. |
 | **Right `955 – 1080px`** | `125px` right margin | Keep critical labels/numbers left of `x = 955px` on `y = 1050..1520px` so IG's Like/Comment/Share rail never covers data. |
@@ -67,7 +67,7 @@ Never invent ad-hoc palettes. Pin every Reel to one of the **4 canonical ReelFac
 
 ## 3. Non-Negotiable Visual & Engineering Craft Bans
 
- synthesized from `Remocn`, `remotion-dev/skills`, `Vincentwei1021/video-shotcraft`, and `claude-remotion-skill`:
+Craft rules synthesized from `Remocn`, `remotion-dev/skills`, `Vincentwei1021/video-shotcraft`, and `claude-remotion-skill`:
 1. **BANNED Visual Slop:**
    - **ZERO** dark rounded caption pill boxes (`rgba(14,14,18,0.92)`), **ZERO** rotated yellow karaoke badges, **ZERO** heavy black text-shadows.
    - **ZERO** neon outer glow blobs (`box-shadow: 0 0 40px ...`), **ZERO** CSS gradient text (`background-clip: text`), **ZERO** decorative ALL-CAPS wide-tracked body labels, **ZERO** raw emoji (`🔥`, `🚀`, `✅`) used as UI icons (always use `2px` crisp inline vector SVGs).
@@ -147,12 +147,14 @@ Under the hood, the v5.0 orchestrator coordinates 3 specialized agent roles usin
 ### Step 5 — Clean Folder Hygiene, Dual-Mode Publishing (`04 · POST`) & Winner-Loop Analytics (`05 · LEARN`)
 - **Clean Folder Rule:** Keep **ONLY final `.mp4` files** at the top level of `out/<product>/` and `Products/<Product>/Reels/`; place all Contact Sheets, Cover PNGs, and Rubric JSON/PDF reports inside `storyboards/` (`Storyboards/` on Drive).
 - **Mode A — Brand-New Accounts, TikTok & YouTube Shorts (Native iPhone Rule):** Warm up 3–5 days in-niche, save `.mp4` from Drive onto iPhone Photos, attach a trending native track at `3–6%` volume in-app, and post natively (avoids `<200`-view bot throttling on cold accounts).
-- **Mode B — Warmed Instagram Creator/Business Accounts (`scripts/publish-ig-reel.mjs`):**
+- **Mode B — Warmed Creator/Business Accounts (`publish-ig-reel.mjs`, `publish-tiktok.mjs`, `publish-youtube-short.mjs`):**
   ```bash
   node ~/repos/skills/skills/viral-remotion-reels/scripts/publish-ig-reel.mjs \
     --mp4 ~/repos/reels-factory/out/<product>/<slug>.mp4 \
     --cover ~/repos/reels-factory/out/<product>/storyboards/<slug>-Cover.png \
     --caption "<hook + value + CTA>" --trial --dry-run
+  node ~/repos/skills/skills/viral-remotion-reels/scripts/publish-tiktok.mjs --mp4 ... --caption "..." --dry-run
+  node ~/repos/skills/skills/viral-remotion-reels/scripts/publish-youtube-short.mjs --mp4 ... --title "..." --dry-run
   ```
 - **Canonical Reel DNA Ledger (`scripts/reel_ledger.py` -> `reels-factory/out/reel-ledger.json`):**
   - `build_batch.py` and `build_reel.py` automatically record every Reel's full creative DNA (`styleId`, `sellTier`, `storyArchetype`, `formatSourceId`, `hookFormula`, `hookScore`, `openingLine`, `openingWordCount`, `voice`, `durationSec`, `durationBucket`, `wpm`, `componentsUsed`, `scriptCriticAvg`, `videoCriticAvg`, `videoDimensionsAvg`).
