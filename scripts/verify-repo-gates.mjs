@@ -1548,6 +1548,17 @@ if (stage === 'release') {
       fail(`v7.22 Release Gate: Invalid JSON in .studio/gate-receipts.json (${err.message})`);
     }
   }
+
+  // v7.23 Defect Disposition Gate: verify .studio/qa-receipt.json source fingerprint + 0 open Medium+ + all Low accounted for
+  const qaCheck = verifyQaReceipt(repoDir);
+  if (!qaCheck.ok) {
+    fail(`v7.23 Defect Disposition Gate: ${qaCheck.reason}`);
+  } else {
+    const dList = qaCheck.receipt.defects || [];
+    const fixedCnt = dList.filter((d) => d.status === 'fixed').length;
+    const wfCnt = dList.filter((d) => d.status === 'wont_fix').length;
+    pass(`v7.23 Defect Disposition Gate: .studio/qa-receipt.json verified (0 open Critical/High/Medium, ${fixedCnt} fixed, ${wfCnt} allowlisted wont_fix, fingerprint ${qaCheck.receipt.sourceFingerprint.slice(0, 10)})`);
+  }
 }
 
 // 4. Git Remote Hygiene Check (ensures code is never stranded local-only without a GitHub remote)

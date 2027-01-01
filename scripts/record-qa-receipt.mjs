@@ -57,6 +57,13 @@ export function computeAppSourceFingerprint(appDir) {
   return hash.digest('hex');
 }
 
+const ALLOWED_WONT_FIX_REASONS = new Set([
+  'conflicts_with_spec',
+  'contradicts_other_critic',
+  'purely_subjective_style',
+]);
+const FORBIDDEN_EXCUSE_RE = /\b(minor|deferred|defer|v2|later|skip|ignorable|not important)\b/i;
+
 export function verifyQaReceipt(appDir) {
   const absDir = resolve(appDir);
   const receiptPath = join(absDir, '.studio', 'qa-receipt.json');
@@ -108,6 +115,55 @@ export function verifyQaReceipt(appDir) {
     return { ok: false, reason: 'Critic B veto: MATCHES_BENCHMARK_QUALITY must be true.' };
   }
 
+  // v7.23 3-Rule Defect Disposition Gate: zero unaddressed Critic feedback
+  if (!Array.isArray(receipt.defects)) {
+    return {
+      ok: false,
+      reason: 'QA receipt missing required defects[] disposition ledger (pass --defects-file or --defects-json).',
+    };
+  }
+  let wontFixCount = 0;
+  for (const d of receipt.defects) {
+    const sev = String(d?.severity || '').toLowerCase();
+    const status = String(d?.status || '').toLowerCase();
+    const id = String(d?.id || d?.summary || 'unknown');
+    if (!['critical', 'high', 'medium', 'low'].includes(sev)) {
+      return { ok: false, reason: `Defect "${id}" has invalid severity "${sev}".` };
+    }
+    if (!['fixed', 'wont_fix'].includes(status)) {
+      return { ok: false, reason: `Defect "${id}" has invalid status "${status}" (must be "fixed" or "wont_fix").` };
+    }
+    if (sev !== 'low' && status !== 'fixed') {
+      return {
+        ok: false,
+        reason: `Defect Disposition Veto: ${sev.toUpperCase()} defect "${id}" from Critic ${d?.critic || '?'} MUST be fixed (status="${status}" rejected even if score >= 85).`,
+      };
+    }
+    if (status === 'wont_fix') {
+      wontFixCount += 1;
+      const reason = String(d?.reason || '').trim();
+      const rationale = String(d?.rationale || '').trim();
+      if (!ALLOWED_WONT_FIX_REASONS.has(reason)) {
+        return {
+          ok: false,
+          reason: `Defect "${id}" marked wont_fix with invalid reason "${reason}" (allowed: ${[...ALLOWED_WONT_FIX_REASONS].join(', ')}).`,
+        };
+      }
+      if (rationale.length < 12 || FORBIDDEN_EXCUSE_RE.test(rationale)) {
+        return {
+          ok: false,
+          reason: `Defect "${id}" wont_fix rationale is missing, too short, or uses a forbidden excuse ("minor"/"deferred"/"v2"). Fix the bug instead.`,
+        };
+      }
+    }
+  }
+  if (wontFixCount > 2) {
+    return {
+      ok: false,
+      reason: `Defect Disposition Veto: ${wontFixCount} low defects marked wont_fix (max 2 allowed per build — fix concrete low bugs before shipping).`,
+    };
+  }
+
   return { ok: true, receipt };
 }
 
@@ -120,7 +176,7 @@ if (isMain) {
   const args = process.argv.slice(2);
   const appArg = args[0];
   if (!appArg || appArg.startsWith('--')) {
-    console.error('Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ...');
+    console.error('Usage: node record-qa-receipt.mjs <appDir> --critic-a-id ... --critic-a-score ... --agent-pass true --critic-b-id ... --critic-b-score ... --obviously-ai false --benchmark true --browser-id ... --defects-file <defects.json>');
     process.exit(1);
   }
   const getFlag = (name, fallback = '') => {
@@ -128,9 +184,18 @@ if (isMain) {
     return idx !== -1 && idx + 1 < args.length ? args[idx + 1] : fallback;
   };
 
+  let defects = [];
+  const defectsFile = getFlag('--defects-file');
+  const defectsJson = getFlag('--defects-json');
+  if (defectsFile) {
+    defects = JSON.parse(readFileSync(resolve(process.cwd(), defectsFile), 'utf8'));
+  } else if (defectsJson) {
+    defects = JSON.parse(defectsJson);
+  }
+
   const appDir = resolve(process.cwd(), appArg);
   const receipt = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     sourceFingerprint: computeAppSourceFingerprint(appDir),
     recordedAtUtc: new Date().toISOString(),
     criticA: {
@@ -148,6 +213,7 @@ if (isMain) {
       subagentId: getFlag('--browser-id'),
       verifiedRenderer2d: parseBool(getFlag('--renderer-2d', 'true')),
     },
+    defects,
   };
 
   const studioDir = join(appDir, '.studio');
@@ -160,5 +226,6 @@ if (isMain) {
     console.error(`❌ QA RECEIPT REJECTED: ${check.reason}`);
     process.exit(1);
   }
-  console.log(`✓ Verified QA receipt written to ${outPath} (fingerprint ${receipt.sourceFingerprint.slice(0, 12)})`);
+  console.log(`✓ Verified QA receipt (v2 + ${defects.length} defect disposition(s)) written to ${outPath} (fingerprint ${receipt.sourceFingerprint.slice(0, 12)})`);
 }
+
