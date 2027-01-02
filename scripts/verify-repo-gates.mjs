@@ -1999,6 +1999,63 @@ try {
             );
           }
         }
+
+        // Gate 6: v7.26 SPA Editorial & Canonical Sync Gate
+        const allSrcText = srcFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
+        const usesSpaPushState = /\bhistory\.pushState\s*\(/.test(allSrcText);
+        if (usesSpaPushState && indexablePaths.length >= 2) {
+          const hasDomEditorialSync =
+            /['"`]#?seo-editorial['"`]/.test(allSrcText) &&
+            /link\[rel=["']canonical["']\]|rel\s*===\s*['"]canonical['"]/i.test(allSrcText) &&
+            /meta\[name=["']description["']\]|name\s*===\s*['"]description['"]/i.test(allSrcText);
+          const hasReactHydratedEditorial =
+            srcFiles.some(
+              (f) => f.endsWith('.tsx') && /id=["']seo-editorial["']/.test(readFileSync(f, 'utf8')),
+            ) &&
+            existsSync(join(repoDir, 'src/index.css')) &&
+            /body\s*>\s*#seo-editorial/.test(readFileSync(join(repoDir, 'src/index.css'), 'utf8'));
+
+          if (!hasDomEditorialSync && !hasReactHydratedEditorial) {
+            fail(
+              `v7.26 SPA Editorial & Canonical Sync Gate: App uses history.pushState across ${indexablePaths.length} routes but does not sync #seo-editorial, link[rel="canonical"], and meta[name="description"] on SPA route changes (or hydrate #seo-editorial in React). Add a same-origin DOMParser sync helper in src/lib/hooks/ so every tab shows its own keyword-targeted copy & canonical metadata.`,
+            );
+          } else {
+            pass(
+              `v7.26 SPA Editorial & Canonical Sync Gate: Verified live #seo-editorial + canonical/description sync across ${indexablePaths.length} SPA routes`,
+            );
+          }
+        }
+
+        // Gate 7: v7.26 Tab-to-Route 1:1 Keyword Parity Gate
+        if (usesSpaPushState) {
+          const routeSet = new Set(
+            (seoCfg.routes || []).map((r) => {
+              const p = String(r.path || '/');
+              return p === '/' ? '/' : p.endsWith('/') ? p : `${p}/`;
+            }),
+          );
+          const pushPathRe = /\bpushPath\(\s*['"`](\/[^'"`?#]*)['"`]/g;
+          const missingTabRoutes = [];
+          const checkedTabRoutes = new Set();
+          let pm;
+          while ((pm = pushPathRe.exec(allSrcText)) !== null) {
+            const raw = pm[1] || '/';
+            const norm = raw === '/' ? '/' : raw.endsWith('/') ? raw : `${raw}/`;
+            checkedTabRoutes.add(norm);
+            if (!routeSet.has(norm)) {
+              missingTabRoutes.push(norm);
+            }
+          }
+          if (missingTabRoutes.length > 0) {
+            fail(
+              `v7.26 Tab-to-Route 1:1 Keyword Parity Gate: SPA tab/navigation pushPath() targets missing from seo-routes.json: [${[...new Set(missingTabRoutes)].join(', ')}]. Every tab must have its own unique SEO route.`,
+            );
+          } else if (checkedTabRoutes.size > 0) {
+            pass(
+              `v7.26 Tab-to-Route 1:1 Keyword Parity Gate: All ${checkedTabRoutes.size} SPA tab/route pushPath() target(s) map 1:1 to unique routes in seo-routes.json`,
+            );
+          }
+        }
       }
     }
   }

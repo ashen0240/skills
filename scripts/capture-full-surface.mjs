@@ -212,6 +212,73 @@ function slugifyRoute(route) {
       console.log(`Captured [${item.theme} ${item.width}x${item.height}]: ${item.name} (${buf.length} bytes)`);
     }
 
+    // v7.26 Runtime SPA Tab-Switch SEO Sync Assertion:
+    // If homepage has role="tab" buttons that change window.location.pathname via SPA pushState,
+    // verify that title, canonical, and #seo-editorial all update to match the clicked tab.
+    let spaTabSync = null;
+    if (primaryRoute === '/') {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width: 1440,
+        height: 900,
+        deviceScaleFactor: 2,
+        mobile: false,
+      });
+      await send('Page.navigate', { url: `${baseUrl}/` });
+      await sleep(1800);
+      const beforeRes = await send('Runtime.evaluate', {
+        expression: `(() => {
+          const tabs = [...document.querySelectorAll('button[role="tab"]')].filter((b) => b.getAttribute('aria-selected') !== 'true');
+          const ed = document.querySelector('#seo-editorial');
+          const canon = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+          const before = {
+            path: window.location.pathname,
+            title: document.title,
+            canon,
+            edHead: (ed?.querySelector('h1,h2')?.textContent || ed?.textContent || '').trim().slice(0, 120),
+            tabCount: tabs.length,
+          };
+          if (tabs[0]) tabs[0].click();
+          return before;
+        })()`,
+        returnByValue: true,
+      });
+      const before = beforeRes?.result?.value;
+      if (before && before.tabCount > 0) {
+        await sleep(1100);
+        const afterRes = await send('Runtime.evaluate', {
+          expression: `(() => {
+            const ed = document.querySelector('#seo-editorial');
+            const canon = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+            return {
+              path: window.location.pathname,
+              title: document.title,
+              canon,
+              edHead: (ed?.querySelector('h1,h2')?.textContent || ed?.textContent || '').trim().slice(0, 120),
+            };
+          })()`,
+          returnByValue: true,
+        });
+        const after = afterRes?.result?.value;
+        if (after && after.path !== before.path) {
+          const titleChanged = after.title !== before.title;
+          const canonMatches = after.canon.endsWith(after.path);
+          const editorialChanged = Boolean(after.edHead) && after.edHead !== before.edHead;
+          spaTabSync = {
+            tested: true,
+            fromPath: before.path,
+            toPath: after.path,
+            titleChanged,
+            canonMatches,
+            editorialChanged,
+            pass: titleChanged && canonMatches && editorialChanged,
+          };
+          console.log(
+            `SPA Tab SEO Sync [${before.path} -> ${after.path}]: ${spaTabSync.pass ? 'PASS' : 'FAIL'} (title=${titleChanged}, canonical=${canonMatches}, editorial=${editorialChanged})`,
+          );
+        }
+      }
+    }
+
     const clarityFailures = captured.filter((c) => c.aboveFoldClarity && !c.aboveFoldClarity.pass);
     const manifestPath = join(outDir, 'surface-manifest.json');
     writeFileSync(
@@ -222,6 +289,7 @@ function slugifyRoute(route) {
           capturedAtUtc: new Date().toISOString(),
           count: captured.length,
           aboveFoldClarityPass: clarityFailures.length === 0,
+          ...(spaTabSync ? { spaTabSync } : {}),
           surfaces: captured,
         },
         null,
@@ -238,6 +306,12 @@ function slugifyRoute(route) {
       for (const f of clarityFailures) {
         console.error(`  - ${f.name}: ${JSON.stringify(f.aboveFoldClarity)}`);
       }
+      process.exitCode = 1;
+    }
+    if (spaTabSync && !spaTabSync.pass && !args.includes('--allow-spa-sync-fail')) {
+      console.error(
+        `FAIL [SPA_TAB_SEO_SYNC]: Clicking tab (${spaTabSync.fromPath} -> ${spaTabSync.toPath}) did not update title/canonical/#seo-editorial cleanly: ${JSON.stringify(spaTabSync)}`,
+      );
       process.exitCode = 1;
     }
   } finally {
