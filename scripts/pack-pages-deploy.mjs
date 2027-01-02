@@ -97,7 +97,7 @@ function assertDistFresh(appDir, distDir) {
 
   const staleSources = [];
   for (const rel of trackedFiles) {
-    if (rel === 'dist' || rel.startsWith('dist/')) continue;
+    if (rel === 'dist' || rel.startsWith('dist/') || rel === '.studio' || rel.startsWith('.studio/')) continue;
     const full = join(appDir, rel);
     if (!existsSync(full)) continue;
     const m = statSync(full).mtimeMs;
@@ -118,7 +118,7 @@ function assertDistFresh(appDir, distDir) {
   }
 }
 
-function assertGitSynced(distDir) {
+function assertGitSynced(distDir, isPreviewBranch = false) {
   const repoCwd = dirname(distDir);
 
   let topLevel;
@@ -152,10 +152,20 @@ function assertGitSynced(distDir) {
     process.exit(1);
   }
 
-  assertLiveOriginMainParity(repoCwd, originUrl, 'pre-upload');
+  if (!isPreviewBranch) {
+    assertLiveOriginMainParity(repoCwd, originUrl, 'pre-upload');
+  }
   assertDistFresh(repoCwd, distDir);
 
-  return { repoCwd, originUrl };
+  if (!process.argv.includes('--skip-qa-receipt')) {
+    const qaCheck = verifyQaReceipt(repoCwd);
+    if (!qaCheck.ok) {
+      console.error(`❌ DUAL-CRITIC QA RECEIPT GATE FAILED: ${qaCheck.reason}`);
+      process.exit(1);
+    }
+  }
+
+  return { repoCwd, originUrl, isPreviewBranch };
 }
 
 const MIME_BY_EXT = {
@@ -195,6 +205,9 @@ async function main() {
   let jwt = jwtIdx !== -1 ? args[jwtIdx + 1] : null;
   const deployIdx = args.indexOf('--deploy');
   const deployProject = deployIdx !== -1 ? args[deployIdx + 1] : null;
+  const branchIdx = args.indexOf('--branch');
+  const deployBranch = branchIdx !== -1 ? args[branchIdx + 1] : null;
+  const isPreviewBranch = Boolean(deployBranch && deployBranch !== 'main' && deployBranch !== 'master');
   const accountIdx = args.indexOf('--account-id');
   const accountId =
     (accountIdx !== -1 ? args[accountIdx + 1] : null) ||
@@ -202,13 +215,13 @@ async function main() {
     'da317bf0f09554a6e1d17b319533608f';
 
   const skipIndices = new Set();
-  for (const idx of [jwtIdx, deployIdx, accountIdx]) {
+  for (const idx of [jwtIdx, deployIdx, branchIdx, accountIdx]) {
     if (idx !== -1) {
       skipIndices.add(idx);
       skipIndices.add(idx + 1);
     }
   }
-  const positional = args.filter((a, i) => a !== '--allow-unpushed' && !skipIndices.has(i));
+  const positional = args.filter((a, i) => a !== '--allow-unpushed' && a !== '--skip-qa-receipt' && !skipIndices.has(i));
 
   const [distArg = 'dist', outArg = `/tmp/${deployProject || 'pages'}-manifest.json`] = positional;
   const distDir = resolve(process.cwd(), distArg);
@@ -219,7 +232,7 @@ async function main() {
 
   let gitMeta = null;
   if (!allowUnpushed) {
-    gitMeta = assertGitSynced(distDir);
+    gitMeta = assertGitSynced(distDir, isPreviewBranch);
   }
 
   // HARD UNBYPASSABLE GATE: Every deploy MUST have a fresh, valid .studio/qa-receipt.json
@@ -363,12 +376,15 @@ async function main() {
   console.log(`[pack-pages-deploy] Wrote ${Object.keys(manifest).length}-route deployment manifest -> ${resolve(outArg)}`);
 
   if (deployProject) {
-    if (gitMeta) {
+    if (gitMeta && !gitMeta.isPreviewBranch) {
       assertLiveOriginMainParity(gitMeta.repoCwd, gitMeta.originUrl, 'pre-deploy-flip');
     }
     const buildDeployForm = async (useWorkerBundle) => {
       const form = new FormData();
       form.append('manifest', JSON.stringify(manifest));
+      if (deployBranch) {
+        form.append('branch', deployBranch);
+      }
       if (headersText) {
         form.append('_headers', new Blob([headersText], { type: 'text/plain' }), '_headers');
       }
