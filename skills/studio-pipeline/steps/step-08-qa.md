@@ -16,7 +16,7 @@
    - Upload verbatim bot report PDFs per turn to `QA/Step-08-Staging-QA/` via `upload-drive-safe.mjs upload-many`.
    - **Progression requires ALL EIGHT:** Critic A `>=85%`, Critic B `>=85%`, **`OBVIOUSLY_AI_UI: NO`**, **`MATCHES_BENCHMARK_QUALITY: YES`**, **`AGENT_USABILITY_PASS: YES`**, **`FEATURE_COMPLETENESS_PASS: YES`**, **`LEGAL_SIGN_OFF: PASS`**, and **`SECURITY_SIGN_OFF: PASS`**.
 4. **Layer 4 — Cloudflare Pages Staging Deploy (`https://<project-name>.pages.dev`) & Live Smoke Check:**
-   - Commit `.studio/qa-receipt.json`, push to `origin/main`, and deploy via `pack-pages-deploy.mjs`.
+   - Commit `.studio/qa-receipt.json` on a branch (`feat/<slug>-step-08-qa`), open a PR to `main`, merge once `ci-pass` is green, and verify `.github/workflows/deploy-pages.yml` deploys `<slug>.pages.dev` (falling back to `pack-pages-deploy.mjs` only if GitHub Actions is unavailable).
    - Verify HTTP `200` + headers across `/`, SEO spokes, `/llms.txt`, `/.well-known/agent.json`, `/privacy/`, `/terms/`, `/about/`, `/contact/`, `/robots.txt`, `/sitemap.xml`, and `/og-image.png`.
    - Render Landscape `08-QA-Visual-Gallery.pdf` (`--landscape`) and upload to `<productFolderId>`.
 

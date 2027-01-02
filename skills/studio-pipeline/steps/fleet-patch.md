@@ -52,7 +52,8 @@ Use this lightweight mode instead of rerunning `studio-pipeline` Steps `00–15`
 2. **Mandatory Pre-Deploy QA Agent (`references/pre-deploy-qa.md`):** Before deploying any changed app(s), spawn a fresh isolated **Pre-Deploy QA Agent** (`invoke_subagent`) in **`full` mode (default)** — auditing Track A (14-point SEO/AEO/security checklist), Track B (local `vite preview` browser/UI/agent-readiness check when UI/routes changed), and Track C (build/tests/diff hygiene) — OR **`light` mode** only when the user explicitly asks to expedite / *"run lighter validation"*. Deployment is **hard-blocked** until `PRE_DEPLOY_QA_VERDICT: PASS` (or `PASS (LIGHT)`).
 3. **Scheduled / Automated Weekly Runs (`weekly-fleet-patch`):**
    - Always work on branch `chore/fleet-patch-YYYY-MM-DD` in `ashen0240/web-apps`, open a single Pull Request with the before/after `fleet-audit.mjs` output + Pre-Deploy QA verdict, and **never** push directly to `main` or live `.com` unattended.
-4. **Interactive User-Requested Runs:**
-   - Commit with a clear message (e.g. `fix(fleet): propagate <rule-or-fix> across <slugs>`), `git pull --rebase origin main`, and push to `origin/main`.
-   - Deploy **only the modified apps** to Cloudflare Pages via `pack-pages-deploy.mjs` / `fleet-deploy-seo.mjs` after Pre-Deploy QA passes.
+4. **Interactive User-Requested Runs (100% Autonomous — zero user commands):**
+   - Fan out the multi-app edits into **1 isolated PR per modified app** via `node ~/repos/skills/scripts/fleet-pr.mjs split --topic <short-topic> --title "<concise title>"` (so a competing PR on one app never blocks the rest of the fleet).
+   - Run `node ~/repos/skills/scripts/fleet-pr.mjs status` to spot any competing PRs; merge all non-competing green PRs immediately via `gh pr merge <num> -R ashen0240/web-apps --squash --delete-branch`, and rebase/re-verify/merge any competing PRs serially per the `fleet-manager` skill.
+   - Watch `.github/workflows/deploy-pages.yml` finish for every merged app (serialized per app by GitHub Actions concurrency locks), then run `node ~/repos/skills/scripts/fleet-deploy-seo.mjs --health-only --only=<patched-slugs>` to verify live health.
 5. If `ashen0240/skills` was also updated (e.g. new rule in `verify-repo-gates.mjs`), run `./scripts/sync-skills-remote.sh "<commit message>"`.

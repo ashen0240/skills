@@ -69,6 +69,9 @@ Use this workflow whenever modifying an **existing** app in `ashen0240/web-apps/
 
    node ~/repos/skills/scripts/verify-repo-gates.mjs apps/<slug> --stage=release
    ```
-   - `git pull --rebase origin main` (if incoming commits touched `apps/<slug>`, rebuild & re-run QA on the merged tree) → commit & push `ashen0240/web-apps`.
-   - Deploy via `pack-pages-deploy.mjs` → verify live via `node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>` (plus live Worker endpoint check if `functions/` or `_worker.js` changed).
+   - **Autonomous PR & Auto-Deploy (zero user commands):**
+     1. Run `node ~/repos/skills/scripts/fleet-pr.mjs status` to check for competing open PRs on `apps/<slug>/`.
+     2. Commit on a feature branch (`feat/<slug>-<short-task>` — never push directly to `main`), push, and open a PR (`gh pr create -R ashen0240/web-apps --base main --fill`).
+     3. Wait for `ci-pass` (if a competing PR merges first, rebase onto `origin/main`, rebuild, and re-run Pre-Deploy QA on the merged tree), then merge via `gh pr merge <num> -R ashen0240/web-apps --squash --delete-branch`.
+     4. Watch `.github/workflows/deploy-pages.yml` complete for `<slug>` (`gh run watch --exit-status`), then verify live via `node ~/repos/skills/scripts/check-seo-health.mjs apps/<slug>` (plus live Worker endpoint check if `functions/` or `_worker.js` changed). *(Use `pack-pages-deploy.mjs` only as an emergency fallback if GitHub Actions is down.)*
    - Update `STUDIO_TODO.md` / `STUDIO_PROJECTS.json` (+ Google Doc) if product status or milestones changed.
