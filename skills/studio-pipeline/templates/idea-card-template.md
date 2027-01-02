@@ -1,6 +1,6 @@
 # Idea Go / No-Go Card — `<BrandName>` (`<slug>.com`)
 
-> **Track:** `A (≤24h Zero-Day)` | `B (Evergreen)` · **Trajectory:** `Growing (AI-Tailwind)` | `Flat (Neutral)` | `Mild Headwind` | `Shrinking` · **Tier:** `Easy (≥$30/d)` | `Medium (≥$100/d)` | `Hard (≥$300/d)` · **Est. Profit:** `$___/day ($___/mo)` · **Blind Critics:** `A: __% | B: __%` · **Domain:** `<slug>.com` (`RDAP 404` ✓, Multi-TLD Clean ✓)
+> **Track:** `A (≤24h Zero-Day)` | `B (Evergreen)` · **Trajectory:** `Growing (AI-Tailwind)` | `Flat (Neutral)` | `Mild Headwind` | `Shrinking` · **Maint. Ease:** `High` | `Med` · **Verif. Ease:** `High` | `Med` · **Tier:** `Easy (≥$30/d)` | `Medium (≥$100/d)` | `Hard (≥$300/d)` · **Est. Profit:** `$___/day ($___/mo)` · **Blind Critics:** `A: __% | B: __%` · **Domain:** `<slug>.com` (`RDAP 404` ✓, Multi-TLD Clean ✓)
 
 ---
 
@@ -36,8 +36,9 @@
 | `#4` | `<domain/path>` | `DR __` | `<...>` |
 | `#5` | `<domain/path>` | `DR __` | `<...>` |
 
-## 6. Unattended-QA Contract & #1 Risk
-- **Engine & QA Oracle:** Built on `<mature ≥1k★ library / W3C API / pure math>` (zero `COOP/COEP` ad conflict). Automated QA proves `20/20` synthetic fixtures (`<exact assertion>`) with `0` human eyes.
+## 6. Maintenance Ease, Verification Ease & #1 Risk
+- **Maintenance Ease (`High` | `Medium`):** `<e.g. High — $0/mo static client-side autopilot, zero data rollovers | Medium — quarterly static price/rate refresh (scriptable)>`
+- **Verification Ease (`High` | `Medium` — Oracle Proof):** `<e.g. High — deterministic PDF/math assertions via 20/20 synthetic fixtures with 0 human eyes | Medium — deterministic core math + Playwright visual layout check; zero perceptual/subjective ground truth>` (Built on `<mature ≥1k★ library / W3C API / pure math>`, zero `COOP/COEP` ad conflict).
 - **#1 Risk Critics Flagged:** `<Sharpest honest counterargument from Critic A/B in 1 sentence.>`
 
 ---

@@ -29,9 +29,10 @@ Every candidate MUST be a **multi-spoke compounding web hub** (4–8 tightly rel
 
 ### Hard Anti-Patterns (Reject Immediately)
 - Thin 1-formula calculators ChatGPT answers in 1 prompt with zero visual/spatial/print moat.
+- **Low Verification Ease (Perceptual / Psychophysical / Subjective / Hardware-Dependent):** Ideas where it is hard to objectively verify the output is working properly without human eyesight/hearing, display calibration, or domain-expert eyeballs (e.g., color blind tests / Ishihara screening plates, hearing calibration tests, medical/diagnostic scorers). Always prefer **High** (deterministic PDF/math/file/geometry oracle) or **Medium** (deterministic core + bounded visual check) Verification Ease.
 - Ideas that only work if you assume fantasy Stripe PDF sales (`1%` conversion on casual consumer tools). **Default to `100% Free / Ads-Only`** unless paid WTP is unmistakably proven (e.g., Etsy template buyers, B2B/prosumer workflows, `$10k+` stakes).
 - Ultra-niche sub-hobbies with `<20K/mo` total addressable traffic, OR mega-entrenched DR-90 niches where the top 3 incumbents are already fast, modern, 100% free, no-login tools.
-- Annual tax/form rollovers on DR-90 topics or ideas requiring live paid APIs / heavy server burn for free users.
+- Annual tax/form rollovers on DR-90 topics or ideas requiring live paid APIs / heavy server burn for free users (**Low Maintenance Ease**).
 
 ---
 
@@ -54,11 +55,13 @@ Every candidate MUST be a **multi-spoke compounding web hub** (4–8 tightly rel
 1. Brainstorm `N` fresh candidates (calibrated to `STUDIO_IDEAS.json`, zero duplicates), then spawn **parallel auditor subagents** (batches of `10` ideas each) to run:
    - Live SERP inspection of the top 2–3 real competitors (verify actual URLs, UX, login/paywall/watermark weaknesses).
    - Real traffic verification (Google Ads Keyword Planner exact monthly searches AND/OR Semrush/Similarweb pure-play incumbent traffic).
+   - **Maintenance Ease & Verification Ease grading** (`High` | `Medium` | `Low` + 1-phrase reason for each; auto-kill `Low` Verification Ease or `Low` Maintenance Ease).
    - Honest Ads-only vs. Blended `$/day` profit math (`$0.0023` general AdSense, `$0.015–$0.025` Finance/SMB header-bid, realistic dwell & Tier-1 share; honest Stripe WTP *What + Why*).
-2. Rank survivors preferring **Verified Traffic + `100% Free / Ads-Only` + Strong AI Moat + Weak/Dated Incumbents**, and output the **single scannable 7-column Executive Summary Grid**:
+2. Rank survivors preferring **Verified Traffic + `High` Verification Ease + `High` Maintenance Ease + `100% Free / Ads-Only` + Strong AI Moat + Weak/Dated Incumbents**, and output the **single scannable 8-column Executive Summary Grid**:
 
-`| Rank & Idea (Short Plain-English Description) | Verdict | Est. Profit/Day (Ads → Blended) | Est. Traffic (Top-3/mo) + Proof Source | Live Competitor Entrenchment (Best 2 Linked) | AI / Trajectory & Risks | Monetization, Paid Feature & Honest WTP (What + Why) |`
+`| Rank & Idea (Short Plain-English Description) | Verdict | Est. Profit/Day (Ads → Blended) | Est. Traffic (Top-3/mo) + Proof Source | Live Competitor Entrenchment (Best 2 Linked) | Maint. & Verif. Ease | AI / Trajectory & Risks | Monetization, Paid Feature & Honest WTP (What + Why) |`
 
 - Always link the best 2 live competitors as clickable `[domain](https://...)` links.
 - Always state the exact proof source (`Google Ads API: X/mo`, `Semrush: <incumbent> X/mo`, or `UNVERIFIED — Needs Google Ads API`).
+- Always grade both **Maintenance Ease** and **Verification Ease** (`High`/`Med`/`Low` + brief reason, e.g., `Maint: High (static) · Verif: High (deterministic PDF/math)`).
 - Always explain **What** they'd pay for and **Why** they'd pay for any paid tier (or explicitly write `100% Free / Ads-Only`).

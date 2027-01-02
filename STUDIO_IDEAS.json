@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T16:19:00.000Z",
+  "updatedAt": "2027-01-02T12:07:58.939Z",
   "ideas": [
     {
       "id": "home-energy-improvement-roi-hub",
@@ -27,7 +27,11 @@
       ],
       "notes": "Recalibrated from heat-pump-only to full Home Energy + Remodeling ROI hub: multiplies US homeowner traffic 4x–6x so it clears $20–$65/d on pure Display Ads with zero Stripe dependency.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Annual Zonda Cost-vs-Value + regional utility/rebate table refresh (scriptable).",
+      "verificationEase": "High",
+      "verificationNote": "Deterministic payback, degradation & COP crossover math verifiable with 20/20 numeric unit fixtures."
     },
     {
       "id": "streaming-saas-price-hike-hub",
@@ -54,7 +58,11 @@
       ],
       "notes": "Requires light quarterly price-table refresh across ~30–50 major plans (scriptable). Strongest pure-ad candidate in the 30-idea audit.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Quarterly static price-table refresh across ~30–50 major plans (scriptable).",
+      "verificationEase": "High",
+      "verificationNote": "Deterministic bundle math & rotation-calendar savings verifiable with exact unit assertions."
     },
     {
       "id": "cross-tcg-pack-odds-ev-hub",
@@ -81,7 +89,11 @@
       ],
       "notes": "Highest total upside ($80–$160/d with Stripe Pro) and built-in Track A pre-launch cadence 2–4 weeks before every new set.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Add new TCG set pull-rate JSON specs on each major set release (~20/yr, scriptable).",
+      "verificationEase": "High",
+      "verificationNote": "Pure probability, hypergeometric & Monte Carlo convergence math verifiable with seeded unit tests."
     },
     {
       "id": "travel-visa-schengen-nomad-hub",
@@ -108,7 +120,11 @@
       ],
       "notes": "Cleanest easy-to-medium SERP in the audit; high-stakes deterministic date math with strong Stripe WTP.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — Schengen 90/180, UK 180 & IRS 183-day rules rarely change.",
+      "verificationEase": "High",
+      "verificationNote": "100% deterministic rolling-window date arithmetic verifiable against official EU calculator edge cases."
     },
     {
       "id": "multi-format-viral-chart-studio",
@@ -136,7 +152,11 @@
       ],
       "notes": "Win via Iceberg + Alignment + Bracket + Bingo wedges rather than fighting TierMaker head-on Day 1.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — pure client-side canvas/SVG chart builder with zero external data.",
+      "verificationEase": "Medium",
+      "verificationNote": "Deterministic layout/export geometry + Playwright visual bounding-box & PNG/SVG export checks."
     },
     {
       "id": "creator-platform-specs-safezonecrop",
@@ -163,7 +183,11 @@
       ],
       "notes": "Zero new domain needed — expand existing live safezonecrop.com with new platform spec spokes + Stripe agency pack.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Periodic update when TikTok/IG/YouTube/Shorts tweak UI overlay safe-zone pixel dimensions.",
+      "verificationEase": "High",
+      "verificationNote": "Exact pixel/rect crop geometry & overlay coordinates verifiable via deterministic canvas assertions."
     },
     {
       "id": "indie-steam-games-calculator-hub",
@@ -190,7 +214,11 @@
       ],
       "notes": "Best played as a Track A Zero-Day Steam breakout hub targeting github.io/Reddit gaps before OP.GG notices.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Update game recipe/DPS JSON tables only when featured indie games ship balance patches.",
+      "verificationEase": "High",
+      "verificationNote": "Exact deterministic game-formula math verifiable against wiki/in-game reference tables."
     },
     {
       "id": "sports-bracket-round-robin-hub",
@@ -217,7 +245,11 @@
       ],
       "notes": "TRAFFIC PROVEN via Semrush Nov 2026 (printyourbrackets.com 797.9K/mo). Top Ads-first build candidate.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — tournament seeding & round-robin pairing algorithms never expire.",
+      "verificationEase": "High",
+      "verificationNote": "Deterministic pairing/bye/seeding invariants + print-ready PDF/SVG structure assertions."
     },
     {
       "id": "woodworking-cnc-cut-list-optimizer",
@@ -244,7 +276,11 @@
       ],
       "notes": "TRAFFIC PROVEN via Semrush Oct–Nov 2026 (368K/mo across top 2 rivals + 14:42 avg session!).",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — 2D bin-packing & kerf math require zero external data updates.",
+      "verificationEase": "High",
+      "verificationNote": "Deterministic non-overlap, sheet-bounds, kerf-sum & waste-% invariants provable on 20/20 fixtures."
     },
     {
       "id": "raised-bed-garden-frost-planner",
@@ -271,7 +307,11 @@
       ],
       "notes": "TRAFFIC PROVEN via Semrush Nov 2026 (growveg.com 145.9K/mo off-season) + hard-paywalled incumbents.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — USDA hardiness zones & NOAA frost-date lookup tables are static.",
+      "verificationEase": "High",
+      "verificationNote": "Deterministic grid spacing, companion-planting rules & frost-date offsets verifiable with unit tests."
     },
     {
       "id": "custom-seating-chart-floorplan-studio",
@@ -297,7 +337,11 @@
       ],
       "notes": "TRAFFIC PROVEN via Semrush Oct 2026 (seatingchartmaker.app 133.1K/mo, 4:13 dwell, 67% desktop).",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — pure 2D spatial canvas & PDF/SVG export with zero external data.",
+      "verificationEase": "Medium",
+      "verificationNote": "Deterministic seat-count/collision/snap geometry + Playwright visual & PDF print layout verification."
     },
     {
       "id": "gig-driver-true-net-hourly-hub",
@@ -323,7 +367,11 @@
       ],
       "notes": "Wide-open SERP + gridwise.io proves 284K/mo ecosystem; run Bing 90d exact check once API throttle resets.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Annual IRS mileage rate & AAA/fuel cost default refresh (1 JSON constant update/yr).",
+      "verificationEase": "High",
+      "verificationNote": "100% deterministic net-hourly, depreciation, tax & break-even formulas verifiable via unit tests."
     },
     {
       "id": "quilting-crochet-pattern-grid-studio",
@@ -349,7 +397,11 @@
       ],
       "notes": "Ancient PHP site proves 25.7K/mo on quilting alone; verify full crochet+knitting Bing 90d cluster once throttle resets.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — pure pixel/stitch grid math, yardage formulas & print-ready PDF export.",
+      "verificationEase": "High",
+      "verificationNote": "Deterministic stitch-count, yardage & quantized grid-cell assertions + PDF/SVG export checks."
     },
     {
       "id": "hsa-hdhp-vs-ppo-comparator-hub",
@@ -375,7 +427,11 @@
       ],
       "notes": "ACTION BEFORE BUILD: Run Bing 90d exact volume check once API throttle resets (incumbents are banks mixed with login traffic).",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Annual IRS HSA/FSA contribution & HDHP deductible limit update (5 constants/yr).",
+      "verificationEase": "High",
+      "verificationNote": "100% deterministic deductible/coinsurance/OOP-max & tax-bracket break-even math verifiable in unit tests."
     },
     {
       "id": "rv-boat-towing-payload-safety-hub",
@@ -401,7 +457,11 @@
       ],
       "notes": "ACTION BEFORE BUILD: Verify exact Bing 90d cluster volume once API throttle resets.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — SAE J2807 payload, GVWR, GCWR & tongue-weight physics never change.",
+      "verificationEase": "High",
+      "verificationNote": "100% deterministic weight-limit, safety-margin & tongue-weight percentage assertions."
     },
     {
       "id": "bbq-smoking-pizza-party-food-hub",
@@ -427,7 +487,11 @@
       ],
       "notes": "ACTION BEFORE BUILD: Verify exact Bing 90d cluster volume once API throttle resets.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "High",
+      "maintenanceNote": "Zero-touch autopilot — baker's percentage, cook-time-per-lb & serving-size ratios are timeless.",
+      "verificationEase": "High",
+      "verificationNote": "100% deterministic ratio, hydration, timeline-offset & scaling formulas verifiable via unit tests."
     },
     {
       "id": "seller-net-sheet-mortgage-points-hub",
@@ -453,7 +517,11 @@
       ],
       "notes": "ACTION BEFORE BUILD: Verify exact Bing 90d cluster volume for state seller net sheets once API throttle resets.",
       "addedAt": "2026-12-30",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "maintenanceEase": "Medium",
+      "maintenanceNote": "Annual review of 50-state transfer-tax & title-fee defaults (scriptable static table).",
+      "verificationEase": "High",
+      "verificationNote": "100% deterministic amortization, points break-even & closing-cost net-proceeds math."
     }
   ]
 }
