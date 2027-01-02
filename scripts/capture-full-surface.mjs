@@ -176,6 +176,13 @@ function slugifyRoute(route) {
           });
           const seen = new Set();
           const snippets = [];
+          let isTruncated = false;
+          for (const el of [...h1s, ...candidates]) {
+            const cs = getComputedStyle(el);
+            if (cs.overflowX === 'hidden' || cs.textOverflow === 'ellipsis') {
+              if (el.scrollWidth > el.clientWidth + 2) isTruncated = true;
+            }
+          }
           for (const el of candidates) {
             const txt = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
             if (txt.length >= 18 && !seen.has(txt)) {
@@ -185,8 +192,8 @@ function slugifyRoute(route) {
           }
           const combined = [h1Text, ...snippets.filter((s) => s !== h1Text)].filter(Boolean).join(' — ');
           const wordCount = combined.split(/\\s+/).filter((w) => /[a-zA-Z0-9\\u3040-\\u9fff]/.test(w)).length;
-          const pass = Boolean(h1Text) && !isBareFilename && combined.length >= 28 && wordCount >= 5;
-          return { pass, h1Text, isBareFilename, combined: combined.slice(0, 220), wordCount };
+          const pass = Boolean(h1Text) && !isBareFilename && !isTruncated && combined.length >= 28 && wordCount >= 5;
+          return { pass, h1Text, isBareFilename, isTruncated, combined: combined.slice(0, 220), wordCount };
         })()`;
         const probeRes = await send('Runtime.evaluate', { expression: probeExpr, returnByValue: true });
         aboveFoldClarity = probeRes?.result?.value ?? null;
