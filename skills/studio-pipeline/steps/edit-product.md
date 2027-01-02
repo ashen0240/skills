@@ -51,6 +51,8 @@ Use this workflow whenever modifying an **existing** app in `ashen0240/web-apps/
      - Isolated **Browser QA** (cold stranger pass on touched flows, Desktop + Mobile, Dark + Light, plus any fallback trigger like `?renderer=2d`)
      - Isolated **Critic A** (Rubric & Agent-Readiness: `>= 85%`, `AGENT_USABILITY_PASS: YES`)
      - Isolated **Critic B** (Blind Design Director: `>= 85%`, `OBVIOUSLY_AI_UI: NO`, `MATCHES_BENCHMARK_QUALITY: YES`)
+   - **Required on Feature Expansions / Interactive Tool Edits:**
+     - Isolated **Feature Completeness & WYSIWYG Fidelity Critic (`Track F`)** — enforces Preview === Export fidelity (P0 veto on fake CSS approximations), category table-stakes completeness, and zero half-built sub-tools (`FEATURE_COMPLETENESS_PASS: YES`).
    - **Conditional (Mechanically Enforced by `--check-risk`):**
      - **Legal Bot (`Track D`)** — run ONLY when `legalRequired === true` (`LEGAL_SIGN_OFF: PASS`); otherwise pass `--legal-skip`.
      - **Security Bot (`Track E`)** — run ONLY when `securityRequired === true` (`SECURITY_SIGN_OFF: PASS`); otherwise pass `--security-skip`.

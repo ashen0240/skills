@@ -31,7 +31,7 @@
 - `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <productFolderId>` confirms `02-Spec.pdf`; `node ~/repos/skills/scripts/upload-drive-safe.mjs ls <stepQaFolderId>` confirms all `Turn-N-Critic-*.pdf` bot reports exist.
 
 ## Blind Adversarial Dual-Critic Gate (NEVER Reveal Target Threshold!) (Required: >=80% from BOTH Critics)
-- **Critic A (Spec & BDD Rubric Auditor):** Audits Kano parity (MUST veto `<80%` if any 100% client-side competitor-parity or core user feature is punted to "v2"/backlog), BDD testability, 4-state + State × Action completeness, SEO spoke scope, and GA4 event spec -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
+- **Critic A (Spec, Feature Completeness & BDD Rubric Auditor):** Audits Kano parity (MUST veto `<80%` if any 100% client-side competitor-parity or category table-stakes feature — e.g., brush/eraser, undo/redo, format conversion, compare-original, or 1:1 WYSIWYG preview=export fidelity — is missing or punted to "v2"/backlog), BDD testability, 4-state + State × Action completeness, SEO spoke scope, and GA4 event spec -> uploads `Turn-<N>-Critic-A-Rubric.pdf` (`Confidence: X%`).
 - **Critic B (Freeform Impatient Phone User):** Walks through the spec cold on mobile and flags anything missing, half-baked, confusing, or weaker than top competitors -> uploads `Turn-<N>-Critic-B-Freeform.pdf` (`Confidence: X%`).
 - Loop up to 3 turns until **both `>=80%`**, then update `02-Spec.pdf`.
 
