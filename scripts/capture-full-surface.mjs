@@ -154,7 +154,7 @@ function slugifyRoute(route) {
       }
 
       let aboveFoldClarity = null;
-      if (item.path === '/') {
+      if (item.route === '/') {
         const probeExpr = `(() => {
           const vh = window.innerHeight || ${item.height};
           const vw = window.innerWidth || ${item.width};
