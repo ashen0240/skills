@@ -2003,7 +2003,7 @@ try {
         // Gate 6: v7.26 SPA Editorial & Canonical Sync Gate
         const allSrcText = srcFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
         const usesSpaPushState = /\bhistory\.pushState\s*\(/.test(allSrcText);
-        if (usesSpaPushState && indexablePaths.length >= 2) {
+        if (usesSpaPushState && indexablePaths.size >= 2) {
           const hasDomEditorialSync =
             /['"`]#?seo-editorial['"`]/.test(allSrcText) &&
             /link\[rel=["']canonical["']\]|rel\s*===\s*['"]canonical['"]/i.test(allSrcText) &&
@@ -2017,11 +2017,11 @@ try {
 
           if (!hasDomEditorialSync && !hasReactHydratedEditorial) {
             fail(
-              `v7.26 SPA Editorial & Canonical Sync Gate: App uses history.pushState across ${indexablePaths.length} routes but does not sync #seo-editorial, link[rel="canonical"], and meta[name="description"] on SPA route changes (or hydrate #seo-editorial in React). Add a same-origin DOMParser sync helper in src/lib/hooks/ so every tab shows its own keyword-targeted copy & canonical metadata.`,
+              `v7.26 SPA Editorial & Canonical Sync Gate: App uses history.pushState across ${indexablePaths.size} routes but does not sync #seo-editorial, link[rel="canonical"], and meta[name="description"] on SPA route changes (or hydrate #seo-editorial in React). Add a same-origin DOMParser sync helper in src/lib/hooks/ so every tab shows its own keyword-targeted copy & canonical metadata.`,
             );
           } else {
             pass(
-              `v7.26 SPA Editorial & Canonical Sync Gate: Verified live #seo-editorial + canonical/description sync across ${indexablePaths.length} SPA routes`,
+              `v7.26 SPA Editorial & Canonical Sync Gate: Verified live #seo-editorial + canonical/description sync across ${indexablePaths.size} SPA routes`,
             );
           }
         }
