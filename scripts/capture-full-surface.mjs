@@ -153,22 +153,86 @@ function slugifyRoute(route) {
         await sleep(350);
       }
 
+      let aboveFoldClarity = null;
+      if (item.path === '/') {
+        const probeExpr = `(() => {
+          const vh = window.innerHeight || ${item.height};
+          const vw = window.innerWidth || ${item.width};
+          const isVis = (el) => {
+            if (!el) return false;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 12 && r.height > 8 && r.top >= -4 && r.bottom <= vh && r.right > 0 && r.left < vw;
+          };
+          const h1s = [...document.querySelectorAll('h1')].filter(isVis);
+          const h1Text = h1s.map((el) => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim()).filter(Boolean).join(' | ');
+          const isBareFilename = /\\.(jpe?g|png|webp|avif|gif|heic|pdf|mp4|mov|docx|xlsx|pptx|mp3|wav|zip|csv|json|txt)$/i.test(h1Text) || /^sample[-_]/i.test(h1Text);
+          const candidates = [...document.querySelectorAll('[data-value-prop], header p, header span, main h1, main h1 + p, main p')].filter((el) => {
+            if (!isVis(el)) return false;
+            if (el.closest('nav, button, [role="tablist"], [role="alert"], [aria-live]')) return false;
+            const r = el.getBoundingClientRect();
+            return r.top < 320;
+          });
+          const seen = new Set();
+          const snippets = [];
+          for (const el of candidates) {
+            const txt = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
+            if (txt.length >= 18 && !seen.has(txt)) {
+              seen.add(txt);
+              snippets.push(txt);
+            }
+          }
+          const combined = [h1Text, ...snippets.filter((s) => s !== h1Text)].filter(Boolean).join(' — ');
+          const wordCount = combined.split(/\\s+/).filter((w) => /[a-zA-Z0-9\\u3040-\\u9fff]/.test(w)).length;
+          const pass = Boolean(h1Text) && !isBareFilename && combined.length >= 28 && wordCount >= 5;
+          return { pass, h1Text, isBareFilename, combined: combined.slice(0, 220), wordCount };
+        })()`;
+        const probeRes = await send('Runtime.evaluate', { expression: probeExpr, returnByValue: true });
+        aboveFoldClarity = probeRes?.result?.value ?? null;
+        if (aboveFoldClarity) {
+          console.log(
+            `Clarity [${item.theme} ${item.width}x${item.height}]: ${aboveFoldClarity.pass ? 'PASS' : 'FAIL'} — h1="${aboveFoldClarity.h1Text}" (${aboveFoldClarity.wordCount} words)`,
+          );
+        }
+      }
+
       const { data } = await send('Page.captureScreenshot', { format: 'png' });
       const buf = Buffer.from(data, 'base64');
       const outPath = join(outDir, item.name);
       writeFileSync(outPath, buf);
-      captured.push({ ...item, url, path: outPath, bytes: buf.length });
+      captured.push({ ...item, url, path: outPath, bytes: buf.length, ...(aboveFoldClarity ? { aboveFoldClarity } : {}) });
       console.log(`Captured [${item.theme} ${item.width}x${item.height}]: ${item.name} (${buf.length} bytes)`);
     }
 
+    const clarityFailures = captured.filter((c) => c.aboveFoldClarity && !c.aboveFoldClarity.pass);
     const manifestPath = join(outDir, 'surface-manifest.json');
     writeFileSync(
       manifestPath,
-      JSON.stringify({ baseUrl, capturedAtUtc: new Date().toISOString(), count: captured.length, surfaces: captured }, null, 2) + '\n',
+      JSON.stringify(
+        {
+          baseUrl,
+          capturedAtUtc: new Date().toISOString(),
+          count: captured.length,
+          aboveFoldClarityPass: clarityFailures.length === 0,
+          surfaces: captured,
+        },
+        null,
+        2,
+      ) + '\n',
       'utf8',
     );
     console.log(`Wrote ${captured.length}-surface manifest -> ${manifestPath}`);
     ws.close();
+    if (clarityFailures.length > 0 && !args.includes('--allow-clarity-fail')) {
+      console.error(
+        `FAIL [ABOVE_FOLD_VALUE_PROP]: ${clarityFailures.length} root surface(s) lack a visible plain-English above-the-fold headline/value-prop (or use a bare filename as H1):`,
+      );
+      for (const f of clarityFailures) {
+        console.error(`  - ${f.name}: ${JSON.stringify(f.aboveFoldClarity)}`);
+      }
+      process.exitCode = 1;
+    }
   } finally {
     proc.kill('SIGKILL');
     await sleep(300);
