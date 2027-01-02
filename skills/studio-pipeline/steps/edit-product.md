@@ -9,7 +9,7 @@ Use this workflow whenever modifying an **existing** app in `ashen0240/web-apps/
 ## Step E1 — Scope & Risk-Surface Check
 1. **Classify the Edit:**
    - **Small / Targeted Edit** (UI/CSS tweak, bug fix, layout polish, copy/SEO edit): list affected files and go straight to **Step E2**.
-   - **Feature Expansion** (new tool, mode, route, export format, or non-trivial math/rendering logic): update `SPEC.md` (BDD + GA4 events) and `ARCHITECTURE.md` (pure `src/core/` + fallback parity) first — zero ad-hoc feature hacks, zero "Coming Soon" stubs, and 100% free at launch unless `Step 15` monetization is already active.
+   - **Feature Expansion** (new tool, mode, route, export format, or non-trivial math/rendering logic): first inspect the top 2–3 live competitors for that feature so we match every table-stakes capability and explicitly list our **Competitive Advantages ("How We Win")** (more complete features, higher accuracy/clarity, cleaner UI/UX), then update `SPEC.md` (BDD + GA4 events) and `ARCHITECTURE.md` (pure `src/core/` + fallback parity) — zero ad-hoc feature hacks, zero "Coming Soon" stubs, and 100% free at launch unless `Step 15` monetization is already active.
 2. **Identify Risk Surfaces (Mechanical Trigger):**
    - After editing (or to preview the diff), run:
      ```bash

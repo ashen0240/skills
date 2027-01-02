@@ -1719,6 +1719,47 @@ try {
     } else if (importedComponents.length > 0) {
       pass(`v7.22 Core Principle #1 i18n Completeness Gate: All ${new Set(importedComponents).size} primary UI view(s) wired to i18n`);
     }
+
+    // 5c-bis. v7.26 Deterministic Locale Pack Integrity & Switcher Anti-Snapback Gate
+    const localesDir = join(repoDir, 'src', 'locales');
+    if (existsSync(localesDir)) {
+      const jsonFiles = readdirSync(localesDir).filter((f) => f.endsWith('.json'));
+      const badPacks = [];
+      const hasEmptyLeaf = (node) => {
+        if (typeof node === 'string') return node.trim().length === 0;
+        if (Array.isArray(node)) return node.some(hasEmptyLeaf);
+        if (node && typeof node === 'object') return Object.values(node).some(hasEmptyLeaf);
+        return false;
+      };
+      for (const jf of jsonFiles) {
+        try {
+          const parsed = JSON.parse(readFileSync(join(localesDir, jf), 'utf8'));
+          if (!parsed || typeof parsed !== 'object' || Object.keys(parsed).length === 0 || hasEmptyLeaf(parsed)) {
+            badPacks.push(`${jf} (empty/malformed leaf)`);
+          }
+        } catch (err) {
+          badPacks.push(`${jf} (JSON parse error: ${err.message})`);
+        }
+      }
+      if (badPacks.length > 0) {
+        fail(`v7.26 Locale Pack Integrity Gate: Invalid or empty src/locales/*.json pack(s): ${badPacks.join(', ')}`);
+      } else if (jsonFiles.length > 0) {
+        pass(`v7.26 Locale Pack Integrity Gate: All ${jsonFiles.length} lazy-loaded src/locales/*.json pack(s) valid with zero empty leaves`);
+      }
+    }
+    const hooksDir = join(repoDir, 'src', 'lib', 'hooks');
+    if (existsSync(hooksDir)) {
+      const hookCorpus = walkFiles(hooksDir, ['.ts', '.tsx'])
+        .map((f) => readFileSync(f, 'utf8'))
+        .join('\n');
+      if (/resolveRouteFromUrl\([^)]*,\s*state\.locale\s*\)/.test(hookCorpus)) {
+        fail(
+          'v7.26 Locale Switcher Anti-Snapback Gate: Found resolveRouteFromUrl(..., state.locale) inside src/lib/hooks/ — passing state.locale as fallback masks URL locale mismatches on spokes. Pass explicit "en" instead.',
+        );
+      } else if (/resolveRouteFromUrl\(/.test(hookCorpus)) {
+        pass('v7.26 Locale Switcher Anti-Snapback Gate: Route-sync hooks inspect explicit URL locale without state.locale masking');
+      }
+    }
   }
 
   // 5d. v7.23 GSC Indexing Hard Gates (Eliminates Duplicate w/o Canonical, 404, Page w/ Redirect & Crawled-Not-Indexed)
