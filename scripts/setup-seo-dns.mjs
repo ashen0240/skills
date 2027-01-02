@@ -192,6 +192,18 @@ async function main() {
         } catch (err) {
           console.warn(`[setup-seo-dns] email_obfuscation update skipped: ${err.message}`);
         }
+        try {
+          const rumRes = await fetch(`https://api.cloudflare.com/client/v4/zones/${zone.id}/settings/rum`, {
+            method: 'PATCH',
+            headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ value: 'off' }),
+          });
+          if (rumRes.ok) {
+            console.log(`[setup-seo-dns] Disabled Cloudflare Web Analytics RUM auto-injection (prevents CSP-violating beacon.min.js).`);
+          }
+        } catch (err) {
+          console.warn(`[setup-seo-dns] RUM disable skipped: ${err.message}`);
+        }
       }
     }
   }
