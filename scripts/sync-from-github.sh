@@ -28,6 +28,10 @@ sync_repo() {
     git -C "${dir}" pull --rebase --quiet origin main
   fi
 
+  if [ -d "${dir}/.githooks" ]; then
+    git -C "${dir}" config core.hooksPath .githooks
+  fi
+
   local sha
   sha="$(git -C "${dir}" rev-parse --short HEAD)"
   echo "✅ ${name} synced to origin/main @ ${sha} (${dir})"
